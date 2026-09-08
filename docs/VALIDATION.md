@@ -26,3 +26,13 @@ The phone layout was checked with a responsive viewport. A physical iPhone/Andro
 Complete the account, sender, opt-in, template, reachable webhook and credential steps in `WHATSAPP.md`. Verify live AI availability and real WhatsApp sent/delivered callbacks, native Reply metadata and a notification outside Dries's 24-hour window. Configure daily retention cleanup and owner operations. Never enable simulated delivery in production.
 
 The original YouTube animation reference could not be loaded; the implementation follows the written interaction brief.
+
+## Guided workflow and visual update — 8 September 2026
+
+The default hero now opens a deterministic project assistant, with mandatory service selection (including Interactive Sculptures), description, finish and optional private files. It requires neither OpenAI nor Twilio credentials. WhatsApp is a separate action carrying the collected brief as a draft; visitors press Send there and attach files separately.
+
+Meetings reserve unique 30-minute slots on this website, every day at hourly starts from 08:00 to 23:00 Europe/Brussels. DST conversion, out-of-hours rejection, consent, two simultaneous visitors competing for one slot, retry idempotency, private calendar downloads and upload isolation passed in `tests/workflow.mjs`. Appointments appear in the protected owner studio. External calendar synchronization and email invitations remain unconnected; the UI states this. Retention cleanup preserves booked projects through seven days after the meeting.
+
+Browser checks: completed service, description, finish and optional-file steps; restored a saved brief; selected a date in the mobile calendar and booked a local test appointment; verified the WhatsApp URL includes the description, finish, meeting and contact. No external message or invitation was sent. Desktop 1920x910 and mobile 390x844 were inspected. The robot has headroom, the footer retains its 72px bottom inset, and a 115px radial feathered hover mask reveals the supplied end-frame sculpture. Mouse parallax amplitudes increased from 5/3 to 6.5/3.9, with motion disabled for reduced-motion preferences and small touch layouts.
+
+TypeScript and targeted lint for the new workflow and artwork components pass. Whole-repository lint still reports pre-existing scaffold and legacy component issues; it is not reported as passing.

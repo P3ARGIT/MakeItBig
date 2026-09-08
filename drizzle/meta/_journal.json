@@ -8,6 +8,20 @@
       "when": 1788784440448,
       "tag": "0000_shallow_madelyne_pryor",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1788787023839,
+      "tag": "0001_yielding_vin_gonzales",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1788787469615,
+      "tag": "0002_far_cobalt_man",
+      "breakpoints": true
     }
   ]
 }

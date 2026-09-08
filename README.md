@@ -1,6 +1,6 @@
 # MAKE IT BIG
 
-Responsive creative fabrication studio built with React, TypeScript and Vinext (Next.js-compatible routing), Cloudflare D1 and private R2 storage. The page uses a cleaned derivative of the supplied hero artwork, real HTML typography, an expanding project conversation and a two-way Twilio WhatsApp relay.
+Responsive creative fabrication studio built with React, TypeScript and Vinext (Next.js-compatible routing), Cloudflare D1 and private R2 storage. The page uses a cleaned derivative of the supplied hero artwork, real HTML typography, a guided project assistant, private reference uploads, website-managed meeting bookings and a direct WhatsApp draft. The optional legacy Twilio relay is not configured.
 
 ## Local development
 
@@ -9,8 +9,8 @@ Use Node 22.13 or newer and npm.
 ```powershell
 npm ci
 Copy-Item .env.example .dev.vars
-# Edit .dev.vars: DEV_SIMULATOR=true and a local OWNER_ACCESS_KEY of 32+ characters.
-npx wrangler d1 migrations apply site-creator-d1 --local --config wrangler.local.json
+# Edit .dev.vars: DEV_SIMULATOR=false and a local OWNER_ACCESS_KEY of 32+ characters.
+npx wrangler d1 migrations apply DB --local --config wrangler.local.json
 npm run dev
 ```
 
@@ -76,3 +76,9 @@ node tests/journey.mjs
 The journey test requires a running **local simulator** and local test-only Twilio fields in `.dev.vars`: `TWILIO_ACCOUNT_SID=AC00000000000000000000000000000000`, `TWILIO_AUTH_TOKEN=local-test-auth-token-only`, `TWILIO_SENDER=+15005550006`, `OWNER_OPT_IN=false`. It uses these to sign synthetic webhook requests; it never contacts Twilio. It creates disposable test conversations. Repeated runs may reach the intentional 10 new sessions/hour limit; use an isolated local database for repeated CI runs.
 
 The video reference could not be loaded. The typing interaction follows the written requirements; no claim is made about inspecting that video's animation.
+
+## Current project assistant
+
+Visitors select a service, describe the project, choose a finish and optionally upload files. No AI API or Twilio account is required. After the brief, they can reserve a 30-minute appointment at an available hourly start from 08:00 through 23:00 Europe/Brussels. The database atomically prevents duplicate slots and the owner studio lists bookings. A private ICS download lets visitors add the appointment to their own calendar; there is no automatic calendar synchronization, email invitation, call link or WhatsApp notification. Visitors can send the brief to Dries using the separate WhatsApp link.
+
+Run `node tests/workflow.mjs` against the local development server for the guided workflow, private files and booking checks. This creates explicitly labeled local test projects. The older `tests/journey.mjs` exercises the optional relay with DEV_SIMULATOR=true.

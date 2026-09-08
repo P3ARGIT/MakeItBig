@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `idx_meetings_confirmed_slot` ON `meetings` (`starts_at`) WHERE "meetings"."status" = 'confirmed';
