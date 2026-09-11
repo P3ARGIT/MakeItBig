@@ -22,6 +22,13 @@
       "when": 1788787469615,
       "tag": "0002_far_cobalt_man",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1789138129949,
+      "tag": "0003_gifted_sheva_callister",
+      "breakpoints": true
     }
   ]
 }

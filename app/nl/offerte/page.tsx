@@ -1,0 +1,3 @@
+import QuoteForm from '@/components/quote-form';
+export const metadata = { title: 'Vraag een projectofferte | MAKE IT BIG', description: 'Bespreek je project met Dries in Ranst. Deel je briefing, deadline en eventuele bestanden.' };
+export default function Page() { return <main className="marketing-page" lang="nl"><header className="marketing-nav"><a className="wordmark" href="/">MAKE IT BIG<sup>™</sup></a><a href="/quote">English</a></header><div className="marketing-hero"><p className="eyebrow">Je volgende project / Ranst · Antwerpen</p><h1>Maak je idee tastbaar.</h1><p>Een eerste idee is genoeg. Deel wat je hebt, dan kan Dries contact opnemen over haalbaarheid, afwerking en een projectofferte.</p></div><QuoteForm locale="nl" /></main>; }
