@@ -6,7 +6,9 @@ export const phone = '+32472276809';
 export const whatsapp = 'https://wa.me/32472276809';
 
 /** Order here is the order on the site. English names double as the stored value in project briefs. */
-export const serviceSlugs = ['cad-engineering', 'reverse-engineering', '3d-modeling', '3d-visualisation', 'prototyping', '3d-printing', 'cnc-sculptures', 'scale-models', 'interactive-sculptures'] as const;
+export const sculptureSlugs = ['retail-installations', 'interactive-sculptures', 'cnc-sculptures', '3d-modeling', '3d-visualisation'] as const;
+export const technicalSlugs = ['cad-engineering', 'reverse-engineering', 'prototyping', '3d-printing', 'scale-models'] as const;
+export const serviceSlugs = [...sculptureSlugs, ...technicalSlugs] as const;
 export type ServiceSlug = (typeof serviceSlugs)[number];
 
 export type ServiceCopy = {
@@ -26,6 +28,40 @@ export type ServiceCopy = {
 type Service = { image: string; alt: Record<Locale, string>; related: ServiceSlug[] } & Record<Locale, ServiceCopy>;
 
 export const services: Record<ServiceSlug, Service> = {
+  'retail-installations': {
+    image: 'retail', related: ['interactive-sculptures', 'cnc-sculptures', '3d-visualisation'],
+    alt: { nl: '3D-render van een winkelraam bij avond met een reusachtige witte kat in een oranje ruimte', fr: 'Rendu 3D d’une vitrine le soir, avec un chat blanc géant dans un espace orange', en: '3D render of a shop window at dusk with a giant white cat in an orange room' },
+    nl: {
+      name: 'Winkelinstallaties', line: 'Sculpturen waarvoor mensen de winkel binnenstappen.', seo: 'Winkelinstallatie of etalagesculptuur laten maken',
+      title: 'Een winkel die mensen willen zien.',
+      intro: 'Eén groot, onverwacht object verandert een winkel in een bestemming. Wij werken jouw concept uit tot een sculptuur die past in de ruimte, veilig staat en op tijd klaar is. Voor merken, retaildesigners en architecten in België, Nederland en Luxemburg.',
+      uses: ['Centraal werk in een flagshipstore', 'Etalages en gevelobjecten', 'Pop-ups en productlanceringen', 'Hangende sculpturen in een vide of atrium', 'Displays en sokkels in dezelfde vormtaal'],
+      gets: ['Een 3D-model in jullie winkelplan', 'Renders vanaf de ingang en de straat', 'Een schaalmodel of materiaalproef om goed te keuren', 'Een bouwplan met draagstructuur, delen en naden', 'De sculptuur, met afspraken over transport en plaatsing'],
+      bring: 'Een concept, moodboard of schets, het grondplan met plafondhoogte en de openingsdatum. Geef ook de breedte van deuren, lift en trap mee. Die bepalen in hoeveel delen het werk wordt gebouwd.',
+      choices: 'Klanten komen dichtbij en raken alles aan. Daarom kiezen we huid, kleur en glans samen met slijtvastheid, reiniging en de brandeisen van het gebouw. Voor een pop-up van twee weken bouwen we anders dan voor een winkel die jaren open blijft.',
+      faq: [['Werken jullie samen met ons ontwerpbureau?', 'Ja. Het bureau bewaakt het concept, wij vertalen het naar vorm, structuur en uitvoering. Je kunt ook zonder bureau bij ons terecht.'], ['Kunnen jullie een installatie van een ander merk namaken?', 'Nee. Een referentie helpt om sfeer en schaal te bespreken. Het werk zelf ontwerpen we nieuw of maken we naar jullie eigen ontwerp.'], ['Kan de sculptuur naar een volgende winkel verhuizen?', 'Als we dat vooraf weten, bouwen we ze demontabel, met verbindingen die meermaals open en dicht kunnen.'], ['Kan het plaatsen buiten de openingsuren?', 'Dat bespreken we per project, samen met de toegang tot het pand en de planning van andere aannemers.']],
+    },
+    fr: {
+      name: 'Installations pour boutiques', line: 'Des sculptures qui donnent envie d’entrer.', seo: 'Installation pour boutique et sculpture de vitrine sur mesure',
+      title: 'Une boutique que l’on vient voir.',
+      intro: 'Un seul grand objet inattendu transforme une boutique en destination. Nous développons votre concept en une sculpture adaptée à l’espace, stable et prête à temps. Pour les marques, les designers retail et les architectes en Belgique, au Luxembourg et aux Pays-Bas.',
+      uses: ['Pièce centrale d’un flagship', 'Vitrines et objets de façade', 'Pop-ups et lancements de produits', 'Sculptures suspendues dans un vide ou un atrium', 'Présentoirs et socles dans le même langage'],
+      gets: ['Un modèle 3D dans le plan de votre boutique', 'Des rendus depuis l’entrée et la rue', 'Une maquette ou un essai de matière à valider', 'Un plan de construction avec structure, éléments et joints', 'La sculpture, avec des accords sur le transport et la pose'],
+      bring: 'Un concept, un moodboard ou un croquis, le plan avec la hauteur sous plafond et la date d’ouverture. Indiquez aussi la largeur des portes, de l’ascenseur et des escaliers : elle détermine le nombre d’éléments.',
+      choices: 'Les clients s’approchent et touchent tout. Nous choisissons donc peau, couleur et brillance en tenant compte de l’usure, du nettoyage et des exigences incendie du bâtiment. Un pop-up de deux semaines ne se construit pas comme une boutique ouverte pendant des années.',
+      faq: [['Collaborez-vous avec notre agence de design ?', 'Oui. L’agence garde le concept, nous le traduisons en forme, en structure et en exécution. Vous pouvez aussi venir sans agence.'], ['Pouvez-vous copier l’installation d’une autre marque ?', 'Non. Une référence aide à parler d’ambiance et d’échelle. L’œuvre elle-même est une création nouvelle ou suit votre propre dessin.'], ['La sculpture peut-elle passer d’une boutique à l’autre ?', 'Si nous le savons d’avance, nous la construisons démontable, avec des assemblages que l’on peut rouvrir plusieurs fois.'], ['La pose est-elle possible en dehors des heures d’ouverture ?', 'Cela se discute projet par projet, avec l’accès au bâtiment et le planning des autres corps de métier.']],
+    },
+    en: {
+      name: 'Retail Installations', line: 'Sculptures that make people walk in.', seo: 'Custom retail installations and window sculptures',
+      title: 'A store people come to see.',
+      intro: 'One large, unexpected object turns a store into a destination. We develop your concept into a sculpture that fits the space, stands safely and is ready on time. For brands, retail designers and architects in Belgium, the Netherlands and Luxembourg.',
+      uses: ['Centrepiece of a flagship store', 'Shop windows and façade objects', 'Pop-ups and product launches', 'Hanging sculptures in a void or atrium', 'Displays and plinths in the same language'],
+      gets: ['A 3D model inside your store plan', 'Renders from the entrance and the street', 'A scale model or material test to approve', 'A construction plan with frame, parts and seams', 'The sculpture, with agreements on transport and installation'],
+      bring: 'A concept, mood board or sketch, the floor plan with ceiling height and the opening date. Include the width of doors, lift and stairs too. They decide how many parts the work is built in.',
+      choices: 'Customers come close and touch everything. So we choose skin, colour and gloss together with wear, cleaning and the fire requirements of the building. A two-week pop-up is built differently from a store that stays open for years.',
+      faq: [['Do you work with our design agency?', 'Yes. The agency guards the concept and we translate it into form, structure and execution. You can also come to us without an agency.'], ['Can you copy an installation by another brand?', 'No. A reference helps to discuss mood and scale. The work itself is newly designed or made to your own design.'], ['Can the sculpture move to another store?', 'If we know in advance, we build it to come apart, with joints that can be opened and closed many times.'], ['Can installation happen outside opening hours?', 'We discuss that per project, together with access to the building and the schedule of other contractors.']],
+    },
+  },
   'cad-engineering': {
     image: 'cad', related: ['reverse-engineering', 'prototyping', '3d-visualisation'],
     alt: { nl: '3D-render van een planetair tandwielstelsel met oranje zonnewiel', fr: 'Rendu 3D d’un train épicycloïdal avec pignon central orange', en: '3D render of a planetary gear set with an orange sun gear' },
@@ -96,7 +132,7 @@ export const services: Record<ServiceSlug, Service> = {
   },
   '3d-modeling': {
     image: 'modelling', related: ['3d-visualisation', 'cnc-sculptures', '3d-printing'],
-    alt: { nl: '3D-render van een gedraaide ring die van draadmodel overgaat in een gladde vorm', fr: 'Rendu 3D d’un anneau torsadé passant du filaire à une surface lisse', en: '3D render of a twisted ring changing from wireframe into a smooth surface' },
+    alt: { nl: '3D-render van een steigerend paard, half draadmodel en half klei', fr: 'Rendu 3D d’un cheval cabré, moitié filaire, moitié argile', en: '3D render of a rearing horse, half wireframe and half clay' },
     nl: {
       name: '3D-modellering', line: 'Vrije en organische vormen, klaar om te tonen of te maken.', seo: '3D-modellering en 3D-ontwerp op maat',
       title: 'Van eerste schets naar een vorm die klopt.',
@@ -231,8 +267,8 @@ export const services: Record<ServiceSlug, Service> = {
     },
   },
   'cnc-sculptures': {
-    image: 'cnc', related: ['3d-modeling', 'interactive-sculptures', 'scale-models'],
-    alt: { nl: '3D-render van een freeskop die een golvend reliëf uit een wit blok haalt', fr: 'Rendu 3D d’une fraise sculptant un relief ondulé dans un bloc blanc', en: '3D render of a milling cutter carving a flowing relief from a white block' },
+    image: 'cnc', related: ['retail-installations', 'interactive-sculptures', '3d-modeling'],
+    alt: { nl: '3D-render van een leeuwenkop die half ruw en half afgewerkt uit wit schuim wordt gefreesd', fr: 'Rendu 3D d’une tête de lion fraisée dans une mousse blanche, moitié ébauchée, moitié finie', en: '3D render of a lion’s head milled from white foam, half roughed out and half finished' },
     nl: {
       name: 'CNC-sculpturen', line: 'Groot werk, gefreesd uit één duidelijke vorm.', seo: 'CNC-sculpturen, XXL-objecten en decorstukken op maat',
       title: 'Een sculpturaal idee. Op ware grootte.',
@@ -299,36 +335,36 @@ export const services: Record<ServiceSlug, Service> = {
     },
   },
   'interactive-sculptures': {
-    image: 'interactive', related: ['cnc-sculptures', 'prototyping', '3d-modeling'],
-    alt: { nl: '3D-render van een veld zeshoekige staven die in het midden oranje oplichten', fr: 'Rendu 3D d’un champ de tiges hexagonales s’illuminant en orange au centre', en: '3D render of a field of hexagonal rods glowing orange at the centre' },
+    image: 'interactive', related: ['retail-installations', 'cnc-sculptures', '3d-modeling'],
+    alt: { nl: '3D-render van een reuzenhoofd waarvan het gezicht op stalen cilinders naar voren schuift', fr: 'Rendu 3D d’une tête géante dont le visage avance sur des vérins en acier', en: '3D render of a giant head whose face slides forward on steel actuators' },
     nl: {
-      name: 'Interactieve sculpturen', line: 'Objecten met licht, beweging en sensoren.', seo: 'Interactieve sculpturen en installaties met sensoren',
-      title: 'Objecten die reageren.',
-      intro: 'Sculptuur, elektronica en programmering in één ontwerp. Voor musea, merken en publieke plekken waar bezoekers iets mogen doen in plaats van alleen kijken.',
-      uses: ['Museum- en tentoonstellingsopstellingen', 'Merkinstallaties en evenementen', 'Kunstwerken met licht of beweging', 'Demonstratiemodellen die een werking uitleggen'],
-      gets: ['Een uitgewerkt interactieverloop', 'Een ontwerp waarin vorm en techniek samenpassen', 'Een werkend proefstuk van de kern', 'De installatie met uitleg voor gebruik en onderhoud'],
+      name: 'Kinetische sculpturen', line: 'Werken die ademen, draaien of terugkijken.', seo: 'Kinetische en interactieve sculpturen laten maken',
+      title: 'Sculpturen die bewegen.',
+      intro: 'Een trage beweging is genoeg om een object tot leven te wekken. We ontwerpen vorm, mechaniek en sturing samen, met licht of sensoren als het werk op bezoekers moet reageren. Voor winkels, musea en publieke plekken.',
+      uses: ['Bewegende blikvangers in winkels en etalages', 'Museum- en tentoonstellingsopstellingen', 'Kunstwerken met licht of beweging', 'Demonstratiemodellen die een werking uitleggen'],
+      gets: ['Een uitgewerkt verloop van de beweging', 'Een ontwerp waarin vorm en techniek samenpassen', 'Een werkend proefstuk van de kern', 'De installatie met uitleg voor gebruik en onderhoud'],
       bring: 'Een verhaal of schets van wat er gebeurt als iemand dichterbij komt. Vermeld ruimte, stroom, netwerk, aantal bezoekers en hoe lang het moet draaien.',
-      choices: 'Sensoren, licht, motoren en geluid hebben toegang nodig voor onderhoud. We ontwerpen luiken, kabelwegen en bescherming mee vanaf de eerste versie.',
+      choices: 'Een werk dat elke dag draait, vraagt rustige snelheden, stille aandrijving en een veilige afstand tot bezoekers. Motoren, sensoren en licht hebben ook toegang nodig voor onderhoud. We ontwerpen luiken, kabelwegen en bescherming mee vanaf de eerste versie.',
       faq: [['Kan de installatie op ons systeem aansluiten?', 'Dat bekijken we per project. Geef door welk systeem je gebruikt en wat het moet uitwisselen.'], ['Wat als er iets stukgaat?', 'We kiezen waar mogelijk vervangbare onderdelen. Afspraken over onderhoud en ondersteuning staan in de offerte.'], ['Kan het voor een evenement van enkele dagen?', 'Ja. Een tijdelijke opstelling vraagt andere keuzes dan een vast werk. Geef de data mee zodat we de haalbaarheid kunnen nagaan.']],
     },
     fr: {
-      name: 'Sculptures interactives', line: 'Des objets avec lumière, mouvement et capteurs.', seo: 'Sculptures et installations interactives avec capteurs',
-      title: 'Des objets qui réagissent.',
-      intro: 'Sculpture, électronique et programmation dans un même projet. Pour les musées, les marques et les lieux publics où le visiteur peut agir au lieu de seulement regarder.',
-      uses: ['Dispositifs de musée et d’exposition', 'Installations de marque et événements', 'Œuvres avec lumière ou mouvement', 'Modèles de démonstration qui expliquent un fonctionnement'],
-      gets: ['Un scénario d’interaction détaillé', 'Un design où forme et technique s’accordent', 'Un prototype fonctionnel du cœur du système', 'L’installation avec des consignes d’usage et d’entretien'],
+      name: 'Sculptures cinétiques', line: 'Des œuvres qui respirent, tournent ou vous regardent.', seo: 'Sculptures cinétiques et interactives sur mesure',
+      title: 'Des sculptures en mouvement.',
+      intro: 'Un mouvement lent suffit à donner vie à un objet. Nous concevons ensemble la forme, la mécanique et la commande, avec lumière ou capteurs si l’œuvre doit réagir aux visiteurs. Pour les boutiques, les musées et les lieux publics.',
+      uses: ['Pièces animées en boutique et en vitrine', 'Dispositifs de musée et d’exposition', 'Œuvres avec lumière ou mouvement', 'Modèles de démonstration qui expliquent un fonctionnement'],
+      gets: ['Un scénario de mouvement détaillé', 'Un design où forme et technique s’accordent', 'Un prototype fonctionnel du cœur du système', 'L’installation avec des consignes d’usage et d’entretien'],
       bring: 'Un récit ou un croquis de ce qui se passe quand quelqu’un s’approche. Indiquez l’espace, l’électricité, le réseau, le nombre de visiteurs et la durée de fonctionnement.',
-      choices: 'Capteurs, lumière, moteurs et son doivent rester accessibles pour l’entretien. Trappes, passages de câbles et protections sont dessinés dès la première version.',
+      choices: 'Une œuvre qui tourne chaque jour demande des vitesses calmes, un entraînement silencieux et une distance sûre avec les visiteurs. Moteurs, capteurs et lumière doivent aussi rester accessibles pour l’entretien. Trappes, passages de câbles et protections sont dessinés dès la première version.',
       faq: [['L’installation peut-elle se connecter à notre système ?', 'Nous l’étudions projet par projet. Indiquez le système utilisé et les données à échanger.'], ['Et en cas de panne ?', 'Nous choisissons si possible des composants remplaçables. L’entretien et l’assistance sont fixés dans le devis.'], ['Est-ce possible pour un événement de quelques jours ?', 'Oui. Une installation temporaire demande d’autres choix qu’une œuvre permanente. Donnez les dates pour que nous vérifiions la faisabilité.']],
     },
     en: {
-      name: 'Interactive Sculptures', line: 'Objects with light, movement and sensors.', seo: 'Interactive sculptures and sensor installations',
-      title: 'Objects that respond.',
-      intro: 'Sculpture, electronics and programming in one design. For museums, brands and public places where visitors can do something instead of only looking.',
-      uses: ['Museum and exhibition set-ups', 'Brand installations and events', 'Artworks with light or movement', 'Demonstration models that explain how something works'],
-      gets: ['A worked-out interaction sequence', 'A design in which form and technology fit together', 'A working test piece of the core', 'The installation with guidance for use and maintenance'],
+      name: 'Kinetic Sculptures', line: 'Works that breathe, turn or look back at you.', seo: 'Custom kinetic and interactive sculptures',
+      title: 'Sculptures that move.',
+      intro: 'One slow movement is enough to bring an object to life. We design form, mechanics and control together, with light or sensors if the work should respond to visitors. For stores, museums and public places.',
+      uses: ['Moving centrepieces in stores and windows', 'Museum and exhibition set-ups', 'Artworks with light or movement', 'Demonstration models that explain how something works'],
+      gets: ['A worked-out movement sequence', 'A design in which form and technology fit together', 'A working test piece of the core', 'The installation with guidance for use and maintenance'],
       bring: 'A story or sketch of what happens when someone comes closer. Include space, power, network, number of visitors and how long it must run.',
-      choices: 'Sensors, light, motors and sound need access for maintenance. We design hatches, cable routes and protection from the first version.',
+      choices: 'A work that runs every day needs calm speeds, a quiet drive and a safe distance to visitors. Motors, sensors and light also need access for maintenance. We design hatches, cable routes and protection from the first version.',
       faq: [['Can the installation connect to our system?', 'We look at that per project. Tell us which system you use and what it must exchange.'], ['What if something breaks?', 'Where possible we choose replaceable components. Maintenance and support are agreed in the quote.'], ['Is it possible for an event of a few days?', 'Yes. A temporary set-up calls for other choices than a permanent work. Include the dates so we can check feasibility.']],
     },
   },
@@ -339,26 +375,26 @@ export type SectorSlug = (typeof sectorSlugs)[number];
 type SectorCopy = { name: string; line: string; seo: string; title: string; intro: string; who: [string, string][]; needs: [string, string][] };
 export const sectors: Record<SectorSlug, { image: string; services: ServiceSlug[] } & Record<Locale, SectorCopy>> = {
   creative: {
-    image: 'big', services: ['cnc-sculptures', '3d-modeling', 'interactive-sculptures', '3d-visualisation', '3d-printing'],
+    image: 'big', services: ['retail-installations', 'interactive-sculptures', 'cnc-sculptures', '3d-modeling', '3d-visualisation'],
     nl: {
-      name: 'Creatieve sector', line: 'Kunst, design, evenementen en merken', seo: '3D-ontwerp en productie voor kunst, design en evenementen',
+      name: 'Creatieve sector', line: 'Merken, retail, kunst en evenementen', seo: 'Productiepartner voor sculpturen in retail, kunst en design',
       title: 'Jij bewaakt het idee. Wij zorgen dat het blijft staan.',
       intro: 'Een sterke vorm verliest snel haar kracht als de techniek te laat komt. De studio denkt mee vanaf de schets, zodat het gemaakte werk nog steeds jouw werk is.',
-      who: [['Kunstenaars', 'Van kleimodel of schets naar een sculptuur op ware grootte, met behoud van jouw keuzes.'], ['Bureaus en merken', 'Blikvangers, campagneobjecten en productbeelden die passen bij het concept.'], ['Standenbouwers en scenografen', 'Decorstukken, letters en vormen met aandacht voor transport en opbouw.'], ['Musea en galeries', 'Interactieve opstellingen, reproducties en modellen die een verhaal dragen.']],
+      who: [['Merken en retail', 'Een centraal werk voor een flagship, etalage of pop-up dat mensen willen zien en delen.'], ['Retaildesigners en architecten', 'Jullie concept, uitgewerkt tot een maakbaar object met structuur, delen en planning.'], ['Kunstenaars', 'Van kleimodel of schets naar een sculptuur op ware grootte, met behoud van jouw keuzes.'], ['Standenbouwers en scenografen', 'Decorstukken, letters en vormen met aandacht voor transport en opbouw.'], ['Musea en galeries', 'Interactieve opstellingen, reproducties en modellen die een verhaal dragen.']],
       needs: [['Vormvrijheid', 'Organische en complexe vormen die in een klassieke werkplaats moeilijk liggen.'], ['Eén aanspreekpunt', 'Ontwerp, engineering en productie bespreek je met dezelfde persoon.'], ['Een vaste einddatum', 'Een opening of beurs verschuift niet. Geef de datum mee, dan toetsen we de haalbaarheid voor je beslist.']],
     },
     fr: {
-      name: 'Secteur créatif', line: 'Art, design, événements et marques', seo: 'Design et fabrication 3D pour l’art, le design et l’événementiel',
+      name: 'Secteur créatif', line: 'Marques, retail, art et événements', seo: 'Partenaire de production de sculptures pour le retail, l’art et le design',
       title: 'Vous gardez l’idée. Nous veillons à ce qu’elle tienne debout.',
       intro: 'Une forme forte perd vite son élan quand la technique arrive trop tard. Le studio réfléchit avec vous dès le croquis, pour que l’œuvre réalisée reste la vôtre.',
-      who: [['Artistes', 'Du modèle en argile ou du croquis à une sculpture grandeur réelle, dans le respect de vos choix.'], ['Agences et marques', 'Pièces maîtresses, objets de campagne et images produit fidèles au concept.'], ['Standistes et scénographes', 'Décors, lettres et volumes pensés pour le transport et le montage.'], ['Musées et galeries', 'Dispositifs interactifs, reproductions et modèles qui portent un récit.']],
+      who: [['Marques et retail', 'Une pièce centrale pour un flagship, une vitrine ou un pop-up, que l’on vient voir et partager.'], ['Designers retail et architectes', 'Votre concept, développé en un objet réalisable avec structure, éléments et planning.'], ['Artistes', 'Du modèle en argile ou du croquis à une sculpture grandeur réelle, dans le respect de vos choix.'], ['Standistes et scénographes', 'Décors, lettres et volumes pensés pour le transport et le montage.'], ['Musées et galeries', 'Dispositifs interactifs, reproductions et modèles qui portent un récit.']],
       needs: [['Liberté de forme', 'Des formes organiques et complexes, difficiles dans un atelier classique.'], ['Un seul interlocuteur', 'Design, ingénierie et fabrication se discutent avec la même personne.'], ['Une date ferme', 'Un vernissage ou un salon ne se déplace pas. Donnez la date et nous vérifions la faisabilité avant votre décision.']],
     },
     en: {
-      name: 'Creative sector', line: 'Art, design, events and brands', seo: '3D design and fabrication for art, design and events',
+      name: 'Creative sector', line: 'Brands, retail, art and events', seo: 'Sculpture production partner for retail, art and design',
       title: 'You guard the idea. We make sure it stands up.',
       intro: 'A strong form quickly loses its power when the engineering comes too late. The studio thinks along from the sketch, so the finished work is still your work.',
-      who: [['Artists', 'From clay model or sketch to a full-size sculpture, with your choices intact.'], ['Agencies and brands', 'Statement pieces, campaign objects and product images that fit the concept.'], ['Stand builders and scenographers', 'Set pieces, letters and forms designed with transport and assembly in mind.'], ['Museums and galleries', 'Interactive set-ups, reproductions and models that carry a story.']],
+      who: [['Brands and retail', 'A centrepiece for a flagship, window or pop-up that people want to see and share.'], ['Retail designers and architects', 'Your concept, developed into a buildable object with structure, parts and schedule.'], ['Artists', 'From clay model or sketch to a full-size sculpture, with your choices intact.'], ['Stand builders and scenographers', 'Set pieces, letters and forms designed with transport and assembly in mind.'], ['Museums and galleries', 'Interactive set-ups, reproductions and models that carry a story.']],
       needs: [['Freedom of form', 'Organic and complex shapes that are difficult in a classic workshop.'], ['One point of contact', 'You discuss design, engineering and production with the same person.'], ['A fixed end date', 'An opening or trade fair does not move. Share the date and we check feasibility before you decide.']],
     },
   },

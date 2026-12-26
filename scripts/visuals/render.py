@@ -3,10 +3,13 @@
     pip install bpy scikit-image numpy
     python render.py <scene> <out.png> [--scale 1.0] [--samples 96] [--hdri studio.hdr] [--wire]
 
-Every object is generated here, so no third-party models are involved. The HDRI is
-"Studio Small 08" from Poly Haven (CC0). The images illustrate services; they are not client work.
+Technical objects are generated here. The figurative scenes start from CC0 scans by Poly Haven
+(marble_bust_01, concrete_cat_statue, lion_head, horse_statue_01, bronze_ray_statue): put the 2k glTF
+folders in --models. The HDRI is "Studio Small 08" from Poly Haven (CC0). The images illustrate
+services; they are not client work.
 """
 import argparse
+import glob
 import math
 import random
 import bpy
@@ -17,6 +20,7 @@ p = argparse.ArgumentParser()
 p.add_argument('scene'); p.add_argument('out')
 p.add_argument('--scale', type=float, default=1); p.add_argument('--samples', type=int, default=96)
 p.add_argument('--hdri', default=''); p.add_argument('--wire', action='store_true')
+p.add_argument('--models', default='models')
 a = p.parse_args()
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -227,11 +231,174 @@ def gear(N, m, z0, z1, material, bore, rot=0, internal=False, rim=.3):
     return prism('gear', other if internal else pts, z0, z1, material, pts if internal else other, .007)
 
 
-def person(x, y, h=1.0, material=INK, turn=0):
-    """Abstract architectural scale figure."""
-    body = revolve('body', [(.001, 0), (.05, 0), (.062, .1), (.075, .42), (.1, .6), (.122, .76), (.1, .82), (.04, .85), (.001, .855)][::-1], material, 40)
-    mod(body, 'SUBSURF', levels=2, render_levels=2); body.scale = (1, .6, 1)
-    return group([ball(0, 0, .925, .064, material, 32), body], Matrix.Translation((x, y, 0)) @ Matrix.Rotation(turn, 4, 'Z') @ Matrix.Scale(h, 4))
+def person(x, y, h=1.0, material=INK, turn=0, stride=.09):
+    """Standing scale figure, built from rounded limbs that are fused into one body."""
+    parts = []
+    def limb(p, q, r0, r1):
+        p, q = Vector(p), Vector(q); L = (q - p).length; t = np.linspace(0, math.pi / 2, 7)
+        prof = [(r0 * math.sin(k) + 1e-4, -r0 * math.cos(k)) for k in t] + [(r1 * math.cos(k) + 1e-4, L + r1 * math.sin(k)) for k in t]
+        o = revolve('limb', prof, material, 20); o.modifiers.clear(); o.data.transform(Matrix.Translation(p) @ (q - p).to_track_quat('Z', 'Y').to_matrix().to_4x4()); parts.append(o)
+    for k in (-1, 1):
+        f = k * stride
+        limb((k * .055, f, .03), (k * .05, f * .3 - .01, .27), .024, .036); limb((k * .05, f * .3 - .01, .27), (k * .045, 0, .5), .036, .052)
+        limb((k * .057, f - .055, .022), (k * .055, f + .01, .028), .02, .024)
+        limb((k * .1, 0, .79), (k * .135, .01, .62), .03, .024); limb((k * .135, .01, .62), (k * .125, -.045, .47), .023, .017)
+    limb((-.035, 0, .52), (.035, 0, .52), .062, .062); limb((0, 0, .54), (0, .005, .76), .072, .07)
+    limb((-.075, 0, .785), (.075, 0, .785), .04, .04); limb((0, 0, .8), (0, -.008, .87), .03, .028); limb((0, -.012, .905), (0, -.006, .94), .043, .05)
+    m = bpy.data.meshes.new('person'); import bmesh; bm = bmesh.new()
+    for o in parts: bm.from_mesh(o.data); bpy.data.objects.remove(o)
+    bm.to_mesh(m); o = bpy.data.objects.new('person', m); S.collection.objects.link(o); m.materials.append(material)
+    mod(o, 'REMESH', mode='VOXEL', voxel_size=.0075, use_smooth_shade=True); mod(o, 'SMOOTH', factor=.6, iterations=7)
+    return group([o], Matrix.Translation((x, y, 0)) @ Matrix.Rotation(turn, 4, 'Z') @ Matrix.Scale(h, 4))
+
+
+# --- figures -------------------------------------------------------------------------------------
+
+def figure(name, material, height=2., cut=0., detail=0., whole=False, refine=False):
+    """Loads a Poly Haven scan, drops everything below `cut` (share of its height) and stands it on z=0.
+
+    `detail` mixes the scan's normal map into the material; `whole` keeps only the largest loose part,
+    which drops separate plinths and rods; `refine` subdivides once, for close views.
+    """
+    import bmesh
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=glob.glob(f'{a.models}/{name}/*.gltf')[0])
+    src = [o for o in bpy.data.objects if o not in before]; bpy.context.view_layer.update()
+    bm = bmesh.new()
+    for o in src:
+        if o.type == 'MESH':
+            m = o.data.copy(); m.transform(o.matrix_world); bm.from_mesh(m)
+    image = next((n.image for o in src if o.type == 'MESH' for n in o.active_material.node_tree.nodes if n.type == 'TEX_IMAGE' and '_nor' in n.image.name), None)
+    for o in src: bpy.data.objects.remove(o)
+    if whole:
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6); seen = set(); best = []
+        for v in bm.verts:
+            if v in seen: continue
+            todo = [v]; seen.add(v); part = []
+            while todo:
+                q = todo.pop(); part.append(q)
+                for e in q.link_edges:
+                    r = e.other_vert(q)
+                    if r not in seen: seen.add(r); todo.append(r)
+            if len(part) > len(best): best = part
+        keep = set(best); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v not in keep], context='VERTS')
+    z = [v.co.z for v in bm.verts]; lo, hi = min(z), max(z); base = lo + (hi - lo) * cut
+    if cut: bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, base), plane_no=(0, 0, 1), clear_inner=True)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    k = height / (hi - base); c = [(min(v.co[i] for v in bm.verts) + max(v.co[i] for v in bm.verts)) / 2 for i in (0, 1)]
+    for v in bm.verts: v.co = ((v.co.x - c[0]) * k, (v.co.y - c[1]) * k, (v.co.z - base) * k)
+    m = bpy.data.meshes.new(name); bm.to_mesh(m); o = bpy.data.objects.new(name, m); S.collection.objects.link(o)
+    m.polygons.foreach_set('use_smooth', [True] * len(m.polygons)); m.materials.clear()
+    if detail and image:
+        material = material.copy(); n, l = material.node_tree.nodes, material.node_tree.links
+        t = n.new('ShaderNodeTexImage'); t.image = image; q = n.new('ShaderNodeNormalMap'); q.inputs['Strength'].default_value = detail
+        l.new(t.outputs[0], q.inputs['Color']); l.new(q.outputs[0], next(x for x in n if x.type == 'BSDF_PRINCIPLED').inputs['Normal'])
+    m.materials.append(material)
+    if refine:
+        mod(o, 'SUBSURF', levels=1); bpy.context.view_layer.update(); o.data = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.clear()
+    return o
+
+
+def tubes(name, lines, radius, material):
+    """Round bars through lists of points; a line that ends where it starts is closed."""
+    c = bpy.data.curves.new(name, 'CURVE'); c.dimensions = '3D'; c.bevel_depth = radius; c.bevel_resolution = 3; c.materials.append(material)
+    for q in lines:
+        shut = bool(len(q) > 3 and np.linalg.norm(np.subtract(q[0], q[-1])) < 1e-5); q = q[:-1] if shut else q
+        sp = c.splines.new('POLY'); sp.points.add(len(q) - 1); sp.use_cyclic_u = shut
+        sp.points.foreach_set('co', np.c_[np.array(q, float), np.ones(len(q))].ravel()); sp.use_smooth = True
+    o = bpy.data.objects.new(name, c); S.collection.objects.link(o); return o
+
+
+def solid(o):
+    import trimesh
+    m = o.data; m.calc_loop_triangles()
+    t = trimesh.Trimesh([v.co[:] for v in m.vertices], [t.vertices[:] for t in m.loop_triangles], process=False); t.merge_vertices(); return t
+
+
+def ribs(t, axis, step, inset=0., least=.25, spacing=.03):
+    """Contours of a mesh at a regular pitch, evened out so they read as bent steel."""
+    n = np.eye(3)[axis]; lo, hi = t.bounds[:, axis]; out = []
+    for h in np.arange(lo + step * .5, hi, step):
+        s = t.section(plane_origin=n * h, plane_normal=n)
+        for q in (s.discrete if s else []):
+            seg = np.linalg.norm(np.diff(q, axis=0), axis=1); size = seg.sum()
+            if size < least: continue
+            at = np.r_[0, np.cumsum(seg)]; k = max(8, int(size / spacing)); r = np.stack([np.interp(np.linspace(0, size, k), at, q[:, i]) for i in range(3)], -1)
+            if np.linalg.norm(q[0] - q[-1]) < 1e-5:
+                r = r[:-1]
+                for _ in range(3): r = (np.roll(r, 1, 0) + 2 * r + np.roll(r, -1, 0)) / 4
+                r = np.r_[r, r[:1]]
+            c = r.mean(0); out.append(c + (r - c) * (1 - inset))
+    return out
+
+
+def ram(p, q, r=.05):
+    """An actuator between two points: dark cylinder, bright rod, orange collar."""
+    p, q = Vector(p), Vector(q); d = q - p; L = d.length; M = Matrix.Translation(p) @ d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+    group([revolve('barrel', [(.001, 0), (r, 0), (r, L * .55), (r * .45, L * .56), (.001, L * .56)][::-1], DARK, 32),
+           revolve('rod', [(.001, L * .5), (r * .42, L * .5), (r * .42, L), (.001, L)][::-1], STEEL, 24),
+           revolve('collar', [(r * .6, L * .54), (r * 1.18, L * .54), (r * 1.18, L * .6), (r * .6, L * .6), (r * .6, L * .54)], ORANGE, 32),
+           ball(0, 0, 0, r * 1.1, STEEL, 24), ball(0, 0, L, r * .9, STEEL, 24)], M)
+
+
+def hall(floor='#bdbcb8', wall='#d3d2ce', back=7., ev=-.35, sun=1500):
+    """A raw shop interior: polished concrete floor, plaster back wall, daylight from the left."""
+    S.view_settings.exposure = ev
+    f = mat('floor', floor, rough=.32, noise=3); w = mat('wall', wall, rough=.85, noise=9)
+    box(0, 0, -.2, 60, 60, .2, f, 0); box(0, back + .2, 0, 60, .4, 14, w, 0)
+    light((-9, -5, 7), 6, sun, target=(1, 0, 1)); light((6, -9, 7), 7, sun * .22); light((3, 3, 11), 6, sun * .4, target=(3, 1, 0))
+    v = bpy.data.worlds.new('w'); S.world = v; v.use_nodes = True; bg = next(x for x in v.node_tree.nodes if x.type == 'BACKGROUND'); bg.inputs['Strength'].default_value = .38
+    if a.hdri:
+        t = v.node_tree.nodes.new('ShaderNodeTexEnvironment'); t.image = bpy.data.images.load(a.hdri); v.node_tree.links.new(t.outputs[0], bg.inputs[0])
+
+
+SKIN = mat('skin', '#e64607', rough=.62)
+
+
+def rest(objs, t, turn, at):
+    """Turns a figure, then lays it down so that it touches the floor at `at`."""
+    R = turn.to_4x4(); P = t.vertices @ np.array(turn).T; lo = P.min(0); mid = (P.min(0) + P.max(0)) / 2
+    group(objs, Matrix.Translation((at[0] - mid[0], at[1] - mid[1], -lo[2] - .02)) @ R)
+
+
+def table(x, y, w=1.7, turn=0.):
+    """Steel display table with a few objects for sale."""
+    m = mat('inox', '#cfd1d2', metal=1, rough=.28); o = [box(0, 0, .5, w, .55, .03, m, .004)]
+    o += [box(sx * (w / 2 - .1), 0, 0, .03, .5, .5, m, .004) for sx in (-1, 1)]
+    glass = mat('jar', '#22252a', rough=.15, coat=.4); rng = random.Random(int(x * 10))
+    for k in range(5):
+        px = (k - 2) * w / 5.6; r = rng.uniform(.045, .075); h = rng.uniform(.12, .26)
+        o.append(place(revolve('jar', [(.001, 0), (r, 0), (r, h), (r * .45, h + .02), (r * .45, h + .08), (.001, h + .08)][::-1], [glass, WHITE, ORANGE][k % 3], 40), (px, 0, .53)))
+    group(o, Matrix.Translation((x, y, 0)) @ Matrix.Rotation(turn, 4, 'Z'))
+
+
+def lying_head(inside=False):
+    """A giant head asleep on a shop floor. `inside` opens the near side and shows the frame that carries it."""
+    eye = Vector((.1, -11.5, 1.7)); at = (3.05, .9)
+    turn = (Matrix.Rotation(math.radians(-10), 3, 'Z') @ Matrix.Rotation(math.radians(-98), 3, 'Y') @ Matrix.Rotation(math.radians(24), 3, 'Z'))
+    o = figure('marble_bust_01', SKIN, 5.1, .555, .45, refine=True); t = solid(o)
+    if not inside: rest([o], t, turn, at)
+    else:
+        import bmesh
+        shell = mat('laminate', '#e2d9c4', rough=.6, noise=40); bar = mat('bar', '#2a2d31', metal=.7, rough=.38); o.data.materials.clear(); o.data.materials.append(shell)
+        view = turn.inverted() @ (eye - Vector((at[0], at[1], 1.9))).normalized()
+        bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.normal.dot(view) > .12], context='FACES'); bm.to_mesh(o.data)
+        P = t.vertices; front = lambda x, z: P[(abs(P[:, 0] - x) < .15) & (abs(P[:, 2] - z) < .15)][:, 1].min()
+        c = t.bounds.mean(0); spine = c[1] + .5
+        frame = [tubes('r', ribs(t, 2, .42, .03), .034, bar), tubes('l', ribs(t, 0, .8, .035), .026, bar), tubes('f', ribs(t, 1, .9, .035), .022, bar),
+                 tubes('spine', [[(c[0] + dx, spine + dy, .1), (c[0] + dx, spine + dy, 4.7)] for dx in (-.22, .22) for dy in (-.2, .2)], .045, bar),
+                 tubes('brace', [[(c[0] + (-.22 if (k + e) % 2 else .22), spine - .2, .1 + k * .46) for k in range(11)] for e in (0, 1)], .022, bar)]
+        n = len(bpy.data.objects); before = set(bpy.data.objects)
+        for x, z in ((-.72, 2.45), (.72, 2.45), (0, .75), (-.6, 1.5), (.6, 1.5)): ram((c[0] + x * .3, spine - .2, z), (c[0] + x, front(c[0] + x, z) + .1, z), .085)
+        moved = [q for q in bpy.data.objects if q not in before and q.parent is None]
+        rest([o] + frame + moved, t, turn, at)
+    hall()
+    person(1.75, -2.35, 1.42, INK, 1.1); table(4.35, -2.3, 1.9, -.12)
+    camera(eye, (1.05, 0, 1.98), 40, (2400, 1350))
+
+
+def head(): lying_head()
+def head_inside(): lying_head(True)
 
 
 # --- scenes --------------------------------------------------------------------------------------
@@ -313,17 +480,19 @@ def reverse():
 
 
 def modelling():
-    clay = mat('clay', '#dcdad6', rough=.62); o = loop(clay)
-    o2 = loop(INK, nu=96, nv=32); mod(o2, 'WIREFRAME', thickness=.011, use_replace=True)
-    # Keep the cage on one side of the form, so the render reads as construction turning into surface.
-    keep = o2.data.copy(); import bmesh
-    bm = bmesh.new(); bm.from_mesh(keep)
-    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().x < .05], context='FACES'); bm.to_mesh(keep); o2.data = keep
+    """A rearing horse: construction mesh on one side, clay on the other."""
+    import bmesh
+    clay = mat('clay', '#dcdad6', rough=.62); o = figure('horse_statue_01', clay, 3.7, 0, .4)
+    cage = o.copy(); cage.data = o.data.copy(); S.collection.objects.link(cage); cage.data.materials.clear(); cage.data.materials.append(INK)
+    mod(cage, 'DECIMATE', ratio=.16); bpy.context.view_layer.update(); keep = bpy.data.meshes.new_from_object(cage.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(cage)
+    cut_ = lambda q, side: (bmesh.ops.bisect_plane(q, geom=q.verts[:] + q.edges[:] + q.faces[:], plane_co=(0, 0, 1.95), plane_no=(.55 * side, 0, .84 * side), clear_outer=True))
+    for m, side in ((o.data, 1), (keep, -1)):
+        bm = bmesh.new(); bm.from_mesh(m); cut_(bm, side); bm.to_mesh(m)
     dots = mesh('d', [v.co[:] for v in keep.vertices], [], None, False); dots.instance_type = 'VERTS'
-    d = ball(0, 0, 0, .017, ORANGE, 12); d.modifiers.clear(); d.parent = dots
-    for q in (o, o2, dots): q.location.z = 2.02; q.rotation_euler.z = .35
+    d = ball(0, 0, 0, .014, ORANGE, 10); d.modifiers.clear(); d.parent = dots
+    w = bpy.data.objects.new('cage', keep); S.collection.objects.link(w); mod(w, 'WIREFRAME', thickness=.009, use_replace=True)
     studio('#d2d3d1', 950, 220, .4, 9)
-    camera((.0, -9.6, 2.7), (.0, 0, 1.98), 54)
+    camera((-1.2, -10.4, 2.3), (0, 0, 1.85), 62)
 
 
 def knob(kind, x, y):
@@ -360,30 +529,30 @@ def printing():
 
 
 def cnc():
-    n = 520; W, D = 3.4, 2.5; X, Y = np.meshgrid(np.linspace(0, 1, n), np.linspace(0, 1, n), indexing='ij')
-    r = np.hypot((X - .3) * 1.35, Y - .62)
-    h = .42 + .2 * np.sin(9.5 * X + 3.2 * np.sin(3.1 * Y + .6)) * np.exp(-((Y - .5) * 1.1) ** 2) + .3 * np.exp(-(r / .24) ** 2) - .1 * np.exp(-((X - .75) ** 2 + (Y - .25) ** 2) / .02)
-    fine = h - .0055 * np.abs(np.sin(math.pi * 58 * Y)); step = np.ceil(h / .075) * .075 + .03
-    cutx = .66 + .05 * np.sin(5 * Y)
-    Z = np.where(X < cutx, fine, step) ; P = np.stack([(X - .5) * W, (Y - .5) * D, Z + .55], -1)
-    foam = mat('foam', '#e9e8e4', rough=.8, noise=90)
-    grid('top', P, foam)
-    for e in (P[0], P[-1], P[:, 0], P[:, -1]):
-        b = e.copy(); b[:, 2] = 0; grid('side', np.stack([b, e]), foam, smooth=False)
-    ix, iy = int(.655 * n), int(.36 * n); tip = P[ix - 8, iy]
-    t = [revolve('shank', [(.001, .55), (.085, .55), (.085, 1.05), (.17, 1.07), (.19, 1.12), (.19, 1.5), (.33, 1.55), (.33, 1.72), (.3, 1.75), (.3, 1.82), (.42, 1.85), (.42, 2.7), (.001, 2.7)][::-1], DARK),
-         revolve('ring', [(.425, 1.9), (.44, 1.9), (.44, 2.0), (.425, 2.0), (.425, 1.9)], ORANGE)]
-    zz = np.linspace(0, .6, 90); th = np.linspace(0, TAU, 72, endpoint=False); B = np.zeros((90, 72, 3))
-    for i, q in enumerate(zz):
-        rr = .085 * (math.sqrt(max(1 - (1 - min(q / .085, 1)) ** 2, 1e-6))); f = .72 + .28 * np.abs(np.cos((th - q * 9) * 1.)) ** .5
-        B[i] = np.stack([rr * f * np.cos(th), rr * f * np.sin(th), np.full(72, q)], -1)
-    t.append(grid('mill', B, STEEL, wrap_v=True)); group(t, Matrix.Translation(tuple(tip)) @ Matrix.Rotation(-.22, 4, 'Y') @ Matrix.Rotation(-.1, 4, 'X'))
+    """A lion coming out of foam: stepped roughing on one side, finished surface on the other."""
+    import trimesh
+    foam = mat('foam', '#efeeea', rough=.8, noise=70)
+    o = figure('lion_head', foam, 3.0, 0, .5, whole=True); t = solid(o); step = .085; x0 = .12
+    layers = []
+    for z in np.arange(step / 2, 3.0, step):
+        s = t.section(plane_origin=(0, 0, z), plane_normal=(0, 0, 1))
+        if not s: continue
+        f, T = s.to_2D(); shapes = [q.buffer(.045).simplify(.004) for q in f.polygons_full]
+        for q in shapes:
+            e = trimesh.creation.extrude_polygon(q, step); e.apply_transform(T); e.apply_translation((0, 0, z - step / 2 - e.bounds[0, 2])); layers.append(e)
+    m = trimesh.util.concatenate(layers); r = mesh('rough', m.vertices, [tuple(map(int, q)) for q in m.faces], foam, False)
+    import bmesh
+    for q, side in ((o, 1), (r, -1)):
+        bm = bmesh.new(); bm.from_mesh(q.data); bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(x0 + side * .03, 0, 0), plane_no=(side, 0, 0), clear_outer=True); bm.to_mesh(q.data)
+    P = t.vertices; near = P[(abs(P[:, 0] - x0) < .12) & (abs(P[:, 2] - 1.9) < .12)]; tip = Vector((x0 + .02, near[:, 1].min() - .03, 1.9))
+    tool = [revolve('mill', [(.001, 0), (.05, .02), (.07, .07), (.07, .5), (.075, .52), (.075, .8), (.17, .83), (.2, .9), (.2, 1.25), (.36, 1.3), (.36, 1.5), (.33, 1.53), (.33, 1.6), (.46, 1.64), (.46, 3.2), (.001, 3.2)][::-1], DARK),
+            revolve('ring', [(.465, 1.75), (.48, 1.75), (.48, 1.88), (.465, 1.88), (.465, 1.75)], ORANGE)]
+    group(tool, Matrix.Translation(tip) @ Vector((.62, -.6, .5)).to_track_quat('Z', 'Y').to_matrix().to_4x4())
     rng = random.Random(3)
-    for _ in range(170):
-        x, y = rng.uniform(-2.4, 2.6), rng.uniform(-2, -1.3); s = rng.uniform(.008, .03)
-        box(0, 0, 0, s * 2, s, s, foam, .001).matrix_world = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(rng.random() * 6, 4, 'Z')
-    studio('#b9bbb9', 900, 60, .2, 9, ev=-.15)
-    camera((-2.2, -6.6, 4.1), (.12, -.05, .92), 58)
+    for _ in range(160):
+        q = rng.uniform(.012, .045); box(0, 0, 0, q * 2, q, q, foam, .001).matrix_world = Matrix.Translation((rng.gauss(.7, .9), rng.uniform(-1.9, -.5), 0)) @ Matrix.Rotation(rng.random() * 6, 4, 'Z')
+    studio('#a9aba9', 1000, 70, .22, 9, ev=-.2)
+    camera((-1.3, -9.4, 2.1), (.2, 0, 1.52), 62)
 
 
 def maquette():
@@ -423,23 +592,54 @@ def visualisation():
 
 
 def interactive():
-    n = 27; s = .235; on = mat('on', '#ff4a06', rough=.5, emit=1.5); mid = mat('mid', '#e94a08', rough=.4, emit=.35); body = mat('pin', '#85888c', metal=.6, rough=.35); cap = mat('cap', '#c4c6c8', metal=.5, rough=.3)
-    for i in range(n):
-        for j in range(n):
-            x = (i - n / 2 + (j % 2) * .5) * s; y = (j - n / 2) * s * .866
-            r = math.hypot(x - .35, y + .1); h = .5 + .62 * math.exp(-(r / .85) ** 2) + .2 * math.cos(r * 3.6) * math.exp(-r / 2.4)
-            prism('pin', circle(s * .49, 6, math.pi / 6), 0, h, body, w=.012).location = (x, y, 0)
-            prism('cap', circle(s * .36, 6, math.pi / 6), h, h + .018, on if r < .62 else mid if r < 1.0 else cap, w=.004).location = (x, y, 0)
-    studio('#1f2022', 420, 140, .3, 9, ev=0)
-    camera((-2.4, -6.2, 4.4), (.12, -.1, .42), 58, fstop=2)
+    """A face that moves: the front half slides away from the head on five actuators."""
+    import bmesh
+    skin = mat('pale', '#ecd3c6', rough=.55); bar = mat('bar', '#5a5e63', metal=.9, rough=.3)
+    o = figure('marble_bust_01', skin, 3.5, .43, .5, refine=True); t = solid(o); c = t.bounds.mean(0); P = t.vertices; y0 = np.quantile(P[:, 1], .36); face = o.copy(); face.data = o.data.copy(); S.collection.objects.link(face); gap = 1.15
+    for q, side in ((o, 1), (face, -1)):
+        bm = bmesh.new(); bm.from_mesh(q.data); bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, y0, 0), plane_no=(0, -side, 0), clear_outer=True); bm.to_mesh(q.data); mod(q, 'SOLIDIFY', thickness=.05, offset=-1)
+    face.location.y -= gap
+    s = t.section(plane_origin=(0, y0, 0), plane_normal=(0, 1, 0)); loop_ = max(s.discrete, key=len)
+    for k, y in ((.93, y0 + .04), (.8, y0 - gap - .04)):
+        m = loop_.mean(0); r = m + (loop_ - m) * k; r[:, 1] = y; tubes('ring', [r], .035, bar)
+        lo, hi = r.min(0), r.max(0); tubes('grid', [[(x, y, lo[2] + .5), (x, y, hi[2] - .45)] for x in np.linspace(lo[0] + .55, hi[0] - .55, 3)] + [[(lo[0] + .38, y, z), (hi[0] - .38, y, z)] for z in (1.1, 1.75, 2.4)], .03, bar)
+    x1, x2 = c[0] - .5, c[0] + .5
+    for x, z in ((x1, 1.1), (x2, 1.1), (x1, 2.4), (x2, 2.4), (c[0], 1.75)): ram((x, y0 + .04, z), (x, y0 - gap - .04, z), .1)
+    studio('#1d1e21', 900, 260, .3, 9, ev=.1); light((-3, -1, 1), 1.2, 60, (1, .5, .25), (0, -.6, 1.6))
+    camera((-7.6, -5.8, 2.5), (.0, -.75, 1.72), 58)
+
+
+def retail():
+    """A shop window at dusk with a porcelain cat too big for the room."""
+    glow = mat('room', '#e8480a', rough=.8); front = mat('facade', '#4b4d51', rough=.8, noise=6); glaze = mat('glaze', '#f3f2ee', rough=.18, coat=.6)
+    W, H, D = 6.4, 4.1, 4.2
+    box(0, D + .1, .25, W + .4, .2, H + .3, glow, 0); box(-W / 2 - .1, D / 2, .25, .2, D, H + .3, glow, 0); box(W / 2 + .1, D / 2, .25, .2, D, H + .3, glow, 0)
+    box(0, D / 2, 0, W, D, .28, glow, 0); box(0, D / 2, H + .25, W, D, .1, glow, 0)
+    box(-W / 2 - 10, 0, 0, 20, .5, 9, front, 0); box(W / 2 + 10, 0, 0, 20, .5, 9, front, 0); box(0, 0, H + .1, W, .5, 6, front, 0); box(0, 0, 0, W, .5, .28, front, 0)
+    for x in (-W / 2, W / 2): box(x, -.27, .26, .06, .1, H - .12, DARK, .004)
+    for z in (.26, H + .08): box(0, -.27, z, W, .1, .06, DARK, .004)
+    o = figure('concrete_cat_statue', glaze, 3.7); mod(o, 'SUBSURF', levels=1, render_levels=1); place(o, (.75, 2.0, .28), (0, 0, -.25))
+    g = table(-1.95, 1.3, 1.7, .1)
+    box(0, -9, -.2, 60, 18, .2, mat('street', '#4a4b4e', rough=.22, noise=5), 0)
+    person(-3.05, -1.7, 1.62, INK, 2.5); person(-2.35, -1.75, 1.5, mat('coat', '#8b857b', rough=.8), 3.5)
+    for x in (-1.8, 1.8): light((x, 1.2, H + .1), 1.6, 62, (1, .97, .93), (x * .4, 2.2, 0))
+    light((0, .35, 3.9), 2, 60, (1, .97, .94), (.7, 2.5, 1.5))
+    v = bpy.data.worlds.new('w'); S.world = v; v.use_nodes = True; b = next(x for x in v.node_tree.nodes if x.type == 'BACKGROUND'); b.inputs[0].default_value = lin('#a9b4c4'); b.inputs[1].default_value = 1.5
+    S.view_settings.exposure = .1
+    camera((-2.6, -10.6, 1.75), (-.1, 0, 2.1), 47)
 
 
 def big():
-    o = loop(ORANGE, nu=480, nv=96); place(o, (1.35, .4, 2.6), (0, 0, .4), 1.4)
-    prism('slab', circle(2.6, 200), 0, .07, mat('slab', '#c9c8c4', rough=.8, noise=20), w=.01).location = (1.35, .4, 0)
-    person(-1.75, -.9, 1.02, INK, .5); person(-2.2, -.72, .97, mat('coat', '#77736c', rough=.8), -.3); person(4.2, -.2, 1.0, mat('coat2', '#3b4046', rough=.8), 1.3)
-    studio('#d9dad8', 1500, 300, .45, 11, .85)
-    camera((-1.0, -14.5, 1.5), (.25, 0, 2.5), 47, (2400, 1350))
+    """A manta ray of ten metres, hung in an atrium."""
+    pearl = mat('pearl', '#f1ede6', rough=.3, coat=.5)
+    o = figure('bronze_ray_statue', pearl, 3.3, whole=True); mod(o, 'SUBSURF', levels=2, render_levels=2); place(o, (.9, .5, 2.55), (.3, .12, -.5), 1.12)
+    bpy.context.view_layer.update(); V = [o.matrix_world @ v.co for v in o.data.vertices]
+    top = [max(V, key=f) for f in (lambda v: v.x + v.z * .2, lambda v: -v.x + v.z * .2, lambda v: v.z)]
+    mid = [min(V, key=lambda v, x=x: (v.x - x) ** 2 + (v.y - .5) ** 2 - v.z * .3) for x in (-.6, .6, 1.8)]
+    tubes('cable', [[tuple(v), (v.x, v.y, 14)] for v in top + mid], .008, INK)
+    hall('#3b3c3f', '#4a4c50', 6.5, -.25, 1700)
+    person(-3.3, -.6, 1.5, INK, .9); person(-2.75, -.5, 1.42, mat('coat', '#b9b0a2', rough=.8), -.6); person(4.6, .3, 1.5, mat('coat2', '#d9551f', rough=.8), 1.7, .13)
+    camera((-.8, -13.5, 1.6), (.35, 0, 3.0), 40, (2400, 1350))
 
 
 globals()[a.scene]()

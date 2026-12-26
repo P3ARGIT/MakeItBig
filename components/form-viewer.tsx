@@ -5,12 +5,12 @@ import type { Locale } from '@/lib/services';
 import { siteCopy } from '@/lib/site-copy';
 
 const stages: Stage[] = ['points', 'mesh', 'cad', 'final'];
-const objects: ObjectName[] = ['technical', 'creative'];
+const objects: ObjectName[] = ['creative', 'technical'];
 
 export default function FormViewer({ locale }: { locale: Locale }) {
   const t = siteCopy[locale];
   const box = useRef<HTMLDivElement>(null), scene = useRef<FormScene | null>(null), touched = useRef(false);
-  const [stage, setStage] = useState<Stage>('final'), [object, setObject] = useState<ObjectName>('technical'), [failed, setFailed] = useState(false);
+  const [stage, setStage] = useState<Stage>('final'), [object, setObject] = useState<ObjectName>('creative'), [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const el = box.current;
@@ -22,10 +22,10 @@ export default function FormViewer({ locale }: { locale: Locale }) {
       scene.current?.setActive(entry.isIntersecting);
       if (!entry.isIntersecting || loading) return;
       loading = true;
-      void import('@/lib/form-scene').then(({ createFormScene }) => {
-        if (gone) return;
-        const first: Stage = still ? 'final' : 'points';
-        scene.current = createFormScene(el, first, still);
+      const first: Stage = still ? 'final' : 'points';
+      void import('@/lib/form-scene').then(({ createFormScene }) => createFormScene(el, first, still)).then((made) => {
+        if (gone) { made.dispose(); return; }
+        scene.current = made;
         setStage(first);
         let i = 0;
         const play = () => {

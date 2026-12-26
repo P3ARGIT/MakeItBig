@@ -5,7 +5,7 @@ const get = async (path) => { const r = await fetch(origin + path); return { sta
 const attr = (tag, name) => tag.match(new RegExp(`${name}="([^"]*)"`, 'i'))?.[1];
 const xml = (await get('/sitemap.xml')).html;
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
-assert.equal(urls.length, 39); assert.equal(new Set(urls.map(String)).size, 39);
+assert.equal(urls.length, 42); assert.equal(new Set(urls.map(String)).size, 42);
 const titles = new Set(), links = new Set(), assets = new Set();
 for (const url of urls) {
   const { status, html } = await get(url.pathname), at = url.pathname;

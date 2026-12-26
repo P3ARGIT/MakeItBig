@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 const set = (name: string) => [960, 1600, 2400].map((w) => `/visuals/${name}-${w}.webp ${w}w`).join(', ');
 const sizes = '(max-width: 760px) 150vw, 100vw';
 
-/** Two renders from one camera. The blueprint wipes away once on load, then follows the pointer as a lens. */
+/** Two renders from one camera. The opened head closes once on load, then follows the pointer as a lens. */
 export default function HeroVisual({ alt }: { alt: string }) {
   const frame = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -30,7 +30,7 @@ export default function HeroVisual({ alt }: { alt: string }) {
     return () => { leave(); area.removeEventListener('pointermove', move); area.removeEventListener('pointerleave', leave); };
   }, []);
   return <div className="hero-visual" ref={frame}>
-    <img src="/visuals/hero-1600.webp" srcSet={set('hero')} sizes={sizes} width={2400} height={1350} alt={alt} fetchPriority="high" />
-    <img className="hero-wire" src="/visuals/hero-wire-1600.webp" srcSet={set('hero-wire')} sizes={sizes} width={2400} height={1350} alt="" aria-hidden="true" />
+    <img src="/visuals/head-1600.webp" srcSet={set('head')} sizes={sizes} width={2400} height={1350} alt={alt} fetchPriority="high" />
+    <img className="hero-wire" src="/visuals/head-inside-1600.webp" srcSet={set('head-inside')} sizes={sizes} width={2400} height={1350} alt="" aria-hidden="true" />
   </div>;
 }

@@ -9,7 +9,7 @@ import SiteFooter from './site-footer';
 import SiteHeader from './site-header';
 import Visual from './visual';
 import { businessData } from '@/lib/seo';
-import { homePath, quotePath, sectorPath, sectors, sectorSlugs, servicePath, services, serviceSlugs, whatsapp, type Locale } from '@/lib/services';
+import { homePath, quotePath, sectorPath, sectors, sectorSlugs, servicePath, sculptureSlugs, services, technicalSlugs, whatsapp, type Locale } from '@/lib/services';
 import { siteCopy } from '@/lib/site-copy';
 
 export const homePaths = { nl: homePath('nl'), fr: homePath('fr'), en: homePath('en') };
@@ -27,13 +27,23 @@ export default function HomePage({ locale }: { locale: Locale }) {
 
       <section id="services" className="services">
         <div className="section-head"><h2>{t.servicesTitle}</h2><p>{t.servicesText}</p></div>
-        <ul className="service-wall">{serviceSlugs.map((slug) => <li key={slug}><a href={servicePath(locale, slug)}>
+        <ul className="service-wall">{sculptureSlugs.map((slug) => <li key={slug}><a href={servicePath(locale, slug)}>
           <Visual name={services[slug].image} alt={services[slug].alt[locale]} sizes="(max-width: 760px) 100vw, 58vw" />
           <h3>{services[slug][locale].name}<ArrowUpRight aria-hidden="true" /></h3><p>{services[slug][locale].line}</p>
         </a></li>)}</ul>
       </section>
 
+      <section className="inside" aria-labelledby="inside-title">
+        <Visual name="head-inside" alt={t.insideAlt} />
+        <div className="inside-copy"><h2 id="inside-title">{t.insideTitle}</h2><dl>{t.inside.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
+      </section>
+
       <FormViewer locale={locale} />
+
+      <section id="process" className="process">
+        <HeroArtwork alt={t.processAlt} />
+        <div className="process-copy"><h2>{t.processTitle}</h2><ol>{t.process.map(([title, copy]) => <li key={title}><h3>{title}</h3><p>{copy}</p></li>)}</ol></div>
+      </section>
 
       <section id="sectors" className="sectors">
         <h2>{t.sectorsTitle}</h2>
@@ -43,9 +53,10 @@ export default function HomePage({ locale }: { locale: Locale }) {
         </article>; })}</div>
       </section>
 
-      <section id="process" className="process">
-        <HeroArtwork alt={t.processAlt} />
-        <div className="process-copy"><h2>{t.processTitle}</h2><ol>{t.process.map(([title, copy]) => <li key={title}><h3>{title}</h3><p>{copy}</p></li>)}</ol></div>
+      <section className="technical">
+        <Visual name="hero" alt={t.technicalAlt} sizes="(max-width: 900px) 100vw, 50vw" />
+        <div><h2>{t.technicalTitle}</h2><p>{t.technicalText}</p>
+          <ul>{technicalSlugs.map((slug) => <li key={slug}><a href={servicePath(locale, slug)}>{services[slug][locale].name}<ArrowUpRight aria-hidden="true" /></a></li>)}</ul></div>
       </section>
 
       <section className="area-faq">

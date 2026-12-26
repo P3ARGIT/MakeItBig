@@ -51,15 +51,27 @@ function wheel() {
   return finish(parts, -.55);
 }
 
-/** Closed band whose square section makes three quarter turns. */
-function band() {
-  const nu = 300, nv = 56, power = (v: number) => Math.sign(v) * Math.abs(v) ** .3;
-  const at = (i: number, j: number): P3 => {
-    const t = (i / nu) * TAU, v = (j / nv) * TAU, X = power(Math.cos(v)) * .384, Y = power(Math.sin(v)) * .186;
-    const a = t * 1.5, k = .82 + .28 * Math.sin(t + .6), x = (X * Math.cos(a) - Y * Math.sin(a)) * k, y = (X * Math.sin(a) + Y * Math.cos(a)) * k;
-    return [(1.2 + x) * Math.cos(t), (1.2 + x) * Math.sin(t) * 1.12, y + .28 * Math.sin(2 * t)];
-  };
-  return finish([surface(nu, nv, true, true, at, 5, 4, (3 * nv) / 2 % nv)], 0);
+/** Reads the packed head (see scripts/visuals/viewer-head.py) and cuts it into level sections for the engineering stage. */
+async function loadHead(url: string) {
+  const response = await fetch(url); if (!response.ok) throw new Error('Model not available');
+  const data = await response.arrayBuffer(), [vertices, indices] = new Uint32Array(data, 0, 2);
+  const position = Float32Array.from(new Int16Array(data, 8, vertices * 3), (v) => v / 16000), index = new Uint16Array(data, 8 + vertices * 6, indices);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(position, 3)); geometry.setIndex(new THREE.BufferAttribute(index, 1)); geometry.computeVertexNormals();
+  const lines: number[] = [], step = .11;
+  for (let i = 0; i < indices; i += 3) {
+    const t = [0, 1, 2].map((k) => index[i + k] * 3), y = t.map((k) => position[k + 1]);
+    for (let n = Math.ceil(Math.min(...y) / step); n * step < Math.max(...y); n++) {
+      const cut: number[] = [];
+      for (let k = 0; k < 3; k++) {
+        const p = t[k], q = t[(k + 1) % 3], a = y[k] - n * step, b = y[(k + 1) % 3] - n * step;
+        if (a < 0 !== b < 0) for (let d = 0; d < 3; d++) cut.push(position[p + d] + (position[q + d] - position[p + d]) * (a / (a - b)));
+      }
+      if (cut.length === 6) lines.push(...cut);
+    }
+  }
+  const sections = new THREE.BufferGeometry(); sections.setAttribute('position', new THREE.Float32BufferAttribute(lines, 3));
+  return { geometry, grid: new THREE.WireframeGeometry(geometry), sections };
 }
 
 function finish(parts: { g: THREE.BufferGeometry; lines: number[] }[], lift: number) {
@@ -76,7 +88,8 @@ function scatter(geometry: THREE.BufferGeometry, count: number) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(out, 3)); return g;
 }
 
-export function createFormScene(host: HTMLElement, first: Stage, still: boolean): FormScene {
+export async function createFormScene(host: HTMLElement, first: Stage, still: boolean, base = '/'): Promise<FormScene> {
+  const head = await loadHead(base + 'models/head.bin');
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05;
@@ -94,23 +107,24 @@ export function createFormScene(host: HTMLElement, first: Stage, still: boolean)
   const cache: Partial<Record<ObjectName, Built>> = {};
   const build = (name: ObjectName): Built => {
     if (cache[name]) return cache[name];
-    const { geometry, grid } = name === 'technical' ? wheel() : band();
+    const technical = name === 'technical' ? wheel() : null, { geometry, grid } = technical || head;
     const cover = () => new THREE.MeshBasicMaterial({ color: INK, toneMapped: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
     const group = (...items: THREE.Object3D[]) => new THREE.Group().add(...items);
     const metal = name === 'technical';
     const stages = {
       points: group(new THREE.Points(scatter(geometry, metal ? 26000 : 15000), new THREE.PointsMaterial({ color: 0xf2f2ef, size: .014 }))),
       mesh: group(new THREE.Mesh(geometry, cover()), new THREE.LineSegments(grid, new THREE.LineBasicMaterial({ color: ORANGE, toneMapped: false }))),
-      cad: group(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0x74777a, roughness: .9, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })), new THREE.LineSegments(metal ? new THREE.EdgesGeometry(geometry, 30) : grid, new THREE.LineBasicMaterial({ color: metal ? 0xffffff : 0xd9dcdf, transparent: !metal, opacity: metal ? 1 : .45 }))),
-      final: group(new THREE.Mesh(geometry, metal ? new THREE.MeshStandardMaterial({ color: 0xd6d8da, metalness: 1, roughness: .24, side: THREE.DoubleSide }) : new THREE.MeshPhysicalMaterial({ color: 0xdb3a06, roughness: .35, clearcoat: .5, clearcoatRoughness: .2, side: THREE.DoubleSide }))),
+      cad: group(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0x74777a, roughness: .9, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })), new THREE.LineSegments(metal ? new THREE.EdgesGeometry(geometry, 30) : head.sections, new THREE.LineBasicMaterial({ color: 0xffffff }))),
+      final: group(new THREE.Mesh(geometry, metal ? new THREE.MeshStandardMaterial({ color: 0xd6d8da, metalness: 1, roughness: .24, side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ color: 0xb42c02, roughness: .6, envMapIntensity: .5, side: THREE.DoubleSide }))),
     };
     const root = group(...Object.values(stages)); pivot.add(root);
     return (cache[name] = { root, stages });
   };
 
-  let object: ObjectName = 'technical', stage = first, previous: Stage | null = null, sweep = 1;
+  let object: ObjectName = 'creative', stage = first, previous: Stage | null = null, sweep = 1;
   let active = true, disposed = false, raf = 0, last = 0, dragging = false, vx = 0, vy = 0;
-  pivot.rotation.set(.62, -.5, 0);
+  const pose = () => pivot.rotation.set(object === 'technical' ? .62 : .06, object === 'technical' ? -.5 : -.45, 0);
+  pose();
 
   const clip = (g: THREE.Group, plane: THREE.Plane) => g.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m) m.clippingPlanes = [plane]; });
   const show = () => {
@@ -152,7 +166,7 @@ export function createFormScene(host: HTMLElement, first: Stage, still: boolean)
 
   return {
     setStage(s) { if (s === stage) return; previous = stage; stage = s; sweep = 0; show(); request(); },
-    setObject(o) { object = o; previous = null; sweep = 1; pivot.rotation.set(o === 'technical' ? .62 : .1, o === 'technical' ? -.5 : -.35, 0); show(); request(); },
+    setObject(o) { object = o; previous = null; sweep = 1; pose(); show(); request(); },
     setActive(on) { active = on; if (on) { last = performance.now(); request(); } },
     turn(x, y) { vx = x * .28; vy = y * .28; request(); },
     dispose() {

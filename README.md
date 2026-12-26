@@ -1,6 +1,6 @@
 # MAKE IT BIG
 
-Website of a 3D engineering studio for the Benelux, in Dutch, French and English. Built with React, TypeScript and Vinext (Next.js-compatible routing), Cloudflare D1 and private R2 storage. It has nine service pages, two sector pages, a rotatable 3D model (three.js), a guided project assistant, private reference uploads, website-managed meeting bookings and a direct WhatsApp draft. The optional legacy Twilio relay is not configured.
+Website of a production partner for monumental sculptures, retail installations and technical 3D work in the Benelux, in Dutch, French and English. Built with React, TypeScript and Vinext (Next.js-compatible routing), Cloudflare D1 and private R2 storage. It has ten service pages, two sector pages, a rotatable 3D model (three.js), a guided project assistant, private reference uploads, website-managed meeting bookings and a direct WhatsApp draft. The optional legacy Twilio relay is not configured.
 
 ## Local development
 
@@ -46,7 +46,7 @@ Open `/owner`, enter the local owner key and select a project to read transcript
 | `docs/WHATSAPP.md` | Account setup, template and routing instructions |
 | `docs/VALIDATION.md` | Test coverage and remaining live checks |
 
-The original hero at the user's supplied Windows path is untouched. The clean master is `public/assets/hero-clean.png`; the website loads WebP sizes (about 32–107 KB). `docs/ASSETS.md` records the edit prompt. The renders in `public/visuals` are our own illustrations, and the footer says so. There are no invented client facts or statistics. The font is Archivo (SIL Open Font License), served through `next/font`.
+The original hero at the user's supplied Windows path is untouched. The clean master is `public/assets/hero-clean.png`; the website loads WebP sizes (about 32–107 KB). `docs/ASSETS.md` records the edit prompt. The renders in `public/visuals` are our own illustrations (partly based on CC0 scans), and the footer says so. There are no invented client facts or statistics. The font is Archivo (SIL Open Font License), served through `next/font`.
 
 ## Live deployment
 
