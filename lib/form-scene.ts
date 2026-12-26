@@ -3,7 +3,10 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { MeshSurfaceSampler } from 'three/examples/jsm/math/MeshSurfaceSampler.js';
 
 export type Stage = 'points' | 'mesh' | 'cad' | 'final';
-export type FormScene = { setStage(s: Stage): void; setActive(on: boolean): void; turn(x: number, y: number): void; dispose(): void };
+export const stageOrder: Stage[] = ['points', 'mesh', 'cad', 'final'];
+/** Where in the scroll, from 0 to 1, each next stage is cut in. */
+export const cuts = [[.14, .27], [.4, .53], [.66, .79]];
+export type FormScene = { setProgress(p: number): void; setActive(on: boolean): void; turn(x: number, y: number): void; dispose(): void };
 
 const HALF = Math.PI / 2, ORANGE = 0xe8501a, INK = 0x15171a;
 
@@ -36,11 +39,11 @@ function scatter(geometry: THREE.BufferGeometry, count: number) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(out, 3)); return g;
 }
 
-export async function createFormScene(host: HTMLElement, first: Stage, still: boolean, base = '/'): Promise<FormScene> {
+export async function createFormScene(host: HTMLElement, still: boolean, base = '/'): Promise<FormScene> {
   const head = await loadHead(base + 'models/head.bin');
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true;
-  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = .95;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, .1, 50);
   const pmrem = new THREE.PMREMGenerator(renderer), env = pmrem.fromScene(new RoomEnvironment(), .03).texture; scene.environment = env; pmrem.dispose();
@@ -54,16 +57,16 @@ export async function createFormScene(host: HTMLElement, first: Stage, still: bo
   const { geometry, grid, sections } = head, only = (...items: THREE.Object3D[]) => new THREE.Group().add(...items);
   const offset = { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 };
   const stages: Record<Stage, THREE.Group> = {
-    points: only(new THREE.Points(scatter(geometry, 15000), new THREE.PointsMaterial({ color: 0xf2f2ef, size: .014 }))),
+    points: only(new THREE.Points(scatter(geometry, 15000), new THREE.PointsMaterial({ color: 0xff6a2c, size: .015 }))),
     mesh: only(new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: INK, toneMapped: false, ...offset })), new THREE.LineSegments(grid, new THREE.LineBasicMaterial({ color: ORANGE, toneMapped: false }))),
     cad: only(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0x74777a, roughness: .9, ...offset })), new THREE.LineSegments(sections, new THREE.LineBasicMaterial({ color: 0xffffff }))),
-    final: only(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0xb42c02, roughness: .6, envMapIntensity: .5, side: THREE.DoubleSide }))),
+    final: only(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0xc43200, roughness: .36, envMapIntensity: .7, side: THREE.DoubleSide }))),
   };
   pivot.add(...Object.values(stages));
 
-  let stage = first, previous: Stage | null = null, sweep = 1;
-  let active = true, disposed = false, raf = 0, last = 0, dragging = false, vx = 0, vy = 0;
-  pivot.rotation.set(.06, -.45, 0);
+  let stage: Stage = still ? 'final' : 'points', previous: Stage | null = null, sweep = 1, spin = 0;
+  let active = true, disposed = false, raf = 0, dragging = false, vx = 0, vy = 0;
+  pivot.rotation.set(.06, -.55, 0);
 
   const clip = (g: THREE.Group, plane: THREE.Plane) => g.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m) m.clippingPlanes = [plane]; });
   const show = () => {
@@ -73,17 +76,15 @@ export async function createFormScene(host: HTMLElement, first: Stage, still: bo
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = host; if (!w || !h) return;
     renderer.setSize(w, h); camera.aspect = w / h;
-    camera.position.set(0, 0, 7.6 * Math.max(1, 1.02 / camera.aspect)); camera.updateProjectionMatrix(); request();
+    camera.position.set(0, 0, 7.6 * Math.max(1, .84 / camera.aspect)); camera.updateProjectionMatrix(); request();
   };
-  const draw = (time: number) => {
+  const draw = () => {
     raf = 0; if (disposed || !active) return;
-    const dt = Math.min((time - last) / 1000, .05) || .016; last = time;
-    if (sweep < 1) { sweep = still ? 1 : Math.min(1, sweep + dt / 1.1); if (sweep === 1) { previous = null; show(); } }
     const eased = sweep < .5 ? 2 * sweep * sweep : 1 - (-2 * sweep + 2) ** 2 / 2, level = sweep === 1 ? 9 : -2 + 4 * eased;
     below.constant = level; above.constant = -level; cut.visible = sweep < 1; cut.position.y = level;
-    if (!dragging) { pivot.rotation.y += vx + (still ? 0 : dt * .16); pivot.rotation.x = THREE.MathUtils.clamp(pivot.rotation.x + vy, -1.3, 1.45); vx *= .93; vy *= .93; }
+    if (!dragging) { pivot.rotation.y += vx; pivot.rotation.x = THREE.MathUtils.clamp(pivot.rotation.x + vy, -1.3, 1.45); vx *= .93; vy *= .93; }
     renderer.render(scene, camera);
-    if (!still || sweep < 1 || dragging || Math.abs(vx) + Math.abs(vy) > .0002) request();
+    if (dragging || Math.abs(vx) + Math.abs(vy) > .0002) request();
   };
   const request = () => { if (!raf && active && !disposed) raf = requestAnimationFrame(draw); };
 
@@ -100,8 +101,14 @@ export async function createFormScene(host: HTMLElement, first: Stage, still: bo
   show(); resize();
 
   return {
-    setStage(s) { if (s === stage) return; previous = stage; stage = s; sweep = 0; show(); request(); },
-    setActive(on) { active = on; if (on) { last = performance.now(); request(); } },
+    setProgress(p) {
+      let k = 0, part = 1;
+      cuts.forEach(([from, to], i) => { if (p > from) { k = i + 1; part = Math.min(1, (p - from) / (to - from)); } });
+      const next = stageOrder[k], old = part < 1 && k ? stageOrder[k - 1] : null;
+      if (next !== stage || old !== previous) { stage = next; previous = old; show(); }
+      sweep = part; pivot.rotation.y += (p - spin) * 1.7; spin = p; request();
+    },
+    setActive(on) { active = on; if (on) request(); },
     turn(x, y) { vx = x * .28; vy = y * .28; request(); },
     dispose() {
       disposed = true; cancelAnimationFrame(raf); observer.disconnect();

@@ -1,18 +1,25 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { homePath, locales, quotePath, type Locale } from '@/lib/services';
 import { siteCopy } from '@/lib/site-copy';
 
 /** `paths` holds the address of this same page in every language. */
-export default function SiteHeader({ locale, paths, quote, overlay = false }: { locale: Locale; paths: Record<Locale, string>; quote?: string; overlay?: boolean }) {
+export default function SiteHeader({ locale, paths, quote }: { locale: Locale; paths: Record<Locale, string>; quote?: string }) {
   const t = siteCopy[locale];
-  const [solid, setSolid] = useState(false), [open, setOpen] = useState(false);
+  const bar = useRef<HTMLElement>(null), [open, setOpen] = useState(false);
+  // The bar takes the colour of the section behind it.
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const areas = [...document.querySelectorAll<HTMLElement>('main [data-theme]')]; let raf = 0;
+    const paint = () => {
+      raf = 0; const el = bar.current; if (!el) return;
+      const under = areas.find((s) => { const r = s.getBoundingClientRect(); return r.top <= 26 && r.bottom > 26; });
+      el.dataset.on = under?.dataset.theme || 'light'; el.classList.toggle('solid', scrollY > 24);
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    queue(); const settle = setTimeout(queue, 400);
+    window.addEventListener('scroll', queue, { passive: true });
+    return () => { cancelAnimationFrame(raf); clearTimeout(settle); window.removeEventListener('scroll', queue); };
   }, []);
   useEffect(() => {
     if (!open) return;
@@ -21,7 +28,7 @@ export default function SiteHeader({ locale, paths, quote, overlay = false }: { 
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
   const home = homePath(locale);
-  return <header className={'site-header' + (solid || open || !overlay ? ' solid' : '') + (open ? ' open' : '')}>
+  return <header ref={bar} className={'site-header' + (open ? ' open' : '')}>
     <a className="skip-link" href="#content">{t.skip}</a>
     <a className="wordmark" href={home} aria-label={t.home}>MAKE IT BIG</a>
     <div className="header-menu" id="site-menu">

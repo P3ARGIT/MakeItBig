@@ -1,0 +1,41 @@
+# image scene size zoom rise pan [tone]
+# python render.py SCENE IMAGE.png --size SIZE --zoom ZOOM --rise RISE --pan=PAN [--tone TONE]
+eyes-white eyes_white 3000x1250 1 .108 0
+eyes-black eyes_black 3000x1250 1 .108 0
+eyes-shut eyes_shut 3000x1250 1 .108 0
+retail-wide elephant 2400x1350 1 .11 0
+face opening - - - -   (frames: FRAMES=1,2,63)
+eyes-white-tall eyes_white 1080x1920 1.6 .3 0
+eyes-black-tall eyes_black 1080x1920 1.6 .3 0
+eyes-shut-tall eyes_shut 1080x1920 1.6 .3 0
+retail-tall elephant 1080x1920 .98 .225 0
+rotor-wide rotor 2400x1350 1 .06 0
+cnc-card lion 1200x1500 1 .03 0
+modelling-card contour 1200x1500 1 .11 0
+visualisation-card square 1200x1500 1 .12 0
+big-card sleeper 1200x1500 .92 .2 .08
+maquette-card city 1200x1500 1 .2 0
+big-page sleeper 1920x1080 1 .115 -.02
+cnc-page lion 1920x1080 .8 .02 -.2
+modelling-page contour 1920x1080 .78 .075 -.2
+visualisation-page square 1920x1080 .72 .125 -.17
+maquette-page city 1920x1080 .72 .13 -.15
+retail-page elephant 1920x1080 1.02 .085 -.19
+retail-card elephant 1200x1500 1.25 .2 -.03
+cad-card cad 1200x1500 .95 .13 0 #0e0e10
+reverse-card reverse 1200x1500 .95 .13 0 #e4dccf
+prototyping-card prototyping 1200x1500 1.02 .13 0 #e4dccf
+printing-card printing 1200x1500 .95 .13 0
+cad-page cad 1920x1080 .82 .04 -.2 #0e0e10
+reverse-page reverse 1920x1080 .75 .04 -.2 #e4dccf
+prototyping-page prototyping 1920x1080 .85 .1 -.08 #e4dccf
+printing-page printing 1920x1080 .78 .04 -.2
+cnc-tall lion 1080x1920 .62 .175 0
+modelling-tall contour 1080x1920 .7 .2 0
+visualisation-tall square 1080x1920 .68 .245 0
+big-tall sleeper 1080x1920 .62 .2 .025
+maquette-tall city 1080x1920 .72 .21 0
+cad-tall cad 1080x1920 .57 .2 0 #0e0e10
+reverse-tall reverse 1080x1920 .64 .2 0 #e4dccf
+prototyping-tall prototyping 1080x1920 .55 .19 .03 #e4dccf
+printing-tall printing 1080x1920 .64 .2 0

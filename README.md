@@ -31,7 +31,8 @@ Open `/owner`, enter the local owner key and select a project to read transcript
 | `components/home-page.tsx`, `service-page.tsx`, `sector-page.tsx` | Page layouts |
 | `components/form-viewer.tsx`, `lib/form-scene.ts` | Rotatable 3D model |
 | `app/site.css`, `app/assistant.css` | Styles of the public site, and of the assistant and owner studio |
-| `scripts/visuals/render.py` | Blender source of every studio render |
+| `scripts/visuals/` | Blender source of every render: `giants.py` for the sculptures, `render.py` for the technical objects |
+| `lib/eye-wall.ts`, `lib/form-scene.ts` | Live WebGL scenes on the homepage: the eyes and the 3D head |
 | `lib/content.ts` | Service list for the optional AI assistant |
 | `components/project-chat.tsx` | Composer, streaming, uploads, summary and handoff |
 | `lib/server/knowledge.ts` | Editable company knowledge and server-only AI instructions |
@@ -46,7 +47,7 @@ Open `/owner`, enter the local owner key and select a project to read transcript
 | `docs/WHATSAPP.md` | Account setup, template and routing instructions |
 | `docs/VALIDATION.md` | Test coverage and remaining live checks |
 
-The original hero at the user's supplied Windows path is untouched. The clean master is `public/assets/hero-clean.png`; the website loads WebP sizes (about 32–107 KB). `docs/ASSETS.md` records the edit prompt. The renders in `public/visuals` are our own illustrations (partly based on CC0 scans), and the footer says so. There are no invented client facts or statistics. The font is Archivo (SIL Open Font License), served through `next/font`.
+`docs/ASSETS.md` describes every image. The earlier robot artwork is kept in `public/assets` but no longer shown. The renders in `public/visuals` are our own illustrations (partly based on CC0 scans), and the footer says so. There are no invented client facts or statistics. The font is Archivo (SIL Open Font License), served through `next/font`.
 
 ## Live deployment
 

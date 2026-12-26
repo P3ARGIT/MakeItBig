@@ -8,7 +8,7 @@ type PathFor = (locale: Locale) => string;
 /** Every language version of a page, plus the version for visitors in any other language. */
 export const languageUrls = (path: PathFor) => ({ ...Object.fromEntries(locales.map((l) => [l, siteOrigin + path(l)])), 'x-default': siteOrigin + path('en') });
 
-export function pageMeta(locale: Locale, path: PathFor, title: string, description: string, image = 'head', alt?: string): Metadata {
+export function pageMeta(locale: Locale, path: PathFor, title: string, description: string, image = 'eyes', alt?: string): Metadata {
   const url = siteOrigin + path(locale);
   const images = [{ url: `${siteOrigin}/og/${image}.jpg`, width: 1200, height: 630, alt: alt || siteCopy[locale].heroAlt }];
   return {
@@ -30,7 +30,7 @@ const businessId = siteOrigin + '/#studio';
 
 export const businessData = (l: Locale) => ({
   '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': businessId, name: 'MAKE IT BIG', url: siteOrigin + homePath(l),
-  description: siteCopy[l].seoDescription, image: siteOrigin + '/og/head.jpg', telephone: phone, areaServed,
+  description: siteCopy[l].seoDescription, image: siteOrigin + '/og/eyes.jpg', telephone: phone, areaServed,
   address: { '@type': 'PostalAddress', streetAddress: 'Ter Stratenweg 29', postalCode: '2520', addressLocality: 'Ranst', addressRegion: 'Antwerpen', addressCountry: 'BE' },
   hasOfferCatalog: { '@type': 'OfferCatalog', name: siteCopy[l].nav.services, itemListElement: serviceSlugs.map((slug) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: services[slug][l].name, url: siteOrigin + servicePath(l, slug) } })) },
 });

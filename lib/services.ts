@@ -30,7 +30,7 @@ type Service = { image: string; alt: Record<Locale, string>; related: ServiceSlu
 export const services: Record<ServiceSlug, Service> = {
   'retail-installations': {
     image: 'retail', related: ['interactive-sculptures', 'cnc-sculptures', '3d-visualisation'],
-    alt: { nl: '3D-render van een winkelraam bij avond met een reusachtige witte kat in een oranje ruimte', fr: 'Rendu 3D d’une vitrine le soir, avec un chat blanc géant dans un espace orange', en: '3D render of a shop window at dusk with a giant white cat in an orange room' },
+    alt: { nl: '3D-render van een reusachtige witte olifant die uit een oranje winkel stapt, met een voorbijganger ernaast', fr: 'Rendu 3D d’un éléphant blanc géant qui sort d’une boutique orange, à côté d’un passant', en: '3D render of a giant white elephant stepping out of an orange store, beside a passer-by' },
     nl: {
       name: 'Winkelinstallaties', line: 'Groter dan de etalage.', seo: 'Winkelinstallatie of etalagesculptuur laten maken',
       title: 'Een winkel die mensen willen zien.',
@@ -132,7 +132,7 @@ export const services: Record<ServiceSlug, Service> = {
   },
   '3d-modeling': {
     image: 'modelling', related: ['3d-visualisation', 'cnc-sculptures', '3d-printing'],
-    alt: { nl: '3D-render van een steigerend paard, half draadmodel en half klei', fr: 'Rendu 3D d’un cheval cabré, moitié filaire, moitié argile', en: '3D render of a rearing horse, half wireframe and half clay' },
+    alt: { nl: '3D-render van een steigerend paard, getekend in gloeiende oranje contourlijnen', fr: 'Rendu 3D d’un cheval cabré, dessiné en lignes de contour orange lumineuses', en: '3D render of a rearing horse drawn in glowing orange contour lines' },
     nl: {
       name: '3D-modellering', line: 'Van lijn tot lijf.', seo: '3D-modellering en 3D-ontwerp op maat',
       title: 'Van eerste schets naar een vorm die klopt.',
@@ -166,7 +166,7 @@ export const services: Record<ServiceSlug, Service> = {
   },
   '3d-visualisation': {
     image: 'visualisation', related: ['3d-modeling', 'scale-models', 'cad-engineering'],
-    alt: { nl: '3D-productrender van een oranje designlamp op een stenen sokkel', fr: 'Rendu produit 3D d’une lampe design orange sur un socle en pierre', en: '3D product render of an orange design lamp on a stone plinth' },
+    alt: { nl: '3D-visualisatie van een oranje kat van twaalf meter hoog op een stadsplein', fr: 'Visualisation 3D d’un chat orange de douze mètres de haut sur une place', en: '3D visualisation of an orange cat, twelve metres tall, on a city square' },
     nl: {
       name: '3D-visualisatie', line: 'Zie het voor het bestaat.', seo: '3D-visualisatie, productrenders en 3D-renders',
       title: 'Laat het zien voordat het bestaat.',
@@ -302,7 +302,7 @@ export const services: Record<ServiceSlug, Service> = {
   },
   'scale-models': {
     image: 'maquette', related: ['3d-printing', '3d-visualisation', '3d-modeling'],
-    alt: { nl: '3D-render van een witte architectuurmaquette met één oranje toren', fr: 'Rendu 3D d’une maquette d’architecture blanche avec une tour orange', en: '3D render of a white architectural scale model with one orange tower' },
+    alt: { nl: '3D-render van een witte stadsmaquette op straatniveau, met één oranje toren', fr: 'Rendu 3D d’une maquette de ville blanche vue depuis la rue, avec une tour orange', en: '3D render of a white scale model of a city seen from the street, with one orange tower' },
     nl: {
       name: 'Maquettes en schaalmodellen', line: 'Je plan, op tafel.', seo: 'Maquette laten maken: architectuur en schaalmodellen',
       title: 'Grote plannen, klein genoeg om te bespreken.',
@@ -399,7 +399,7 @@ export const sectors: Record<SectorSlug, { image: string; services: ServiceSlug[
     },
   },
   'industry-public': {
-    image: 'cad', services: ['cad-engineering', 'reverse-engineering', 'prototyping', 'scale-models', '3d-visualisation'],
+    image: 'maquette', services: ['cad-engineering', 'reverse-engineering', 'prototyping', 'scale-models', '3d-visualisation'],
     nl: {
       name: 'Industrie en overheid', line: 'Maakbedrijven, bouw, overheid en onderwijs', seo: '3D-engineering voor industrie, bouw en overheid',
       title: 'Duidelijke tekeningen, afspraken en bestanden.',

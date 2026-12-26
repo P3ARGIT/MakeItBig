@@ -1,0 +1,38 @@
+/* oxlint-disable next/no-img-element */
+'use client';
+import { useEffect, useRef } from 'react';
+import type { EyeWall as Wall } from '@/lib/eye-wall';
+import { isStill, span, watchScene } from '@/lib/scene';
+
+/** Opening scene: the eyes follow the visitor, and scrolling dives through one pupil into the dark. */
+export default function EyeWall({ alt, children }: { alt: string; children: React.ReactNode }) {
+  const track = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const el = track.current, surface = canvas.current;
+    if (!el || !surface || isStill()) return;
+    let wall: Wall | null = null, gone = false, progress = 0;
+    const layout = innerWidth / innerHeight < .62 ? 'tall' : 'wide';
+    void import('@/lib/eye-wall').then(({ createEyeWall }) => createEyeWall(surface, layout)).then((made) => {
+      if (gone) { made.dispose(); return; }
+      wall = made; wall.dive(span(progress, .04, .98)); requestAnimationFrame(() => el.classList.add('live'));
+    }).catch(() => el.classList.add('flat'));
+    const lost = () => { if (!gone) { el.classList.remove('live'); el.classList.add('flat'); } };
+    surface.addEventListener('webglcontextlost', lost);
+    const stop = watchScene(el, (p) => {
+      progress = p; el.style.setProperty('--p', p.toFixed(4)); el.dataset.theme = p > .66 ? 'dark' : 'light';
+      wall?.dive(span(p, .04, .98));
+    });
+    const look = (e: PointerEvent) => wall?.look(e.clientX, e.clientY);
+    const seen = new IntersectionObserver(([entry]) => wall?.setActive(entry.isIntersecting)); seen.observe(el);
+    window.addEventListener('pointermove', look, { passive: true }); window.addEventListener('pointerdown', look, { passive: true });
+    return () => { gone = true; stop(); surface.removeEventListener('webglcontextlost', lost); seen.disconnect(); wall?.dispose(); window.removeEventListener('pointermove', look); window.removeEventListener('pointerdown', look); };
+  }, []);
+  return <section className="scene hero" ref={track} data-theme="light"><div className="pin">
+    <picture>
+      <source media="(max-aspect-ratio: 31/50)" srcSet="/visuals/eyes-tall-1080.webp" width={1080} height={1920} />
+      <img src="/visuals/eyes-2400.webp" srcSet="/visuals/eyes-1600.webp 1600w, /visuals/eyes-2400.webp 2400w" sizes="max(100vw, 240vh)" width={2400} height={1000} alt={alt} fetchPriority="high" />
+    </picture>
+    <canvas ref={canvas} aria-hidden="true" />
+    {children}
+  </div></section>;
+}

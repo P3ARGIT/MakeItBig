@@ -23,9 +23,12 @@ for (const url of urls) {
   assets.add(new URL(attr(tags.find((t) => attr(t, 'property') === 'og:image'), 'content')).pathname);
   for (const m of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(m[1]);
   for (const m of html.matchAll(/<a\b[^>]*href="(\/[^"#?]*)/g)) links.add(m[1]);
-  for (const m of html.matchAll(/src="(\/(?:visuals|assets)\/[^"]+)"/g)) assets.add(m[1]);
+  for (const m of html.matchAll(/\/(?:visuals|assets)\/[\w/-]+\.webp/g)) assets.add(m[0]);
   for (const m of html.matchAll(/<img\b[^>]*>/g)) assert.ok(/alt="/.test(m[0]), 'alt ' + at);
 }
+// Loaded by the scenes on the homepage.
+for (let i = 1; i <= 32; i++) for (const size of [640, 1100]) assets.add(`/visuals/face/${size}-${String(i).padStart(2, '0')}.webp`);
+for (const k of ['white', 'black', 'shut']) for (const f of [`${k}-2000`, `${k}-3000`, `tall-${k}-1080`]) assets.add(`/visuals/eyes-${f}.webp`);
 for (const path of [...links, ...assets]) assert.equal((await fetch(origin + path)).status, 200, path);
 for (const path of ['/services/invalid', '/nl/diensten/invalid', '/fr/secteurs/invalid']) assert.equal((await fetch(origin + path)).status, 404, path);
 assert.match((await get('/owner')).html, /noindex/);
