@@ -7,6 +7,7 @@ const set = (name: string, widths: number[]) => widths.map((w) => `/visuals/${na
 function Shot({ name, alt, className }: { name: string; alt: string; className: string }) {
   return <picture className={className}>
     <source media="(max-aspect-ratio: 4/5)" srcSet={set(`${name}-tall`, [720, 1080])} sizes="100vw" width={1080} height={1920} />
+    <source media="(min-aspect-ratio: 17/10)" srcSet={set(`${name}-pano`, [1200, 1800, 2400])} sizes="max(100vw, 240vh)" width={2400} height={1000} />
     <img src={`/visuals/${name}-1600.webp`} srcSet={set(name, [960, 1600, 2400])} sizes="100vw" width={2400} height={1350} alt={alt} fetchPriority={name === 'head' ? 'high' : 'low'} />
   </picture>;
 }
