@@ -13,7 +13,7 @@ export type ServiceSlug = (typeof serviceSlugs)[number];
 
 export type ServiceCopy = {
   name: string;
-  /** One line under the service on the homepage. */
+  /** A few words under the service name on the homepage. */
   line: string;
   /** Search result title, without the brand. */
   seo: string;
@@ -32,7 +32,7 @@ export const services: Record<ServiceSlug, Service> = {
     image: 'retail', related: ['interactive-sculptures', 'cnc-sculptures', '3d-visualisation'],
     alt: { nl: '3D-render van een winkelraam bij avond met een reusachtige witte kat in een oranje ruimte', fr: 'Rendu 3D d’une vitrine le soir, avec un chat blanc géant dans un espace orange', en: '3D render of a shop window at dusk with a giant white cat in an orange room' },
     nl: {
-      name: 'Winkelinstallaties', line: 'Sculpturen waarvoor mensen de winkel binnenstappen.', seo: 'Winkelinstallatie of etalagesculptuur laten maken',
+      name: 'Winkelinstallaties', line: 'Groter dan de etalage.', seo: 'Winkelinstallatie of etalagesculptuur laten maken',
       title: 'Een winkel die mensen willen zien.',
       intro: 'Eén groot, onverwacht object verandert een winkel in een bestemming. Wij werken jouw concept uit tot een sculptuur die past in de ruimte, veilig staat en op tijd klaar is. Voor merken, retaildesigners en architecten in België, Nederland en Luxemburg.',
       uses: ['Centraal werk in een flagshipstore', 'Etalages en gevelobjecten', 'Pop-ups en productlanceringen', 'Hangende sculpturen in een vide of atrium', 'Displays en sokkels in dezelfde vormtaal'],
@@ -42,7 +42,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Werken jullie samen met ons ontwerpbureau?', 'Ja. Het bureau bewaakt het concept, wij vertalen het naar vorm, structuur en uitvoering. Je kunt ook zonder bureau bij ons terecht.'], ['Kunnen jullie een installatie van een ander merk namaken?', 'Nee. Een referentie helpt om sfeer en schaal te bespreken. Het werk zelf ontwerpen we nieuw of maken we naar jullie eigen ontwerp.'], ['Kan de sculptuur naar een volgende winkel verhuizen?', 'Als we dat vooraf weten, bouwen we ze demontabel, met verbindingen die meermaals open en dicht kunnen.'], ['Kan het plaatsen buiten de openingsuren?', 'Dat bespreken we per project, samen met de toegang tot het pand en de planning van andere aannemers.']],
     },
     fr: {
-      name: 'Installations pour boutiques', line: 'Des sculptures qui donnent envie d’entrer.', seo: 'Installation pour boutique et sculpture de vitrine sur mesure',
+      name: 'Installations pour boutiques', line: 'Plus grand que la vitrine.', seo: 'Installation pour boutique et sculpture de vitrine sur mesure',
       title: 'Une boutique que l’on vient voir.',
       intro: 'Un seul grand objet inattendu transforme une boutique en destination. Nous développons votre concept en une sculpture adaptée à l’espace, stable et prête à temps. Pour les marques, les designers retail et les architectes en Belgique, au Luxembourg et aux Pays-Bas.',
       uses: ['Pièce centrale d’un flagship', 'Vitrines et objets de façade', 'Pop-ups et lancements de produits', 'Sculptures suspendues dans un vide ou un atrium', 'Présentoirs et socles dans le même langage'],
@@ -52,7 +52,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Collaborez-vous avec notre agence de design ?', 'Oui. L’agence garde le concept, nous le traduisons en forme, en structure et en exécution. Vous pouvez aussi venir sans agence.'], ['Pouvez-vous copier l’installation d’une autre marque ?', 'Non. Une référence aide à parler d’ambiance et d’échelle. L’œuvre elle-même est une création nouvelle ou suit votre propre dessin.'], ['La sculpture peut-elle passer d’une boutique à l’autre ?', 'Si nous le savons d’avance, nous la construisons démontable, avec des assemblages que l’on peut rouvrir plusieurs fois.'], ['La pose est-elle possible en dehors des heures d’ouverture ?', 'Cela se discute projet par projet, avec l’accès au bâtiment et le planning des autres corps de métier.']],
     },
     en: {
-      name: 'Retail Installations', line: 'Sculptures that make people walk in.', seo: 'Custom retail installations and window sculptures',
+      name: 'Retail Installations', line: 'Bigger than the window.', seo: 'Custom retail installations and window sculptures',
       title: 'A store people come to see.',
       intro: 'One large, unexpected object turns a store into a destination. We develop your concept into a sculpture that fits the space, stands safely and is ready on time. For brands, retail designers and architects in Belgium, the Netherlands and Luxembourg.',
       uses: ['Centrepiece of a flagship store', 'Shop windows and façade objects', 'Pop-ups and product launches', 'Hanging sculptures in a void or atrium', 'Displays and plinths in the same language'],
@@ -66,7 +66,7 @@ export const services: Record<ServiceSlug, Service> = {
     image: 'cad', related: ['reverse-engineering', 'prototyping', '3d-visualisation'],
     alt: { nl: '3D-render van een planetair tandwielstelsel met oranje zonnewiel', fr: 'Rendu 3D d’un train épicycloïdal avec pignon central orange', en: '3D render of a planetary gear set with an orange sun gear' },
     nl: {
-      name: 'CAD-engineering', line: 'Onderdelen, samenstellingen en tekeningen waar een maker mee aan de slag kan.', seo: 'CAD-engineering en technische 3D-tekeningen',
+      name: 'CAD-engineering', line: 'Klopt tot op de tekening.', seo: 'CAD-engineering en technische 3D-tekeningen',
       title: 'Technische 3D-modellen die kloppen tot op de tekening.',
       intro: 'Van een los idee of een oude werktekening naar een maatvast CAD-model met stuklijst en productietekeningen. Voor maakbedrijven, technische diensten en ontwerpers in België, Nederland en Luxemburg.',
       uses: ['Machineonderdelen, behuizingen en bevestigingen', 'Samenstellingen met bewegende of passende delen', '2D-tekeningen omzetten naar bewerkbare 3D-modellen', 'Bestaande modellen aanpassen voor een andere productiemethode'],
@@ -76,7 +76,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Welke bestandsformaten kan ik krijgen?', 'STEP is de gangbare keuze voor verdere bewerking, STL of 3MF voor 3D-print en DXF of PDF voor tekeningen. Werk je met een specifiek pakket, vermeld dat dan in je aanvraag.'], ['Is een sterkteberekening inbegrepen?', 'Niet standaard. Voor dragende, veiligheidskritische of gekeurde onderdelen is een berekening door een bevoegd ingenieur nodig. Zeg het vooraf, dan nemen we dat mee in de aanpak.'], ['Kan ik alleen een tekening laten maken?', 'Ja. Een opdracht kan stoppen bij het model of de tekening. Productie is een aparte keuze.']],
     },
     fr: {
-      name: 'Ingénierie CAO', line: 'Des pièces, des assemblages et des plans qu’un fabricant peut utiliser directement.', seo: 'Ingénierie CAO et plans techniques 3D',
+      name: 'Ingénierie CAO', line: 'Juste jusqu’au plan.', seo: 'Ingénierie CAO et plans techniques 3D',
       title: 'Des modèles 3D techniques, justes jusqu’au plan.',
       intro: 'D’une simple idée ou d’un ancien plan à un modèle CAO coté, avec nomenclature et plans de fabrication. Pour les entreprises, les services techniques et les designers en Belgique, au Luxembourg et aux Pays-Bas.',
       uses: ['Pièces de machine, boîtiers et fixations', 'Assemblages avec pièces mobiles ou ajustées', 'Conversion de plans 2D en modèles 3D modifiables', 'Adaptation de modèles existants à un autre procédé'],
@@ -86,7 +86,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Quels formats de fichier puis-je recevoir ?', 'STEP convient à la plupart des usages, STL ou 3MF à l’impression 3D, DXF ou PDF aux plans. Si vous travaillez avec un logiciel précis, indiquez-le dans votre demande.'], ['Un calcul de résistance est-il inclus ?', 'Pas par défaut. Une pièce porteuse, critique pour la sécurité ou soumise à homologation demande un calcul par un ingénieur habilité. Signalez-le dès le départ pour l’intégrer à la démarche.'], ['Puis-je commander uniquement un plan ?', 'Oui. Une mission peut s’arrêter au modèle ou au plan. La fabrication est un choix distinct.']],
     },
     en: {
-      name: 'CAD Engineering', line: 'Parts, assemblies and drawings a manufacturer can work from.', seo: 'CAD engineering and technical 3D drawings',
+      name: 'CAD Engineering', line: 'Right down to the drawing.', seo: 'CAD engineering and technical 3D drawings',
       title: 'Technical 3D models that hold up on the drawing.',
       intro: 'From a loose idea or an old shop drawing to a dimensioned CAD model with parts list and production drawings. For manufacturers, technical departments and designers in Belgium, the Netherlands and Luxembourg.',
       uses: ['Machine parts, enclosures and brackets', 'Assemblies with moving or mating parts', 'Turning 2D drawings into editable 3D models', 'Adapting existing models to another production method'],
@@ -100,7 +100,7 @@ export const services: Record<ServiceSlug, Service> = {
     image: 'reverse', related: ['cad-engineering', '3d-printing', 'prototyping'],
     alt: { nl: '3D-render van een flens die half uit een puntenwolk en half uit massief metaal bestaat', fr: 'Rendu 3D d’une bride, moitié nuage de points, moitié métal massif', en: '3D render of a flange that is half point cloud, half solid metal' },
     nl: {
-      name: 'Reverse engineering', line: 'Een bestaand of versleten onderdeel terug naar een bewerkbaar model.', seo: 'Reverse engineering en 3D-scan naar CAD',
+      name: 'Reverse engineering', line: 'Geen tekening? Geen probleem.', seo: 'Reverse engineering en 3D-scan naar CAD',
       title: 'Geen tekening meer? Dan maken we ze opnieuw.',
       intro: 'Een onderdeel dat niet meer leverbaar is, een handgemaakte vorm of een scan die je niet kunt bewerken: we bouwen het op tot een zuiver 3D-model dat opnieuw gemaakt kan worden.',
       uses: ['Versleten of niet meer leverbare onderdelen', 'Scandata of puntenwolken omzetten naar CAD', 'Handgemaakte vormen en maquettes digitaliseren', 'Nieuwe delen laten aansluiten op iets bestaands'],
@@ -110,7 +110,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Kan het ook als het onderdeel gebroken is?', 'Vaak wel, zolang de delen samen de vorm nog tonen. Ontbrekende stukken reconstrueren we uit symmetrie, aansluitende delen of foto’s, en we duiden aan wat een aanname is.'], ['Mag elk onderdeel nagemaakt worden?', 'Nee. Octrooien, modelrechten en merken kunnen gelden. Je bevestigt dat je het onderdeel mag laten reproduceren.'], ['Ik heb al een scan. Is dat genoeg?', 'Meestal is dat een goed begin. Een scan is een verzameling punten of driehoeken en nog geen CAD-model. We bouwen de vlakken, assen en gaten opnieuw op.']],
     },
     fr: {
-      name: 'Rétro-ingénierie', line: 'D’une pièce existante ou usée à un modèle modifiable.', seo: 'Rétro-ingénierie et scan 3D vers CAO',
+      name: 'Rétro-ingénierie', line: 'Pas de plan ? Pas de problème.', seo: 'Rétro-ingénierie et scan 3D vers CAO',
       title: 'Plus de plan ? Nous le recréons.',
       intro: 'Une pièce introuvable, une forme faite à la main ou un scan impossible à modifier : nous le reconstruisons en un modèle 3D propre, prêt à être fabriqué de nouveau.',
       uses: ['Pièces usées ou qui ne sont plus livrables', 'Conversion de scans ou de nuages de points en CAO', 'Numérisation de formes artisanales et de maquettes', 'Raccord de nouvelles pièces à un ensemble existant'],
@@ -120,7 +120,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Est-ce possible si la pièce est cassée ?', 'Souvent, oui, tant que les morceaux montrent encore la forme. Les parties manquantes sont reconstruites par symétrie, d’après les pièces voisines ou des photos, et nous signalons chaque hypothèse.'], ['Peut-on reproduire n’importe quelle pièce ?', 'Non. Des brevets, dessins ou marques peuvent s’appliquer. Vous confirmez que vous avez le droit de faire reproduire la pièce.'], ['J’ai déjà un scan. Est-ce suffisant ?', 'C’est généralement un bon départ. Un scan est un ensemble de points ou de triangles, pas encore un modèle CAO. Nous reconstruisons les faces, les axes et les perçages.']],
     },
     en: {
-      name: 'Reverse Engineering', line: 'From an existing or worn part back to an editable model.', seo: 'Reverse engineering and 3D scan to CAD',
+      name: 'Reverse Engineering', line: 'No drawing? No problem.', seo: 'Reverse engineering and 3D scan to CAD',
       title: 'Drawing lost? We make it again.',
       intro: 'A part you can no longer order, a handmade form or a scan you cannot edit: we rebuild it as a clean 3D model that can be made again.',
       uses: ['Worn or discontinued parts', 'Turning scan data or point clouds into CAD', 'Digitising handmade forms and models', 'Fitting new parts to something that already exists'],
@@ -134,7 +134,7 @@ export const services: Record<ServiceSlug, Service> = {
     image: 'modelling', related: ['3d-visualisation', 'cnc-sculptures', '3d-printing'],
     alt: { nl: '3D-render van een steigerend paard, half draadmodel en half klei', fr: 'Rendu 3D d’un cheval cabré, moitié filaire, moitié argile', en: '3D render of a rearing horse, half wireframe and half clay' },
     nl: {
-      name: '3D-modellering', line: 'Vrije en organische vormen, klaar om te tonen of te maken.', seo: '3D-modellering en 3D-ontwerp op maat',
+      name: '3D-modellering', line: 'Van lijn tot lijf.', seo: '3D-modellering en 3D-ontwerp op maat',
       title: 'Van eerste schets naar een vorm die klopt.',
       intro: 'Je idee krijgt volume, verhouding en detail voordat er materiaal aan te pas komt. Voor ontwerpers, kunstenaars, architecten en merken die een vorm zoeken die nog niet bestaat.',
       uses: ['Sculpturen, objecten en tentoonstellingselementen', 'Logo’s, letters en karakters in drie dimensies', 'Organische vormen die in klassiek CAD lastig zijn', 'Modellen klaarmaken voor 3D-print of frezen'],
@@ -144,7 +144,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Hoeveel correctierondes zijn er?', 'Het aantal rondes en de tussenstappen staan in de offerte, zodat je weet wanneer je kunt bijsturen.'], ['Is een model van internet bruikbaar?', 'Soms. We controleren of de mesh gesloten is en of de licentie jouw gebruik toelaat.'], ['Van wie is het model?', 'De overdracht van bestanden en gebruiksrechten leggen we vast in de offerte.']],
     },
     fr: {
-      name: 'Modélisation 3D', line: 'Des formes libres et organiques, prêtes à montrer ou à fabriquer.', seo: 'Modélisation 3D et design 3D sur mesure',
+      name: 'Modélisation 3D', line: 'De la ligne au volume.', seo: 'Modélisation 3D et design 3D sur mesure',
       title: 'Du premier croquis à une forme juste.',
       intro: 'Votre idée prend volume, proportion et détail avant de toucher à la matière. Pour les designers, artistes, architectes et marques en quête d’une forme qui n’existe pas encore.',
       uses: ['Sculptures, objets et éléments d’exposition', 'Logos, lettres et personnages en trois dimensions', 'Formes organiques difficiles en CAO classique', 'Préparation de modèles pour l’impression 3D ou le fraisage'],
@@ -154,7 +154,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Combien de tours de corrections ?', 'Le nombre de tours et les étapes intermédiaires figurent dans le devis, pour que vous sachiez quand intervenir.'], ['Un modèle trouvé en ligne est-il utilisable ?', 'Parfois. Nous vérifions que le maillage est fermé et que la licence permet votre usage.'], ['À qui appartient le modèle ?', 'La remise des fichiers et les droits d’utilisation sont fixés dans le devis.']],
     },
     en: {
-      name: '3D Modeling', line: 'Free and organic forms, ready to show or to make.', seo: '3D modeling and custom 3D design',
+      name: '3D Modeling', line: 'From line to life.', seo: '3D modeling and custom 3D design',
       title: 'From first sketch to a form that works.',
       intro: 'Your idea gets volume, proportion and detail before any material is involved. For designers, artists, architects and brands looking for a form that does not exist yet.',
       uses: ['Sculptures, objects and exhibition elements', 'Logos, letters and characters in three dimensions', 'Organic forms that are awkward in classic CAD', 'Preparing models for 3D printing or milling'],
@@ -168,7 +168,7 @@ export const services: Record<ServiceSlug, Service> = {
     image: 'visualisation', related: ['3d-modeling', 'scale-models', 'cad-engineering'],
     alt: { nl: '3D-productrender van een oranje designlamp op een stenen sokkel', fr: 'Rendu produit 3D d’une lampe design orange sur un socle en pierre', en: '3D product render of an orange design lamp on a stone plinth' },
     nl: {
-      name: '3D-visualisatie', line: 'Beelden van iets dat er nog niet staat.', seo: '3D-visualisatie, productrenders en 3D-renders',
+      name: '3D-visualisatie', line: 'Zie het voor het bestaat.', seo: '3D-visualisatie, productrenders en 3D-renders',
       title: 'Laat het zien voordat het bestaat.',
       intro: 'Overtuigende renders van producten, installaties en ruimtes. Om een beslissing te krijgen, een dossier te versterken of te verkopen voordat de productie loopt.',
       uses: ['Productbeelden voor webshop, brochure of lancering', 'Voorstellen voor beursstanden en installaties', 'Beelden bij een vergunning, aanbesteding of subsidiedossier', 'Materiaal- en kleurvarianten naast elkaar'],
@@ -178,7 +178,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Kunnen jullie werken met onze CAD-bestanden?', 'STEP en gangbare meshformaten zijn een goed vertrekpunt. Zware samenstellingen vereenvoudigen we eerst.'], ['Kan een render een productfoto vervangen?', 'Voor veel toepassingen wel. Een render moet het werkelijke product wel eerlijk tonen, dus kleuren en materialen toetsen we aan stalen of foto’s.'], ['Kan het model later ook gemaakt worden?', 'Dat kan een vervolg zijn. Een visualisatiemodel krijgt dan eerst een technische uitwerking.']],
     },
     fr: {
-      name: 'Visualisation 3D', line: 'Des images de ce qui n’existe pas encore.', seo: 'Visualisation 3D, rendus produit et rendus 3D',
+      name: 'Visualisation 3D', line: 'Voyez-le avant qu’il n’existe.', seo: 'Visualisation 3D, rendus produit et rendus 3D',
       title: 'Montrez-le avant qu’il n’existe.',
       intro: 'Des rendus convaincants de produits, d’installations et d’espaces. Pour obtenir une décision, renforcer un dossier ou vendre avant le lancement de la production.',
       uses: ['Images produit pour boutique en ligne, brochure ou lancement', 'Propositions de stands et d’installations', 'Images pour un permis, un marché public ou un dossier de subvention', 'Variantes de matière et de couleur côte à côte'],
@@ -188,7 +188,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Pouvez-vous travailler avec nos fichiers CAO ?', 'STEP et les formats de maillage courants sont un bon point de départ. Les gros assemblages sont d’abord simplifiés.'], ['Un rendu peut-il remplacer une photo produit ?', 'Dans bien des cas, oui. Il doit montrer le produit réel avec honnêteté : couleurs et matières sont comparées à des échantillons ou des photos.'], ['Le modèle peut-il ensuite être fabriqué ?', 'C’est une suite possible. Le modèle de visualisation passe alors d’abord par une étude technique.']],
     },
     en: {
-      name: '3D Visualisation', line: 'Images of something that is not there yet.', seo: '3D visualisation, product renders and 3D rendering',
+      name: '3D Visualisation', line: 'See it before it exists.', seo: '3D visualisation, product renders and 3D rendering',
       title: 'Show it before it exists.',
       intro: 'Convincing renders of products, installations and spaces. To get a decision, strengthen a proposal or sell before production starts.',
       uses: ['Product images for a shop, brochure or launch', 'Proposals for exhibition stands and installations', 'Images for a permit, tender or grant application', 'Material and colour variants side by side'],
@@ -202,7 +202,7 @@ export const services: Record<ServiceSlug, Service> = {
     image: 'prototyping', related: ['cad-engineering', '3d-printing', 'reverse-engineering'],
     alt: { nl: '3D-render van vier versies van een draaiknop, van ruwe cilinder tot oranje eindproduct', fr: 'Rendu 3D de quatre versions d’un bouton, du cylindre brut au produit fini orange', en: '3D render of four versions of a control knob, from rough cylinder to finished orange product' },
     nl: {
-      name: 'Prototyping', line: 'Testen, bijsturen en opnieuw, tot het product klopt.', seo: 'Prototype laten maken en productontwikkeling',
+      name: 'Prototyping', line: 'Maken. Testen. Beter maken.', seo: 'Prototype laten maken en productontwikkeling',
       title: 'Een prototype dat je vragen beantwoordt.',
       intro: 'Past het, voelt het goed, begrijpt een klant het? Een tastbare versie zegt meer dan een vergadering. We ontwerpen en maken prototypes in stappen, met telkens één duidelijke vraag.',
       uses: ['Vorm- en pasmodellen voor nieuwe producten', 'Functionele proefstukken en testopstellingen', 'Presentatiemodellen voor investeerders of klanten', 'Kleine reeksen voor een eerste markttest'],
@@ -212,7 +212,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Kunnen we een geheimhouding afspreken?', 'Ja. Vraag erom voordat je gevoelige bestanden deelt, dan regelen we dat eerst.'], ['Is een prototype sterk genoeg om te gebruiken?', 'Dat hangt af van materiaal, printrichting en belasting. We spreken vooraf af wat het model moet kunnen en waar de grens ligt.'], ['Kan ik daarna in serie produceren?', 'Een prototype is geen serieproduct. Voor grotere aantallen past vaak een andere techniek, en het ontwerp moet daarop afgestemd worden.']],
     },
     fr: {
-      name: 'Prototypage', line: 'Tester, ajuster et recommencer jusqu’au bon produit.', seo: 'Prototypage et développement de produit',
+      name: 'Prototypage', line: 'Faire. Tester. Faire mieux.', seo: 'Prototypage et développement de produit',
       title: 'Un prototype qui répond à vos questions.',
       intro: 'Est-ce que ça s’ajuste, est-ce agréable en main, le client comprend-il ? Une version tangible en dit plus qu’une réunion. Nous concevons et réalisons des prototypes par étapes, avec chaque fois une question précise.',
       uses: ['Modèles de forme et d’ajustement pour nouveaux produits', 'Pièces d’essai fonctionnelles et bancs de test', 'Modèles de présentation pour investisseurs ou clients', 'Petites séries pour un premier test de marché'],
@@ -222,7 +222,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Peut-on signer un accord de confidentialité ?', 'Oui. Demandez-le avant de partager des fichiers sensibles et nous le réglons d’abord.'], ['Un prototype est-il assez solide pour être utilisé ?', 'Cela dépend du matériau, du sens d’impression et de la charge. Nous convenons d’avance de ce que le modèle doit supporter et de ses limites.'], ['Puis-je ensuite produire en série ?', 'Un prototype n’est pas un produit de série. De plus grandes quantités demandent souvent une autre technique, et une conception adaptée.']],
     },
     en: {
-      name: 'Prototyping', line: 'Test, adjust and repeat until the product is right.', seo: 'Prototyping and product development',
+      name: 'Prototyping', line: 'Make. Test. Make it better.', seo: 'Prototyping and product development',
       title: 'A prototype that answers your questions.',
       intro: 'Does it fit, does it feel right, does a customer get it? A tangible version says more than a meeting. We design and make prototypes in steps, each with one clear question.',
       uses: ['Form and fit models for new products', 'Functional test pieces and test set-ups', 'Presentation models for investors or customers', 'Small runs for a first market test'],
@@ -236,7 +236,7 @@ export const services: Record<ServiceSlug, Service> = {
     image: 'printing', related: ['prototyping', '3d-modeling', 'scale-models'],
     alt: { nl: '3D-render van een witte geprinte gyroïde bol op een printplaat', fr: 'Rendu 3D d’une sphère gyroïde blanche imprimée sur un plateau', en: '3D render of a white printed gyroid sphere on a build plate' },
     nl: {
-      name: '3D-printen', line: 'Van digitaal bestand naar iets dat je vasthoudt.', seo: '3D-printen op maat voor bedrijven en ontwerpers',
+      name: '3D-printen', line: 'Van bestand naar hand.', seo: '3D-printen op maat voor bedrijven en ontwerpers',
       title: 'Van digitaal ontwerp naar tastbaar object.',
       intro: 'Prototypes, objecten, onderdelen en vormen die met geen andere techniek te maken zijn. Je bespreekt je ontwerp rechtstreeks met Dries, zodat model, materiaal en printmethode op elkaar passen.',
       uses: ['Prototypes en presentatiemodellen', 'Merkobjecten, relatiegeschenken en trofeeën', 'Hulpstukken, mallen en vervangdelen', 'Onderdelen van grotere installaties'],
@@ -246,7 +246,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Hoe groot kan een print zijn?', 'Grote ontwerpen worden opgedeeld en verlijmd of verbonden. Geef de gewenste eindmaat door, dan bekijken we de beste opdeling.'], ['Wat kost 3D-printen?', 'De prijs hangt af van volume, materiaal, aantal en afwerking. Na het bekijken van je bestand krijg je een prijs op maat.'], ['Kan ik één stuk bestellen?', 'Ja, een enkel stuk aanvragen kan.']],
     },
     fr: {
-      name: 'Impression 3D', line: 'D’un fichier numérique à un objet que l’on tient.', seo: 'Impression 3D sur mesure pour entreprises et designers',
+      name: 'Impression 3D', line: 'Du fichier à la main.', seo: 'Impression 3D sur mesure pour entreprises et designers',
       title: 'Du design numérique à l’objet.',
       intro: 'Prototypes, objets, pièces et formes qu’aucune autre technique ne permet. Vous discutez de votre projet directement avec Dries, pour accorder modèle, matériau et procédé.',
       uses: ['Prototypes et modèles de présentation', 'Objets de marque, cadeaux d’affaires et trophées', 'Gabarits, accessoires et pièces de remplacement', 'Éléments d’installations plus grandes'],
@@ -256,7 +256,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Quelle taille maximale ?', 'Les grands modèles sont divisés puis collés ou assemblés. Indiquez la taille finale souhaitée et nous étudions la meilleure découpe.'], ['Combien coûte l’impression 3D ?', 'Le prix dépend du volume, du matériau, de la quantité et de la finition. Après examen de votre fichier, vous recevez un prix sur mesure.'], ['Puis-je commander une seule pièce ?', 'Oui, vous pouvez demander une pièce unique.']],
     },
     en: {
-      name: '3D Printing', line: 'From a digital file to something you can hold.', seo: 'Custom 3D printing for companies and designers',
+      name: '3D Printing', line: 'From file to hand.', seo: 'Custom 3D printing for companies and designers',
       title: 'From digital design to tangible object.',
       intro: 'Prototypes, objects, parts and forms no other technique can make. You discuss your design directly with Dries, so model, material and printing method suit each other.',
       uses: ['Prototypes and presentation models', 'Branded objects, gifts and trophies', 'Fixtures, jigs and replacement parts', 'Components for larger installations'],
@@ -270,7 +270,7 @@ export const services: Record<ServiceSlug, Service> = {
     image: 'cnc', related: ['retail-installations', 'interactive-sculptures', '3d-modeling'],
     alt: { nl: '3D-render van een leeuwenkop die half ruw en half afgewerkt uit wit schuim wordt gefreesd', fr: 'Rendu 3D d’une tête de lion fraisée dans une mousse blanche, moitié ébauchée, moitié finie', en: '3D render of a lion’s head milled from white foam, half roughed out and half finished' },
     nl: {
-      name: 'CNC-sculpturen', line: 'Groot werk, gefreesd uit één duidelijke vorm.', seo: 'CNC-sculpturen, XXL-objecten en decorstukken op maat',
+      name: 'CNC-sculpturen', line: 'Eén blok. Eén blikvanger.', seo: 'CNC-sculpturen, XXL-objecten en decorstukken op maat',
       title: 'Een sculpturaal idee. Op ware grootte.',
       intro: 'Blikvangers, letters, decorstukken en kunstwerken die van 3D-model naar freesplan naar fysieke vorm gaan. Voor kunstenaars, standenbouwers, merken en openbare ruimte.',
       uses: ['Sculpturen en kunst in opdracht', 'XXL-letters, logo’s en merkobjecten', 'Decor- en beursstukken', 'Mallen en reliëfs voor verdere afwerking'],
@@ -280,7 +280,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Kan een sculptuur buiten staan?', 'Dat kan met een passend materiaal, coating en verankering. Geef standplaats en duur mee in je aanvraag.'], ['Hoe raakt een groot werk ter plaatse?', 'In delen, met naden op logische plekken. Doorgangen, draagkracht en montage bekijken we voor het ontwerp vastligt.'], ['Werken jullie met kunstenaars?', 'Ja. Het ontwerp en de artistieke beslissingen blijven bij de kunstenaar, de studio vertaalt ze naar een maakbaar plan.']],
     },
     fr: {
-      name: 'Sculptures CNC', line: 'De grands volumes, fraisés d’une forme claire.', seo: 'Sculptures CNC, objets XXL et décors sur mesure',
+      name: 'Sculptures CNC', line: 'Un bloc. Une présence.', seo: 'Sculptures CNC, objets XXL et décors sur mesure',
       title: 'Une idée sculpturale. En grandeur réelle.',
       intro: 'Pièces maîtresses, lettres, décors et œuvres qui passent du modèle 3D au plan de fraisage, puis à la forme physique. Pour artistes, standistes, marques et espace public.',
       uses: ['Sculptures et œuvres sur commande', 'Lettres XXL, logos et objets de marque', 'Éléments de décor et de stand', 'Moules et reliefs à finir'],
@@ -290,7 +290,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Une sculpture peut-elle rester dehors ?', 'Oui, avec un matériau, un revêtement et un ancrage adaptés. Précisez le lieu et la durée dans votre demande.'], ['Comment acheminer une grande pièce ?', 'En parties, avec des joints placés logiquement. Passages, portance et montage sont étudiés avant de figer le design.'], ['Travaillez-vous avec des artistes ?', 'Oui. Le dessin et les décisions artistiques restent à l’artiste, le studio les traduit en un plan réalisable.']],
     },
     en: {
-      name: 'CNC Sculptures', line: 'Large work, milled from one clear form.', seo: 'CNC sculptures, XXL objects and custom set pieces',
+      name: 'CNC Sculptures', line: 'One block. One showstopper.', seo: 'CNC sculptures, XXL objects and custom set pieces',
       title: 'A sculptural idea. At full size.',
       intro: 'Statement pieces, letters, set elements and artworks that go from 3D model to machining plan to physical form. For artists, stand builders, brands and public space.',
       uses: ['Sculptures and commissioned art', 'XXL letters, logos and branded objects', 'Set and exhibition pieces', 'Moulds and reliefs for further finishing'],
@@ -304,7 +304,7 @@ export const services: Record<ServiceSlug, Service> = {
     image: 'maquette', related: ['3d-printing', '3d-visualisation', '3d-modeling'],
     alt: { nl: '3D-render van een witte architectuurmaquette met één oranje toren', fr: 'Rendu 3D d’une maquette d’architecture blanche avec une tour orange', en: '3D render of a white architectural scale model with one orange tower' },
     nl: {
-      name: 'Maquettes en schaalmodellen', line: 'Een gebouw, machine of terrein dat op tafel past.', seo: 'Maquette laten maken: architectuur en schaalmodellen',
+      name: 'Maquettes en schaalmodellen', line: 'Je plan, op tafel.', seo: 'Maquette laten maken: architectuur en schaalmodellen',
       title: 'Grote plannen, klein genoeg om te bespreken.',
       intro: 'Een maquette maakt een plan begrijpelijk voor iedereen aan tafel. Voor architecten, steden en gemeenten, projectontwikkelaars, musea en industriële bedrijven.',
       uses: ['Architectuur- en stedenbouwkundige maquettes', 'Terrein- en landschapsmodellen', 'Schaalmodellen van machines en installaties', 'Modellen voor inspraak, bezoekerscentrum of museum'],
@@ -314,7 +314,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Welke schaal heb ik nodig?', 'Een gebouw wordt vaak op 1:100 of 1:200 getoond, een wijk op 1:500 of 1:1000. De tafelmaat en het gewenste detail geven de doorslag.'], ['Kan een maquette uit een BIM-model komen?', 'Ja, na vereenvoudiging. Dunne wanden, leuningen en kozijnen moeten verdikt worden om maakbaar te zijn.'], ['Kan de maquette later aangepast worden?', 'Als we dat vooraf weten, maken we delen uitneembaar.']],
     },
     fr: {
-      name: 'Maquettes et modèles réduits', line: 'Un bâtiment, une machine ou un terrain sur une table.', seo: 'Maquettes d’architecture et modèles réduits sur mesure',
+      name: 'Maquettes et modèles réduits', line: 'Votre projet, sur la table.', seo: 'Maquettes d’architecture et modèles réduits sur mesure',
       title: 'De grands projets, assez petits pour en parler.',
       intro: 'Une maquette rend un projet compréhensible pour tous autour de la table. Pour architectes, villes et communes, promoteurs, musées et entreprises industrielles.',
       uses: ['Maquettes d’architecture et d’urbanisme', 'Modèles de terrain et de paysage', 'Modèles réduits de machines et d’installations', 'Modèles pour concertation, centre de visiteurs ou musée'],
@@ -324,7 +324,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Quelle échelle choisir ?', 'Un bâtiment se montre souvent au 1:100 ou au 1:200, un quartier au 1:500 ou au 1:1000. La taille de la table et le détail voulu tranchent.'], ['Une maquette peut-elle venir d’un modèle BIM ?', 'Oui, après simplification. Parois fines, garde-corps et châssis doivent être épaissis pour être réalisables.'], ['Peut-on modifier la maquette plus tard ?', 'Si nous le savons d’avance, nous rendons certaines parties amovibles.']],
     },
     en: {
-      name: 'Scale Models', line: 'A building, machine or site that fits on a table.', seo: 'Architectural scale models and custom maquettes',
+      name: 'Scale Models', line: 'Your plan, on the table.', seo: 'Architectural scale models and custom maquettes',
       title: 'Big plans, small enough to discuss.',
       intro: 'A scale model makes a plan clear to everyone at the table. For architects, cities and municipalities, developers, museums and industrial companies.',
       uses: ['Architectural and urban planning models', 'Terrain and landscape models', 'Scale models of machines and installations', 'Models for public consultation, visitor centres or museums'],
@@ -338,7 +338,7 @@ export const services: Record<ServiceSlug, Service> = {
     image: 'interactive', related: ['retail-installations', 'cnc-sculptures', '3d-modeling'],
     alt: { nl: '3D-render van een reuzenhoofd waarvan het gezicht op stalen cilinders naar voren schuift', fr: 'Rendu 3D d’une tête géante dont le visage avance sur des vérins en acier', en: '3D render of a giant head whose face slides forward on steel actuators' },
     nl: {
-      name: 'Kinetische sculpturen', line: 'Werken die ademen, draaien of terugkijken.', seo: 'Kinetische en interactieve sculpturen laten maken',
+      name: 'Kinetische sculpturen', line: 'Ze kijken terug.', seo: 'Kinetische en interactieve sculpturen laten maken',
       title: 'Sculpturen die bewegen.',
       intro: 'Een trage beweging is genoeg om een object tot leven te wekken. We ontwerpen vorm, mechaniek en sturing samen, met licht of sensoren als het werk op bezoekers moet reageren. Voor winkels, musea en publieke plekken.',
       uses: ['Bewegende blikvangers in winkels en etalages', 'Museum- en tentoonstellingsopstellingen', 'Kunstwerken met licht of beweging', 'Demonstratiemodellen die een werking uitleggen'],
@@ -348,7 +348,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Kan de installatie op ons systeem aansluiten?', 'Dat bekijken we per project. Geef door welk systeem je gebruikt en wat het moet uitwisselen.'], ['Wat als er iets stukgaat?', 'We kiezen waar mogelijk vervangbare onderdelen. Afspraken over onderhoud en ondersteuning staan in de offerte.'], ['Kan het voor een evenement van enkele dagen?', 'Ja. Een tijdelijke opstelling vraagt andere keuzes dan een vast werk. Geef de data mee zodat we de haalbaarheid kunnen nagaan.']],
     },
     fr: {
-      name: 'Sculptures cinétiques', line: 'Des œuvres qui respirent, tournent ou vous regardent.', seo: 'Sculptures cinétiques et interactives sur mesure',
+      name: 'Sculptures cinétiques', line: 'Elles vous regardent.', seo: 'Sculptures cinétiques et interactives sur mesure',
       title: 'Des sculptures en mouvement.',
       intro: 'Un mouvement lent suffit à donner vie à un objet. Nous concevons ensemble la forme, la mécanique et la commande, avec lumière ou capteurs si l’œuvre doit réagir aux visiteurs. Pour les boutiques, les musées et les lieux publics.',
       uses: ['Pièces animées en boutique et en vitrine', 'Dispositifs de musée et d’exposition', 'Œuvres avec lumière ou mouvement', 'Modèles de démonstration qui expliquent un fonctionnement'],
@@ -358,7 +358,7 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['L’installation peut-elle se connecter à notre système ?', 'Nous l’étudions projet par projet. Indiquez le système utilisé et les données à échanger.'], ['Et en cas de panne ?', 'Nous choisissons si possible des composants remplaçables. L’entretien et l’assistance sont fixés dans le devis.'], ['Est-ce possible pour un événement de quelques jours ?', 'Oui. Une installation temporaire demande d’autres choix qu’une œuvre permanente. Donnez les dates pour que nous vérifiions la faisabilité.']],
     },
     en: {
-      name: 'Kinetic Sculptures', line: 'Works that breathe, turn or look back at you.', seo: 'Custom kinetic and interactive sculptures',
+      name: 'Kinetic Sculptures', line: 'They look back.', seo: 'Custom kinetic and interactive sculptures',
       title: 'Sculptures that move.',
       intro: 'One slow movement is enough to bring an object to life. We design form, mechanics and control together, with light or sensors if the work should respond to visitors. For stores, museums and public places.',
       uses: ['Moving centrepieces in stores and windows', 'Museum and exhibition set-ups', 'Artworks with light or movement', 'Demonstration models that explain how something works'],

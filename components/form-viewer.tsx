@@ -1,16 +1,15 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import type { FormScene, ObjectName, Stage } from '@/lib/form-scene';
+import type { FormScene, Stage } from '@/lib/form-scene';
 import type { Locale } from '@/lib/services';
 import { siteCopy } from '@/lib/site-copy';
 
 const stages: Stage[] = ['points', 'mesh', 'cad', 'final'];
-const objects: ObjectName[] = ['creative', 'technical'];
 
 export default function FormViewer({ locale }: { locale: Locale }) {
   const t = siteCopy[locale];
   const box = useRef<HTMLDivElement>(null), scene = useRef<FormScene | null>(null), touched = useRef(false);
-  const [stage, setStage] = useState<Stage>('final'), [object, setObject] = useState<ObjectName>('creative'), [failed, setFailed] = useState(false);
+  const [stage, setStage] = useState<Stage>('final'), [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const el = box.current;
@@ -41,16 +40,12 @@ export default function FormViewer({ locale }: { locale: Locale }) {
   }, []);
 
   const pick = (next: Stage) => { touched.current = true; setStage(next); scene.current?.setStage(next); };
-  const swap = (next: ObjectName) => { touched.current = true; setObject(next); scene.current?.setObject(next); };
-  return <section className="viewer" aria-labelledby="viewer-title">
-    <div className="viewer-copy"><h2 id="viewer-title">{t.viewerTitle}</h2><p>{t.viewerText}</p>
-      <fieldset className="viewer-objects"><legend>{t.viewerObject}</legend>{objects.map((o) => <button type="button" key={o} aria-pressed={object === o} onClick={() => swap(o)}>{t.viewerObjects[o]}</button>)}</fieldset>
-      <p className="viewer-note" aria-live="polite">{failed ? t.viewerFail : t.viewerNotes[stage]}</p>
-    </div>
+  return <section className="tile wide dark viewer" aria-labelledby="viewer-title">
     <div className="viewer-stage" ref={box} role="img" tabIndex={0} aria-label={t.viewerLabel} onKeyDown={(e) => {
       const d = ({ ArrowLeft: [-.25, 0], ArrowRight: [.25, 0], ArrowUp: [0, -.2], ArrowDown: [0, .2] } as Record<string, [number, number]>)[e.key];
       if (d) { e.preventDefault(); scene.current?.turn(...d); }
     }} />
+    <div className="tile-copy"><h2 id="viewer-title">{t.viewerTitle}</h2>{failed && <p role="status">{t.viewerFail}</p>}</div>
     <fieldset className="viewer-stages"><legend>{t.viewerStage}</legend>{stages.map((s) => <button type="button" key={s} aria-pressed={stage === s} onClick={() => pick(s)}>{t.viewerStages[s]}</button>)}</fieldset>
   </section>;
 }

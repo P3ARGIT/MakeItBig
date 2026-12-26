@@ -21,6 +21,8 @@ p.add_argument('scene'); p.add_argument('out')
 p.add_argument('--scale', type=float, default=1); p.add_argument('--samples', type=int, default=96)
 p.add_argument('--hdri', default=''); p.add_argument('--wire', action='store_true')
 p.add_argument('--models', default='models')
+# Reframing for the website tiles: another format, a wider lens and space above for a headline.
+p.add_argument('--size', default=''); p.add_argument('--zoom', type=float, default=1); p.add_argument('--rise', type=float, default=0); p.add_argument('--pan', type=float, default=0)
 a = p.parse_args()
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -163,6 +165,7 @@ def light(loc, size, power, color=(1, 1, 1), target=(0, 0, 1)):
 
 
 def camera(loc, target, lens=60, size=(1600, 1200), shift=(0, 0), fstop=0):
+    if a.size: size = tuple(map(int, a.size.split('x'))); shift = (a.pan, a.rise); lens *= a.zoom
     S.render.resolution_x, S.render.resolution_y = size
     c = bpy.data.cameras.new('c'); c.lens = lens; c.shift_x, c.shift_y = shift
     o = bpy.data.objects.new('c', c); S.collection.objects.link(o); o.location = loc
@@ -345,7 +348,7 @@ def hall(floor='#bdbcb8', wall='#d3d2ce', back=7., ev=-.35, sun=1500):
     """A raw shop interior: polished concrete floor, plaster back wall, daylight from the left."""
     S.view_settings.exposure = ev
     f = mat('floor', floor, rough=.32, noise=3); w = mat('wall', wall, rough=.85, noise=9)
-    box(0, 0, -.2, 60, 60, .2, f, 0); box(0, back + .2, 0, 60, .4, 14, w, 0)
+    box(0, 0, -.2, 60, 60, .2, f, 0); box(0, back + .2, 0, 60, .4, 40 if a.size and int(a.size.split('x')[0]) < int(a.size.split('x')[1]) else 14, w, 0)
     light((-9, -5, 7), 6, sun, target=(1, 0, 1)); light((6, -9, 7), 7, sun * .22); light((3, 3, 11), 6, sun * .4, target=(3, 1, 0))
     v = bpy.data.worlds.new('w'); S.world = v; v.use_nodes = True; bg = next(x for x in v.node_tree.nodes if x.type == 'BACKGROUND'); bg.inputs['Strength'].default_value = .38
     if a.hdri:
@@ -374,7 +377,7 @@ def table(x, y, w=1.7, turn=0.):
 
 def lying_head(inside=False):
     """A giant head asleep on a shop floor. `inside` opens the near side and shows the frame that carries it."""
-    eye = Vector((.1, -11.5, 1.7)); at = (3.05, .9)
+    eye = Vector((2.3, -12.5, 1.7)); at = (3.05, .9)
     turn = (Matrix.Rotation(math.radians(-10), 3, 'Z') @ Matrix.Rotation(math.radians(-98), 3, 'Y') @ Matrix.Rotation(math.radians(24), 3, 'Z'))
     o = figure('marble_bust_01', SKIN, 5.1, .555, .45, refine=True); t = solid(o)
     if not inside: rest([o], t, turn, at)
@@ -393,8 +396,8 @@ def lying_head(inside=False):
         moved = [q for q in bpy.data.objects if q not in before and q.parent is None]
         rest([o] + frame + moved, t, turn, at)
     hall()
-    person(1.75, -2.35, 1.42, INK, 1.1); table(4.35, -2.3, 1.9, -.12)
-    camera(eye, (1.05, 0, 1.98), 40, (2400, 1350))
+    person(.75, -2.3, 1.42, INK, 1.1); table(5.6, -1.9, 1.9, -.12)
+    camera(eye, (3.0, 0, 1.9), 36, (2400, 1350), shift=(0, .055))
 
 
 def head(): lying_head()

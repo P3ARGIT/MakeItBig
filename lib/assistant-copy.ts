@@ -3,7 +3,6 @@ import type { Locale } from './services';
 const en = {
   ask: 'What do you want to make?', start: 'Start your project', hint: 'A few short questions. No perfect brief needed.',
   examples: ['A sleeping giant for our flagship…', 'A sculpture that hangs in the atrium…', 'A shop window that moves…'],
-  chips: [['For a store', 'I want a sculptural installation for a store.'], ['An artwork', 'I have an artwork in mind and want it made.'], ['A technical part', 'I need a technical part engineered.']],
   yours: 'Your project', heading: 'Let’s shape your project.', assistant: 'Project assistant', startPoint: 'Your starting point', minimize: 'Minimise', step: 'Step', of: 'of',
   steps: ['Service', 'Project', 'Finish', 'Files', 'Next'],
   questions: ['What do you need help with?', 'What are we making, roughly how big is it, and how will it be used?', 'What finish do you have in mind?', 'Do you have sketches, photos, a PDF brief or a 3D file? You can also continue without files.', 'Your brief is ready. Would you like a quote, a meeting, or to talk to Dries directly?'],
@@ -24,7 +23,6 @@ type AssistantCopy = typeof en;
 const nl: AssistantCopy = {
   ask: 'Wat wil je laten maken?', start: 'Start je project', hint: 'Een paar korte vragen. Een perfecte briefing hoeft niet.',
   examples: ['Een slapende reus voor onze winkel…', 'Een sculptuur die in de vide hangt…', 'Een etalage die beweegt…'],
-  chips: [['Voor een winkel', 'Ik wil een sculpturale installatie voor een winkel.'], ['Een kunstwerk', 'Ik heb een kunstwerk in gedachten en wil het laten maken.'], ['Een technisch onderdeel', 'Ik wil een technisch onderdeel laten uitwerken.']],
   yours: 'Je project', heading: 'We geven je project vorm.', assistant: 'Projectassistent', startPoint: 'Je vertrekpunt', minimize: 'Verkleinen', step: 'Stap', of: 'van',
   steps: ['Dienst', 'Project', 'Afwerking', 'Bestanden', 'Verder'],
   questions: ['Waar kunnen we mee helpen?', 'Wat gaan we maken, hoe groot is het ongeveer en waarvoor dient het?', 'Welke afwerking heb je in gedachten?', 'Heb je schetsen, foto’s, een PDF of een 3D-bestand? Je kunt ook zonder bestanden verder.', 'Je briefing is klaar. Wil je een offerte, een gesprek of meteen contact met Dries?'],
@@ -44,7 +42,6 @@ const nl: AssistantCopy = {
 const fr: AssistantCopy = {
   ask: 'Que voulez-vous faire fabriquer ?', start: 'Démarrer votre projet', hint: 'Quelques questions brèves. Pas besoin d’un cahier des charges parfait.',
   examples: ['Un géant endormi pour notre boutique…', 'Une sculpture suspendue dans l’atrium…', 'Une vitrine qui bouge…'],
-  chips: [['Pour une boutique', 'Je veux une installation sculpturale pour une boutique.'], ['Une œuvre d’art', 'J’ai une œuvre en tête et je veux la faire fabriquer.'], ['Une pièce technique', 'Je voudrais faire étudier une pièce technique.']],
   yours: 'Votre projet', heading: 'Donnons forme à votre projet.', assistant: 'Assistant de projet', startPoint: 'Votre point de départ', minimize: 'Réduire', step: 'Étape', of: 'sur',
   steps: ['Service', 'Projet', 'Finition', 'Fichiers', 'Suite'],
   questions: ['Que pouvons-nous faire pour vous ?', 'Que fabriquons-nous, quelle taille environ et pour quel usage ?', 'Quelle finition imaginez-vous ?', 'Avez-vous des croquis, des photos, un PDF ou un fichier 3D ? Vous pouvez aussi continuer sans fichier.', 'Votre projet est prêt. Souhaitez-vous un devis, un rendez-vous ou parler directement à Dries ?'],

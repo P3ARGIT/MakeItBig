@@ -2,35 +2,40 @@
 'use client';
 import { useEffect, useRef } from 'react';
 
-const set = (name: string) => [960, 1600, 2400].map((w) => `/visuals/${name}-${w}.webp ${w}w`).join(', ');
-const sizes = '(max-width: 760px) 150vw, 100vw';
+const set = (name: string, widths: number[]) => widths.map((w) => `/visuals/${name}-${w}.webp ${w}w`).join(', ');
 
-/** Two renders from one camera. The opened head closes once on load, then follows the pointer as a lens. */
-export default function HeroVisual({ alt }: { alt: string }) {
-  const frame = useRef<HTMLDivElement>(null);
+function Shot({ name, alt, className }: { name: string; alt: string; className: string }) {
+  return <picture className={className}>
+    <source media="(max-aspect-ratio: 4/5)" srcSet={set(`${name}-tall`, [720, 1080])} sizes="100vw" width={1080} height={1920} />
+    <img src={`/visuals/${name}-1600.webp`} srcSet={set(name, [960, 1600, 2400])} sizes="100vw" width={2400} height={1350} alt={alt} fetchPriority={name === 'head' ? 'high' : 'low'} />
+  </picture>;
+}
+
+/** The scene stays in place while the page scrolls past; scrolling draws the opened head over the finished one. */
+export default function HeroVisual({ alt, insideAlt, children }: { alt: string; insideAlt: string; children: React.ReactNode }) {
+  const track = useRef<HTMLElement>(null);
   useEffect(() => {
-    const el = frame.current, area = el?.parentElement;
-    if (!el || !area) return;
+    const el = track.current;
+    if (!el) return;
     let raf = 0;
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const r = el.getBoundingClientRect();
-        // Keep the lens off the text column, where it would hurt legibility.
-        const active = !(e.target as HTMLElement).closest('.hero-copy') && e.clientX - r.left > r.width * .36;
-        el.style.setProperty('--x', `${e.clientX - r.left}px`);
-        el.style.setProperty('--y', `${e.clientY - r.top}px`);
-        el.classList.toggle('lens', active);
-      });
+    const paint = () => {
+      raf = 0;
+      const p = Math.min(1, Math.max(0, -el.getBoundingClientRect().top / Math.max(1, el.offsetHeight - window.innerHeight)));
+      const step = (from: number, to: number) => Math.min(1, Math.max(0, (p - from) / (to - from)));
+      el.style.setProperty('--open', String(step(.08, .72)));
+      el.style.setProperty('--first', String(1 - step(.04, .22)));
+      el.style.setProperty('--second', String(step(.55, .75)));
+      el.classList.toggle('opened', p > .2);
     };
-    const leave = () => { cancelAnimationFrame(raf); el.classList.remove('lens'); };
-    area.addEventListener('pointermove', move, { passive: true });
-    area.addEventListener('pointerleave', leave);
-    return () => { leave(); area.removeEventListener('pointermove', move); area.removeEventListener('pointerleave', leave); };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    paint();
+    window.addEventListener('scroll', queue, { passive: true }); window.addEventListener('resize', queue);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); };
   }, []);
-  return <div className="hero-visual" ref={frame}>
-    <img src="/visuals/head-1600.webp" srcSet={set('head')} sizes={sizes} width={2400} height={1350} alt={alt} fetchPriority="high" />
-    <img className="hero-wire" src="/visuals/head-inside-1600.webp" srcSet={set('head-inside')} sizes={sizes} width={2400} height={1350} alt="" aria-hidden="true" />
-  </div>;
+  return <section className="hero" ref={track}><div className="hero-pin">
+    <Shot name="head" alt={alt} className="hero-shot" />
+    <Shot name="head-inside" alt={insideAlt} className="hero-shot hero-inside" />
+    <i className="hero-edge" aria-hidden="true" />
+    {children}
+  </div></section>;
 }
