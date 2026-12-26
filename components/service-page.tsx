@@ -1,18 +1,38 @@
-import { serviceContent, serviceSlugs, servicePath, quotePath, siteOrigin, address, type Locale } from '@/lib/services';
+import { ArrowUpRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
+import JsonLd from './json-ld';
+import SiteFooter from './site-footer';
+import SiteHeader from './site-header';
+import Visual from './visual';
+import { serviceData } from '@/lib/seo';
+import { homePath, isService, quotePath, servicePath, services, whatsapp, type Locale } from '@/lib/services';
+import { siteCopy } from '@/lib/site-copy';
 
 export default function ServicePage({ slug, locale }: { slug: string; locale: Locale }) {
-  const index = serviceSlugs.indexOf(slug as typeof serviceSlugs[number]);
-  if (index < 0) notFound();
-  const item = serviceContent[locale][index];
-  const nl = locale === 'nl';
-  const sections = [[nl ? 'Geschikte projecten' : 'Suitable projects', item.projects], [nl ? 'Materiaalkeuze' : 'Material choices', item.materials], [nl ? 'Afmetingen & productie' : 'Dimensions & production', item.dimensions], [nl ? 'Afwerking' : 'Finishing', item.finishing], [nl ? 'Bestanden & voorbereiding' : 'Files & preparation', item.files]];
-  return <main className="marketing-page" lang={locale}>
-    <header className="marketing-nav"><a className="wordmark" href="/">MAKE IT BIG<sup>™</sup></a><a href={servicePath(nl ? 'en' : 'nl', slug)} lang={nl ? 'en' : 'nl'}>{nl ? 'English' : 'Nederlands'}</a><a className="dark-button" href={quotePath(locale, slug)}>{nl ? 'Vraag een offerte' : 'Request a quote'} ↗</a></header>
-    <div className="marketing-hero"><p className="eyebrow">{item.name} / Ranst · Antwerpen</p><h1>{item.title}</h1><p>{item.intro}</p><a className="dark-button" href={quotePath(locale, slug)}>{nl ? 'Bespreek je project' : 'Request a project quote'} ↗</a></div>
-    <div className="service-detail-grid">{sections.map(([title, copy], i) => <section key={title}><span className="eyebrow">0{i + 1}</span><h2>{title}</h2><p>{copy}</p></section>)}<section><span className="eyebrow">06</span><h2>{nl ? 'Studio & projectlocatie' : 'Studio & project location'}</h2><p>{address}. {nl ? 'Vermeld waar je project komt. Transport, plaatsing en bezoek aan de studio spreken we vooraf af.' : 'Tell us where your project will be used. Delivery, installation and studio visits are agreed in advance.'}</p></section></div>
-    <section className="marketing-next"><p className="eyebrow">{nl ? 'Van idee naar voorstel' : 'From idea to proposal'}</p><h2>{nl ? 'Laten we de volgende stap bepalen.' : 'Let’s work out the next step.'}</h2><p>{nl ? 'Deel je idee, deadline en contactgegevens. Dries beoordeelt de haalbaarheid en bespreekt wat nodig is voor een offerte.' : 'Share your idea, deadline and contact details. Dries reviews feasibility and discusses what is needed for a quote.'}</p><a className="dark-button" href={quotePath(locale, slug)}>{nl ? 'Vraag een projectofferte' : 'Request a project quote'} ↗</a></section>
-    <footer className="marketing-footer"><p>{address}</p><nav aria-label={nl ? 'Andere diensten' : 'Other services'}>{serviceSlugs.map((s, i) => <a key={s} href={servicePath(locale, s)}>{serviceContent[locale][i].name}</a>)}</nav><a href="https://wa.me/32472276809">WhatsApp · Dries</a><a href="/#privacy">Privacy</a></footer>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: item.name, description: item.intro, url: siteOrigin + servicePath(locale, slug), provider: { '@type': 'LocalBusiness', name: 'MAKE IT BIG', telephone: '+32472276809', address: { '@type': 'PostalAddress', streetAddress: 'Ter Stratenweg 29', postalCode: '2520', addressLocality: 'Ranst', addressCountry: 'BE' } } }).replace(/</g, '\\u003c') }} />
-  </main>;
+  if (!isService(slug)) notFound();
+  const { image, alt, related } = services[slug], s = services[slug][locale], t = siteCopy[locale];
+  const paths = { nl: servicePath('nl', slug), fr: servicePath('fr', slug), en: servicePath('en', slug) }, quote = quotePath(locale, slug);
+  return <>
+    <SiteHeader locale={locale} paths={paths} quote={quote} />
+    <main id="content" className="inner">
+      <section className="page-hero"><div><nav className="crumbs" aria-label="Breadcrumb"><a href={homePath(locale)}>Make It Big</a><a href={homePath(locale) + '#services'}>{t.nav.services}</a></nav>
+        <p className="page-kind">{s.name}</p><h1>{s.title.replaceAll('3D-', '3D-\u2060')}</h1><p className="lead">{s.intro}</p><a className="button" href={quote}>{t.service.cta}</a></div>
+        <Visual name={image} alt={alt[locale]} sizes="(max-width: 900px) 100vw, 55vw" priority /></section>
+      <section className="uses-gets"><div><h2>{t.service.uses}</h2><ul>{s.uses.map((x) => <li key={x}>{x}</li>)}</ul></div><div><h2>{t.service.gets}</h2><ul>{s.gets.map((x) => <li key={x}>{x}</li>)}</ul></div></section>
+      <section className="prose-pair"><div><h2>{t.service.bring}</h2><p>{s.bring}</p></div><div><h2>{t.service.choices}</h2><p>{s.choices}</p></div></section>
+      <section className="faq page-faq"><h2>{t.service.faq}</h2><div>{s.faq.map(([q, a]) => <details key={q} open><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+      <Related locale={locale} title={t.service.related} slugs={related} />
+      <NextStep locale={locale} quote={quote} />
+    </main>
+    <SiteFooter locale={locale} paths={paths} />
+    <JsonLd data={serviceData(locale, slug)} />
+  </>;
+}
+
+export function Related({ locale, title, slugs }: { locale: Locale; title: string; slugs: readonly (keyof typeof services)[] }) {
+  return <section className="related"><h2>{title}</h2><ul>{slugs.map((x) => <li key={x}><a href={servicePath(locale, x)}><Visual name={services[x].image} alt="" sizes="(max-width: 760px) 100vw, 33vw" /><h3>{services[x][locale].name}<ArrowUpRight aria-hidden="true" /></h3><p>{services[x][locale].line}</p></a></li>)}</ul></section>;
+}
+export function NextStep({ locale, quote }: { locale: Locale; quote: string }) {
+  const t = siteCopy[locale];
+  return <section className="contact compact"><div className="contact-row"><h2>{t.service.next}</h2><p>{t.service.nextText}</p><div className="contact-actions"><a className="button" href={quote}>{t.quote}</a><a className="text-link" href={whatsapp}>{t.whatsapp}<ArrowUpRight aria-hidden="true" /></a></div></div></section>;
 }

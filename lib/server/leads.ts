@@ -1,13 +1,13 @@
 import { db, sql, uid, now, type Conversation } from './store';
 import { ensure, textField } from './security';
-import { serviceSlugs } from '../services';
+import { isService } from '../services';
 
 export const leadStages = ['new', 'qualified', 'quoted', 'won', 'lost'];
 export async function submitLead(c: Conversation, data: Record<string, unknown>) {
   ensure(c.state !== 'CLOSED', 409, 'This project is closed.');
   ensure(data.consent === true, 400, 'Please agree to share your details with Dries.');
   const service = textField(data.service, 60);
-  ensure(serviceSlugs.includes(service as typeof serviceSlugs[number]), 400, 'Choose a service.');
+  ensure(isService(service), 400, 'Choose a service.');
   const name = textField(data.name, 120), description = textField(data.description, 4000);
   const email = textField(data.email || '', 254, true), phone = textField(data.phone || '', 60, true);
   ensure(email || phone, 400, 'Provide an email address or phone number so Dries can reply.');

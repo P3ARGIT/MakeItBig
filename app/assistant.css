@@ -1,0 +1,106 @@
+/* Project assistant panel and the private owner studio. */
+.project-start label { display: block; font-weight: 620; margin-bottom: 10px; }
+.composer { display: flex; background: #fff; border-radius: 4px; padding: 7px; max-width: 468px; box-shadow: 0 18px 44px -18px #15171a55; }
+.composer:focus-within { outline: 3px solid var(--orange); outline-offset: 2px; }
+.input-wrap { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
+.composer textarea { width: 100%; resize: none; border: 0; outline: 0; background: none; font: inherit; line-height: 1.4; padding: 14px 12px; max-height: 120px; scrollbar-width: none; }
+.type-placeholder { position: absolute; inset: 0 8px 0 12px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; color: #666b71; pointer-events: none; }
+.typing-caret { width: 2px; height: 1.1em; margin-left: 2px; background: var(--orange); }
+.composer .button { flex: none; padding-inline: 20px; }
+.idea-chips { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 12px; }
+.idea-chips button { background: none; border: 0; padding: 10px 0 6px; font: inherit; font-size: 16px; color: #2c3034; border-bottom: 1px solid #15171a80; }
+.idea-chips button:hover { border-color: var(--orange); box-shadow: 0 1px var(--orange); }
+.project-launcher { position: fixed; right: 20px; bottom: 20px; z-index: 34; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 12px 20px; border: 0; border-radius: 3px; background: var(--ink); color: #fff; font: inherit; font-size: 16px; font-weight: 580; box-shadow: 0 8px 30px #0003; }
+
+.guided-panel[data-slot=sheet-content] { inset: 14px auto 14px 14px; width: 560px; max-width: calc(100vw - 28px); height: auto; gap: 0; border: 0; border-radius: 6px; background: #fff; color: var(--ink); overflow: hidden; box-shadow: 0 30px 90px #15171a4d; font-size: 16px; }
+.chat-heading { display: flex; justify-content: space-between; gap: 16px; padding: 24px 26px 18px; }
+.chat-heading [data-slot=sheet-title] { font-size: 28px; font-weight: 620; font-stretch: 112%; letter-spacing: -.03em; line-height: 1.1; }
+.chat-heading [data-slot=sheet-description] { font-size: 15px; margin-top: 6px; }
+.icon-button { flex: none; width: 44px; height: 44px; margin: -6px -10px 0 0; display: grid; place-items: center; border: 0; background: none; }
+.workflow-progress { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0; padding: 0 26px 14px; border-bottom: 1px solid #e3e4e3; font-size: 14px; color: var(--soft); }
+.workflow-progress li { border-top: 4px solid #d5d7d6; padding-top: 7px; min-width: 0; }
+.workflow-progress .done { border-color: var(--ink); }
+.workflow-progress .active { border-color: var(--orange); color: var(--ink); font-weight: 620; }
+.chat-messages { flex: 1; overflow: auto; padding: 22px 26px 30px; overscroll-behavior: contain; }
+.guided-history p { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+.guided-history small { display: block; font-size: 14px; color: var(--soft); }
+.guide-question { font-size: 21px; font-weight: 600; letter-spacing: -.012em; line-height: 1.3; margin: 16px 0 18px; }
+.workflow-options { display: grid; gap: 8px !important; }
+.workflow-option { display: flex; align-items: flex-start; gap: 13px; padding: 13px 15px; border: 1px solid #c5c8c8; border-radius: 4px; cursor: pointer; font-weight: 580; line-height: 1.35; }
+.guided-panel [data-slot=radio-group-item], .guided-panel [data-slot=checkbox] { border-color: #757a7f; }
+.workflow-option [data-slot=radio-group-item] { margin-top: 3px; }
+.workflow-option:hover { border-color: var(--ink); }
+.workflow-option.chosen { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); }
+.workflow-option small { display: block; font-size: 15px; font-weight: 400; color: var(--soft); margin-top: 2px; }
+.workflow-next { width: 100%; justify-content: space-between; margin-top: 16px; }
+.workflow-label, .booking-form > label { display: block; font-weight: 580; margin: 18px 0 8px; }
+.workflow-textarea, .booking-form > input, .meeting-date-toggle { width: 100%; min-height: 50px; border: 1px solid #8d9296; border-radius: 3px; background: #fff; padding: 12px 14px; font: inherit; }
+.workflow-hint { font-size: 15px; line-height: 1.5; color: var(--soft); margin: 12px 0; display: block; }
+.upload-reference { width: 100%; display: grid; justify-items: center; gap: 6px; padding: 28px 14px; border: 2px dashed #a4a9ac; border-radius: 4px; background: #f4f4f3; font: inherit; }
+.upload-reference:hover { border-color: var(--orange); }
+.upload-reference span { font-size: 15px; color: var(--soft); }
+.upload-status { display: grid; gap: 8px; margin-top: 12px; }
+.attachment { display: flex; align-items: center; gap: 10px; border: 1px solid #c5c8c8; border-radius: 3px; padding: 11px 13px; margin: 8px 0; font-size: 15px; }
+.attachment span { flex: 1; overflow-wrap: anywhere; }
+.meeting-option { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px; margin: 18px 0; border: 1px solid #8d9296; border-radius: 4px; background: #fff; font: inherit; font-weight: 580; text-align: left; }
+.meeting-option:hover { border-color: var(--orange); }
+.meeting-option small { display: block; font-weight: 400; font-size: 15px; color: var(--soft); }
+.meeting-date-toggle { display: flex; justify-content: space-between; align-items: center; }
+.meeting-calendar { margin: 12px auto; --cell-size: 42px; width: 100%; max-width: 340px; }
+.time-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.time-options label { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border: 1px solid #c5c8c8; border-radius: 3px; font-size: 15px; cursor: pointer; }
+.time-options .selected { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); }
+.booking-form > .booking-consent { display: flex; align-items: flex-start; gap: 12px; font-weight: 400; }
+.booking-consent button { flex: none; margin-top: 4px; }
+.meeting-success { background: #ececea; padding: 24px; border-radius: 4px; }
+.guided-footer { border-top: 1px solid #e3e4e3; padding: 12px 26px 16px; }
+.dries-direct { display: flex; align-items: center; gap: 14px; padding: 11px 15px; background: #ececea; border-radius: 4px; font-weight: 580; line-height: 1.3; }
+.dries-direct:hover { background: var(--studio); }
+.dries-direct small { display: block; font-size: 14px; font-weight: 400; color: var(--soft); margin-top: 2px; }
+.chat-privacy { font-size: 14px; color: var(--soft); margin: 10px 0 0; }
+.chat-privacy a { text-decoration: underline; }
+.text-action { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border: 0; background: none; padding: 0; font: inherit; font-size: 16px; font-weight: 560; text-decoration: underline; text-underline-offset: 4px; }
+.chat-error { color: #a52a05; font-weight: 560; margin: 14px 0; }
+
+/* Owner studio */
+.dark-button { display: inline-flex; align-items: center; min-height: 46px; padding: 10px 20px; border: 0; border-radius: 3px; background: var(--ink); color: #fff; font: inherit; font-weight: 580; }
+.dark-button:hover { background: var(--orange); color: var(--ink); }
+.dark-button:disabled { opacity: .45; }
+.owner-page { max-width: 1240px; margin: auto; padding: 48px var(--gutter); }
+.owner-page h1 { font-size: 46px; margin-top: 36px; }
+.owner-page h2 { font-size: 27px; margin-bottom: 14px; }
+.owner-page form { max-width: 460px; }
+.owner-page form .dark-button { margin-top: 14px; }
+.owner-page :is(input, textarea) { width: 100%; border: 1px solid #8d9296; border-radius: 3px; background: #fff; padding: 12px; font: inherit; margin-top: 6px; }
+.owner-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin: 24px 0; }
+.owner-layout { display: grid; grid-template-columns: 300px 1fr; gap: 32px; margin-top: 32px; }
+.owner-list button { display: block; width: 100%; text-align: left; padding: 14px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.owner-list small { display: block; color: var(--soft); }
+.owner-detail { border: 1px solid var(--line); border-radius: 4px; padding: 24px; min-width: 0; }
+.owner-detail button { margin: 8px 14px 8px 0; }
+.owner-notifications { margin-top: 48px; overflow-wrap: anywhere; }
+.owner-notifications article, .lead-card { border-top: 1px solid var(--line); padding: 18px 0; }
+.owner-code { font-family: ui-monospace, monospace; font-size: 14px; }
+.lead-counters { display: flex; flex-wrap: wrap; gap: 12px 34px; margin: 18px 0 26px; }
+.lead-counters strong { font-size: 30px; margin-right: 6px; }
+.lead-card p { white-space: pre-wrap; margin: 6px 0; }
+.lead-card select { padding: 9px; border: 1px solid #8d9296; border-radius: 3px; margin: 10px; background: #fff; }
+.lead-card button { text-decoration: underline; }
+.message { margin-bottom: 18px; overflow-wrap: anywhere; }
+.message p { margin: 0; white-space: pre-wrap; }
+.message small { color: var(--soft); }
+.message.human { border-left: 3px solid var(--orange); padding-left: 14px; }
+
+@media (max-width: 760px) {
+  .composer { flex-direction: column; }
+  .composer .input-wrap { min-height: 52px; }
+  .composer textarea { font-size: 17px; }
+  .guided-panel[data-slot=sheet-content] { inset: 0; width: 100%; max-width: none; height: var(--chat-height, 100dvh); border-radius: 0; }
+  .chat-heading { padding: 18px 20px 14px; }
+  .chat-heading [data-slot=sheet-title] { font-size: 24px; }
+  .workflow-progress { padding: 0 20px 12px; font-size: 13px; }
+  .chat-messages { padding: 16px 20px 24px; }
+  .guided-footer { padding: 10px 20px max(14px, env(safe-area-inset-bottom)); }
+  .time-options { grid-template-columns: repeat(3, 1fr); }
+  .owner-layout { grid-template-columns: 1fr; }
+}

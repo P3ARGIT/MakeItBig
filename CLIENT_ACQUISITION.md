@@ -2,7 +2,8 @@
 
 ## Implemented
 
-- Four service pages in English and Dutch, linked from the homepage.
+- Nine service pages and two sector pages in Dutch, French and English, linked from the homepage. Each has its own title, description, share image, canonical address and language alternates.
+- Service area set to Belgium, the Netherlands and Luxembourg.
 - Quote requests with required name, service, description and email or phone; optional deadline and private reference files.
 - Private D1 enquiry storage and the owner dashboard pipeline: new, qualified, quoted, won, lost. Counts show current stages, not cumulative historical conversions.
 - Campaign attribution: `utm_source` and `utm_campaign` are preserved for the browser session and stored with the first submission. No advertising pixels or third-party analytics are installed.
@@ -16,8 +17,8 @@ Submitted enquiries and attached files are retained for follow-up. Anonymous exp
 
 ## Needed before a public marketing launch
 
-1. Real project evidence: photos you have permission to publish, project title, year, materials, dimensions, your contribution and results. Personal demonstrations count when clearly labeled. The homepage currently presents commissioning possibilities, not a completed-project portfolio.
-2. Confirm the service area and your own domain. The only confirmed location is Ter Stratenweg 29, 2520 Ranst, Belgium. Delivery, installation and visits are by agreement. No machine capacity, guaranteed material list or turnaround is invented.
+1. Real project evidence: photos you have permission to publish, project title, year, materials, dimensions, your contribution and results. Personal demonstrations count when clearly labeled. The site currently shows illustrative renders, not a completed-project portfolio.
+2. Choose your own domain. The studio address is Ter Stratenweg 29, 2520 Ranst, Belgium. Delivery, installation and visits are by agreement. No machine capacity, guaranteed material list or turnaround is invented.
 3. Connect the domain, update `siteOrigin` in `lib/services.ts` and the server `PUBLIC_ORIGIN`, and explicitly enable public access. The existing Sites site is private: search engines cannot index a login-protected website.
 4. Verify the domain in Google Search Console and submit `/sitemap.xml`. Create an eligible Google Business Profile with accurate location/visiting arrangements, services and real photographs. Account verification and business eligibility are owner tasks.
 5. Add real customer reviews after projects. Keep project outcomes and new evidence current.

@@ -7,7 +7,7 @@ export async function advanceWorkflow(c:Conversation,data:Record<string,unknown>
  ensure(b,409,'Start your project first.');
  if(data.action==='back'){ensure(b.step>0,409,'Already at the first question.');await sql('UPDATE project_briefs SET step=step-1,updated_at=? WHERE conversation_id=? AND step=?',now(),c.id,b.step).run();return getWorkflow(c);}
  const action=textField(data.action,30);const expected=['service','description','finish','files'][b.step];ensure(action===expected,409,'This question has already changed. Refresh your project and continue.');let value='';let column='';
- if(action==='service'){value=textField(data.value,80);ensure(serviceOptions.includes(value as typeof serviceOptions[number]),400,'Choose CNC, 3D printing or 3D modeling.');column='service';}
+ if(action==='service'){value=textField(data.value,80);ensure(serviceOptions.includes(value),400,'Choose a service.');column='service';}
  if(action==='description'){value=textField(data.value,4000);column='description';}
  if(action==='finish'){value=textField(data.value,100);ensure(finishOptions.includes(value as typeof finishOptions[number]),400,'Choose a finish option.');column='finish';}
  if(action==='files'){value='Files added / no more files for now';column='files_ready';}
