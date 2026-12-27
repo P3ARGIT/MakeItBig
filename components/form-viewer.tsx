@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import type { FormScene, Stage } from '@/lib/form-scene';
-import { isStill, setScene, watchScene } from '@/lib/scene';
+import { isStill, isTouch, setScene, watchScene } from '@/lib/scene';
 import { isLatin, sentences, widest } from '@/lib/headline';
 import type { ViewerCopy } from '@/lib/site-copy';
 
@@ -17,24 +17,27 @@ export default function FormViewer({ t }: { t: ViewerCopy }) {
     const el = track.current, host = box.current;
     if (!el || !host) return;
     quiet.current = isStill();
-    let gone = false, loading = false, progress = quiet.current ? 1 : 0;
+    let gone = false, loading = false, away = false, progress = quiet.current ? 1 : 0;
     const place = (p: number) => {
       progress = p; scene.current?.setProgress(p);
       setStage(p < borders[1] ? 0 : p < borders[2] ? 1 : p < borders[3] ? 2 : 3);
     };
     const stop = quiet.current ? (place(1), () => {}) : watchScene(el, (p, enter, leave) => { setScene(el, p, enter, leave); place(p); });
     // three.js is only fetched when a visitor gets near this section.
+    const warm = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { warm.disconnect(); void import('@/lib/form-scene').catch(() => {}); } }, { rootMargin: '150% 0px' }); warm.observe(el);
     const near = new IntersectionObserver(([entry]) => {
       scene.current?.setActive(entry.isIntersecting);
+      away = !entry.isIntersecting && isTouch();
+      if (away && scene.current) { scene.current.dispose(); scene.current = null; loading = false; }
       if (!entry.isIntersecting || loading) return;
       loading = true;
       void import('@/lib/form-scene').then(({ createFormScene }) => createFormScene(host, quiet.current)).then((made) => {
-        if (gone) { made.dispose(); return; }
+        if (gone || away) { made.dispose(); loading = false; return; }
         scene.current = made; made.setProgress(progress);
       }).catch(() => setFailed(true));
-    }, { rootMargin: '100% 0px' });
+    }, { rootMargin: isTouch() ? '40% 0px' : '100% 0px' });
     near.observe(el);
-    return () => { gone = true; stop(); near.disconnect(); scene.current?.dispose(); scene.current = null; };
+    return () => { gone = true; stop(); warm.disconnect(); near.disconnect(); scene.current?.dispose(); scene.current = null; };
   }, []);
 
   const pick = (i: number) => {

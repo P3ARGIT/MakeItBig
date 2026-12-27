@@ -4,6 +4,7 @@ import { flushSync } from 'react-dom';
 import type { ServiceName } from '@/lib/copy';
 import { isSource, type Locale } from '@/lib/languages';
 import { homePath, isService, whatsapp } from '@/lib/paths';
+import { hasProject, keepProject } from '@/lib/project';
 import type { QuoteCopy } from '@/lib/quote-copy';
 
 class Known extends Error {}
@@ -23,6 +24,7 @@ export default function QuoteForm({ locale, t, finishes, services, labels }: Pro
   useEffect(() => {
     const selected = new URLSearchParams(window.location.search).get('service') || '';
     if (isService(selected)) setInitialService(selected);
+    if (!hasProject()) return;
     fetch('/api/workflow').then(async response => {
       if (!response.ok) return;
       const flow = await response.json() as {brief?:{description:string;service:string;finish:string}};
@@ -49,7 +51,7 @@ export default function QuoteForm({ locale, t, finishes, services, labels }: Pro
       const asked = t.briefingList.split('\n'), stored = labels.briefingList.split('\n');
       const written = description.replace(...finishLine.current).split('\n').filter((line) => !asked.includes(line.trim())).map((line) => { const i = asked.findIndex((q) => line.startsWith(q)); return i < 0 ? line : stored[i] + line.slice(asked[i].length); }).join('\n').trim();
       if (!written) { box.current?.focus(); throw new Known(t.describe); }
-      await api('session', {});
+      await api('session', {}); keepProject();
       const completed = [...uploaded];
       for (const file of files) {
         const identity = `${file.name}:${file.size}:${file.lastModified}`;

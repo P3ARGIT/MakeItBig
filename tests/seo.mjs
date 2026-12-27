@@ -29,6 +29,7 @@ for (const url of urls) {
   assert.equal(new URL(attr(canonical, 'href')).pathname, at, 'canonical ' + at);
   const alternates = Object.fromEntries(tags.filter((t) => attr(t, 'hreflang')).map((t) => [attr(t, 'hreflang').toLowerCase(), new URL(attr(t, 'href')).pathname]));
   assert.deepEqual(Object.keys(alternates).sort(), [...listed.map((l) => l.code.toLowerCase()), 'x-default'].sort(), at); assert.equal(alternates[lang.toLowerCase()], at);
+  for (const needed of ['<title>', 'name="description"', 'rel="canonical"', 'hrefLang=']) { const i = html.toLowerCase().indexOf(needed.toLowerCase()); assert.ok(i > 0 && i < html.indexOf('</head>'), `${needed} in the head of ${at}`); }
   const title = plain(html.match(/<title>([^<]+)</)[1]); assert.ok(title.length <= 60, `title of ${title.length}: ${title}`); assert.ok(!titles.has(title), 'duplicate title ' + title); titles.add(title);
   const description = plain(attr(tags.find((t) => attr(t, 'name') === 'description'), 'content')); assert.ok(description.length > 60 && description.length <= 155, `description of ${description.length} ${at}`);
   assert.ok(!descriptions.has(description), 'duplicate description ' + at); descriptions.add(description);
