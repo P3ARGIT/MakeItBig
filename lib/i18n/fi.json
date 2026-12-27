@@ -1,0 +1,311 @@
+{
+  "site": {
+    "lang": "Suomi",
+    "skip": "Siirry sisältöön",
+    "menu": "Valikko",
+    "close": "Sulje",
+    "home": "Make It Big, etusivu",
+    "languages": "Kieli",
+    "nav": {
+      "services": "Palvelut",
+      "sectors": "Toimialat",
+      "process": "Työtapa",
+      "contact": "Yhteys"
+    },
+    "quote": "Pyydä tarjous",
+    "seoTitle": "Veistoksia ja myymäläinstallaatioita | MAKE IT BIG",
+    "seoDescription": "Monumentaalisia veistoksia, myymäläinstallaatioita ja kineettisiä teoksia konseptista asennukseen. Studio lähellä Antwerpenia, koko Beneluxin alueelle.",
+    "heroTitle": "The future of marketing.",
+    "heroText": "Veistoksia, joita tullaan katsomaan.",
+    "heroAlt": "3D-kuva seinästä, joka on täynnä erivärisiä jättiläissilmiä. Kaikki katsovat yhtä kävijää",
+    "insideTitle": "Päältä taidetta. Sisältä tekniikkaa.",
+    "insideAlt": "3D-kuva jättiläispäästä, jonka kasvot liukuvat auki ja paljastavat toimilaitteet ja valon",
+    "more": "Lue lisää",
+    "start": "Aloita projektisi",
+    "viewerStages": {
+      "points": "Skannaus",
+      "mesh": "Verkko",
+      "cad": "Suunnittelu",
+      "final": "Valmis"
+    },
+    "viewerLabel": "Pään 3D-malli. Käännä sitä nuolinäppäimillä.",
+    "viewerStage": "Vaihe",
+    "viewerFail": "Selaimesi ei pysty näyttämään tätä 3D-mallia.",
+    "processTitle": "Luonnos. Malli. Toteutus. Avajaiset.",
+    "technicalTitle": "Myös tekniikka on hallussa.",
+    "technicalAlt": "3D-kuva kiiltävästä turboroottorista läheltä, oranssi nokkakartio",
+    "faqTitle": "Kysymyksiä",
+    "faq": [
+      [
+        "Mitä se maksaa?",
+        "Se riippuu koosta, muodosta, materiaalista ja viimeistelystä. Kerro ideasi, niin saat hinnan juuri sinun projektillesi. Pyyntö ei sido sinua mihinkään."
+      ],
+      [
+        "Milloin otan yhteyttä?",
+        "Mahdollisimman aikaisin, mieluiten silloin, kun myymälän pohjaa voi vielä muuttaa. Kerro avajaispäivä, niin tarkistamme, onko se realistinen."
+      ],
+      [
+        "Minulla on vain idea. Riittääkö se?",
+        "Kyllä. Muutama lause ja karkea mitta riittävät."
+      ],
+      [
+        "Pysyykö ideani luottamuksellisena?",
+        "Tänne lataamasi tiedostot eivät ole julkisia, ja niitä käytetään vain pyyntösi arviointiin. Jos haluat ensin salassapitosopimuksen, pyydä sitä ennen kuin jaat mitään."
+      ]
+    ],
+    "contactTitle": "Mistä teemme suuren?",
+    "contactText": "Ranstista, koko Beneluxille.",
+    "whatsapp": "WhatsApp Dries",
+    "address": "Ter Stratenweg 29\n2520 Ranst, Belgia",
+    "visualsNote": "Sivuston kuvat ovat omia 3D-visualisointejamme havainnollistamista varten, eivät asiakasprojekteja.",
+    "service": {
+      "uses": "Käyttökohteet",
+      "gets": "Mitä saat",
+      "about": "Tietoa palvelusta",
+      "bring": "Mitä tarvitsen aloittaakseni?",
+      "choices": "Materiaali ja vaihtoehdot",
+      "related": "Sopii yhteen",
+      "cta": "Keskustele projektistasi",
+      "next": "Mistä teemme suuren?"
+    },
+    "sector": {
+      "services": "Palvelut"
+    },
+    "quotePage": {
+      "seo": "Tarjous veistoksesta tai installaatiosta | MAKE IT BIG",
+      "description": "Pyydä sitoumukseton tarjous veistoksesta, myymäläinstallaatiosta, 3D-suunnittelusta, prototyypistä tai CNC-työstä. Jaa toimeksiantosi ja tiedostosi.",
+      "title": "Kerro ideasi.",
+      "text": "Dries tutustuu siihen ja keskustelee kanssasi toteutustavasta ja hinnasta."
+    },
+    "notFound": [
+      "Tätä sivua ei ole.",
+      "Takaisin etusivulle"
+    ],
+    "privacyTitle": "Tietosuoja ja projektisi tiedot",
+    "privacy": "Toimeksiantosi ja tiedostosi tallennetaan yksityisesti, jotta Dries voi tutustua niihin. Ne ovat käytettävissä tässä selaimessa 7 päivän ajan. Tarjouspyynnöt ja niiden tiedostot säilytetään jatkokäsittelyä varten, kunnes pyydät niiden poistamista. Projektit, joihin on varattu tapaaminen, säilytetään 7 päivää tapaamisen jälkeen ja poistetaan sitten. Välttämätön istuntoeväste mahdollistaa jatkamisen sivun uudelleenlatauksen jälkeen. Projektiavustaja ei lähetä tekstiäsi tekoälypalveluun. Varauksella saat 30 minuutin ajan Belgian aikaa, ja nimesi, sähköpostiosoitteesi ja toimeksiantosi jaetaan Driesille. Automaattista kutsua ei lähetetä. WhatsApp-linkki avaa toimeksiantosi luonnoksena, jonka lähetät itse. Jos haluat tietosi poistettavan, ota yhteyttä Driesiin WhatsAppissa ja mainitse projektikoodisi."
+  },
+  "quote": {
+    "service": "Mistä on kyse?",
+    "choose": "Valitse palvelu",
+    "describe": "Kuvaile projektisi",
+    "example": "Mitä haluat tehdä? Kerro mitat, määrä, materiaali ja viimeistely, jos tiedät ne.",
+    "name": "Nimesi",
+    "organisation": "Organisaatio",
+    "email": "Sähköpostiosoite",
+    "phone": "Puhelinnumero",
+    "contactNote": "Anna vähintään sähköpostiosoite tai puhelinnumero, jotta Dries voi vastata.",
+    "location": "Projektin sijainti",
+    "locationExample": "Gent, Rotterdam, Luxemburg…",
+    "deadline": "Määräaika",
+    "deadlineExample": "Päivämäärä tai vielä joustava",
+    "optional": "valinnainen",
+    "files": "Tiedostot",
+    "fileNote": "JPG, PNG, PDF, STL tai OBJ. Enintään 10 tiedostoa, 10 MB kukin.",
+    "attached": "Jo liitetty tähän projektiin",
+    "consent": "Dries saa käyttää tietojani, toimeksiantoani ja tiedostojani tästä projektista keskustelemiseen. Voin milloin tahansa pyytää niiden poistamista.",
+    "privacy": "Tietosuoja",
+    "send": "Lähetä pyyntö",
+    "sending": "Lähetetään…",
+    "noObligation": "Pyyntö ei sido sinua mihinkään.",
+    "needContact": "Anna sähköpostiosoitteesi tai puhelinnumerosi.",
+    "tooMany": "Voit lisätä enintään 10 tiedostoa projektia kohden.",
+    "tooLarge": "Jokaisen tiedoston koon on oltava 1 tavun ja 10 MB:n välillä.",
+    "failed": "Pyyntöäsi ei voitu lähettää. Yritä uudelleen tai lähetä Driesille viesti WhatsAppissa.",
+    "savedTitle": "Pyyntösi on saapunut.",
+    "savedText": "Dries voi tutustua pyyntöösi ja tiedostoihisi. Jos haluat vastauksen nopeammin, avaa WhatsApp ja lähetä valmis viesti. Tämä ei ole vielä hinta eikä tuotantovahvistus.",
+    "reference": "Viitteesi",
+    "whatsapp": "Lähetä myös WhatsAppissa",
+    "home": "Takaisin sivustolle",
+    "hello": "Hei Dries, projektini viite on",
+    "finish": "Viimeistely"
+  },
+  "assistant": {
+    "ask": "Mitä haluat tehdä?",
+    "start": "Aloita projektisi",
+    "hint": "Muutama lyhyt kysymys. Täydellistä toimeksiantoa ei tarvita.",
+    "examples": [
+      "Nukkuva jättiläinen lippulaivamyymäläämme…",
+      "Veistos, joka riippuu atriumissa…",
+      "Näyteikkuna, joka liikkuu…"
+    ],
+    "yours": "Projektisi",
+    "heading": "Annetaan projektillesi muoto.",
+    "assistant": "Projektiavustaja",
+    "startPoint": "Lähtökohtasi",
+    "minimize": "Pienennä",
+    "step": "Vaihe",
+    "of": "/",
+    "steps": [
+      "Palvelu",
+      "Projekti",
+      "Viimeistely",
+      "Tiedostot",
+      "Seuraava"
+    ],
+    "questions": [
+      "Missä voimme auttaa?",
+      "Mitä teemme, kuinka suuri se suunnilleen on ja mihin sitä käytetään?",
+      "Millaista viimeistelyä ajattelet?",
+      "Onko sinulla luonnoksia, valokuvia, toimeksianto PDF-muodossa tai 3D-tiedosto? Voit jatkaa myös ilman tiedostoja.",
+      "Toimeksiantosi on valmis. Haluatko tarjouksen, tapaamisen vai jutella suoraan Driesin kanssa?"
+    ],
+    "finishes": {
+      "Fully coated and painted": "Täysin pinnoitettu ja maalattu",
+      "Smooth and ready to paint": "Sileä ja valmis maalattavaksi",
+      "Raw / unfinished": "Raaka, viimeistelemätön",
+      "Help me choose": "Auttakaa minua valitsemaan",
+      "Digital model only": "Vain digitaalinen malli"
+    },
+    "service": "Palvelu",
+    "project": "Projektisi",
+    "finish": "Viimeistely",
+    "files": "Tiedostot",
+    "next": "Jatka",
+    "back": "Edellinen kysymys",
+    "describe": "Kuvaile projektisi",
+    "describeExample": "Esimerkiksi: 3 metriä korkea pää myymäläämme Gentiin, mattaoranssi, avajaiset toukokuussa.",
+    "describeHint": "Hyödyllistä tietoa: mitat yksiköineen, määrä, sisälle vai ulos ja mahdollinen määräaika.",
+    "finishHint": "Tämä on toive. Dries vahvistaa sopivan viimeistelyn ja toteutettavuuden.",
+    "addFiles": "Lisää tiedostoja",
+    "fileTypes": "PNG, JPG, PDF, STL tai OBJ, enintään 10 MB kukin",
+    "uploading": "Ladataan",
+    "filesPrivate": "Tiedostot tallennetaan yksityisesti Driesin tutustuttaviksi.",
+    "withFiles": "Jatka näillä tiedostoilla",
+    "withoutFiles": "Jatka ilman tiedostoja",
+    "tooLarge": "Valitse enintään 10 MB:n tiedosto.",
+    "uploadFailed": "Lataus epäonnistui. Yritä uudelleen.",
+    "saved": "Toimeksiantosi on tallennettu. Voit palata siihen tässä selaimessa 7 päivän ajan.",
+    "quote": "Pyydä tarjous",
+    "quoteHint": "Lisää yhteystietosi, jotta Dries voi vastata. Kuvauksesi ja tiedostosi siirtyvät mukana.",
+    "meet": "Sovi tapaaminen",
+    "meetHint": "30 minuuttia, tasatunnein",
+    "orWhatsapp": "Tai lähetä toimeksiantosi Driesille WhatsAppissa alta.",
+    "findTime": "Milloin jutellaan?",
+    "timeHint": "Joka päivä tasatunnein kello 08:00–23:00 Belgian aikaa.",
+    "date": "Valitse päivä",
+    "checking": "Haetaan vapaita aikoja…",
+    "times": "Vapaat ajat",
+    "noTimes": "Tälle päivälle ei ole enää aikoja. Valitse toinen päivä.",
+    "name": "Nimesi",
+    "email": "Sähköpostiosoitteesi",
+    "consent": "Jaa toimeksiantoni ja tapaamisen tiedot Driesille.",
+    "bookHint": "Aikasi varataan tällä sivustolla. Et saa kutsua sähköpostitse.",
+    "book": "Varaa tämä aika",
+    "later": "Ehkä myöhemmin",
+    "meeting": {
+      "confirmed": "Tapaamisesi on varattu.",
+      "declined": "Valitse toinen aika.",
+      "requested": "Tapaamista on pyydetty."
+    },
+    "minutes": "minuuttia, Belgian aikaa",
+    "calendar": "Lisää kalenteriini",
+    "bookedHint": "Tallennettu studiolle. Sähköpostikutsua ei ole lähetetty.",
+    "restart": "Aloita alusta",
+    "saving": "Tallennetaan projektiasi…",
+    "dries": "Juttele suoraan Driesin kanssa",
+    "driesHint": "Avaa WhatsAppin toimeksiantosi kanssa. Painat siellä itse Lähetä.",
+    "privateSession": "Yksityinen projekti-istunto",
+    "privacy": "Tietosuoja",
+    "failed": "Se ei onnistunut. Yritä uudelleen tai lähetä Driesille viesti WhatsAppissa.",
+    "hello": "Hei Dries,",
+    "extra": "Lisätietoja"
+  },
+  "services": {
+    "retail-installations": {
+      "name": "Myymäläinstallaatiot",
+      "line": "Suurempi kuin näyteikkuna.",
+      "seo": "Myymäläinstallaatiot ja ikkunaveistokset",
+      "title": "Myymälä, jota tullaan katsomaan.",
+      "intro": "Yksi suuri, odottamaton esine tekee myymälästä määränpään. Kehitämme konseptisi veistokseksi, joka sopii tilaan, seisoo turvallisesti ja valmistuu ajoissa. Brändeille, myymäläsuunnittelijoille ja arkkitehdeille Belgiassa, Alankomaissa ja Luxemburgissa.",
+      "alt": "3D-kuva valtavasta valkoisesta norsusta, joka astuu ulos oranssista myymälästä ohikulkijan viereen"
+    },
+    "cad-engineering": {
+      "name": "CAD-suunnittelu",
+      "line": "Tarkka piirustusta myöten.",
+      "seo": "CAD-suunnittelu ja tekniset 3D-piirustukset",
+      "title": "Tekniset 3D-mallit, jotka pitävät myös piirustuksessa.",
+      "intro": "Irrallisesta ideasta tai vanhasta työpajapiirustuksesta mitoitetuksi CAD-malliksi, jossa on osaluettelo ja valmistuspiirustukset. Valmistajille, teknisille osastoille ja suunnittelijoille Belgiassa, Alankomaissa ja Luxemburgissa.",
+      "alt": "3D-kuva planeettavaihteistosta, jossa on oranssi aurinkopyörä"
+    },
+    "reverse-engineering": {
+      "name": "Käänteissuunnittelu",
+      "line": "Ei piirustusta? Ei hätää.",
+      "seo": "Käänteissuunnittelu ja 3D-skannaus CADiksi",
+      "title": "Piirustus kadonnut? Teemme uuden.",
+      "intro": "Osa, jota ei enää saa tilattua, käsin tehty muoto tai skannaus, jota ei voi muokata: rakennamme sen puhtaaksi 3D-malliksi, josta sen voi valmistaa uudelleen.",
+      "alt": "3D-kuva laipasta, joka on puoliksi pistepilveä ja puoliksi umpimetallia"
+    },
+    "3d-modeling": {
+      "name": "3D-mallinnus",
+      "line": "Viivasta eläväksi.",
+      "seo": "3D-mallinnus ja räätälöity 3D-suunnittelu",
+      "title": "Ensimmäisestä luonnoksesta toimivaan muotoon.",
+      "intro": "Ideasi saa tilavuuden, mittasuhteet ja yksityiskohdat ennen kuin materiaaliin kosketaan. Muotoilijoille, taiteilijoille, arkkitehdeille ja brändeille, jotka etsivät muotoa, jota ei vielä ole.",
+      "alt": "3D-kuva takajaloilleen nousevasta hevosesta, joka on piirretty hehkuvin oranssein ääriviivoin"
+    },
+    "3d-visualisation": {
+      "name": "3D-visualisointi",
+      "line": "Näe se ennen kuin se on olemassa.",
+      "seo": "3D-visualisointi ja tuotekuvat",
+      "title": "Näytä se ennen kuin se on olemassa.",
+      "intro": "Vakuuttavia kuvia tuotteista, installaatioista ja tiloista. Päätöksen saamiseen, ehdotuksen vahvistamiseen tai myyntiin ennen tuotannon alkua.",
+      "alt": "3D-visualisointi kaksitoista metriä korkeasta oranssista kissasta kaupungin aukiolla"
+    },
+    "prototyping": {
+      "name": "Prototyypit",
+      "line": "Tee. Testaa. Tee parempi.",
+      "seo": "Prototyypit ja tuotekehitys",
+      "title": "Prototyyppi, joka vastaa kysymyksiisi.",
+      "intro": "Sopiiko se, tuntuuko se oikealta, ymmärtääkö asiakas sen? Käsin kosketeltava versio kertoo enemmän kuin kokous. Suunnittelemme ja teemme prototyyppejä vaiheittain, ja jokaisessa vaiheessa on yksi selkeä kysymys.",
+      "alt": "3D-kuva säätönupin neljästä versiosta, karkeasta sylinteristä valmiiseen oranssiin tuotteeseen"
+    },
+    "3d-printing": {
+      "name": "3D-tulostus",
+      "line": "Tiedostosta käteen.",
+      "seo": "3D-tulostus yrityksille ja suunnittelijoille",
+      "title": "Digitaalisesta mallista kosketeltavaksi esineeksi.",
+      "intro": "Prototyyppejä, esineitä, osia ja muotoja, joita millään muulla tekniikalla ei voi tehdä. Keskustelet suunnitelmastasi suoraan Driesin kanssa, joten malli, materiaali ja tulostusmenetelmä sopivat yhteen.",
+      "alt": "3D-kuva valkoisesta tulostetusta gyroidipallosta tulostusalustalla"
+    },
+    "cnc-sculptures": {
+      "name": "CNC-veistokset",
+      "line": "Yksi kappale. Kaikkien katseet.",
+      "seo": "CNC-veistokset, XXL-esineet ja lavasteet",
+      "title": "Veistoksellinen idea. Täydessä koossa.",
+      "intro": "Katseenvangitsijoita, kirjaimia, lavaste-elementtejä ja taideteoksia, jotka kulkevat 3D-mallista jyrsintäsuunnitelman kautta fyysiseksi muodoksi. Taiteilijoille, messuosastojen rakentajille, brändeille ja julkisiin tiloihin.",
+      "alt": "3D-kuva valkoisesta vaahdosta jyrsitystä leijonanpäästä, puoliksi rouhittu ja puoliksi viimeistelty"
+    },
+    "scale-models": {
+      "name": "Pienoismallit",
+      "line": "Suunnitelmasi pöydällä.",
+      "seo": "Arkkitehtuurin pienoismallit tilauksesta",
+      "title": "Suuria suunnitelmia, keskusteluun sopivassa koossa.",
+      "intro": "Pienoismalli tekee suunnitelman selväksi kaikille pöydän ympärillä. Arkkitehdeille, kaupungeille ja kunnille, rakennuttajille, museoille ja teollisuusyrityksille.",
+      "alt": "3D-kuva valkoisesta kaupungin pienoismallista kadulta nähtynä, yksi torni on oranssi"
+    },
+    "interactive-sculptures": {
+      "name": "Kineettiset veistokset",
+      "line": "Ne katsovat takaisin.",
+      "seo": "Kineettiset ja interaktiiviset veistokset",
+      "title": "Veistoksia, jotka liikkuvat.",
+      "intro": "Yksi hidas liike riittää herättämään esineen eloon. Suunnittelemme muodon, mekaniikan ja ohjauksen yhdessä, ja lisäämme valoa tai antureita, jos teoksen on reagoitava kävijöihin. Myymälöihin, museoihin ja julkisiin paikkoihin.",
+      "alt": "3D-kuva jättiläispäästä, jonka kasvot liukuvat eteenpäin teräksisten toimilaitteiden varassa"
+    }
+  },
+  "sectors": {
+    "creative": {
+      "name": "Luova ala",
+      "line": "Brändit, myymälät, taide ja tapahtumat",
+      "seo": "Veistostuotanto myymälöille ja taiteelle",
+      "title": "Sinä varjelet ideaa. Me pidämme sen pystyssä.",
+      "intro": "Vahva muoto menettää voimansa nopeasti, jos tekniikka tulee mukaan liian myöhään. Studio ajattelee mukana luonnoksesta alkaen, jotta valmis teos on yhä sinun teoksesi."
+    },
+    "industry-public": {
+      "name": "Teollisuus ja julkinen sektori",
+      "line": "Valmistus, rakentaminen, julkishallinto ja koulutus",
+      "seo": "3D-suunnittelu teollisuudelle ja kunnille",
+      "title": "Selkeät piirustukset, sopimukset ja tiedostot.",
+      "intro": "Tekninen osasto, arkkitehti tai kunta hyötyy vain vähän kauniista kuvasta ilman sisältöä. Saat tiedostot, joiden kanssa organisaatiosi voi työskennellä, ja etukäteen selkeän ehdotuksen."
+    }
+  }
+}

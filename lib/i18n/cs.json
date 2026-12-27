@@ -1,0 +1,311 @@
+{
+  "site": {
+    "lang": "Čeština",
+    "skip": "Přejít na obsah",
+    "menu": "Nabídka",
+    "close": "Zavřít",
+    "home": "Make It Big, domů",
+    "languages": "Jazyk",
+    "nav": {
+      "services": "Služby",
+      "sectors": "Obory",
+      "process": "Postup",
+      "contact": "Kontakt"
+    },
+    "quote": "Požádat o nabídku",
+    "seoTitle": "Sochy a instalace do obchodů na zakázku | MAKE IT BIG",
+    "seoDescription": "Výroba monumentálních soch, instalací do obchodů a kinetických objektů. Od konceptu a 3D modelu po montáž. Studio u Antverp, pro celý Benelux.",
+    "heroTitle": "The future of marketing.",
+    "heroText": "Sochy, na které se lidé chodí dívat.",
+    "heroAlt": "3D render stěny plné obřích očí různých barev, které se všechny dívají na jednoho návštěvníka",
+    "insideTitle": "Zvenku umění. Uvnitř technika.",
+    "insideAlt": "3D render obří hlavy, jejíž tvář se rozevírá a odhaluje aktuátory a světlo uvnitř",
+    "more": "Zjistit více",
+    "start": "Začněte svůj projekt",
+    "viewerStages": {
+      "points": "Sken",
+      "mesh": "Síť",
+      "cad": "Konstrukce",
+      "final": "Hotovo"
+    },
+    "viewerLabel": "3D model hlavy. Otáčejte jím pomocí šipek na klávesnici.",
+    "viewerStage": "Fáze",
+    "viewerFail": "Váš prohlížeč nedokáže tento 3D model zobrazit.",
+    "processTitle": "Skica. Model. Stavba. Otevření.",
+    "technicalTitle": "Umíme i techniku.",
+    "technicalAlt": "3D render lesklého turborotoru zblízka, s oranžovým náběžným kuželem",
+    "faqTitle": "Otázky",
+    "faq": [
+      [
+        "Kolik to stojí?",
+        "Záleží na velikosti, tvaru, materiálu a povrchové úpravě. Popište nám svůj nápad a dostanete cenu pro svůj projekt. Poptávka vás k ničemu nezavazuje."
+      ],
+      [
+        "Kdy se na vás obrátit?",
+        "Co nejdříve, ideálně dokud se plán prodejny ještě může měnit. Sdělte nám datum otevření a my ověříme, zda je reálné."
+      ],
+      [
+        "Mám jen nápad. Stačí to?",
+        "Ano. Stačí pár vět a přibližný rozměr."
+      ],
+      [
+        "Zůstane můj nápad důvěrný?",
+        "Soubory, které sem nahrajete, nejsou veřejné a slouží pouze k posouzení vaší poptávky. Pokud chcete nejdříve uzavřít dohodu o mlčenlivosti, požádejte o ni dříve, než cokoli sdílíte."
+      ]
+    ],
+    "contactTitle": "Co uděláme ve velkém?",
+    "contactText": "Z Ranstu, pro celý Benelux.",
+    "whatsapp": "WhatsApp Dries",
+    "address": "Ter Stratenweg 29\n2520 Ranst, Belgie",
+    "visualsNote": "Obrázky na tomto webu jsou naše vlastní 3D vizualizace pro ilustraci, nikoli projekty klientů.",
+    "service": {
+      "uses": "K čemu to je",
+      "gets": "Co dostanete",
+      "about": "O této službě",
+      "bring": "Co potřebuji na začátek?",
+      "choices": "Materiál a možnosti",
+      "related": "Hodí se k tomu",
+      "cta": "Probrat váš projekt",
+      "next": "Co uděláme ve velkém?"
+    },
+    "sector": {
+      "services": "Služby"
+    },
+    "quotePage": {
+      "seo": "Nabídka na sochu nebo instalaci | MAKE IT BIG",
+      "description": "Požádejte o nezávaznou nabídku na sochu, instalaci do obchodu, 3D design, prototyp nebo CNC práci. Sdílejte své zadání a soubory.",
+      "title": "Řekněte nám svůj nápad.",
+      "text": "Dries si ho projde a probere s vámi postup i cenu."
+    },
+    "notFound": [
+      "Tato stránka neexistuje.",
+      "Zpět na úvod"
+    ],
+    "privacyTitle": "Soukromí a data vašeho projektu",
+    "privacy": "Vaše zadání a soubory jsou uloženy neveřejně, aby je Dries mohl posoudit. V tomto prohlížeči zůstávají dostupné 7 dní. Poptávky a jejich soubory uchováváme pro další jednání, dokud nepožádáte o jejich smazání. Projekty s rezervovanou schůzkou se uchovávají do 7 dnů po schůzce a poté se odstraní. Nezbytný soubor cookie relace vám umožní pokračovat po opětovném načtení stránky. Projektový asistent neposílá váš text žádné službě AI. Rezervace vyhradí 30 minut v belgickém čase a předá vaše jméno, e-mail a zadání Driesovi. Neposílá se žádná automatická pozvánka. Odkaz WhatsApp otevře vaše zadání jako koncept, který odešlete sami. Chcete-li svá data odstranit, kontaktujte Driese přes WhatsApp a uveďte kód svého projektu."
+  },
+  "quote": {
+    "service": "Čeho se to týká?",
+    "choose": "Vyberte službu",
+    "describe": "Popište svůj projekt",
+    "example": "Co chcete vyrobit? Uveďte rozměry, počet kusů, materiál a povrchovou úpravu, pokud je znáte.",
+    "name": "Vaše jméno",
+    "organisation": "Organizace",
+    "email": "E-mailová adresa",
+    "phone": "Telefonní číslo",
+    "contactNote": "Vyplňte alespoň e-mailovou adresu nebo telefonní číslo, aby vám Dries mohl odpovědět.",
+    "location": "Místo projektu",
+    "locationExample": "Gent, Rotterdam, Lucemburk…",
+    "deadline": "Termín",
+    "deadlineExample": "Datum, nebo zatím flexibilní",
+    "optional": "nepovinné",
+    "files": "Soubory",
+    "fileNote": "JPG, PNG, PDF, STL nebo OBJ. Až 10 souborů, každý do 10 MB.",
+    "attached": "Již přiloženo k tomuto projektu",
+    "consent": "Dries smí použít mé údaje, zadání a soubory k projednání tohoto projektu. Kdykoli mohu požádat o jejich odstranění.",
+    "privacy": "Soukromí",
+    "send": "Odeslat poptávku",
+    "sending": "Odesílání…",
+    "noObligation": "Poptávka vás k ničemu nezavazuje.",
+    "needContact": "Vyplňte svůj e-mail nebo telefonní číslo.",
+    "tooMany": "K jednomu projektu můžete přidat až 10 souborů.",
+    "tooLarge": "Každý soubor musí mít od 1 bajtu do 10 MB.",
+    "failed": "Vaši poptávku se nepodařilo odeslat. Zkuste to znovu nebo napište Driesovi přes WhatsApp.",
+    "savedTitle": "Vaše poptávka dorazila.",
+    "savedText": "Dries může vaši poptávku a soubory posoudit. Chcete-li rychlejší odpověď, otevřete WhatsApp a odešlete připravenou zprávu. Toto ještě není cena ani potvrzení výroby.",
+    "reference": "Vaše referenční číslo",
+    "whatsapp": "Poslat také přes WhatsApp",
+    "home": "Zpět na web",
+    "hello": "Dobrý den, Driesi, referenční číslo mého projektu je",
+    "finish": "Povrchová úprava"
+  },
+  "assistant": {
+    "ask": "Co chcete vyrobit?",
+    "start": "Začněte svůj projekt",
+    "hint": "Pár krátkých otázek. Zadání nemusí být dokonalé.",
+    "examples": [
+      "Spící obr pro naši vlajkovou prodejnu…",
+      "Socha zavěšená v atriu…",
+      "Výloha, která se hýbe…"
+    ],
+    "yours": "Váš projekt",
+    "heading": "Dejme vašemu projektu tvar.",
+    "assistant": "Projektový asistent",
+    "startPoint": "Váš výchozí bod",
+    "minimize": "Minimalizovat",
+    "step": "Krok",
+    "of": "z",
+    "steps": [
+      "Služba",
+      "Projekt",
+      "Povrchová úprava",
+      "Soubory",
+      "Dál"
+    ],
+    "questions": [
+      "S čím potřebujete pomoci?",
+      "Co vyrábíme, jak velké to zhruba je a k čemu to bude sloužit?",
+      "Jakou povrchovou úpravu si představujete?",
+      "Máte skici, fotografie, zadání v PDF nebo 3D soubor? Můžete pokračovat i bez souborů.",
+      "Vaše zadání je hotové. Chcete nabídku, schůzku, nebo si promluvit přímo s Driesem?"
+    ],
+    "finishes": {
+      "Fully coated and painted": "Kompletně povrstvené a nalakované",
+      "Smooth and ready to paint": "Hladké a připravené k lakování",
+      "Raw / unfinished": "Surové, bez úpravy",
+      "Help me choose": "Pomozte mi vybrat",
+      "Digital model only": "Pouze digitální model"
+    },
+    "service": "Služba",
+    "project": "Váš projekt",
+    "finish": "Povrchová úprava",
+    "files": "Soubory",
+    "next": "Pokračovat",
+    "back": "Předchozí otázka",
+    "describe": "Popište svůj projekt",
+    "describeExample": "Například: 3 metry vysoká hlava pro naši prodejnu v Gentu, matně oranžová, otevření v květnu.",
+    "describeHint": "Užitečné údaje: rozměry s jednotkami, počet kusů, interiér či exteriér a případný termín.",
+    "finishHint": "Toto je vaše preference. Správnou úpravu a proveditelnost potvrdí Dries.",
+    "addFiles": "Přidat soubory",
+    "fileTypes": "PNG, JPG, PDF, STL nebo OBJ, každý do 10 MB",
+    "uploading": "Nahrávání",
+    "filesPrivate": "Soubory se ukládají neveřejně, aby je Dries mohl posoudit.",
+    "withFiles": "Pokračovat s těmito soubory",
+    "withoutFiles": "Pokračovat bez souborů",
+    "tooLarge": "Vyberte soubor do 10 MB.",
+    "uploadFailed": "Nahrávání se nezdařilo. Zkuste to prosím znovu.",
+    "saved": "Vaše zadání je uloženo. V tomto prohlížeči se k němu můžete vracet 7 dní.",
+    "quote": "Požádat o nabídku",
+    "quoteHint": "Doplňte kontaktní údaje, aby vám Dries mohl odpovědět. Popis a soubory se převezmou.",
+    "meet": "Naplánovat schůzku",
+    "meetHint": "30 minut, vždy v celou hodinu",
+    "orWhatsapp": "Nebo pošlete zadání Driesovi níže přes WhatsApp.",
+    "findTime": "Kdy si promluvíme?",
+    "timeHint": "Každý den, vždy v celou hodinu od 08:00 do 23:00 belgického času.",
+    "date": "Vyberte datum",
+    "checking": "Zjišťujeme volné časy…",
+    "times": "Volné časy",
+    "noTimes": "Na tento den už není volno. Vyberte jiný den.",
+    "name": "Vaše jméno",
+    "email": "Váš e-mail",
+    "consent": "Sdílet mé zadání a údaje o schůzce s Driesem.",
+    "bookHint": "Váš čas se rezervuje na tomto webu. Pozvánku e-mailem neobdržíte.",
+    "book": "Rezervovat tento čas",
+    "later": "Možná později",
+    "meeting": {
+      "confirmed": "Vaše schůzka je rezervována.",
+      "declined": "Vyberte prosím jiný čas.",
+      "requested": "O schůzku je požádáno."
+    },
+    "minutes": "minut, belgický čas",
+    "calendar": "Přidat do mého kalendáře",
+    "bookedHint": "Uloženo ve studiu. Žádná pozvánka e-mailem nebyla odeslána.",
+    "restart": "Začít znovu",
+    "saving": "Ukládáme váš projekt…",
+    "dries": "Promluvit si přímo s Driesem",
+    "driesHint": "Otevře WhatsApp s vaším zadáním. Odeslat ho tam musíte sami.",
+    "privateSession": "Soukromá projektová relace",
+    "privacy": "Soukromí",
+    "failed": "Nepovedlo se. Zkuste to prosím znovu nebo napište Driesovi přes WhatsApp.",
+    "hello": "Dobrý den, Driesi,",
+    "extra": "Další podrobnosti"
+  },
+  "services": {
+    "retail-installations": {
+      "name": "Instalace do obchodů",
+      "line": "Větší než výloha.",
+      "seo": "Instalace do obchodů a sochy do výloh",
+      "title": "Obchod, na který se lidé chodí dívat.",
+      "intro": "Jeden velký, nečekaný objekt promění obchod v cíl cesty. Váš koncept dovedeme do podoby sochy, která sedí do prostoru, stojí bezpečně a je hotová včas. Pro značky, designéry prodejen a architekty v Belgii, Nizozemsku a Lucembursku.",
+      "alt": "3D render obřího bílého slona vycházejícího z oranžového obchodu, vedle kolemjdoucího"
+    },
+    "cad-engineering": {
+      "name": "CAD konstrukce",
+      "line": "Přesné až do výkresu.",
+      "seo": "CAD konstrukce a technické 3D výkresy",
+      "title": "Technické 3D modely, které obstojí i na výkresu.",
+      "intro": "Od volného nápadu nebo starého dílenského výkresu ke kótovanému CAD modelu s kusovníkem a výrobními výkresy. Pro výrobce, technická oddělení a designéry v Belgii, Nizozemsku a Lucembursku.",
+      "alt": "3D render planetového soukolí s oranžovým centrálním kolem"
+    },
+    "reverse-engineering": {
+      "name": "Reverzní inženýrství",
+      "line": "Žádný výkres? Žádný problém.",
+      "seo": "Reverzní inženýrství a 3D sken do CAD",
+      "title": "Výkres se ztratil? Uděláme nový.",
+      "intro": "Díl, který už nelze objednat, ručně vyrobený tvar nebo sken, který nejde upravit: přestavíme je na čistý 3D model, podle kterého se dá znovu vyrábět.",
+      "alt": "3D render příruby, napůl z mračna bodů a napůl z plného kovu"
+    },
+    "3d-modeling": {
+      "name": "3D modelování",
+      "line": "Od linie k životu.",
+      "seo": "3D modelování a 3D design na zakázku",
+      "title": "Od první skici k tvaru, který funguje.",
+      "intro": "Váš nápad získá objem, proporce a detail dříve, než přijde na řadu materiál. Pro designéry, umělce, architekty a značky, které hledají tvar, jenž zatím neexistuje.",
+      "alt": "3D render vzpínajícího se koně nakresleného zářícími oranžovými obrysovými liniemi"
+    },
+    "3d-visualisation": {
+      "name": "3D vizualizace",
+      "line": "Vidět to dřív, než to vznikne.",
+      "seo": "3D vizualizace a produktové rendery",
+      "title": "Ukažte to dřív, než to vznikne.",
+      "intro": "Přesvědčivé rendery produktů, instalací a prostorů. Abyste získali rozhodnutí, posílili nabídku nebo prodávali ještě před zahájením výroby.",
+      "alt": "3D vizualizace oranžové kočky vysoké dvanáct metrů na městském náměstí"
+    },
+    "prototyping": {
+      "name": "Prototypy",
+      "line": "Vyrobit. Vyzkoušet. Zlepšit.",
+      "seo": "Prototypy a vývoj produktů",
+      "title": "Prototyp, který odpoví na vaše otázky.",
+      "intro": "Pasuje to, je to příjemné do ruky, pochopí to zákazník? Hmatatelná verze řekne víc než schůzka. Prototypy navrhujeme a vyrábíme po krocích a každý má jednu jasnou otázku.",
+      "alt": "3D render čtyř verzí otočného ovladače, od hrubého válce po hotový oranžový výrobek"
+    },
+    "3d-printing": {
+      "name": "3D tisk",
+      "line": "Ze souboru do ruky.",
+      "seo": "3D tisk na zakázku pro firmy a designéry",
+      "title": "Od digitálního návrhu k hmatatelnému objektu.",
+      "intro": "Prototypy, objekty, díly a tvary, které žádná jiná technika nedokáže vyrobit. Svůj návrh probíráte přímo s Driesem, takže model, materiál i způsob tisku k sobě ladí.",
+      "alt": "3D render bílé vytištěné gyroidní koule na tiskové podložce"
+    },
+    "cnc-sculptures": {
+      "name": "CNC sochy",
+      "line": "Jeden blok. Všechny oči na něm.",
+      "seo": "CNC sochy, XXL objekty a kulisy na zakázku",
+      "title": "Sochařský nápad. V plné velikosti.",
+      "intro": "Výrazné objekty, písmena, prvky scény a umělecká díla, která projdou od 3D modelu přes plán frézování k fyzickému tvaru. Pro umělce, stavitele stánků, značky a veřejný prostor.",
+      "alt": "3D render lví hlavy frézované z bílé pěny, napůl nahrubo a napůl dokončené"
+    },
+    "scale-models": {
+      "name": "Makety",
+      "line": "Váš plán na stole.",
+      "seo": "Architektonické modely a makety na zakázku",
+      "title": "Velké plány, které se vejdou na stůl.",
+      "intro": "Maketa učiní plán srozumitelným pro všechny u stolu. Pro architekty, města a obce, developery, muzea a průmyslové podniky.",
+      "alt": "3D render bílé makety města z pohledu z ulice, s jednou oranžovou věží"
+    },
+    "interactive-sculptures": {
+      "name": "Kinetické sochy",
+      "line": "Dívají se zpátky.",
+      "seo": "Kinetické a interaktivní sochy na zakázku",
+      "title": "Sochy, které se hýbou.",
+      "intro": "K oživení objektu stačí jeden pomalý pohyb. Tvar, mechaniku i řízení navrhujeme společně, se světlem nebo senzory, pokud má dílo reagovat na návštěvníky. Pro obchody, muzea a veřejná místa.",
+      "alt": "3D render obří hlavy, jejíž tvář se vysouvá dopředu na ocelových aktuátorech"
+    }
+  },
+  "sectors": {
+    "creative": {
+      "name": "Kreativní sektor",
+      "line": "Značky, maloobchod, umění a akce",
+      "seo": "Výroba soch pro obchody, umění a design",
+      "title": "Vy hlídáte nápad. My zajistíme, že bude stát.",
+      "intro": "Silný tvar rychle ztrácí sílu, když technika přijde příliš pozdě. Studio přemýšlí s vámi už od skici, aby hotové dílo zůstalo vaším dílem."
+    },
+    "industry-public": {
+      "name": "Průmysl a veřejný sektor",
+      "line": "Výroba, stavebnictví, veřejná správa a vzdělávání",
+      "seo": "3D konstrukce pro průmysl a veřejnou správu",
+      "title": "Jasné výkresy, dohody a soubory.",
+      "intro": "Technickému oddělení, architektovi nebo obci je hezký obrázek bez obsahu málo platný. Dostanete soubory, se kterými může vaše organizace pracovat, a předem jasný návrh."
+    }
+  }
+}

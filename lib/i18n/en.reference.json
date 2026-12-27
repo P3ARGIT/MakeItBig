@@ -1,0 +1,311 @@
+{
+  "site": {
+    "lang": "English",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "close": "Close",
+    "home": "Make It Big, home",
+    "languages": "Language",
+    "nav": {
+      "services": "Services",
+      "sectors": "Sectors",
+      "process": "Process",
+      "contact": "Contact"
+    },
+    "quote": "Request a quote",
+    "seoTitle": "Custom sculptures and retail installations | MAKE IT BIG",
+    "seoDescription": "Production partner for monumental sculptures, retail installations and kinetic objects. From concept and 3D model to construction and installation. Studio near Antwerp, serving the Benelux.",
+    "heroTitle": "The future of marketing.",
+    "heroText": "Sculptures people come to see.",
+    "heroAlt": "3D render of a wall of giant eyes in different colours, all looking at one visitor",
+    "insideTitle": "Art outside. Engineering inside.",
+    "insideAlt": "3D render of a giant head whose face slides open to show actuators and light inside",
+    "more": "Learn more",
+    "start": "Start your project",
+    "viewerStages": {
+      "points": "Scan",
+      "mesh": "Mesh",
+      "cad": "Engineering",
+      "final": "Finished"
+    },
+    "viewerLabel": "3D model of a head. Use the arrow keys to turn it.",
+    "viewerStage": "Stage",
+    "viewerFail": "Your browser cannot show this 3D model.",
+    "processTitle": "Sketch. Model. Build. Opening.",
+    "technicalTitle": "Technical, too.",
+    "technicalAlt": "3D render of a gleaming turbo rotor up close, with an orange nose cone",
+    "faqTitle": "Questions",
+    "faq": [
+      [
+        "What does it cost?",
+        "That depends on size, form, material and finish. Share your idea and you get a price for your project. A request commits you to nothing."
+      ],
+      [
+        "When do I involve you?",
+        "As early as possible, preferably while the store plan can still change. Share your opening date and we check whether it is realistic."
+      ],
+      [
+        "I only have an idea. Is that enough?",
+        "Yes. A few sentences and a rough size will do."
+      ],
+      [
+        "Does my idea stay confidential?",
+        "Files you upload here are not public and are only used to review your request. If you want a non-disclosure agreement first, ask for it before you share anything."
+      ]
+    ],
+    "contactTitle": "What are we making big?",
+    "contactText": "From Ranst, for the whole Benelux.",
+    "whatsapp": "WhatsApp Dries",
+    "address": "Ter Stratenweg 29\n2520 Ranst, Belgium",
+    "visualsNote": "The images on this site are our own 3D visualisations for illustration, not client projects.",
+    "service": {
+      "uses": "What it is for",
+      "gets": "What you get",
+      "about": "About this service",
+      "bring": "What do I need to start?",
+      "choices": "Material and choices",
+      "related": "Goes well with",
+      "cta": "Discuss your project",
+      "next": "What are we making big?"
+    },
+    "sector": {
+      "services": "Services"
+    },
+    "quotePage": {
+      "seo": "Request a quote for a sculpture or installation | MAKE IT BIG",
+      "description": "Request a quote without obligation for a sculpture, retail installation, 3D design, prototype or CNC work. Share your brief and files.",
+      "title": "Tell us your idea.",
+      "text": "Dries reviews it and discusses approach and price."
+    },
+    "notFound": [
+      "This page does not exist.",
+      "Back to home"
+    ],
+    "privacyTitle": "Privacy and your project data",
+    "privacy": "Your brief and files are stored privately so Dries can review them. They stay available in this browser for 7 days. Quote requests and their files are kept for follow-up until you ask for deletion. Booked projects are kept until 7 days after the appointment and then removed. An essential session cookie lets you continue after a reload. The project assistant does not send your text to an AI service. A booking reserves 30 minutes in Belgian time and shares your name, email and brief with Dries. No automatic invitation is sent. The WhatsApp link opens your brief as a draft that you send yourself. To have your data removed, contact Dries on WhatsApp and mention your project code."
+  },
+  "quote": {
+    "service": "What is it about?",
+    "choose": "Choose a service",
+    "describe": "Describe your project",
+    "example": "What do you want to make? Include dimensions, quantity, material and finish if you know them.",
+    "name": "Your name",
+    "organisation": "Organisation",
+    "email": "Email address",
+    "phone": "Phone number",
+    "contactNote": "Fill in at least an email address or phone number so Dries can reply.",
+    "location": "Project location",
+    "locationExample": "Ghent, Rotterdam, Luxembourg…",
+    "deadline": "Deadline",
+    "deadlineExample": "A date, or still flexible",
+    "optional": "optional",
+    "files": "Files",
+    "fileNote": "JPG, PNG, PDF, STL or OBJ. Up to 10 files of 10 MB each.",
+    "attached": "Already attached to this project",
+    "consent": "Dries may use my details, brief and files to discuss this project. I can ask for their removal at any time.",
+    "privacy": "Privacy",
+    "send": "Send request",
+    "sending": "Sending…",
+    "noObligation": "A request commits you to nothing.",
+    "needContact": "Fill in your email or phone number.",
+    "tooMany": "You can add up to 10 files per project.",
+    "tooLarge": "Each file must be between 1 byte and 10 MB.",
+    "failed": "Your request could not be sent. Try again or message Dries on WhatsApp.",
+    "savedTitle": "Your request has arrived.",
+    "savedText": "Dries can review your request and files. For a quicker reply, open WhatsApp and send the prepared message. This is not yet a price or a production confirmation.",
+    "reference": "Your reference",
+    "whatsapp": "Send on WhatsApp too",
+    "home": "Back to the website",
+    "hello": "Hi Dries, my project reference is",
+    "finish": "Finish"
+  },
+  "assistant": {
+    "ask": "What do you want to make?",
+    "start": "Start your project",
+    "hint": "A few short questions. No perfect brief needed.",
+    "examples": [
+      "A sleeping giant for our flagship…",
+      "A sculpture that hangs in the atrium…",
+      "A shop window that moves…"
+    ],
+    "yours": "Your project",
+    "heading": "Let’s shape your project.",
+    "assistant": "Project assistant",
+    "startPoint": "Your starting point",
+    "minimize": "Minimise",
+    "step": "Step",
+    "of": "of",
+    "steps": [
+      "Service",
+      "Project",
+      "Finish",
+      "Files",
+      "Next"
+    ],
+    "questions": [
+      "What do you need help with?",
+      "What are we making, roughly how big is it, and how will it be used?",
+      "What finish do you have in mind?",
+      "Do you have sketches, photos, a PDF brief or a 3D file? You can also continue without files.",
+      "Your brief is ready. Would you like a quote, a meeting, or to talk to Dries directly?"
+    ],
+    "finishes": {
+      "Fully coated and painted": "Fully coated and painted",
+      "Smooth and ready to paint": "Smooth and ready to paint",
+      "Raw / unfinished": "Raw, unfinished",
+      "Help me choose": "Help me choose",
+      "Digital model only": "Digital model only"
+    },
+    "service": "Service",
+    "project": "Your project",
+    "finish": "Finish",
+    "files": "Files",
+    "next": "Continue",
+    "back": "Previous question",
+    "describe": "Describe your project",
+    "describeExample": "For example: a head of 3 metres for our store in Ghent, matt orange, opening in May.",
+    "describeHint": "Useful: size with units, quantity, indoor or outdoor use, and any deadline.",
+    "finishHint": "This is a preference. Dries confirms the right finish and feasibility.",
+    "addFiles": "Add files",
+    "fileTypes": "PNG, JPG, PDF, STL or OBJ, up to 10 MB each",
+    "uploading": "Uploading",
+    "filesPrivate": "Files are saved privately for Dries to review.",
+    "withFiles": "Continue with these files",
+    "withoutFiles": "Continue without files",
+    "tooLarge": "Choose a file up to 10 MB.",
+    "uploadFailed": "The upload failed. Please try again.",
+    "saved": "Your brief is saved. You can return to it in this browser for 7 days.",
+    "quote": "Request a quote",
+    "quoteHint": "Add your contact details so Dries can reply. Your description and files carry over.",
+    "meet": "Plan a meeting",
+    "meetHint": "30 minutes, on the hour",
+    "orWhatsapp": "Or send your brief to Dries on WhatsApp below.",
+    "findTime": "Find a time to talk",
+    "timeHint": "Every day, starting on the hour from 08:00 to 23:00 Belgian time.",
+    "date": "Choose a date",
+    "checking": "Checking available times…",
+    "times": "Available times",
+    "noTimes": "No times left on this date. Choose another day.",
+    "name": "Your name",
+    "email": "Your email",
+    "consent": "Share my brief and meeting details with Dries.",
+    "bookHint": "Your time is reserved on this website. You will not receive an email invitation.",
+    "book": "Book this time",
+    "later": "Maybe later",
+    "meeting": {
+      "confirmed": "Your meeting is booked.",
+      "declined": "Please choose another time.",
+      "requested": "Your meeting is requested."
+    },
+    "minutes": "minutes, Belgian time",
+    "calendar": "Add to my calendar",
+    "bookedHint": "Saved with the studio. No email invitation has been sent.",
+    "restart": "Start again",
+    "saving": "Saving your project…",
+    "dries": "Talk to Dries directly",
+    "driesHint": "Opens WhatsApp with your brief. You press Send there.",
+    "privateSession": "Private project session",
+    "privacy": "Privacy",
+    "failed": "That did not work. Please try again, or message Dries on WhatsApp.",
+    "hello": "Hi Dries,",
+    "extra": "Additional details"
+  },
+  "services": {
+    "retail-installations": {
+      "name": "Retail Installations",
+      "line": "Bigger than the window.",
+      "seo": "Custom retail installations and window sculptures",
+      "title": "A store people come to see.",
+      "intro": "One large, unexpected object turns a store into a destination. We develop your concept into a sculpture that fits the space, stands safely and is ready on time. For brands, retail designers and architects in Belgium, the Netherlands and Luxembourg.",
+      "alt": "3D render of a giant white elephant stepping out of an orange store, beside a passer-by"
+    },
+    "cad-engineering": {
+      "name": "CAD Engineering",
+      "line": "Right down to the drawing.",
+      "seo": "CAD engineering and technical 3D drawings",
+      "title": "Technical 3D models that hold up on the drawing.",
+      "intro": "From a loose idea or an old shop drawing to a dimensioned CAD model with parts list and production drawings. For manufacturers, technical departments and designers in Belgium, the Netherlands and Luxembourg.",
+      "alt": "3D render of a planetary gear set with an orange sun gear"
+    },
+    "reverse-engineering": {
+      "name": "Reverse Engineering",
+      "line": "No drawing? No problem.",
+      "seo": "Reverse engineering and 3D scan to CAD",
+      "title": "Drawing lost? We make it again.",
+      "intro": "A part you can no longer order, a handmade form or a scan you cannot edit: we rebuild it as a clean 3D model that can be made again.",
+      "alt": "3D render of a flange that is half point cloud, half solid metal"
+    },
+    "3d-modeling": {
+      "name": "3D Modeling",
+      "line": "From line to life.",
+      "seo": "3D modeling and custom 3D design",
+      "title": "From first sketch to a form that works.",
+      "intro": "Your idea gets volume, proportion and detail before any material is involved. For designers, artists, architects and brands looking for a form that does not exist yet.",
+      "alt": "3D render of a rearing horse drawn in glowing orange contour lines"
+    },
+    "3d-visualisation": {
+      "name": "3D Visualisation",
+      "line": "See it before it exists.",
+      "seo": "3D visualisation, product renders and 3D rendering",
+      "title": "Show it before it exists.",
+      "intro": "Convincing renders of products, installations and spaces. To get a decision, strengthen a proposal or sell before production starts.",
+      "alt": "3D visualisation of an orange cat, twelve metres tall, on a city square"
+    },
+    "prototyping": {
+      "name": "Prototyping",
+      "line": "Make. Test. Make it better.",
+      "seo": "Prototyping and product development",
+      "title": "A prototype that answers your questions.",
+      "intro": "Does it fit, does it feel right, does a customer get it? A tangible version says more than a meeting. We design and make prototypes in steps, each with one clear question.",
+      "alt": "3D render of four versions of a control knob, from rough cylinder to finished orange product"
+    },
+    "3d-printing": {
+      "name": "3D Printing",
+      "line": "From file to hand.",
+      "seo": "Custom 3D printing for companies and designers",
+      "title": "From digital design to tangible object.",
+      "intro": "Prototypes, objects, parts and forms no other technique can make. You discuss your design directly with Dries, so model, material and printing method suit each other.",
+      "alt": "3D render of a white printed gyroid sphere on a build plate"
+    },
+    "cnc-sculptures": {
+      "name": "CNC Sculptures",
+      "line": "One block. One showstopper.",
+      "seo": "CNC sculptures, XXL objects and custom set pieces",
+      "title": "A sculptural idea. At full size.",
+      "intro": "Statement pieces, letters, set elements and artworks that go from 3D model to machining plan to physical form. For artists, stand builders, brands and public space.",
+      "alt": "3D render of a lion’s head milled from white foam, half roughed out and half finished"
+    },
+    "scale-models": {
+      "name": "Scale Models",
+      "line": "Your plan, on the table.",
+      "seo": "Architectural scale models and custom maquettes",
+      "title": "Big plans, small enough to discuss.",
+      "intro": "A scale model makes a plan clear to everyone at the table. For architects, cities and municipalities, developers, museums and industrial companies.",
+      "alt": "3D render of a white scale model of a city seen from the street, with one orange tower"
+    },
+    "interactive-sculptures": {
+      "name": "Kinetic Sculptures",
+      "line": "They look back.",
+      "seo": "Custom kinetic and interactive sculptures",
+      "title": "Sculptures that move.",
+      "intro": "One slow movement is enough to bring an object to life. We design form, mechanics and control together, with light or sensors if the work should respond to visitors. For stores, museums and public places.",
+      "alt": "3D render of a giant head whose face slides forward on steel actuators"
+    }
+  },
+  "sectors": {
+    "creative": {
+      "name": "Creative sector",
+      "line": "Brands, retail, art and events",
+      "seo": "Sculpture production partner for retail, art and design",
+      "title": "You guard the idea. We make sure it stands up.",
+      "intro": "A strong form quickly loses its power when the engineering comes too late. The studio thinks along from the sketch, so the finished work is still your work."
+    },
+    "industry-public": {
+      "name": "Industry and public sector",
+      "line": "Manufacturing, construction, government and education",
+      "seo": "3D engineering for industry, construction and government",
+      "title": "Clear drawings, agreements and files.",
+      "intro": "A technical department, architect or municipality has little use for a pretty picture without substance. You get files your organisation can work with, and a clear proposal beforehand."
+    }
+  }
+}

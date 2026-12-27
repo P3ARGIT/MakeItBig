@@ -1,0 +1,311 @@
+{
+  "site": {
+    "lang": "Magyar",
+    "skip": "Ugrás a tartalomhoz",
+    "menu": "Menü",
+    "close": "Bezárás",
+    "home": "Make It Big, kezdőlap",
+    "languages": "Nyelv",
+    "nav": {
+      "services": "Szolgáltatások",
+      "sectors": "Ágazatok",
+      "process": "Folyamat",
+      "contact": "Kapcsolat"
+    },
+    "quote": "Ajánlatkérés",
+    "seoTitle": "Egyedi szobrok és üzletinstallációk | MAKE IT BIG",
+    "seoDescription": "Monumentális szobrok, üzletinstallációk és kinetikus tárgyak gyártása, a koncepciótól és a 3D modelltől a telepítésig. Antwerpen mellől, az egész Beneluxnak.",
+    "heroTitle": "The future of marketing.",
+    "heroText": "Szobrok, amelyekért eljönnek az emberek.",
+    "heroAlt": "3D látványterv: egy fal tele különböző színű óriásszemekkel, amelyek mind egyetlen látogatót néznek",
+    "insideTitle": "Kívül művészet. Belül mérnöki munka.",
+    "insideAlt": "3D látványterv: egy óriásfej arca szétnyílik, és láthatóvá válnak belül a működtetők és a fény",
+    "more": "További információ",
+    "start": "Indítsa el projektjét",
+    "viewerStages": {
+      "points": "Szkennelés",
+      "mesh": "Háló",
+      "cad": "Tervezés",
+      "final": "Kész"
+    },
+    "viewerLabel": "Egy fej 3D modellje. A nyílbillentyűkkel forgatható.",
+    "viewerStage": "Fázis",
+    "viewerFail": "A böngészője nem tudja megjeleníteni ezt a 3D modellt.",
+    "processTitle": "Vázlat. Modell. Építés. Nyitás.",
+    "technicalTitle": "A technikához is értünk.",
+    "technicalAlt": "3D látványterv: egy csillogó turbórotor közelről, narancssárga orrkúppal",
+    "faqTitle": "Kérdések",
+    "faq": [
+      [
+        "Mennyibe kerül?",
+        "Ez a mérettől, a formától, az anyagtól és a felülettől függ. Ossza meg ötletét, és árat adunk a projektjére. Az ajánlatkérés semmire sem kötelezi."
+      ],
+      [
+        "Mikor keressem Önöket?",
+        "Minél előbb, lehetőleg amíg az üzlet alaprajza még változhat. Adja meg a nyitás dátumát, és megnézzük, reális-e."
+      ],
+      [
+        "Csak egy ötletem van. Elég ennyi?",
+        "Igen. Néhány mondat és egy hozzávetőleges méret elég."
+      ],
+      [
+        "Bizalmas marad az ötletem?",
+        "Az ide feltöltött fájlok nem nyilvánosak, és kizárólag az ajánlatkérése áttekintésére használjuk őket. Ha előbb titoktartási megállapodást szeretne, kérje, mielőtt bármit megosztana."
+      ]
+    ],
+    "contactTitle": "Mi legyen óriási?",
+    "contactText": "Ranstból, az egész Beneluxnak.",
+    "whatsapp": "WhatsApp Dries",
+    "address": "Ter Stratenweg 29\n2520 Ranst, Belgium",
+    "visualsNote": "Az oldalon látható képek saját 3D látványterveink, illusztrációként szolgálnak, nem ügyfélprojektek.",
+    "service": {
+      "uses": "Mire való",
+      "gets": "Amit Ön kap",
+      "about": "A szolgáltatásról",
+      "bring": "Mi kell az induláshoz?",
+      "choices": "Anyag és lehetőségek",
+      "related": "Jól illik hozzá",
+      "cta": "Beszéljük meg a projektjét",
+      "next": "Mi legyen óriási?"
+    },
+    "sector": {
+      "services": "Szolgáltatások"
+    },
+    "quotePage": {
+      "seo": "Ajánlatkérés szoborra vagy installációra | MAKE IT BIG",
+      "description": "Kérjen kötelezettség nélküli ajánlatot szoborra, üzletinstallációra, 3D tervezésre, prototípusra vagy CNC munkára. Ossza meg leírását és fájljait.",
+      "title": "Mesélje el az ötletét.",
+      "text": "Dries átnézi, és megbeszéli Önnel a megoldást és az árat."
+    },
+    "notFound": [
+      "Ez az oldal nem létezik.",
+      "Vissza a kezdőlapra"
+    ],
+    "privacyTitle": "Adatvédelem és az Ön projektadatai",
+    "privacy": "Leírását és fájljait nem nyilvánosan tároljuk, hogy Dries áttekinthesse őket. Ebben a böngészőben 7 napig maradnak elérhetők. Az ajánlatkéréseket és a hozzájuk tartozó fájlokat a további egyeztetéshez megőrizzük, amíg nem kéri a törlésüket. A lefoglalt időponttal rendelkező projekteket az időpont után 7 napig őrizzük meg, majd eltávolítjuk. Egy elengedhetetlen munkamenet-süti teszi lehetővé, hogy az oldal újratöltése után folytathassa. A projektasszisztens nem küldi el a szövegét semmilyen MI-szolgáltatásnak. A foglalás belga idő szerint 30 percet tart fenn, és megosztja Driesszel a nevét, az e-mail-címét és a leírását. Automatikus meghívót nem küldünk. A WhatsApp-hivatkozás piszkozatként nyitja meg a leírását, amelyet Ön küld el. Ha szeretné töröltetni az adatait, írjon Driesnek WhatsAppon, és adja meg a projektkódját."
+  },
+  "quote": {
+    "service": "Miről van szó?",
+    "choose": "Válasszon szolgáltatást",
+    "describe": "Írja le a projektjét",
+    "example": "Mit szeretne készíttetni? Adja meg a méreteket, a darabszámot, az anyagot és a felületet, ha ismeri.",
+    "name": "Az Ön neve",
+    "organisation": "Szervezet",
+    "email": "E-mail-cím",
+    "phone": "Telefonszám",
+    "contactNote": "Adjon meg legalább egy e-mail-címet vagy telefonszámot, hogy Dries válaszolni tudjon.",
+    "location": "A projekt helyszíne",
+    "locationExample": "Gent, Rotterdam, Luxembourg…",
+    "deadline": "Határidő",
+    "deadlineExample": "Egy dátum, vagy még rugalmas",
+    "optional": "nem kötelező",
+    "files": "Fájlok",
+    "fileNote": "JPG, PNG, PDF, STL vagy OBJ. Legfeljebb 10 fájl, egyenként 10 MB.",
+    "attached": "Már csatolva ehhez a projekthez",
+    "consent": "Dries felhasználhatja adataimat, leírásomat és fájljaimat a projekt megbeszéléséhez. Bármikor kérhetem az eltávolításukat.",
+    "privacy": "Adatvédelem",
+    "send": "Ajánlatkérés küldése",
+    "sending": "Küldés…",
+    "noObligation": "Az ajánlatkérés semmire sem kötelezi.",
+    "needContact": "Adja meg e-mail-címét vagy telefonszámát.",
+    "tooMany": "Projektenként legfeljebb 10 fájl adható hozzá.",
+    "tooLarge": "Minden fájl mérete 1 bájt és 10 MB között lehet.",
+    "failed": "Az ajánlatkérést nem sikerült elküldeni. Próbálja újra, vagy írjon Driesnek WhatsAppon.",
+    "savedTitle": "Megérkezett az ajánlatkérése.",
+    "savedText": "Dries áttekintheti az ajánlatkérését és a fájljait. Ha gyorsabb választ szeretne, nyissa meg a WhatsAppot, és küldje el az előkészített üzenetet. Ez még nem ár, és nem a gyártás visszaigazolása.",
+    "reference": "Hivatkozási száma",
+    "whatsapp": "Küldés WhatsAppon is",
+    "home": "Vissza a weboldalra",
+    "hello": "Üdvözlöm, Dries! A projektem hivatkozási száma:",
+    "finish": "Felület"
+  },
+  "assistant": {
+    "ask": "Mit szeretne készíttetni?",
+    "start": "Indítsa el projektjét",
+    "hint": "Néhány rövid kérdés. Nem kell tökéletes leírás.",
+    "examples": [
+      "Egy alvó óriás a zászlóshajó üzletünkbe…",
+      "Egy szobor, amely az átriumban lóg…",
+      "Egy kirakat, amely mozog…"
+    ],
+    "yours": "Az Ön projektje",
+    "heading": "Adjunk formát a projektjének.",
+    "assistant": "Projektasszisztens",
+    "startPoint": "A kiindulópont",
+    "minimize": "Kis méret",
+    "step": "Lépés:",
+    "of": "/",
+    "steps": [
+      "Szolgáltatás",
+      "Projekt",
+      "Felület",
+      "Fájlok",
+      "Tovább"
+    ],
+    "questions": [
+      "Miben segíthetünk?",
+      "Mit készítünk, nagyjából mekkora, és mire fogják használni?",
+      "Milyen felületre gondol?",
+      "Van vázlata, fotója, PDF-leírása vagy 3D fájlja? Fájlok nélkül is folytathatja.",
+      "A leírása elkészült. Ajánlatot szeretne, megbeszélést, vagy közvetlenül Driesszel beszélne?"
+    ],
+    "finishes": {
+      "Fully coated and painted": "Teljesen bevonva és festve",
+      "Smooth and ready to paint": "Sima, festésre kész",
+      "Raw / unfinished": "Nyers, kezeletlen",
+      "Help me choose": "Segítsenek választani",
+      "Digital model only": "Csak digitális modell"
+    },
+    "service": "Szolgáltatás",
+    "project": "Az Ön projektje",
+    "finish": "Felület",
+    "files": "Fájlok",
+    "next": "Folytatás",
+    "back": "Előző kérdés",
+    "describe": "Írja le a projektjét",
+    "describeExample": "Például: egy 3 méteres fej a genti üzletünkbe, matt narancssárga, nyitás májusban.",
+    "describeHint": "Hasznos tudni: méretek mértékegységgel, darabszám, beltér vagy kültér és az esetleges határidő.",
+    "finishHint": "Ez egy kívánság. A megfelelő felületet és a kivitelezhetőséget Dries erősíti meg.",
+    "addFiles": "Fájlok hozzáadása",
+    "fileTypes": "PNG, JPG, PDF, STL vagy OBJ, egyenként legfeljebb 10 MB",
+    "uploading": "Feltöltés",
+    "filesPrivate": "A fájlokat nem nyilvánosan tároljuk, hogy Dries áttekinthesse őket.",
+    "withFiles": "Folytatás ezekkel a fájlokkal",
+    "withoutFiles": "Folytatás fájlok nélkül",
+    "tooLarge": "Válasszon legfeljebb 10 MB méretű fájlt.",
+    "uploadFailed": "A feltöltés nem sikerült. Próbálja újra.",
+    "saved": "A leírását elmentettük. Ebben a böngészőben 7 napig visszatérhet hozzá.",
+    "quote": "Ajánlatkérés",
+    "quoteHint": "Adja meg elérhetőségét, hogy Dries válaszolni tudjon. A leírás és a fájlok átkerülnek.",
+    "meet": "Megbeszélés egyeztetése",
+    "meetHint": "30 perc, egész órakor",
+    "orWhatsapp": "Vagy küldje el a leírását Driesnek WhatsAppon lent.",
+    "findTime": "Mikor beszéljünk?",
+    "timeHint": "Minden nap, egész órakor, 08:00 és 23:00 között, belga idő szerint.",
+    "date": "Válasszon dátumot",
+    "checking": "Szabad időpontok keresése…",
+    "times": "Szabad időpontok",
+    "noTimes": "Erre a napra nincs több időpont. Válasszon másik napot.",
+    "name": "Az Ön neve",
+    "email": "Az Ön e-mail-címe",
+    "consent": "A leírásom és a megbeszélés adatainak megosztása Driesszel.",
+    "bookHint": "Az időpontját ezen a weboldalon tartjuk fenn. E-mailes meghívót nem kap.",
+    "book": "Időpont lefoglalása",
+    "later": "Talán később",
+    "meeting": {
+      "confirmed": "Megbeszélését lefoglaltuk.",
+      "declined": "Válasszon másik időpontot.",
+      "requested": "Megbeszélési kérelme beérkezett."
+    },
+    "minutes": "perc, belga idő",
+    "calendar": "Hozzáadás a naptáramhoz",
+    "bookedHint": "Mentve a stúdiónál. E-mailes meghívót nem küldtünk.",
+    "restart": "Újrakezdés",
+    "saving": "Projektjének mentése…",
+    "dries": "Beszéljen közvetlenül Driesszel",
+    "driesHint": "Megnyitja a WhatsAppot a leírásával. A Küldés gombot ott Ön nyomja meg.",
+    "privateSession": "Privát projekt-munkamenet",
+    "privacy": "Adatvédelem",
+    "failed": "Ez nem sikerült. Próbálja újra, vagy írjon Driesnek WhatsAppon.",
+    "hello": "Üdvözlöm, Dries!",
+    "extra": "További részletek"
+  },
+  "services": {
+    "retail-installations": {
+      "name": "Üzletinstallációk",
+      "line": "Nagyobb, mint a kirakat.",
+      "seo": "Üzletinstallációk és kirakatszobrok",
+      "title": "Egy üzlet, amelyet látni kell.",
+      "intro": "Egyetlen nagy, váratlan tárgy úti céllá tesz egy üzletet. Koncepcióját olyan szoborrá fejlesztjük, amely illik a térbe, biztonságosan áll, és időre elkészül. Márkáknak, üzlettervezőknek és építészeknek Belgiumban, Hollandiában és Luxemburgban.",
+      "alt": "3D látványterv: óriási fehér elefánt lép ki egy narancssárga üzletből, mellette egy járókelő"
+    },
+    "cad-engineering": {
+      "name": "CAD tervezés",
+      "line": "Az utolsó vonalig pontos.",
+      "seo": "CAD tervezés és műszaki 3D rajzok",
+      "title": "Műszaki 3D modellek, amelyek a rajzon is megállják a helyüket.",
+      "intro": "Egy laza ötlettől vagy régi műhelyrajztól a méretezett CAD modellig, darabjegyzékkel és gyártási rajzokkal. Gyártóknak, műszaki osztályoknak és tervezőknek Belgiumban, Hollandiában és Luxemburgban.",
+      "alt": "3D látványterv: bolygómű narancssárga napkerékkel"
+    },
+    "reverse-engineering": {
+      "name": "Mérnöki visszafejtés",
+      "line": "Nincs rajz? Nem gond.",
+      "seo": "Visszafejtés: 3D szkennelésből CAD",
+      "title": "Elveszett a rajz? Újra elkészítjük.",
+      "intro": "Egy már nem rendelhető alkatrész, egy kézzel készült forma vagy egy szerkeszthetetlen szkennelés: tiszta 3D modellként építjük fel újra, amely alapján ismét legyártható.",
+      "alt": "3D látványterv: egy karima, félig pontfelhő, félig tömör fém"
+    },
+    "3d-modeling": {
+      "name": "3D modellezés",
+      "line": "A vonal életre kel.",
+      "seo": "3D modellezés és egyedi 3D tervezés",
+      "title": "Az első vázlattól a működő formáig.",
+      "intro": "Ötlete térfogatot, arányt és részleteket kap, mielőtt bármilyen anyaghoz nyúlnánk. Tervezőknek, művészeknek, építészeknek és márkáknak, akik még nem létező formát keresnek.",
+      "alt": "3D látványterv: ágaskodó ló izzó narancssárga kontúrvonalakkal megrajzolva"
+    },
+    "3d-visualisation": {
+      "name": "3D látványtervezés",
+      "line": "Lássa, mielőtt létezne.",
+      "seo": "3D látványtervek és termékrenderek",
+      "title": "Mutassa meg, mielőtt létezne.",
+      "intro": "Meggyőző látványtervek termékekről, installációkról és terekről. Hogy döntés szülessen, erősebb legyen az ajánlat, vagy elinduljon az eladás a gyártás előtt.",
+      "alt": "3D látványterv: tizenkét méter magas narancssárga macska egy városi téren"
+    },
+    "prototyping": {
+      "name": "Prototípusgyártás",
+      "line": "Elkészítjük. Kipróbáljuk. Javítjuk.",
+      "seo": "Prototípusgyártás és termékfejlesztés",
+      "title": "Egy prototípus, amely választ ad a kérdéseire.",
+      "intro": "Illik, jó érzés, megérti a vevő? Egy kézzelfogható változat többet mond, mint egy megbeszélés. A prototípusokat lépésenként tervezzük és készítjük, mindegyikhez egyetlen világos kérdés tartozik.",
+      "alt": "3D látványterv: egy forgatógomb négy változata, a nyers hengertől a kész narancssárga termékig"
+    },
+    "3d-printing": {
+      "name": "3D nyomtatás",
+      "line": "A fájltól a kézig.",
+      "seo": "Egyedi 3D nyomtatás cégeknek és tervezőknek",
+      "title": "A digitális tervtől a kézzelfogható tárgyig.",
+      "intro": "Prototípusok, tárgyak, alkatrészek és formák, amelyeket más technikával nem lehet elkészíteni. A tervét közvetlenül Driesszel beszéli meg, így a modell, az anyag és a nyomtatási eljárás illik egymáshoz.",
+      "alt": "3D látványterv: fehér nyomtatott giroid gömb a nyomtatóasztalon"
+    },
+    "cnc-sculptures": {
+      "name": "CNC szobrok",
+      "line": "Egyetlen tömb. Minden szem rajta.",
+      "seo": "CNC szobrok, XXL tárgyak és egyedi díszletek",
+      "title": "Egy szobrászi ötlet. Teljes méretben.",
+      "intro": "Figyelemfelkeltő tárgyak, betűk, díszletelemek és műalkotások, amelyek a 3D modelltől a marási terven át jutnak el a fizikai formáig. Művészeknek, standépítőknek, márkáknak és köztereknek.",
+      "alt": "3D látványterv: fehér habból mart oroszlánfej, félig nagyolva, félig készre munkálva"
+    },
+    "scale-models": {
+      "name": "Makettek",
+      "line": "A terve, az asztalon.",
+      "seo": "Építészeti makettek és méretarányos modellek",
+      "title": "Nagy tervek, asztalnyi méretben.",
+      "intro": "A makett mindenkinek érthetővé teszi a tervet az asztal körül. Építészeknek, városoknak és önkormányzatoknak, ingatlanfejlesztőknek, múzeumoknak és ipari cégeknek.",
+      "alt": "3D látványterv: fehér városmakett az utcáról nézve, egyetlen narancssárga toronnyal"
+    },
+    "interactive-sculptures": {
+      "name": "Kinetikus szobrok",
+      "line": "Visszanéznek.",
+      "seo": "Egyedi kinetikus és interaktív szobrok",
+      "title": "Szobrok, amelyek mozognak.",
+      "intro": "Egyetlen lassú mozdulat elég ahhoz, hogy egy tárgy életre keljen. A formát, a mechanikát és a vezérlést együtt tervezzük, fénnyel vagy érzékelőkkel, ha a műnek reagálnia kell a látogatókra. Üzleteknek, múzeumoknak és köztereknek.",
+      "alt": "3D látványterv: egy óriásfej arca acél működtetőkön előrecsúszik"
+    }
+  },
+  "sectors": {
+    "creative": {
+      "name": "Kreatív szektor",
+      "line": "Márkák, üzletek, művészet és események",
+      "seo": "Szoborgyártás üzleteknek és művészeknek",
+      "title": "Ön őrzi az ötletet. Mi gondoskodunk róla, hogy meg is álljon.",
+      "intro": "Egy erős forma gyorsan veszít az erejéből, ha a műszaki tervezés túl későn érkezik. A stúdió a vázlattól kezdve Önnel gondolkodik, hogy a kész mű továbbra is az Ön műve legyen."
+    },
+    "industry-public": {
+      "name": "Ipar és közszféra",
+      "line": "Gyártás, építőipar, közigazgatás és oktatás",
+      "seo": "3D tervezés az iparnak és a közszférának",
+      "title": "Világos rajzok, megállapodások és fájlok.",
+      "intro": "Egy műszaki osztály, építész vagy önkormányzat nem sokra megy egy szép, de tartalom nélküli képpel. Olyan fájlokat kap, amelyekkel a szervezete dolgozni tud, és előzetesen egy világos ajánlatot."
+    }
+  }
+}

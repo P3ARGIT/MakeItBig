@@ -1,0 +1,311 @@
+{
+  "site": {
+    "lang": "Bahasa Melayu",
+    "skip": "Langkau ke kandungan",
+    "menu": "Menu",
+    "close": "Tutup",
+    "home": "Make It Big, laman utama",
+    "languages": "Bahasa",
+    "nav": {
+      "services": "Perkhidmatan",
+      "sectors": "Sektor",
+      "process": "Proses",
+      "contact": "Hubungi"
+    },
+    "quote": "Minta sebut harga",
+    "seoTitle": "Arca dan pemasangan kedai tempahan khas | MAKE IT BIG",
+    "seoDescription": "Rakan pengeluaran arca besar, pemasangan kedai dan objek kinetik. Daripada konsep dan model 3D hingga pemasangan. Studio dekat Antwerp, untuk seluruh Benelux.",
+    "heroTitle": "The future of marketing.",
+    "heroText": "Arca yang membuat orang datang.",
+    "heroAlt": "Paparan 3D dinding penuh mata gergasi pelbagai warna, semuanya memandang seorang pelawat",
+    "insideTitle": "Seni di luar. Kejuruteraan di dalam.",
+    "insideAlt": "Paparan 3D kepala gergasi yang wajahnya meluncur terbuka dan menampakkan penggerak serta cahaya di dalamnya",
+    "more": "Ketahui lebih lanjut",
+    "start": "Mulakan projek anda",
+    "viewerStages": {
+      "points": "Imbasan",
+      "mesh": "Mesh",
+      "cad": "Kejuruteraan",
+      "final": "Siap"
+    },
+    "viewerLabel": "Model 3D sebuah kepala. Gunakan kekunci anak panah untuk memutarkannya.",
+    "viewerStage": "Peringkat",
+    "viewerFail": "Pelayar anda tidak dapat memaparkan model 3D ini.",
+    "processTitle": "Lakaran. Model. Bina. Buka.",
+    "technicalTitle": "Kerja teknikal juga.",
+    "technicalAlt": "Paparan 3D rotor turbo berkilat dari dekat, dengan kon hidung jingga",
+    "faqTitle": "Soalan",
+    "faq": [
+      [
+        "Berapakah kosnya?",
+        "Bergantung pada saiz, bentuk, bahan dan kemasan. Kongsi idea anda dan dapatkan harga untuk projek anda. Permintaan tidak mengikat anda kepada apa-apa."
+      ],
+      [
+        "Bilakah saya patut menghubungi anda?",
+        "Seawal mungkin, sebaik-baiknya semasa pelan kedai masih boleh berubah. Beritahu tarikh pembukaan anda dan kami semak sama ada ia realistik."
+      ],
+      [
+        "Saya cuma ada idea. Cukupkah?",
+        "Cukup. Beberapa ayat dan saiz kasar sudah memadai."
+      ],
+      [
+        "Adakah idea saya kekal sulit?",
+        "Fail yang anda muat naik di sini tidak terbuka kepada umum dan hanya digunakan untuk menyemak permintaan anda. Jika anda mahukan perjanjian kerahsiaan dahulu, mintalah sebelum berkongsi apa-apa."
+      ]
+    ],
+    "contactTitle": "Apa yang kita jadikan besar?",
+    "contactText": "Dari Ranst, untuk seluruh Benelux.",
+    "whatsapp": "WhatsApp Dries",
+    "address": "Ter Stratenweg 29\n2520 Ranst, Belgium",
+    "visualsNote": "Imej di laman ini ialah visualisasi 3D kami sendiri sebagai ilustrasi, bukan projek pelanggan.",
+    "service": {
+      "uses": "Kegunaannya",
+      "gets": "Apa yang anda dapat",
+      "about": "Tentang perkhidmatan ini",
+      "bring": "Apa yang saya perlukan untuk bermula?",
+      "choices": "Bahan dan pilihan",
+      "related": "Sesuai bersama",
+      "cta": "Bincangkan projek anda",
+      "next": "Apa yang kita jadikan besar?"
+    },
+    "sector": {
+      "services": "Perkhidmatan"
+    },
+    "quotePage": {
+      "seo": "Sebut harga untuk arca atau pemasangan | MAKE IT BIG",
+      "description": "Minta sebut harga tanpa ikatan untuk arca, pemasangan kedai, reka bentuk 3D, prototaip atau kerja CNC. Kongsi taklimat dan fail anda.",
+      "title": "Ceritakan idea anda.",
+      "text": "Dries menelitinya dan membincangkan pendekatan serta harga dengan anda."
+    },
+    "notFound": [
+      "Halaman ini tidak wujud.",
+      "Kembali ke laman utama"
+    ],
+    "privacyTitle": "Privasi dan data projek anda",
+    "privacy": "Taklimat dan fail anda disimpan secara peribadi supaya Dries dapat menelitinya. Semuanya kekal tersedia dalam pelayar ini selama 7 hari. Permintaan sebut harga dan failnya disimpan untuk tindakan susulan sehingga anda meminta pemadaman. Projek yang telah ditempah disimpan sehingga 7 hari selepas temu janji dan kemudian dipadamkan. Kuki sesi yang penting membolehkan anda meneruskan selepas memuatkan semula halaman. Pembantu projek tidak menghantar teks anda kepada perkhidmatan AI. Tempahan memperuntukkan 30 minit mengikut waktu Belgium dan berkongsi nama, e-mel serta taklimat anda dengan Dries. Tiada jemputan automatik dihantar. Pautan WhatsApp membuka taklimat anda sebagai draf yang anda hantar sendiri. Untuk memadamkan data anda, hubungi Dries di WhatsApp dan nyatakan kod projek anda."
+  },
+  "quote": {
+    "service": "Tentang apa?",
+    "choose": "Pilih perkhidmatan",
+    "describe": "Terangkan projek anda",
+    "example": "Apa yang anda mahu buat? Sertakan ukuran, kuantiti, bahan dan kemasan jika anda tahu.",
+    "name": "Nama anda",
+    "organisation": "Organisasi",
+    "email": "Alamat e-mel",
+    "phone": "Nombor telefon",
+    "contactNote": "Isikan sekurang-kurangnya alamat e-mel atau nombor telefon supaya Dries dapat membalas.",
+    "location": "Lokasi projek",
+    "locationExample": "Ghent, Rotterdam, Luxembourg…",
+    "deadline": "Tarikh akhir",
+    "deadlineExample": "Satu tarikh, atau masih fleksibel",
+    "optional": "pilihan",
+    "files": "Fail",
+    "fileNote": "JPG, PNG, PDF, STL atau OBJ. Sehingga 10 fail, 10 MB setiap satu.",
+    "attached": "Sudah dilampirkan pada projek ini",
+    "consent": "Dries boleh menggunakan butiran, taklimat dan fail saya untuk membincangkan projek ini. Saya boleh meminta semuanya dipadamkan pada bila-bila masa.",
+    "privacy": "Privasi",
+    "send": "Hantar permintaan",
+    "sending": "Menghantar…",
+    "noObligation": "Permintaan tidak mengikat anda kepada apa-apa.",
+    "needContact": "Isikan e-mel atau nombor telefon anda.",
+    "tooMany": "Anda boleh menambah sehingga 10 fail bagi setiap projek.",
+    "tooLarge": "Setiap fail mestilah antara 1 bait dan 10 MB.",
+    "failed": "Permintaan anda tidak dapat dihantar. Cuba lagi atau hantar mesej kepada Dries di WhatsApp.",
+    "savedTitle": "Permintaan anda telah sampai.",
+    "savedText": "Dries boleh meneliti permintaan dan fail anda. Untuk balasan lebih cepat, buka WhatsApp dan hantar mesej yang telah disediakan. Ini belum lagi harga atau pengesahan pengeluaran.",
+    "reference": "Nombor rujukan anda",
+    "whatsapp": "Hantar melalui WhatsApp juga",
+    "home": "Kembali ke laman web",
+    "hello": "Hai Dries, nombor rujukan projek saya ialah",
+    "finish": "Kemasan"
+  },
+  "assistant": {
+    "ask": "Apa yang anda mahu buat?",
+    "start": "Mulakan projek anda",
+    "hint": "Beberapa soalan ringkas. Taklimat tidak perlu sempurna.",
+    "examples": [
+      "Gergasi yang sedang tidur untuk kedai utama kami…",
+      "Arca yang tergantung di atrium…",
+      "Tingkap pameran yang bergerak…"
+    ],
+    "yours": "Projek anda",
+    "heading": "Mari bentukkan projek anda.",
+    "assistant": "Pembantu projek",
+    "startPoint": "Titik mula anda",
+    "minimize": "Kecilkan",
+    "step": "Langkah",
+    "of": "daripada",
+    "steps": [
+      "Perkhidmatan",
+      "Projek",
+      "Kemasan",
+      "Fail",
+      "Seterusnya"
+    ],
+    "questions": [
+      "Apa yang boleh kami bantu?",
+      "Apa yang kita buat, lebih kurang sebesar mana, dan untuk kegunaan apa?",
+      "Kemasan apa yang anda bayangkan?",
+      "Adakah anda mempunyai lakaran, foto, taklimat PDF atau fail 3D? Anda juga boleh meneruskan tanpa fail.",
+      "Taklimat anda sudah siap. Mahukan sebut harga, pertemuan, atau bercakap terus dengan Dries?"
+    ],
+    "finishes": {
+      "Fully coated and painted": "Disalut dan dicat sepenuhnya",
+      "Smooth and ready to paint": "Licin dan sedia untuk dicat",
+      "Raw / unfinished": "Mentah, tanpa kemasan",
+      "Help me choose": "Bantu saya memilih",
+      "Digital model only": "Model digital sahaja"
+    },
+    "service": "Perkhidmatan",
+    "project": "Projek anda",
+    "finish": "Kemasan",
+    "files": "Fail",
+    "next": "Teruskan",
+    "back": "Soalan sebelumnya",
+    "describe": "Terangkan projek anda",
+    "describeExample": "Contohnya: kepala setinggi 3 meter untuk kedai kami di Ghent, jingga matte, buka pada bulan Mei.",
+    "describeHint": "Maklumat berguna: saiz berserta unit, kuantiti, dalaman atau luaran, dan tarikh akhir jika ada.",
+    "finishHint": "Ini satu pilihan awal. Dries mengesahkan kemasan yang sesuai dan kebolehlaksanaannya.",
+    "addFiles": "Tambah fail",
+    "fileTypes": "PNG, JPG, PDF, STL atau OBJ, sehingga 10 MB setiap satu",
+    "uploading": "Memuat naik",
+    "filesPrivate": "Fail disimpan secara peribadi untuk diteliti oleh Dries.",
+    "withFiles": "Teruskan dengan fail ini",
+    "withoutFiles": "Teruskan tanpa fail",
+    "tooLarge": "Pilih fail sehingga 10 MB.",
+    "uploadFailed": "Muat naik gagal. Sila cuba lagi.",
+    "saved": "Taklimat anda telah disimpan. Anda boleh kembali kepadanya dalam pelayar ini selama 7 hari.",
+    "quote": "Minta sebut harga",
+    "quoteHint": "Tambah butiran hubungan anda supaya Dries dapat membalas. Penerangan dan fail anda dibawa bersama.",
+    "meet": "Atur pertemuan",
+    "meetHint": "30 minit, tepat pada awal jam",
+    "orWhatsapp": "Atau hantar taklimat anda kepada Dries melalui WhatsApp di bawah.",
+    "findTime": "Bila kita boleh berbual?",
+    "timeHint": "Setiap hari, bermula tepat pada awal jam, dari 08:00 hingga 23:00 waktu Belgium.",
+    "date": "Pilih tarikh",
+    "checking": "Menyemak masa yang ada…",
+    "times": "Masa yang ada",
+    "noTimes": "Tiada masa lagi pada tarikh ini. Pilih hari lain.",
+    "name": "Nama anda",
+    "email": "E-mel anda",
+    "consent": "Kongsi taklimat dan butiran pertemuan saya dengan Dries.",
+    "bookHint": "Masa anda ditempah di laman web ini. Anda tidak akan menerima jemputan melalui e-mel.",
+    "book": "Tempah masa ini",
+    "later": "Mungkin nanti",
+    "meeting": {
+      "confirmed": "Pertemuan anda telah ditempah.",
+      "declined": "Sila pilih masa lain.",
+      "requested": "Pertemuan anda telah dimohon."
+    },
+    "minutes": "minit, waktu Belgium",
+    "calendar": "Tambah ke kalendar saya",
+    "bookedHint": "Disimpan di studio. Tiada jemputan e-mel telah dihantar.",
+    "restart": "Mula semula",
+    "saving": "Menyimpan projek anda…",
+    "dries": "Bercakap terus dengan Dries",
+    "driesHint": "Membuka WhatsApp dengan taklimat anda. Anda sendiri menekan Hantar di sana.",
+    "privateSession": "Sesi projek peribadi",
+    "privacy": "Privasi",
+    "failed": "Tidak berjaya. Sila cuba lagi, atau hantar mesej kepada Dries di WhatsApp.",
+    "hello": "Hai Dries,",
+    "extra": "Butiran tambahan"
+  },
+  "services": {
+    "retail-installations": {
+      "name": "Pemasangan Kedai",
+      "line": "Lebih besar daripada tingkap pameran.",
+      "seo": "Pemasangan kedai dan arca tingkap pameran",
+      "title": "Kedai yang orang datang untuk lihat.",
+      "intro": "Satu objek besar yang tidak dijangka menjadikan kedai sebuah destinasi. Kami mengembangkan konsep anda menjadi arca yang sesuai dengan ruang, berdiri dengan selamat dan siap tepat pada masanya. Untuk jenama, pereka runcit dan arkitek di Belgium, Belanda dan Luxembourg.",
+      "alt": "Paparan 3D gajah putih gergasi melangkah keluar dari kedai jingga, di sebelah seorang pejalan kaki"
+    },
+    "cad-engineering": {
+      "name": "Kejuruteraan CAD",
+      "line": "Tepat hingga ke lukisannya.",
+      "seo": "Kejuruteraan CAD dan lukisan teknikal 3D",
+      "title": "Model 3D teknikal yang tepat juga pada lukisan.",
+      "intro": "Daripada idea kasar atau lukisan bengkel lama kepada model CAD berdimensi dengan senarai komponen dan lukisan pengeluaran. Untuk pengilang, jabatan teknikal dan pereka di Belgium, Belanda dan Luxembourg.",
+      "alt": "Paparan 3D set gear planet dengan gear matahari jingga"
+    },
+    "reverse-engineering": {
+      "name": "Kejuruteraan Songsang",
+      "line": "Tiada lukisan? Tiada masalah.",
+      "seo": "Kejuruteraan songsang dan imbasan 3D ke CAD",
+      "title": "Lukisan hilang? Kami buat semula.",
+      "intro": "Komponen yang tidak lagi boleh dipesan, bentuk buatan tangan atau imbasan yang tidak boleh disunting: kami membinanya semula sebagai model 3D yang kemas dan boleh dihasilkan lagi.",
+      "alt": "Paparan 3D sebuah bebibir, separuh awan titik, separuh logam padu"
+    },
+    "3d-modeling": {
+      "name": "Pemodelan 3D",
+      "line": "Daripada garis, lahir nyawa.",
+      "seo": "Pemodelan 3D dan reka bentuk 3D tempahan",
+      "title": "Daripada lakaran pertama kepada bentuk yang menjadi.",
+      "intro": "Idea anda mendapat isi padu, perkadaran dan perincian sebelum sebarang bahan digunakan. Untuk pereka, artis, arkitek dan jenama yang mencari bentuk yang belum pernah wujud.",
+      "alt": "Paparan 3D kuda yang mengangkat kaki depannya, dilukis dengan garis kontur jingga bercahaya"
+    },
+    "3d-visualisation": {
+      "name": "Visualisasi 3D",
+      "line": "Lihat sebelum ia wujud.",
+      "seo": "Visualisasi 3D dan paparan produk",
+      "title": "Tunjukkan sebelum ia wujud.",
+      "intro": "Paparan meyakinkan bagi produk, pemasangan dan ruang. Untuk mendapatkan keputusan, mengukuhkan cadangan atau menjual sebelum pengeluaran bermula.",
+      "alt": "Visualisasi 3D kucing jingga setinggi dua belas meter di dataran bandar"
+    },
+    "prototyping": {
+      "name": "Pembuatan Prototaip",
+      "line": "Buat. Uji. Buat lebih baik.",
+      "seo": "Pembuatan prototaip dan pembangunan produk",
+      "title": "Prototaip yang menjawab soalan anda.",
+      "intro": "Adakah ia muat, terasa betul, difahami pelanggan? Versi yang boleh dipegang lebih banyak berbicara daripada mesyuarat. Kami mereka bentuk dan membuat prototaip secara berperingkat, setiap satu dengan satu soalan yang jelas.",
+      "alt": "Paparan 3D empat versi tombol kawalan, daripada silinder kasar kepada produk jingga yang siap"
+    },
+    "3d-printing": {
+      "name": "Percetakan 3D",
+      "line": "Daripada fail ke tangan.",
+      "seo": "Percetakan 3D untuk syarikat dan pereka",
+      "title": "Daripada reka bentuk digital kepada objek nyata.",
+      "intro": "Prototaip, objek, komponen dan bentuk yang tidak dapat dibuat dengan teknik lain. Anda membincangkan reka bentuk terus dengan Dries, supaya model, bahan dan kaedah cetakan saling sepadan.",
+      "alt": "Paparan 3D sfera giroid putih yang dicetak di atas plat binaan"
+    },
+    "cnc-sculptures": {
+      "name": "Arca CNC",
+      "line": "Satu blok. Semua mata memandang.",
+      "seo": "Arca CNC, objek XXL dan prop set tempahan",
+      "title": "Idea sebuah arca. Dalam saiz penuh.",
+      "intro": "Karya yang menarik perhatian, huruf, elemen set dan karya seni yang beralih daripada model 3D kepada pelan pengisaran lalu kepada bentuk fizikal. Untuk artis, pembina gerai pameran, jenama dan ruang awam.",
+      "alt": "Paparan 3D kepala singa yang dikisar daripada busa putih, separuh kasar dan separuh siap"
+    },
+    "scale-models": {
+      "name": "Model Skala",
+      "line": "Pelan anda, di atas meja.",
+      "seo": "Model skala seni bina tempahan khas",
+      "title": "Pelan besar, muat di meja bincang.",
+      "intro": "Model skala menjadikan pelan jelas kepada semua orang di meja. Untuk arkitek, bandar dan majlis perbandaran, pemaju, muzium dan syarikat perindustrian.",
+      "alt": "Paparan 3D model skala putih sebuah bandar dilihat dari jalan, dengan satu menara jingga"
+    },
+    "interactive-sculptures": {
+      "name": "Arca Kinetik",
+      "line": "Ia memandang anda kembali.",
+      "seo": "Arca kinetik dan interaktif tempahan khas",
+      "title": "Arca yang bergerak.",
+      "intro": "Satu gerakan perlahan sudah cukup untuk menghidupkan sesuatu objek. Kami mereka bentuk rupa, mekanik dan kawalan bersama-sama, dengan cahaya atau penderia jika karya itu perlu bertindak balas terhadap pelawat. Untuk kedai, muzium dan tempat awam.",
+      "alt": "Paparan 3D kepala gergasi yang wajahnya meluncur ke hadapan di atas penggerak keluli"
+    }
+  },
+  "sectors": {
+    "creative": {
+      "name": "Sektor kreatif",
+      "line": "Jenama, runcit, seni dan acara",
+      "seo": "Penghasilan arca untuk runcit dan seni",
+      "title": "Anda menjaga idea. Kami pastikan ia berdiri.",
+      "intro": "Bentuk yang kuat cepat hilang kuasanya apabila kejuruteraan datang terlalu lewat. Studio turut berfikir sejak lakaran, supaya karya yang siap tetap karya anda."
+    },
+    "industry-public": {
+      "name": "Industri dan sektor awam",
+      "line": "Pembuatan, pembinaan, kerajaan dan pendidikan",
+      "seo": "Kejuruteraan 3D untuk industri dan kerajaan",
+      "title": "Lukisan, persetujuan dan fail yang jelas.",
+      "intro": "Jabatan teknikal, arkitek atau majlis perbandaran tidak banyak mendapat manfaat daripada gambar cantik tanpa isi. Anda menerima fail yang boleh digunakan oleh organisasi anda, dan cadangan yang jelas terlebih dahulu."
+    }
+  }
+}
