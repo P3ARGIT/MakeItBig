@@ -1,6 +1,6 @@
 # MAKE IT BIG
 
-Website of a production partner for monumental sculptures, retail installations and technical 3D work in the Benelux, in Dutch, French and English. Built with React, TypeScript and Vinext (Next.js-compatible routing), Cloudflare D1 and private R2 storage. It has ten service pages, two sector pages, a rotatable 3D model (three.js), a guided project assistant, private reference uploads, website-managed meeting bookings and a direct WhatsApp draft. The optional legacy Twilio relay is not configured.
+Website of a production partner for monumental sculptures, retail installations and technical 3D work in the Benelux, in Dutch, French and English. Built with React, TypeScript and Vinext (Next.js-compatible routing), Cloudflare D1 and private R2 storage. It has ten service pages, three sector pages (marketing agencies first), a rotatable 3D model (three.js), a guided project assistant, private reference uploads, website-managed meeting bookings and a direct WhatsApp draft. The optional legacy Twilio relay is not configured.
 
 ## Local development
 
@@ -25,13 +25,14 @@ Open `/owner`, enter the local owner key and select a project to read transcript
 | Location | Purpose |
 | --- | --- |
 | `lib/languages.ts` | The 30 languages: name, flag, direction, and `reviewed`, which lets search engines list a language |
-| `lib/paths.ts` | Slugs and the address of every page in every language |
+| `lib/paths.ts` | Slugs and the address of every page in every language, with a sector's own word in Dutch and French |
 | `lib/copy.ts` | All text in one language, for server components |
 | `lib/services.ts` | Services and sectors in Dutch, French and English |
 | `lib/site-copy.ts` | Homepage, navigation, privacy and shared copy in Dutch, French and English |
 | `lib/i18n/<code>.json` | The same text in the 27 translated languages; `node tests/languages.mjs` finds missing and extra keys |
 | `lib/assistant-copy.ts`, `lib/quote-copy.ts` | Copy of the project assistant and quote form |
-| `lib/seo.ts` | Titles, language alternates, share images and structured data |
+| `lib/seo.ts` | Titles (60 characters), descriptions (155), language alternates, share images and structured data; `node tests/seo.mjs` checks them |
+| `app/sitemap.ts` | Pages for search engines. Set `changed` by hand when text or images really change |
 | `components/home-page.tsx`, `service-page.tsx`, `sector-page.tsx` | Page layouts |
 | `components/form-viewer.tsx`, `lib/form-scene.ts` | Rotatable 3D model |
 | `app/site.css`, `app/assistant.css` | Styles of the public site, and of the assistant and owner studio |

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-const origin='http://localhost:3000';
+const origin=process.env.ORIGIN||'http://localhost:3000';
 async function req(path,cookie='',body){const r=await fetch(origin+'/api/'+path,{method:body===undefined?'GET':'POST',headers:{Origin:origin,Cookie:cookie,...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body)});const raw=await r.text();let data;try{data=JSON.parse(raw)}catch{data=raw}return {status:r.status,data,cookie:r.headers.get('set-cookie')?.split(';')[0]};}
 const a=await req('session','',{}),b=await req('session','',{});assert.equal(a.status,200,JSON.stringify(a.data));assert.equal(b.status,200);const ca=a.cookie,cb=b.cookie;
 assert.equal((await req('meeting/slots?day=2026-10-12')).status,401);
