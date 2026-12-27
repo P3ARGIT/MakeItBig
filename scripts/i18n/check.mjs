@@ -11,7 +11,7 @@ const size = (s) => [...s].length;
 const wide = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 const script = { 'zh-Hans': /\p{Script=Han}/u, 'zh-Hant': /\p{Script=Han}/u, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko: /\p{Script=Hangul}/u, ar: /\p{Script=Arabic}/u, ru: /\p{Script=Cyrillic}/u, uk: /\p{Script=Cyrillic}/u, el: /\p{Script=Greek}/u, he: /\p{Script=Hebrew}/u, hi: /\p{Script=Devanagari}/u, th: /\p{Script=Thai}/u };
 // Brand names, file formats and terms that may stay as they are in any language.
-const same = new Set(['site.heroTitle', 'site.home', 'site.whatsapp']);
+const same = new Set(['site.heroTitle', 'site.home', 'site.whatsapp', 'site.address', 'quote.locationExample']);
 
 function compare(a, b, path, bad, leaves) {
   const kind = (v) => Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v;

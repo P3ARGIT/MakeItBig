@@ -1,0 +1,311 @@
+{
+  "site": {
+    "lang": "Română",
+    "skip": "Sari la conținut",
+    "menu": "Meniu",
+    "close": "Închide",
+    "home": "Make It Big, acasă",
+    "languages": "Limbă",
+    "nav": {
+      "services": "Servicii",
+      "sectors": "Domenii",
+      "process": "Proces",
+      "contact": "Contact"
+    },
+    "quote": "Cere o ofertă",
+    "seoTitle": "Sculpturi și instalații pentru magazine | MAKE IT BIG",
+    "seoDescription": "Sculpturi monumentale, instalații pentru magazine și obiecte cinetice. De la concept și model 3D la montaj. Studio lângă Anvers, pentru tot Beneluxul.",
+    "heroTitle": "The future of marketing.",
+    "heroText": "Sculpturi pe care oamenii vin să le vadă.",
+    "heroAlt": "Randare 3D a unui perete de ochi uriași, de diferite culori, care privesc toți spre un singur vizitator",
+    "insideTitle": "Artă la exterior. Inginerie la interior.",
+    "insideAlt": "Randare 3D a unui cap uriaș a cărui față se deschide și arată actuatoare și lumină în interior",
+    "more": "Află mai multe",
+    "start": "Începe-ți proiectul",
+    "viewerStages": {
+      "points": "Scanare",
+      "mesh": "Plasă",
+      "cad": "Inginerie",
+      "final": "Finalizat"
+    },
+    "viewerLabel": "Model 3D al unui cap. Folosește tastele săgeți pentru a-l roti.",
+    "viewerStage": "Etapă",
+    "viewerFail": "Browserul tău nu poate afișa acest model 3D.",
+    "processTitle": "Schiță. Model. Construcție. Deschidere.",
+    "technicalTitle": "Și partea tehnică.",
+    "technicalAlt": "Randare 3D de aproape a unui rotor turbo strălucitor, cu con frontal portocaliu",
+    "faqTitle": "Întrebări",
+    "faq": [
+      [
+        "Cât costă?",
+        "Depinde de mărime, formă, material și finisaj. Spune-ne ideea ta și primești un preț pentru proiectul tău. O cerere nu te obligă la nimic."
+      ],
+      [
+        "Când e bine să vă contactez?",
+        "Cât mai devreme, de preferat cât timp planul magazinului se mai poate schimba. Spune-ne data deschiderii și verificăm dacă este realistă."
+      ],
+      [
+        "Am doar o idee. Este suficient?",
+        "Da. Câteva propoziții și o dimensiune aproximativă ajung."
+      ],
+      [
+        "Ideea mea rămâne confidențială?",
+        "Fișierele pe care le încarci aici nu sunt publice și sunt folosite doar pentru analizarea cererii tale. Dacă vrei mai întâi un acord de confidențialitate, cere-l înainte de a împărtăși ceva."
+      ]
+    ],
+    "contactTitle": "Ce facem mare?",
+    "contactText": "Din Ranst, pentru tot Beneluxul.",
+    "whatsapp": "WhatsApp Dries",
+    "address": "Ter Stratenweg 29\n2520 Ranst, Belgia",
+    "visualsNote": "Imaginile de pe acest site sunt vizualizări 3D proprii, cu rol ilustrativ, nu proiecte ale clienților.",
+    "service": {
+      "uses": "La ce folosește",
+      "gets": "Ce primești",
+      "about": "Despre acest serviciu",
+      "bring": "De ce am nevoie ca să încep?",
+      "choices": "Material și opțiuni",
+      "related": "Se potrivește cu",
+      "cta": "Discută proiectul tău",
+      "next": "Ce facem mare?"
+    },
+    "sector": {
+      "services": "Servicii"
+    },
+    "quotePage": {
+      "seo": "Ofertă pentru sculptură sau instalație | MAKE IT BIG",
+      "description": "Cere o ofertă fără obligații pentru o sculptură, o instalație de magazin, design 3D, un prototip sau lucrări CNC. Trimite brieful și fișierele tale.",
+      "title": "Spune-ne ideea ta.",
+      "text": "Dries o analizează și discută cu tine abordarea și prețul."
+    },
+    "notFound": [
+      "Această pagină nu există.",
+      "Înapoi la pagina principală"
+    ],
+    "privacyTitle": "Confidențialitatea și datele proiectului tău",
+    "privacy": "Brieful și fișierele tale sunt stocate în mod privat, pentru ca Dries să le poată analiza. Rămân disponibile în acest browser timp de 7 zile. Cererile de ofertă și fișierele lor sunt păstrate pentru continuarea discuției până când ceri ștergerea lor. Proiectele cu întâlnire rezervată sunt păstrate până la 7 zile după întâlnire, apoi sunt șterse. Un cookie de sesiune esențial îți permite să continui după reîncărcarea paginii. Asistentul de proiect nu trimite textul tău către un serviciu de inteligență artificială. O rezervare blochează 30 de minute, ora Belgiei, și îi transmite lui Dries numele, e-mailul și brieful tău. Nu se trimite nicio invitație automată. Linkul WhatsApp deschide brieful ca mesaj nefinalizat, pe care îl trimiți chiar tu. Pentru ștergerea datelor tale, contactează-l pe Dries pe WhatsApp și menționează codul proiectului."
+  },
+  "quote": {
+    "service": "Despre ce este vorba?",
+    "choose": "Alege un serviciu",
+    "describe": "Descrie proiectul tău",
+    "example": "Ce vrei să realizezi? Menționează dimensiunile, cantitatea, materialul și finisajul, dacă le știi.",
+    "name": "Numele tău",
+    "organisation": "Organizație",
+    "email": "Adresă de e-mail",
+    "phone": "Număr de telefon",
+    "contactNote": "Completează cel puțin o adresă de e-mail sau un număr de telefon, ca Dries să poată răspunde.",
+    "location": "Locul proiectului",
+    "locationExample": "Gent, Rotterdam, Luxemburg…",
+    "deadline": "Termen",
+    "deadlineExample": "O dată sau încă flexibil",
+    "optional": "opțional",
+    "files": "Fișiere",
+    "fileNote": "JPG, PNG, PDF, STL sau OBJ. Până la 10 fișiere de câte 10 MB.",
+    "attached": "Atașate deja la acest proiect",
+    "consent": "Dries poate folosi datele, brieful și fișierele mele pentru a discuta acest proiect. Pot cere oricând ștergerea lor.",
+    "privacy": "Confidențialitate",
+    "send": "Trimite cererea",
+    "sending": "Se trimite…",
+    "noObligation": "O cerere nu te obligă la nimic.",
+    "needContact": "Completează e-mailul sau numărul de telefon.",
+    "tooMany": "Poți adăuga până la 10 fișiere per proiect.",
+    "tooLarge": "Fiecare fișier trebuie să aibă între 1 byte și 10 MB.",
+    "failed": "Cererea ta nu a putut fi trimisă. Încearcă din nou sau scrie-i lui Dries pe WhatsApp.",
+    "savedTitle": "Cererea ta a ajuns.",
+    "savedText": "Dries poate analiza cererea și fișierele tale. Pentru un răspuns mai rapid, deschide WhatsApp și trimite mesajul pregătit. Acesta nu este încă un preț și nici o confirmare a producției.",
+    "reference": "Referința ta",
+    "whatsapp": "Trimite și pe WhatsApp",
+    "home": "Înapoi la site",
+    "hello": "Bună, Dries, referința proiectului meu este",
+    "finish": "Finisaj"
+  },
+  "assistant": {
+    "ask": "Ce vrei să realizezi?",
+    "start": "Începe-ți proiectul",
+    "hint": "Câteva întrebări scurte. Nu e nevoie de un brief perfect.",
+    "examples": [
+      "Un uriaș adormit pentru magazinul nostru principal…",
+      "O sculptură suspendată în atrium…",
+      "O vitrină care se mișcă…"
+    ],
+    "yours": "Proiectul tău",
+    "heading": "Să dăm formă proiectului tău.",
+    "assistant": "Asistent de proiect",
+    "startPoint": "Punctul tău de plecare",
+    "minimize": "Minimizează",
+    "step": "Pasul",
+    "of": "din",
+    "steps": [
+      "Serviciu",
+      "Proiect",
+      "Finisaj",
+      "Fișiere",
+      "Mai departe"
+    ],
+    "questions": [
+      "Cu ce te putem ajuta?",
+      "Ce realizăm, cam cât de mare este și la ce va folosi?",
+      "Ce finisaj ai în minte?",
+      "Ai schițe, fotografii, un brief în PDF sau un fișier 3D? Poți continua și fără fișiere.",
+      "Brieful tău este gata. Vrei o ofertă, o întâlnire sau să vorbești direct cu Dries?"
+    ],
+    "finishes": {
+      "Fully coated and painted": "Acoperit și vopsit complet",
+      "Smooth and ready to paint": "Neted și gata de vopsit",
+      "Raw / unfinished": "Brut, nefinisat",
+      "Help me choose": "Ajutați-mă să aleg",
+      "Digital model only": "Doar modelul digital"
+    },
+    "service": "Serviciu",
+    "project": "Proiectul tău",
+    "finish": "Finisaj",
+    "files": "Fișiere",
+    "next": "Continuă",
+    "back": "Întrebarea anterioară",
+    "describe": "Descrie proiectul tău",
+    "describeExample": "De exemplu: un cap de 3 metri pentru magazinul nostru din Gent, portocaliu mat, deschidere în mai.",
+    "describeHint": "Util de știut: dimensiuni cu unități, cantitate, interior sau exterior și eventualul termen.",
+    "finishHint": "Aceasta este o preferință. Dries confirmă finisajul potrivit și fezabilitatea.",
+    "addFiles": "Adaugă fișiere",
+    "fileTypes": "PNG, JPG, PDF, STL sau OBJ, până la 10 MB fiecare",
+    "uploading": "Se încarcă",
+    "filesPrivate": "Fișierele sunt salvate în mod privat, pentru ca Dries să le analizeze.",
+    "withFiles": "Continuă cu aceste fișiere",
+    "withoutFiles": "Continuă fără fișiere",
+    "tooLarge": "Alege un fișier de cel mult 10 MB.",
+    "uploadFailed": "Încărcarea a eșuat. Încearcă din nou.",
+    "saved": "Brieful tău este salvat. Poți reveni la el în acest browser timp de 7 zile.",
+    "quote": "Cere o ofertă",
+    "quoteHint": "Adaugă datele tale de contact, ca Dries să poată răspunde. Descrierea și fișierele se preiau.",
+    "meet": "Programează o întâlnire",
+    "meetHint": "30 de minute, la oră fixă",
+    "orWhatsapp": "Sau trimite-i brieful lui Dries pe WhatsApp, mai jos.",
+    "findTime": "Când vorbim?",
+    "timeHint": "În fiecare zi, la oră fixă, între 08:00 și 23:00, ora Belgiei.",
+    "date": "Alege o dată",
+    "checking": "Se verifică orele libere…",
+    "times": "Ore libere",
+    "noTimes": "Nu mai sunt ore libere în această zi. Alege altă zi.",
+    "name": "Numele tău",
+    "email": "E-mailul tău",
+    "consent": "Trimite-i lui Dries brieful meu și detaliile întâlnirii.",
+    "bookHint": "Ora ta este rezervată pe acest site. Nu vei primi o invitație prin e-mail.",
+    "book": "Rezervă această oră",
+    "later": "Poate mai târziu",
+    "meeting": {
+      "confirmed": "Întâlnirea ta este rezervată.",
+      "declined": "Alege altă oră.",
+      "requested": "Întâlnirea ta a fost solicitată."
+    },
+    "minutes": "de minute, ora Belgiei",
+    "calendar": "Adaugă în calendarul meu",
+    "bookedHint": "Salvat la studio. Nu a fost trimisă nicio invitație prin e-mail.",
+    "restart": "Ia-o de la capăt",
+    "saving": "Se salvează proiectul tău…",
+    "dries": "Vorbește direct cu Dries",
+    "driesHint": "Deschide WhatsApp cu brieful tău. Acolo apeși tu pe Trimite.",
+    "privateSession": "Sesiune de proiect privată",
+    "privacy": "Confidențialitate",
+    "failed": "Nu a funcționat. Încearcă din nou sau scrie-i lui Dries pe WhatsApp.",
+    "hello": "Bună, Dries,",
+    "extra": "Detalii suplimentare"
+  },
+  "services": {
+    "retail-installations": {
+      "name": "Instalații pentru magazine",
+      "line": "Mai mare decât vitrina.",
+      "seo": "Instalații pentru magazine și vitrine",
+      "title": "Un magazin pe care oamenii vin să-l vadă.",
+      "intro": "Un singur obiect mare și neașteptat transformă un magazin într-o destinație. Îți dezvoltăm conceptul până devine o sculptură care se potrivește spațiului, stă în siguranță și este gata la timp. Pentru branduri, designeri de retail și arhitecți din Belgia, Țările de Jos și Luxemburg.",
+      "alt": "Randare 3D a unui elefant alb uriaș care iese dintr-un magazin portocaliu, lângă un trecător"
+    },
+    "cad-engineering": {
+      "name": "Inginerie CAD",
+      "line": "Exact până la desen.",
+      "seo": "Inginerie CAD și desene tehnice 3D",
+      "title": "Modele 3D tehnice care rezistă și pe desen.",
+      "intro": "De la o idee vagă sau un vechi desen de atelier la un model CAD cotat, cu listă de piese și desene de producție. Pentru producători, departamente tehnice și designeri din Belgia, Țările de Jos și Luxemburg.",
+      "alt": "Randare 3D a unui angrenaj planetar cu roata solară portocalie"
+    },
+    "reverse-engineering": {
+      "name": "Inginerie inversă",
+      "line": "Fără desen? Fără probleme.",
+      "seo": "Inginerie inversă și scanare 3D în CAD",
+      "title": "S-a pierdut desenul? Îl refacem.",
+      "intro": "O piesă pe care nu o mai poți comanda, o formă făcută manual sau o scanare pe care nu o poți edita: le reconstruim ca model 3D curat, după care se poate produce din nou.",
+      "alt": "Randare 3D a unei flanșe, jumătate nor de puncte, jumătate metal masiv"
+    },
+    "3d-modeling": {
+      "name": "Modelare 3D",
+      "line": "De la linie la viață.",
+      "seo": "Modelare 3D și design 3D la comandă",
+      "title": "De la prima schiță la o formă care funcționează.",
+      "intro": "Ideea ta capătă volum, proporții și detalii înainte să intre în joc vreun material. Pentru designeri, artiști, arhitecți și branduri care caută o formă ce nu există încă.",
+      "alt": "Randare 3D a unui cal cabrat, desenat în linii de contur portocalii luminoase"
+    },
+    "3d-visualisation": {
+      "name": "Vizualizare 3D",
+      "line": "Vezi-l înainte să existe.",
+      "seo": "Vizualizare 3D și randări de produs",
+      "title": "Arată-l înainte să existe.",
+      "intro": "Randări convingătoare ale produselor, instalațiilor și spațiilor. Ca să obții o decizie, să întărești o propunere sau să vinzi înainte să înceapă producția.",
+      "alt": "Vizualizare 3D a unei pisici portocalii, înaltă de doisprezece metri, într-o piață din oraș"
+    },
+    "prototyping": {
+      "name": "Prototipare",
+      "line": "Facem. Testăm. Îmbunătățim.",
+      "seo": "Prototipare și dezvoltare de produs",
+      "title": "Un prototip care îți răspunde la întrebări.",
+      "intro": "Se potrivește, se simte bine, îl înțelege clientul? O versiune palpabilă spune mai mult decât o ședință. Proiectăm și realizăm prototipuri în pași, fiecare cu o singură întrebare clară.",
+      "alt": "Randare 3D a patru versiuni ale unui buton rotativ, de la cilindru brut la produs portocaliu finit"
+    },
+    "3d-printing": {
+      "name": "Imprimare 3D",
+      "line": "Din fișier, în mână.",
+      "seo": "Imprimare 3D pentru companii și designeri",
+      "title": "De la design digital la obiect palpabil.",
+      "intro": "Prototipuri, obiecte, piese și forme pe care nicio altă tehnică nu le poate realiza. Discuți designul direct cu Dries, astfel încât modelul, materialul și metoda de imprimare să se potrivească.",
+      "alt": "Randare 3D a unei sfere giroide albe imprimate, pe o placă de imprimare"
+    },
+    "cnc-sculptures": {
+      "name": "Sculpturi CNC",
+      "line": "Un bloc. Toate privirile.",
+      "seo": "Sculpturi CNC, obiecte XXL și decoruri",
+      "title": "O idee sculpturală. La scară reală.",
+      "intro": "Piese de impact, litere, elemente de decor și opere de artă care trec de la model 3D la plan de frezare și la formă fizică. Pentru artiști, constructori de standuri, branduri și spațiul public.",
+      "alt": "Randare 3D a unui cap de leu frezat din spumă albă, pe jumătate degroșat și pe jumătate finisat"
+    },
+    "scale-models": {
+      "name": "Machete",
+      "line": "Planul tău, pe masă.",
+      "seo": "Machete de arhitectură la comandă",
+      "title": "Planuri mari, la dimensiunea unei discuții.",
+      "intro": "O machetă face planul clar pentru toți cei de la masă. Pentru arhitecți, orașe și primării, dezvoltatori, muzee și companii industriale.",
+      "alt": "Randare 3D a unei machete albe de oraș văzute de la nivelul străzii, cu un turn portocaliu"
+    },
+    "interactive-sculptures": {
+      "name": "Sculpturi cinetice",
+      "line": "Se uită și ele la tine.",
+      "seo": "Sculpturi cinetice și interactive",
+      "title": "Sculpturi care se mișcă.",
+      "intro": "O singură mișcare lentă este de ajuns ca să dea viață unui obiect. Proiectăm împreună forma, mecanica și comanda, cu lumină sau senzori dacă lucrarea trebuie să reacționeze la vizitatori. Pentru magazine, muzee și locuri publice.",
+      "alt": "Randare 3D a unui cap uriaș a cărui față glisează înainte pe actuatoare din oțel"
+    }
+  },
+  "sectors": {
+    "creative": {
+      "name": "Sectorul creativ",
+      "line": "Branduri, retail, artă și evenimente",
+      "seo": "Producție de sculpturi pentru retail și artă",
+      "title": "Tu păzești ideea. Noi o facem să stea în picioare.",
+      "intro": "O formă puternică își pierde repede forța când ingineria vine prea târziu. Studioul gândește alături de tine încă de la schiță, astfel încât lucrarea finală să rămână lucrarea ta."
+    },
+    "industry-public": {
+      "name": "Industrie și sectorul public",
+      "line": "Producție, construcții, administrație și educație",
+      "seo": "Inginerie 3D pentru industrie și administrație",
+      "title": "Desene, acorduri și fișiere clare.",
+      "intro": "Unui departament tehnic, unui arhitect sau unei primării îi folosește prea puțin o imagine frumoasă fără conținut. Primești fișiere cu care organizația ta poate lucra și, dinainte, o propunere clară."
+    }
+  }
+}
