@@ -14,13 +14,13 @@ export default function EyeWall({ alt, children }: { alt: string; children: Reac
     const layout = innerWidth / innerHeight < .62 ? 'tall' : 'wide';
     void import('@/lib/eye-wall').then(({ createEyeWall }) => createEyeWall(surface, layout)).then((made) => {
       if (gone) { made.dispose(); return; }
-      wall = made; wall.dive(span(progress, .04, .98)); requestAnimationFrame(() => el.classList.add('live'));
+      wall = made; wall.dive(span(progress, .03, 1)); requestAnimationFrame(() => el.classList.add('live'));
     }).catch(() => el.classList.add('flat'));
     const lost = () => { if (!gone) { el.classList.remove('live'); el.classList.add('flat'); } };
     surface.addEventListener('webglcontextlost', lost);
     const stop = watchScene(el, (p) => {
       progress = p; el.style.setProperty('--p', p.toFixed(4)); el.dataset.theme = p > .66 ? 'dark' : 'light';
-      wall?.dive(span(p, .04, .98));
+      wall?.dive(span(p, .03, 1));
     });
     const look = (e: PointerEvent) => wall?.look(e.clientX, e.clientY, e.type === 'pointerdown');
     const seen = new IntersectionObserver(([entry]) => wall?.setActive(entry.isIntersecting)); seen.observe(el);

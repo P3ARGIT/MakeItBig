@@ -1,0 +1,77 @@
+/* Scroll: every scene is a window that takes over the one before it. --in and --out run from 0 to 1 while a section enters and leaves. */
+.scene { --out: 0; }
+
+/* Out of the pupil: the wall dissolves, black on black, on the exact spot where the face waits underneath */
+.hero { z-index: 1; opacity: calc((1 - var(--p)) * 40); background: linear-gradient(var(--studio) 82%, var(--night) 82%); }
+.hero[data-theme=dark] { pointer-events: none; }
+.hero.flat picture { position: absolute; inset: 0; transform: scale(calc(1 + var(--p) * 1.6)); transform-origin: 53% 58%; }
+.face { --gone: 0; height: 410vh; margin-top: -100svh; }
+.face .pin { opacity: calc(1 - var(--gone)); }
+.face.past { opacity: 0; }
+.face-frames { --near: calc(1 - min(1, var(--p) * 5)); transform: scale(calc(1 - var(--near) * var(--near) * .3 + var(--p) * .04 - var(--gone) * .16)); transform-origin: 65% 88%; mask: linear-gradient(to right, transparent, #000 8%) intersect, linear-gradient(transparent, #000 8%); }
+#services { scroll-margin-top: -21vh; }
+
+/* The elephant's window rises over the head that is still there, and leaves as a card */
+.retail { margin-top: -140vh; background: none; }
+.retail-window { clip-path: inset(calc((1 - var(--grow)) * 13svh) calc((1 - var(--grow)) * 12vw + var(--out) * 2vw) round calc((1 - var(--grow)) * 44px + min(1, var(--out) * 4) * var(--round))); }
+.retail-window picture { transform: scale(calc(1.28 - var(--grow) * .22 - var(--p) * .06)); }
+
+/* Black rooms open out of the row of cards and close into one */
+.making, .technical { --side: 2vw; clip-path: inset(0 calc((1 - var(--in)) * var(--side) + var(--out) * 2vw) round calc(min(1, (1 - var(--in)) * 4) * var(--round)) calc(min(1, (1 - var(--in)) * 4) * var(--round)) calc(min(1, var(--out) * 4) * var(--round)) calc(min(1, var(--out) * 4) * var(--round))); }
+.making { --side: 11vw; height: 380vh; }
+.rotor img { width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: center bottom; transform-origin: 43% 70%; transform: rotate(calc((var(--in) + var(--out) - 1) * 7deg)) scale(calc(1.2 - (var(--in) + var(--out)) * .04)); }
+
+/* One orange: a ball that rises over the questions until there is nothing else */
+.contact { --swell: calc(var(--in) * var(--in) * var(--in) * var(--in) * var(--in)); --ball: calc(32vw + var(--swell) * 1400vmax); clip-path: circle(var(--ball) at 50% calc(var(--ball) - var(--swell) * 16px)); }
+
+/* Anchors land on a picture, not on the space above it */
+#sectors { scroll-margin-top: calc(var(--header) + 14px - var(--band)); }
+::view-transition-group(root) { animation-duration: .45s; }
+
+@media (max-width: 760px) {
+  .making { height: 330vh; }
+  .face-frames { transform-origin: 90% 100%; }
+  .contact { --ball: calc(22svh + var(--swell) * 700vmax); }
+}
+
+/* Depth inside the frames. Browsers without scroll timelines show the same pictures at rest. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero picture { display: block; position: absolute; inset: 0; animation: settle 1.8s var(--swift) both; }
+  @supports (animation-timeline: view()) {
+    .card { view-timeline: --card block; }
+    .card-image img { transform-origin: 50% 100%; scale: 1.08; animation: drift linear both; animation-timeline: --card; }
+    .page-hero { view-timeline: --room block; }
+    .page-hero img { animation: sink linear both; animation-timeline: --room; animation-range: exit; }
+    @media (min-width: 761px) {
+      .gallery .card { animation: line-up cubic-bezier(.3, .5, .5, 1) both; animation-timeline: --card; animation-range: entry 0% cover 50%; }
+      .card:nth-child(2) { --late: 13vh; }
+      .card:nth-child(3) { --late: 26vh; }
+      .sectors .card-image { position: relative; }
+      .sectors .card-image img { position: absolute; bottom: 0; height: auto; aspect-ratio: 4 / 5; scale: 1; }
+    }
+    @media (max-width: 760px) {
+      .card { view-timeline: --card inline; }
+      .card-image img { animation-name: drift-aside; }
+    }
+  }
+}
+@keyframes settle { from { transform: scale(1.09); } }
+@keyframes drift { from { translate: 0; } to { translate: 0 7.5%; } }
+@keyframes drift-aside { from { translate: -3.6%; } to { translate: 3.6%; } }
+@keyframes line-up { from { transform: translateY(var(--late, 0)); } to { transform: none; } }
+@keyframes sink { to { transform: translateY(16%) scale(1.06); } }
+
+/* Without motion or scripts every scene is one still screen */
+@media (prefers-reduced-motion: reduce) {
+  .face, .retail { margin-top: 0; }
+  .scene.face, .scene.retail, .scene.making { height: auto; }
+}
+@media (scripting: none) {
+  .scene.scene { height: auto; margin-top: 0; --p: 1; }
+  .scene.hero { --p: 0; }
+  .pin { position: relative; }
+  .face-outside { opacity: 0; }
+  .viewer-stage, .viewer-stages { display: none; }
+  .making-words { align-content: center; }
+  .making-words span { grid-area: auto; opacity: 1; transform: none; font-size: min(12vw, 19svh); }
+}

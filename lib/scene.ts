@@ -1,24 +1,42 @@
+type Draw = (progress: number, enter: number, leave: number) => void;
+type Watched = { el: HTMLElement; draw: Draw; top: number; shown: number; goal: number; enter: number; leave: number };
+const scenes = new Set<Watched>(), unit = (v: number) => Math.min(1, Math.max(0, v));
+let raf = 0, last = 0;
+
+/** One frame for all scenes: first measure, then draw only what changed. */
+function step(now: number) {
+  raf = 0;
+  const view = window.innerHeight, blend = 1 - Math.exp(-Math.min(64, now - last) / 90); last = now;
+  const changed = [...scenes].filter((s) => {
+    const { top, bottom, height } = s.el.getBoundingClientRect(), { shown, enter, leave } = s, far = s.shown < 0 || Math.abs(top - s.top) > view * 1.2;
+    s.top = top; s.goal = unit(-top / Math.max(1, height - view)); s.enter = unit(1 - top / view); s.leave = unit(1 - bottom / view);
+    // A wheel click is smoothed; a jump over whole scenes lands on its frame at once.
+    s.shown = far || Math.abs(s.goal - shown) < .0004 ? s.goal : shown + (s.goal - shown) * blend;
+    return s.shown !== shown || s.enter !== enter || s.leave !== leave;
+  });
+  for (const s of changed) s.draw(s.shown, s.enter, s.leave);
+  if (changed.some((s) => s.shown !== s.goal)) raf = requestAnimationFrame(step);
+}
+const queue = () => { if (!raf) { last = performance.now() - 16; raf = requestAnimationFrame(step); } };
+
 /**
  * Follows a tall section whose first child sticks to the screen. Calls `draw` with 0 when the section
- * reaches the top of the screen and 1 when it is about to leave, and with how far it has come into view.
- * The value trails the scroll position a little, so that a mouse wheel does not make the scene jump.
+ * reaches the top of the screen and 1 when it is about to leave, and with how far it has come into view and gone out of it.
+ * The first value trails the scroll position a little, so that a mouse wheel does not make the scene jump.
  */
-export function watchScene(el: HTMLElement, draw: (progress: number, enter: number) => void) {
-  let raf = 0, shown = -1, last = 0;
-  const step = (now: number) => {
-    raf = 0;
-    const { top, height } = el.getBoundingClientRect(), view = window.innerHeight;
-    const goal = Math.min(1, Math.max(0, -top / Math.max(1, height - view))), enter = Math.min(1, Math.max(0, 1 - top / view));
-    const blend = shown < 0 ? 1 : 1 - Math.exp(-Math.min(64, now - last) / 90); last = now;
-    shown = shown < 0 ? goal : shown + (goal - shown) * blend;
-    if (Math.abs(goal - shown) < .0004) shown = goal;
-    draw(shown, enter);
-    if (shown !== goal) raf = requestAnimationFrame(step);
+export function watchScene(el: HTMLElement, draw: Draw) {
+  const scene: Watched = { el, draw, top: 0, shown: -1, goal: 0, enter: -1, leave: -1 };
+  if (!scenes.size) { window.addEventListener('scroll', queue, { passive: true }); window.addEventListener('resize', queue); }
+  scenes.add(scene); queue();
+  return () => {
+    scenes.delete(scene); if (scenes.size) return;
+    cancelAnimationFrame(raf); raf = 0; window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue);
   };
-  const queue = () => { if (!raf) { last = performance.now() - 16; raf = requestAnimationFrame(step); } };
-  queue();
-  window.addEventListener('scroll', queue, { passive: true }); window.addEventListener('resize', queue);
-  return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); };
+}
+
+/** Writes the scene values that the styles use. */
+export function setScene(el: HTMLElement, p: number, enter: number, leave: number) {
+  el.style.setProperty('--p', p.toFixed(4)); el.style.setProperty('--in', enter.toFixed(4)); el.style.setProperty('--out', leave.toFixed(4));
 }
 
 /** 0 before `from`, 1 after `to`, eased in between. */

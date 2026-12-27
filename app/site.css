@@ -115,7 +115,7 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
 
 /* 7. Technical */
 .technical { position: relative; display: grid; align-items: center; min-height: 100svh; overflow: hidden; background: var(--night); color: #fff; padding: var(--band) var(--gutter); isolation: isolate; }
-.technical img { position: absolute; z-index: -1; right: -26vw; bottom: 0; width: 100vw; max-width: none; height: 100%; object-fit: cover; object-position: center bottom; mask-image: linear-gradient(to right, transparent 4%, #000 46%); }
+.rotor { position: absolute; z-index: -1; right: -26vw; bottom: 0; width: 100vw; height: 100%; overflow: hidden; mask-image: linear-gradient(to right, transparent 4%, #000 46%); }
 .technical ul { list-style: none; margin: 34px 0 0; padding: 0; width: min(100%, 520px); font-size: clamp(22px, 2.1vw, 33px); font-weight: 520; letter-spacing: -.03em; }
 .technical li a { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-top: 1px solid #ffffff38; transition: padding .35s var(--swift), color .2s; }
 .technical li:last-child a { border-bottom: 1px solid #ffffff38; }
@@ -214,7 +214,7 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
   .open .header-menu .languages { font-size: 18px; gap: 22px; }
   .footer-columns { grid-template-columns: 1fr 1fr; }
   .technical { align-items: end; padding-top: 86vw; }
-  .technical img { inset: 0 auto auto -40vw; width: 180vw; height: 101vw; mask-image: linear-gradient(#000 62%, transparent); }
+  .rotor { inset: 0 auto auto -40vw; width: 180vw; height: 101vw; mask-image: linear-gradient(#000 62%, transparent); }
 }
 @media (max-width: 760px) {
   :root { --round: 22px; }

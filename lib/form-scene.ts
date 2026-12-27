@@ -64,7 +64,7 @@ export async function createFormScene(host: HTMLElement, still: boolean, base = 
   };
   pivot.add(...Object.values(stages));
 
-  let stage: Stage = still ? 'final' : 'points', previous: Stage | null = null, sweep = 1, spin = 0;
+  let stage: Stage = still ? 'final' : 'points', previous: Stage | null = null, sweep = 1, spin = 0, distance = 7.6;
   let active = true, disposed = false, raf = 0, dragging = false, vx = 0, vy = 0;
   pivot.rotation.set(.06, -.55, 0);
 
@@ -73,10 +73,12 @@ export async function createFormScene(host: HTMLElement, still: boolean, base = 
     for (const s of Object.keys(stages) as Stage[]) stages[s].visible = s === stage || s === previous;
     clip(stages[stage], below); if (previous) clip(stages[previous], above);
   };
+  // The scan starts small; the finished head is the giant.
+  const approach = () => camera.position.set(0, 0, distance * (camera.aspect < .84 ? 1.18 - .18 * spin : 1.22 - .3 * spin));
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = host; if (!w || !h) return;
     renderer.setSize(w, h); camera.aspect = w / h;
-    camera.position.set(0, 0, 7.6 * Math.max(1, .84 / camera.aspect)); camera.updateProjectionMatrix(); request();
+    distance = 7.6 * Math.max(1, .84 / camera.aspect); camera.updateProjectionMatrix(); approach(); request();
   };
   const draw = () => {
     raf = 0; if (disposed || !active) return;
@@ -106,7 +108,7 @@ export async function createFormScene(host: HTMLElement, still: boolean, base = 
       cuts.forEach(([from, to], i) => { if (p > from) { k = i + 1; part = Math.min(1, (p - from) / (to - from)); } });
       const next = stageOrder[k], old = part < 1 && k ? stageOrder[k - 1] : null;
       if (next !== stage || old !== previous) { stage = next; previous = old; show(); }
-      sweep = part; pivot.rotation.y += (p - spin) * 1.7; spin = p; request();
+      sweep = part; pivot.rotation.y += (p - spin) * 1.7; spin = p; approach(); request();
     },
     setActive(on) { active = on; if (on) request(); },
     turn(x, y) { vx = x * .28; vy = y * .28; request(); },
