@@ -82,6 +82,27 @@ def strip(loc, target, w, h, watts, color=(1, 1, 1), roll=0., soft=.5, diffuse=T
     o.visible_camera = False; o.visible_shadow = False; o.visible_diffuse = diffuse; return o
 
 
+def grain(m, scale, dark, lo, hi, cells=False):
+    """Material that is not one flat colour: noise (or crystal cells) stretched by `scale` runs between `dark` and the base colour."""
+    n, l, b = nodes_of(m); c = n.new('ShaderNodeTexCoord'); p = n.new('ShaderNodeMapping'); p.inputs['Scale'].default_value = scale; l.new(c.outputs['Object'], p.inputs[0])
+    t = n.new('ShaderNodeTexVoronoi' if cells else 'ShaderNodeTexNoise'); l.new(p.outputs[0], t.inputs['Vector']); r = n.new('ShaderNodeMapRange'); q = n.new('ShaderNodeMapRange'); k = n.new('ShaderNodeMix'); k.data_type = 'RGBA'
+    if cells: s = n.new('ShaderNodeSeparateColor'); l.new(t.outputs['Color'], s.inputs[0]); f = s.outputs[0]
+    else: t.inputs['Detail'].default_value = 5; r.inputs['From Min'].default_value, r.inputs['From Max'].default_value = .32, .62; l.new(t.outputs[0], r.inputs[0]); f = r.outputs[0]
+    q.inputs['To Min'].default_value, q.inputs['To Max'].default_value = lo, hi; l.new(f, q.inputs[0]); l.new(q.outputs[0], b.inputs['Roughness'])
+    k.inputs[6].default_value = lin(dark); k.inputs[7].default_value = b.inputs['Base Color'].default_value; l.new(f, k.inputs[0]); l.new(k.outputs[2], b.inputs['Base Color']); return m
+
+
+def layered(m, pitch, glue):
+    """Plywood: dark veneers along object y, only on the sawn edges."""
+    n, l, b = nodes_of(m); old = b.inputs['Base Color'].links[0].from_socket; f = None
+    for node, out, axis, rule in (('ShaderNodeTexCoord', 'Object', 1, lambda q: (setattr(q, 'operation', 'PINGPONG'), setattr(q.inputs[1], 'default_value', pitch / 2))), ('ShaderNodeNewGeometry', 'Normal', 1, lambda q: setattr(q, 'operation', 'ABSOLUTE'))):
+        c = n.new(node); x = n.new('ShaderNodeSeparateXYZ'); l.new(c.outputs[out], x.inputs[0]); q = n.new('ShaderNodeMath'); rule(q); l.new(x.outputs[axis], q.inputs[0])
+        g = n.new('ShaderNodeMath'); g.operation = 'LESS_THAN'; g.inputs[1].default_value = pitch * .2 if f is None else .5; l.new(q.outputs[0], g.inputs[0])
+        if f is None: f = g.outputs[0]
+        else: k = n.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; l.new(f, k.inputs[0]); l.new(g.outputs[0], k.inputs[1]); f = k.outputs[0]
+    k = n.new('ShaderNodeMix'); k.data_type = 'RGBA'; l.new(f, k.inputs[0]); l.new(old, k.inputs[6]); k.inputs[7].default_value = lin(glue); l.new(k.outputs[2], b.inputs['Base Color']); return m
+
+
 # --- opening scene -------------------------------------------------------------------------------
 # The page draws the irises itself, so that they can follow the visitor. It needs three layers of the
 # same view: white eyeballs, black eyeballs (only reflections) and closed lids. lib/eyes.json holds the
@@ -205,33 +226,122 @@ def rotor():
     camera((-.6, -8.6, 2.5), (.9, 0, 1.5), 50, (2400, 1350), shift=(0, .06))
 
 
-def opening():
-    """KINETIC. The face slides open and the light is on inside. FRAMES="0,10,63" renders frames 0 to 63 in steps of 10."""
+def split(o, y0, inside):
+    """Cuts a sculpture at y0 into a head and a face without a visible seam, and lines the head with a painted inner wall."""
     import bmesh
-    S.render.film_transparent = True; S.view_settings.exposure = 0
+    from mathutils.bvhtree import BVHTree
+    data = o.data; V = [v.co.copy() for v in data.vertices]; N = [v.normal.copy() for v in data.vertices]; T = [tuple(p.vertices) for p in data.polygons]
+    fans = [(f[0], f[i], f[i + 1]) for f in T for i in range(1, len(f) - 1)]; tree = BVHTree.FromPolygons(V, fans); out = []
+    def normal(p):
+        q, _, i, _ = tree.find_nearest(p); A, B, C = (V[j] for j in fans[i]); c = (B - A).cross(C - A); d = max(c.length_squared, 1e-18)
+        u = (C - B).cross(q - B).dot(c) / d; v = (A - C).cross(q - C).dot(c) / d; return (N[fans[i][0]] * u + N[fans[i][1]] * v + N[fans[i][2]] * (1 - u - v)).normalized()
+    for side in (1, -1):
+        q = o.copy(); q.data = data.copy(); S.collection.objects.link(q); bm = bmesh.new(); bm.from_mesh(q.data)
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, y0, 0), plane_no=(0, -side, 0), clear_outer=True); bm.to_mesh(q.data)
+        q.data.normals_split_custom_set_from_vertices([normal(v.co) for v in q.data.vertices]); out.append(q)
+    w = []  # The wall gets thinner where the sculpture itself is thin, as in the ears.
+    for v in out[0].data.vertices:
+        n = normal(v.co); hit = tree.ray_cast(v.co - n * .004, -n, .25)[3]; w.append(v.co - n * min(.05, .3 * hit if hit else .05))
+    mesh('lining', w, [tuple(p.vertices)[::-1] for p in out[0].data.polygons if p.center.z > .22], inside); bpy.data.objects.remove(o); return out, tree
+
+
+def opening():
+    """KINETIC. The face rides out on telescopic slides, built the way a workshop would. FRAMES="0,10,63" renders frames 0 to 63 in steps of 10.
+
+    1 unit is about 1.25 m, `d` is the depth behind the cut. Orange moves, grey stands still, black drives.
+    """
+    import trimesh
+    from shapely.geometry import Point, Polygon
+    from shapely.ops import unary_union
+    S.render.film_transparent = True; S.render.use_persistent_data = True; S.cycles.max_bounces = 4; S.view_settings.exposure = 0
     v = bpy.data.worlds.new('w'); S.world = v; v.use_nodes = True; bg = next(x for x in v.node_tree.nodes if x.type == 'BACKGROUND'); bg.inputs['Strength'].default_value = .1
     if a.hdri:
         t = v.node_tree.nodes.new('ShaderNodeTexEnvironment'); t.image = bpy.data.images.load(a.hdri); v.node_tree.links.new(t.outputs[0], bg.inputs[0])
-    skin = mat('porcelain', '#efe6dc', rough=.24, coat=.5); bar = mat('bar', '#8a8e94', metal=1, rough=.22)
-    o = figure('marble_bust_01', skin, 3.5, .43, .35, refine=True); t = solid(o); c = t.bounds.mean(0); y0 = np.quantile(t.vertices[:, 1], .36)
-    face = o.copy(); face.data = o.data.copy(); S.collection.objects.link(face)
-    for q, side in ((o, 1), (face, -1)):
-        bm = bmesh.new(); bm.from_mesh(q.data); bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, y0, 0), plane_no=(0, -side, 0), clear_outer=True); bm.to_mesh(q.data); mod(q, 'SOLIDIFY', thickness=.05, offset=-1)
-    loop_ = max(t.section(plane_origin=(0, y0, 0), plane_normal=(0, 1, 0)).discrete, key=len); m = loop_.mean(0)
-    def frame(k, y):
-        r = m + (loop_ - m) * k; r[:, 1] = y; lo, hi = r.min(0), r.max(0)
-        return [tubes('ring', [r], .035, bar), tubes('grid', [[(x, y, lo[2] + .5), (x, y, hi[2] - .45)] for x in np.linspace(lo[0] + .55, hi[0] - .55, 3)] + [[(lo[0] + .38, y, z), (hi[0] - .38, y, z)] for z in (1.1, 1.75, 2.4)], .03, bar)]
-    frame(.93, y0 + .04); front = frame(.8, y0 - .04)
-    for q in ribs(t, 1, .16, .05, 1.5): 
-        if q[0, 1] > y0 + .1: tubes('rib', [q], .018, bar)
-    ball(m[0], y0 + .75, 1.75, .34, mat('lamp', '#ff5a14', emit=9)); S.collection.objects[-1].visible_camera = False; light((-5.5, -7, 6), 1.6, 620, target=(0, 0, 1.8)); light((-6, 5, 4), 1.6, 760, (1, .86, .76), target=(0, 0, 1.8)); light((6, -3, 2), 3, 60, target=(0, 0, 1.8))
+    skin = mat('porcelain', '#efe6dc', rough=.24, coat=.5); lining = worn(mat('topcoat', '#e2450c', rough=.6), .5, .72, 3, .2, 26, .006); foam = mat('foam', '#e3cf9a', rough=.9, noise=60); glass = mat('laminate', '#f3ece0', rough=.4)
+    zincs = grain(mat('galvanised', '#bfc1bd', metal=.15), (24, 24, 24), '#a6aaa8', .38, .54, True); birch = layered(grain(mat('birch', '#d9bb8b'), (34, 34, 2.6), '#bd9560', .55, .75), .0062, '#7d5a34')
+    paint = grain(worn(mat('powder', '#ff5210'), .3, .5, 3, .06, 70, .002), (3, 3, 3), '#f64b0e', .34, .5); black = worn(mat('black', '#1d1e20'), .34, .52, 4, .05, 70, .002); rail = grain(mat('rail', '#dcdfe1', metal=1), (160, 2, 160), '#aeb2b5', .2, .38); bolt_ = mat('bolt', '#d0d3d5', metal=.7, rough=.3); led = mat('led', '#ffe0bf', emit=3.4)
+    o = figure('marble_bust_01', skin, 3.5, .43, .35, refine=True); t = solid(o); y0 = float(np.quantile(t.vertices[:, 1], .36))
+    rim = Polygon(max(t.section(plane_origin=(0, y0, 0), plane_normal=(0, 1, 0)).discrete, key=len)[:, [0, 2]]).buffer(0); (head, face), tree = split(o, y0, lining)
+
+    def plate(poly, d0, d1, m):
+        for g in getattr(poly, 'geoms', [poly]):
+            e = trimesh.creation.extrude_polygon(g.simplify(.0008), d1 - d0); q = np.c_[e.vertices[:, 0], y0 + d0 + e.vertices[:, 2], e.vertices[:, 1]]; mesh('plate', q, [tuple(map(int, f))[::-1] for f in e.faces], m, False)
+    def block(x0, x1, d0, d1, z0, z1, m): return box((x0 + x1) / 2, y0 + (d0 + d1) / 2, z0, x1 - x0, d1 - d0, z1 - z0, m, .006)
+    def aim(o, p, q):
+        p, q = (Vector((k[0], y0 + k[1], k[2])) for k in (p, q)); o.matrix_world = Matrix.Translation(p) @ (q - p).to_track_quat('Z', 'X').to_matrix().to_4x4(); return o
+    def tube(p, q, w, m): w /= 2; return aim(prism('tube', [(-w, -w), (w, -w), (w, w), (-w, w)], 0, math.dist(p, q), m, w=.006), p, q)
+    def rod(p, q, r, m, n=32): return aim(revolve('rod', [(.0005, 0), (r, 0), (r, math.dist(p, q)), (.0005, math.dist(p, q))][::-1], m, n), p, q)
+    def web(x, pts, m):
+        k = len(pts); return mesh('web', [(s, y0 + d, z) for s in (x, x + .01) for d, z in pts], [tuple(range(k)), tuple(range(k, 2 * k))[::-1]] + [(i, i + k, (i + 1) % k + k, (i + 1) % k) for i in range(k)], m, False)
+    kit = [rod((0, 0, 0), (0, 0, .005), 1.35, bolt_, 20), rod((0, 0, 0), (0, 0, .018), 1, bolt_, 6)]
+    for q in kit: q.hide_render = True
+    def bolt(x, d, z, to=(0, -1, 0), r=.015):
+        out = []
+        for q in kit:
+            k = q.copy(); k.hide_render = False; S.collection.objects.link(k); out.append(aim(k, (x, d, z), (x + to[0], d + to[1], z + to[2]))); k.matrix_world = k.matrix_world @ Matrix.Diagonal((r, r, 1, 1))
+        return out
+    left = (-1, 0, 0); full, half = [face], []
+
+    # Shell: laminate, foam core, laminate; the straight steel ring meets the free shape in a plywood plate.
+    for k0, k1, d, m in ((-.002, -.011, 0, glass), (-.011, -.04, .002, foam), (-.04, -.053, 0, glass)): plate(rim.buffer(k0).difference(rim.buffer(k1)), d, .014, m)
+    corners = [(-1.07, 1.15), (-1.07, 2.55), (-.88, 2.9), (-.6, 3.08), (-.24, 3.08), (.17, 2.85), (.24, 2.4), (.2, 1.55), (.08, 1.15), (-.2, .86), (-.9, .86)]
+    ring = Polygon(corners); outer, inner = (ring.buffer(k, join_style=2) for k in (.032, -.032)); plate(outer.difference(inner), .008, .072, zincs)
+    plate(rim.buffer(-.045).difference(inner).difference(unary_union([Point(q).buffer(.042, 32) for q in ((-.74, .72), (-.6, .66), (-.45, .72))])), .074, .096, birch)
+    for p, q in zip(corners, corners[1:] + corners[:1]):
+        k = max(1, int(math.dist(p, q) / .26))
+        for i in range(k): u = (i + .5) / k; bolt(p[0] + (q[0] - p[0]) * u, .008, p[1] + (q[1] - p[1]) * u)
+    edge = rim.buffer(-.078).exterior
+    for i in range(28):
+        q = edge.interpolate((i + .5) / 28, normalized=True)
+        if not outer.contains(q): bolt(q.x, .074, q.y, r=.009)
+    for d in (.42, .8, 1.18):
+        c = Vector((-.45, y0 + d, 1.85)); far = [(tree.ray_cast(c, Vector((math.cos(u), 0, math.sin(u))))[3] or 1.7, u) for u in np.linspace(0, TAU, 160, endpoint=False)]
+        k = Polygon([(c.x + min(r, 1.7) * math.cos(u), c.z + min(r, 1.7) * math.sin(u)) for r, u in far]).buffer(-.045); m = k.buffer(-.085).exterior; n = int(m.length / .2)
+        plate(k.difference(k.buffer(-.17)).difference(unary_union([m.interpolate((i + .5) / n, normalized=True).buffer(.045, 16) for i in range(n)])), d, d + .022, birch)
+
+    # Four two-stage slides: grey box on the frame, black box at half stroke, orange box on the face. Rails face the camera.
+    for side in (1, -1):
+        def beam(x0, x1, *r): return block(*((x0, x1) if side > 0 else (-1 - x1, -1 - x0)), *r)
+        for z in (1.3, 2.4):
+            beam(-1.09, -1.03, .3, 1.15, z - .048, z + .048, zincs); half += [beam(-.985, -.925, .3, 1.3, z - .048, z + .048, black), beam(-1.015, -.985, .305, 1.29, z - .018, z + .018, rail)]
+            full += [beam(-.88, -.8, .285, 1.36, z - .048, z + .048, paint), beam(-.91, -.88, .3, 1.35, z - .018, z + .018, rail), beam(-.93, -.75, .275, .287, z - .09, z + .09, paint)]
+            for d in (.31, .62): beam(-1.03, -.992, d, d + .112, z - .045, z + .045, bolt_)
+            for d in (.303, .44): half.append(beam(-.925, -.886, d, d + .112, z - .045, z + .045, bolt_))
+            if side > 0:
+                for i in range(12): full += [rod((-.91, .34 + i * .084, z), (-.9112, .34 + i * .084, z), .0085, black, 16)]; half += [rod((-1.015, .34 + i * .084, z), (-1.0162, .34 + i * .084, z), .0085, black, 16)]
+    for x in (-.965, -.035): full.append(block(x - .04, x + .04, .18, .275, 1.12, 2.58, paint))
+    for z in (1.3, 1.78, 2.4): full.append(block(-.925, -.075, .18, .275, z - .04, z + .04, paint))
+    for z, k in ((1.3, 1), (2.4, -1)):
+        full.append(web(-.885, [(.27, z + k * .045), (.27, z + k * .23), (.45, z + k * .045)][::k], paint))
+        for e in (-.055, .055): full += bolt(-1.005, .205, z + e, left, .011) + bolt(-1.005, .25, z + e, left, .011)
+
+    # Truss on the far wall, seen square on through the opening.
+    for d in (.128, .9): block(.158, .222, d - .032, d + .032, 1.2, 2.74, zincs)
+    for z in (1.232, 2.708): block(.158, .222, .13, 1.15, z - .032, z + .032, zincs)
+    tube((.19, .14, 1.27), (.19, .88, 1.87), .048, zincs); tube((.19, .88, 1.87), (.19, .14, 2.66), .048, zincs)
+    x = .146; web(x, [(.925, 1.68), (.925, 2.06), (.74, 2.06), (.66, 1.94), (.66, 1.8), (.74, 1.68)], zincs)
+    for d, z in ((.9, 1.74), (.9, 1.87), (.9, 2), (.74, 1.76), (.74, 1.98)): bolt(x, d, z, left)
+    for z, k in ((1.2, 1), (2.74, -1)):
+        web(x, [(.098, z), (.098, z + k * .3), (.2, z + k * .3), (.42, z + k * .1), (.42, z)][::k], zincs); web(x, [(.925, z), (.925, z + k * .18), (.74, z)][::k], zincs)
+        for d, h in ((.125, .08), (.125, .22), (.26, .06), (.36, .03), (.9, .06)): bolt(x, d, z + k * h, left)
+    for z in (1.3, 2.4): block(.09, .158, .6, .72, z - .06, z + .06, zincs)
+
+    # One electric cylinder, the cable chain, centring dowels and the light.
+    block(-1.03, .16, .36, .44, 1.6, 1.68, zincs); block(-.6, -.4, .335, .36, 1.6, 1.88, black); rod((-.5, .36, 1.78), (-.5, 1.75, 1.78), .065, black); rod((-.5, .335, 1.78), (-.5, .27, 1.78), .045, bolt_)
+    full.append(rod((-.5, .275, 1.78), (-.5, 1.7, 1.78), .029, rail))
+    for x in (-.57, -.43):
+        for z in (1.71, 1.85): bolt(x, .335, z)
+    links = [prism('link', [(-.043, -.028), (.043, -.028), (.043, .028), (-.043, .028)], 0, .038, black, w=.006) for _ in range(39)]
+    for x, z in ((-1.07, 1.35), (-1.07, 2.2), (.215, 1.9), (-.42, 3.08), (-.55, .86)): rod((x, .008, z), (x, -.05, z), .022, bolt_); rod((x, -.05, z), (x, -.085, z), .012, bolt_)
+    plate(inner.difference(inner.buffer(-.01)), .04, .055, led); strip((-.5, y0 + .6, 3.1), (-.2, y0 + .9, 1.4), .7, .6, 17, (1, .9, .78)); glow = S.collection.objects[-1].data.materials[0]
+    strip((-5.5, -7, 6), (0, 0, 1.8), 2.6, 3.4, 620); strip((-6, 5, 4), (0, 0, 1.8), 2, 4, 760, (1, .86, .76)); strip((6, -3, 2), (0, 0, 1.8), 3, 4, 60)
     camera((-7.6, -5.8, 2.1), (.0, -.62, 2.2), 69, (1100, 1100), shift=(-.035, 0))
-    first, step, last = map(int, os.environ.get('FRAMES', '63,1,63').split(',')); pins = ((c[0] - .5, 1.1), (c[0] + .5, 1.1), (c[0] - .5, 2.4), (c[0] + .5, 2.4), (c[0], 1.75))
+    full, half = group(full, Matrix()), group(half, Matrix()); glow = next(x for x in glow.node_tree.nodes if x.type == 'EMISSION').inputs[1].links[0].from_node.inputs[1]; led = nodes_of(led)[2].inputs['Emission Strength']; lit = glow.default_value, led.default_value
+    first, step, last = map(int, os.environ.get('FRAMES', '63,1,63').split(','))
     for k in range(first, last + 1, step):
-        u = k / 63; gap = 1.3 * (u * u * (3 - 2 * u)); old = set(bpy.data.objects)
-        face.location.y = -gap
-        for q in front: q.location.y = -gap
-        for x, z in pins: ram((x, y0 + .3 * (1 - u), z), (x, y0 - gap - .04, z), .1)
+        u = k / 63; gap = 1.3 * (u * u * (3 - 2 * u)); full.location.y, half.location.y = -gap, -gap / 2; on = min(1, gap / .09)  # The light comes on as the face lets go.
+        glow.default_value, led.default_value = lit[0] * on, lit[1] * on
+        bend = 1.05 - gap / 2; way = np.array([(.28 - gap, 1.62)] + [(bend + .09 * math.sin(q), 1.53 + .09 * math.cos(q)) for q in np.linspace(0, math.pi, 17)] + [(.34, 1.44)]); at = np.r_[0, np.cumsum(np.hypot(*np.diff(way, axis=0).T))]
+        for i, q in enumerate(links): aim(q, *((-.66, *(np.interp(.003 + i * .045 + e, at, way[:, j]) for j in (0, 1))) for e in (0, .038)))
         S.render.filepath = a.out.replace('.png', f'-{k:02d}.png'); bpy.ops.render.render(write_still=True)
-        for q in set(bpy.data.objects) - old: bpy.data.objects.remove(q)
     raise SystemExit

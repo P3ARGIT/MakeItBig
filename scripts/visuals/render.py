@@ -1,6 +1,6 @@
 """Renders the MAKE IT BIG studio visuals with Blender Cycles (bpy).
 
-    pip install bpy scikit-image numpy
+    pip install bpy scikit-image numpy trimesh shapely mapbox-earcut
     python render.py <scene> <out.png> [--scale 1.0] [--samples 96] [--hdri studio.hdr] [--wire]
 
 Technical objects are generated here, the sculptures in giants.py. `framings.txt` lists the size, zoom
@@ -308,15 +308,6 @@ def ribs(t, axis, step, inset=0., least=.25, spacing=.03):
                 r = np.r_[r, r[:1]]
             c = r.mean(0); out.append(c + (r - c) * (1 - inset))
     return out
-
-
-def ram(p, q, r=.05):
-    """An actuator between two points: dark cylinder, bright rod, orange collar."""
-    p, q = Vector(p), Vector(q); d = q - p; L = d.length; M = Matrix.Translation(p) @ d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
-    group([revolve('barrel', [(.001, 0), (r, 0), (r, L * .55), (r * .45, L * .56), (.001, L * .56)][::-1], DARK, 32),
-           revolve('rod', [(.001, L * .5), (r * .42, L * .5), (r * .42, L), (.001, L)][::-1], STEEL, 24),
-           revolve('collar', [(r * .6, L * .54), (r * 1.18, L * .54), (r * 1.18, L * .6), (r * .6, L * .6), (r * .6, L * .54)], ORANGE, 32),
-           ball(0, 0, 0, r * 1.1, STEEL, 24), ball(0, 0, L, r * .9, STEEL, 24)], M)
 
 
 SKIN = mat('skin', '#e64607', rough=.62)
