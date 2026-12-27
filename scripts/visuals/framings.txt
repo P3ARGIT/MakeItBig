@@ -3,11 +3,13 @@
 eyes-white eyes_white 3000x1250 1 .108 0
 eyes-black eyes_black 3000x1250 1 .108 0
 eyes-shut eyes_shut 3000x1250 1 .108 0
+eyes-figure eyes_figure 3000x1250 1 .108 0
 retail-wide elephant 2400x1350 1 .11 0
 face opening - - - -   (frames: FRAMES=1,2,63)
 eyes-white-tall eyes_white 1080x1920 1.6 .3 0
 eyes-black-tall eyes_black 1080x1920 1.6 .3 0
 eyes-shut-tall eyes_shut 1080x1920 1.6 .3 0
+eyes-figure-tall eyes_figure 1080x1920 1.6 .3 0
 retail-tall elephant 1080x1920 .98 .225 0
 rotor-wide rotor 2400x1350 1 .06 0
 cnc-card lion 1200x1500 1 .03 0

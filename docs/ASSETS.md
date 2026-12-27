@@ -32,13 +32,15 @@ Each service and sector image has three crops: `-card` (640 and 1200 wide, 4:5),
 
 `moves/<scene>/` holds the part of the picture that moves while scrolling, in two widths. `lib/moves.json` has the render call, the number of frames and the place on each crop. The first frame equals the still, so a scene that gets new light needs new stills and new frames together. Publish them with `python scripts/visuals/publish.py --moves <folder> [scene ...]`.
 
+`scripts/visuals/overnight.py` renders everything again on a computer with a graphics card: films at twice their size, stills in 4K, with far more samples.
+
 `scripts/visuals/publish.py` turns the renders into the web images and moves every strong red to the brand orange, so that all scenes share one colour.
 
 No picture shows a square studio lamp. In the eyes the only light is one round lamp, drawn live by `lib/eye-wall.ts`; the lamps of that render are hidden from reflections. Glossy objects elsewhere are lit by long, thin strips (`strip()` in `giants.py`) that follow their form.
 
 The head (`opening` in `giants.py`) opens the way it would be built: a glass fibre shell with a foam core, birch plywood ribs, a galvanised steel frame and telescopic slides that carry the face on an orange frame.
 
-The eye wall is live. `lib/eye-wall.ts` draws the irises, their colours and the reaction of the pupils in WebGL on top of three renders of the same view: white eyeballs, black eyeballs (which leave only the reflections) and closed lids. `lib/eyes.json` holds the position of every eye and is shared by the shader and the Blender scene, so render all three layers again after changing it. The colour of each eye is set in `people` in `lib/eye-wall.ts`; the main eye wears the brand orange. `eyes-1600`, `eyes-2400` and `eyes-tall-1080` are stills of that wall, shown while it loads and to visitors who prefer reduced motion.
+The eye wall is live. `lib/eye-wall.ts` draws the irises, their colours and the reaction of the pupils in WebGL on top of three renders of the same view: white eyeballs, black eyeballs (which leave only the reflections) and closed lids. The first layer is transparent where the visitor stands, so that no eye is painted over them; `eyes_figure` gives that outline. `lib/eyes.json` holds the position of every eye and is shared by the shader and the Blender scene, so render all three layers again after changing it. The colour of each eye is set in `people` in `lib/eye-wall.ts`; the main eye wears the brand orange. `eyes-1600`, `eyes-2400` and `eyes-tall-1080` are stills of that wall, shown while it loads and to visitors who prefer reduced motion.
 
 Models and light are CC0 from Poly Haven: Marble Bust 01, Lion Head, Horse Statue 01, Concrete Cat Statue and Carved Wooden Elephant, with the HDRIs Studio Small 08 and Dresden Square.
 

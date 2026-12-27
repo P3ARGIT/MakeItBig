@@ -126,7 +126,7 @@ def eyes(mode='open'):
         c = Vector((x, .3, z)); parts = [revolve('ball', arc(.55 if mode == 'full' else 0, math.pi, r), ball_, 128)]
         if mode == 'full': parts += [revolve('iris', arc(.25, .55, r), iris, 128), revolve('pupil', arc(0, .25, r), pupil, 96)]
         q = (Vector((.2, -7, 1.1)) - c).normalized().to_track_quat('Z', 'Y').to_matrix().to_4x4(); group(parts, Matrix.Translation(c) @ q)
-        if mode == 'shut': up = -low + .02
+        if mode in ('shut', 'figure'): up = -low + .02
         for turn in (-up, math.pi + low):
             o = revolve('lid', arc(0, math.pi / 2, r * 1.05), lid, 128); mod(o, 'SOLIDIFY', thickness=.05 * r, offset=1); mod(o, 'BEVEL', width=.018 * r, segments=3, limit_method='ANGLE')
             o.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(turn, 4, 'X')
@@ -134,12 +134,13 @@ def eyes(mode='open'):
     light((-11, -7, 12), 2.2, 2300, target=(0, 0, 2.5)); light((9, -10, 4), 5, 240, target=(0, 0, 3)); S.world.cycles_visibility.glossy = False
     for lamp in S.collection.objects:
         if lamp.type == 'LIGHT': lamp.visible_glossy = False
-    person(.2 if TALL else -2.4, -4.2, 1.15, INK, 2.9)
+    if mode != 'shut': visitor(.2 if TALL else -2.4, -4.2, 1.2, INK, 2.85)
     camera((.2, -19, 1.7), (.2, 0, 1.7), 32, (3000, 1250), shift=(0, .108))
 
 
 def eyes_white(): eyes()
 def eyes_black(): eyes('black')
+def eyes_figure(): eyes('figure')  # Closed lids with the visitor: next to eyes_shut this gives the visitor's outline.
 def eyes_shut(): eyes('shut')
 def eyes_full(): eyes('full')
 

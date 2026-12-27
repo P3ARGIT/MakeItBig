@@ -14,6 +14,7 @@ import glob
 import math
 import os
 import random
+import sys
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
@@ -27,13 +28,26 @@ p.add_argument('--models', default='models')
 p.add_argument('--size', default=''); p.add_argument('--zoom', type=float, default=1); p.add_argument('--rise', type=float, default=0); p.add_argument('--pan', type=float, default=0)
 p.add_argument('--tone', default='', help='background colour of the technical scenes')
 p.add_argument('--region', default='', help='render only this part, as left,top,right,bottom from 0 to 1: the moving part of a scroll frame, laid over the still')
-a = p.parse_args()
+p.add_argument('--gpu', action='store_true', help='render on the graphics card'); p.add_argument('--noise', type=float, default=.02, help='stop sampling a pixel below this noise')
+# Also runs inside an installed Blender: blender -b --factory-startup -P render.py -- <scene> <out.png> ...
+a = p.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else None)
+sys.path += filter(None, [os.environ.get('MIB_LIBS')])
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
 S.render.engine = 'CYCLES'
 S.cycles.device = 'CPU'; S.cycles.samples = a.samples; S.cycles.use_denoising = True
-S.cycles.max_bounces = 6; S.cycles.adaptive_threshold = .02
+S.cycles.max_bounces = 6; S.cycles.adaptive_threshold = a.noise
+if a.gpu:
+    card = bpy.context.preferences.addons['cycles'].preferences
+    for kind in ('OPTIX', 'CUDA', 'HIP', 'ONEAPI', 'METAL'):
+        try: card.compute_device_type = kind
+        except TypeError: continue
+        card.refresh_devices(); found = [d for d in card.devices if d.type == kind]
+        if found:
+            for d in card.devices: d.use = d.type == kind
+            S.cycles.device = 'GPU'; print('GPU', kind, found[0].name, flush=True); break
+    else: raise SystemExit('No graphics card that Cycles can use')
 S.view_settings.view_transform = 'Standard' if a.wire else 'Khronos PBR Neutral'
 S.render.resolution_percentage = int(a.scale * 100)
 S.render.filepath = a.out
@@ -235,6 +249,34 @@ def person(x, y, h=1.0, material=INK, turn=0, stride=.09):
     for o in parts: bm.from_mesh(o.data); bpy.data.objects.remove(o)
     bm.to_mesh(m); o = bpy.data.objects.new('person', m); S.collection.objects.link(o); m.materials.append(material)
     mod(o, 'REMESH', mode='VOXEL', voxel_size=.0075, use_smooth_shade=True); mod(o, 'SMOOTH', factor=.6, iterations=7)
+    return group([o], Matrix.Translation((x, y, 0)) @ Matrix.Rotation(turn, 4, 'Z') @ Matrix.Scale(h, 4))
+
+
+def visitor(x, y, h=1.0, material=INK, turn=0):
+    """Someone who looks up at something big: a long coat, hands in the pockets, the weight on one leg, the head back."""
+    import bmesh
+    def loft(rows, n=40):
+        """Rows of (z, half width, half depth, sideways, forward), joined into one closed skin with soft shoulders."""
+        v = [(cx + w * math.copysign(abs(math.cos(t)) ** .85, math.cos(t)), cy + d * math.copysign(abs(math.sin(t)) ** .9, math.sin(t)), z) for z, w, d, cx, cy in rows for t in np.linspace(0, TAU, n, endpoint=False)]
+        f = [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for i in range(len(rows) - 1) for k in range(n)] + [tuple(range(n))[::-1], tuple(range((len(rows) - 1) * n, len(rows) * n))]
+        return mesh('skin', v, f, material)
+    parts = [
+        # Coat, from the hem below the knee up to the collar.
+        loft([(.235, .118, .088, .006, .012), (.245, .124, .092, .006, .012), (.36, .114, .084, .004, .006), (.5, .104, .076, .002, 0), (.6, .096, .068, -.004, 0), (.7, .108, .072, -.004, .004), (.76, .12, .07, -.002, .006), (.8, .112, .062, 0, .008), (.822, .074, .05, 0, .008), (.838, .044, .042, 0, .004), (.862, .038, .038, 0, .002), (.87, .034, .034, 0, .002)]),
+        # Head, leaning back.
+        loft([(.858, .02, .022, 0, .004), (.875, .031, .036, 0, .004), (.9, .042, .05, 0, .008), (.93, .0465, .056, 0, .014), (.958, .042, .05, 0, .02), (.98, .026, .032, 0, .024), (.988, .01, .013, 0, .025)])]
+    for side, lean, foot in ((-1, .0, 0), (1, .022, -.035)):
+        # Legs: one straight, one a little to the side and in front.
+        parts.append(loft([(.02, .021, .026, side * .05 + lean, foot), (.07, .022, .025, side * .05 + lean, foot + .004), (.16, .033, .036, side * .05 + lean * .7, foot * .6 + .008), (.3, .036, .038, side * .045, 0)], 24))
+        parts.append(loft([(0, .024, .056, side * .05 + lean * 1.3, foot - .034), (.018, .026, .06, side * .05 + lean * 1.3, foot - .034), (.034, .021, .04, side * .05 + lean * 1.2, foot - .02), (.045, .018, .024, side * .05 + lean, foot - .004)], 24))
+        # Sleeves: shoulder, elbow out, hand in the pocket.
+        for (a, b, r0, r1) in (((side * .1, .008, .775), (side * .148, .03, .62), .036, .031), ((side * .148, .03, .62), (side * .104, -.03, .5), .031, .027)):
+            a, b = Vector(a), Vector(b); o = revolve('sleeve', [(1e-4, -r0)] + [(r0 * math.sin(k), -r0 * math.cos(k)) for k in np.linspace(.2, math.pi / 2, 6)] + [(r1 * math.cos(k) + 1e-4, (b - a).length + r1 * math.sin(k)) for k in np.linspace(0, math.pi / 2, 7)], material, 24)
+            o.modifiers.clear(); o.data.transform(Matrix.Translation(a) @ (b - a).to_track_quat('Z', 'Y').to_matrix().to_4x4()); parts.append(o)
+    m = bpy.data.meshes.new('visitor'); bm = bmesh.new()
+    for o in parts: bm.from_mesh(o.data); bpy.data.objects.remove(o)
+    bm.to_mesh(m); o = bpy.data.objects.new('visitor', m); S.collection.objects.link(o); m.materials.append(material)
+    mod(o, 'REMESH', mode='VOXEL', voxel_size=.005, use_smooth_shade=True); mod(o, 'SMOOTH', factor=.5, iterations=6)
     return group([o], Matrix.Translation((x, y, 0)) @ Matrix.Rotation(turn, 4, 'Z') @ Matrix.Scale(h, 4))
 
 

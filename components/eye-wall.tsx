@@ -29,7 +29,9 @@ export default function EyeWall({ alt, children }: { alt: string; children: Reac
       progress = p; el.style.setProperty('--p', p.toFixed(4)); el.dataset.theme = p > .66 ? 'dark' : 'light';
       wall?.dive(span(p, .03, 1));
     });
-    const look = (e: PointerEvent) => wall?.look(e.clientX, e.clientY, e.type === 'pointerdown' && e.pointerType === 'mouse');
+    const look = (e: PointerEvent) => wall?.look(e.clientX, e.clientY);
+    // A click or a tap, but not the start of a scroll and not a link.
+    const poke = (e: MouseEvent) => { if (!(e.target as Element).closest?.('a, button, input, dialog')) wall?.poke(e.clientX, e.clientY); };
     // A finger that lets go counts as near for a moment longer, so that a tap is answered too.
     const leave = (e: PointerEvent) => { if (e.type === 'pointerleave' || e.pointerType !== 'mouse') wall?.leave(e.pointerType === 'mouse' ? 0 : .9); };
     const page = document.documentElement, ends = ['pointerup', 'pointercancel'] as const; ends.forEach((type) => window.addEventListener(type, leave, { passive: true })); page.addEventListener('pointerleave', leave);
@@ -39,8 +41,8 @@ export default function EyeWall({ alt, children }: { alt: string; children: Reac
       if (entry.isIntersecting) { if (away) setRound((n) => n + 1); return; }
       away = true; wall?.dispose(); wall = null; lost();
     }, { rootMargin: '200% 0px' }); if (isTouch()) far.observe(el);
-    window.addEventListener('pointermove', look, { passive: true }); window.addEventListener('pointerdown', look, { passive: true });
-    return () => { gone = true; stop(); surface.removeEventListener('webglcontextlost', lost); seen.disconnect(); far.disconnect(); wall?.dispose(); window.removeEventListener('pointermove', look); window.removeEventListener('pointerdown', look); ends.forEach((type) => window.removeEventListener(type, leave)); page.removeEventListener('pointerleave', leave); };
+    window.addEventListener('pointermove', look, { passive: true }); window.addEventListener('pointerdown', look, { passive: true }); window.addEventListener('click', poke);
+    return () => { gone = true; stop(); surface.removeEventListener('webglcontextlost', lost); seen.disconnect(); far.disconnect(); wall?.dispose(); window.removeEventListener('pointermove', look); window.removeEventListener('pointerdown', look); window.removeEventListener('click', poke); ends.forEach((type) => window.removeEventListener(type, leave)); page.removeEventListener('pointerleave', leave); };
   }, [round]);
   return <section className="scene hero" ref={track} data-theme="light"><div className="pin">
     <picture>

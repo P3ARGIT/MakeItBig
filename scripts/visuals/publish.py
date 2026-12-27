@@ -39,7 +39,7 @@ def grade(image):
 def save(image, name, widths, quality=84):
     for width in widths:
         size = (width, round(image.height * width / image.width))
-        image.resize(size, Image.LANCZOS).save(VISUALS / f'{name}-{width}.webp', quality=quality, method=5)
+        image.resize(size, Image.LANCZOS).save(VISUALS / f'{name}-{width}.webp', quality=quality, method=5, exact=True)  # exact keeps the colour of transparent pixels
 
 
 def share(image, name):
@@ -56,6 +56,13 @@ def still(source, name, size):
     if name.startswith('eyes'):
         # eyes-white-tall is served as eyes-tall-white-1080
         tall, layer = name.endswith('tall'), name.split('-')[1]
+        if layer == 'figure':
+            return
+        if layer == 'white':
+            # Transparent where the visitor stands, so that the page paints no eye over them. Their shadow is not part of it.
+            figure, wall = (np.asarray(Image.open(source / f"eyes-{k}{'-tall' * tall}.png").convert('RGB').resize(size, Image.LANCZOS)).astype(np.float32).mean(-1) for k in ('figure', 'shut'))
+            alpha = 1 - np.clip((1 - (figure / np.maximum(wall, 1)) ** 2.2 - .35) / .6, 0, 1)
+            image.putalpha(Image.fromarray((alpha * 255).round().astype(np.uint8)))
         save(image, f'eyes-tall-{layer}' if tall else name, size[:1], 92)
         return
     image = grade(image)

@@ -5,12 +5,12 @@ import { createGaze, type Role } from './gaze';
  * Draws the eye wall. The render supplies three layers of one view: white eyeballs, black eyeballs (which
  * leaves only the reflections) and closed lids. The shader finds the eyeball behind every pixel, paints the
  * iris there and puts the reflections back on top. That keeps the studio light while the eyes look around.
- * Every eye has its own colour, its own fibres and its own pupil. Pupils open when the pointer comes close, and a
- * click is a flash that runs over the wall. The light in the eyes is one round studio light.
+ * Every eye has its own colour, its own fibres and its own pupil. Pupils open when the pointer comes close. A click
+ * is answered by the eye under it; the eyes around it only notice. The light in the eyes is one round studio light.
  * The lids are drawn here too, as two halves of a thick shell that turn around the corners of the eye.
  * Camera and eye positions match scripts/visuals/giants.py.
  */
-export type EyeWall = { look(x: number, y: number, flash?: boolean): void; leave(hold?: number): void; dive(p: number): void; setActive(on: boolean): void; dispose(): void };
+export type EyeWall = { look(x: number, y: number): void; /** The visitor touches this point. Returns the eye that answers, or -1. */ poke(x: number, y: number): number; leave(hold?: number): void; dive(p: number): void; setActive(on: boolean): void; dispose(): void };
 type Layout = 'wide' | 'tall';
 const views = { wide: { file: 'eyes', size: [3000, 1250], lens: 32 / 36, rise: .108 }, tall: { file: 'eyes-tall', size: [1080, 1920], lens: 32 * 1.6 / 36, rise: .3 } };
 const camera = [.2, -19, 1.7] as const, wallY = .3;
@@ -28,8 +28,8 @@ const people: Record<Layout, Colour[]> = {
 
 /** Who is who on the wall. The large eyes, first in the list, show every role; neighbours never have the same one. */
 const cast: Record<Layout, Role[]> = {
-  wide: ['curious', 'bored', 'angry', 'happy', 'silly', 'happy', 'angry', 'curious', 'bored', 'normal', 'happy', 'bored', 'silly', 'curious', 'normal', 'silly', 'angry', 'angry', 'bored', 'normal', 'curious', 'happy', 'normal', 'silly', 'happy', 'curious', 'bored', 'angry', 'silly', 'normal', 'happy', 'curious', 'angry', 'bored', 'silly', 'happy'],
-  tall: ['curious', 'bored', 'angry', 'happy', 'silly', 'normal', 'angry', 'happy', 'curious', 'bored', 'silly', 'happy', 'normal', 'angry', 'bored', 'curious', 'happy', 'silly', 'normal', 'angry'],
+  wide: ['curious', 'tired', 'happy', 'happy', 'silly', 'happy', 'curious', 'tired', 'happy', 'normal', 'happy', 'bored', 'silly', 'happy', 'tired', 'curious', 'happy', 'happy', 'tired', 'normal', 'curious', 'happy', 'tired', 'silly', 'happy', 'curious', 'bored', 'happy', 'silly', 'normal', 'tired', 'curious', 'happy', 'tired', 'silly', 'happy'],
+  tall: ['curious', 'tired', 'happy', 'happy', 'silly', 'normal', 'happy', 'tired', 'curious', 'bored', 'silly', 'happy', 'tired', 'happy', 'curious', 'normal', 'happy', 'silly', 'tired', 'happy'],
 };
 
 const fragment = (n: number) => `precision highp float;
@@ -67,7 +67,8 @@ void main() {
   vec2 px = gl_FragCoord.xy, at = view.xy + (px - screen * .5) / (view.z * view.w);
   vec2 uv = at / image; float big = max(image.x, image.y), f = VIEWLENS;
   vec3 d = normalize(vec3((at.x - image.x * .5) / big / f, 1., ((at.y - image.y * .5) / big + VIEWRISE) / f));
-  vec3 W = lin(texture2D(white, uv).rgb), B = lin(texture2D(black, uv).rgb), color = W;
+  vec3 W = lin(texture2D(white, uv).rgb), B = lin(texture2D(black, uv).rgb), still = W, color = W;
+  float figure = 1. - texture2D(white, uv).a; // The first layer is transparent where the visitor stands.
   for (int i = 0; i < ${n}; i++) {
     vec4 e = eye[i], g = gaze[i], s = shape[i]; vec3 c = vec3(e.x, ${wallY}, e.y), o = cam - c; float r = e.z, b = dot(o, d), q = dot(o, o) - b * b;
     if (q > r * r * 1.21) continue;
@@ -123,6 +124,8 @@ void main() {
     }
     color = mix(B + max(W - B, 0.) * mix(vec3(1.), skin * shade, bare), lid, shutter);
   }
+  // The visitor stands in front of the wall, so no eye is painted over them.
+  color = mix(color, still, figure);
   // A trace of grain hides the steps in the soft gradients.
   float grain = fract(52.9829189 * fract(dot(px, vec2(.06711056, .00583715)))) - .5;
   gl_FragColor = vec4(pow(color * (1. - night), vec3(1. / 2.2)) + grain * .012 * (1. - night), 1.);
@@ -148,7 +151,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
   const at = (name: string) => gl.getUniformLocation(program, name);
   layers.forEach((image, i) => {
     gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
     for (const [k, value] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, value);
     gl.uniform1i(at(['white', 'black', 'shut'][i]), i);
   });
@@ -208,19 +211,23 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
   };
   const request = () => { if (!raf && active && !gone) raf = requestAnimationFrame(frame); };
   request();
-  return {
-    look(x, y, flash = false) {
+  const wall: EyeWall = {
+    look(x, y) {
       const w = canvas.clientWidth, h = canvas.clientHeight, cover = Math.max(w / iw, h / ih), px = middle(w, h) + (x - w / 2) / cover, py = (h - y) / cover, depth = 12.5;
       wanted[0] = camera[0] + (px - iw / 2) / big / v.lens * depth; wanted[2] = camera[2] + ((py - ih / 2) / big + v.rise) / v.lens * depth; touched = clock; crowd.look(wanted);
       // The same point, but on the wall itself.
-      const wall = wallY - camera[1]; lamp[0] = camera[0] + (px - iw / 2) / big / v.lens * wall; lamp[1] = camera[2] + ((py - ih / 2) / big + v.rise) / v.lens * wall;
-      reach.width = .28 * Math.max(w, h * .9) / cover / big / v.lens * wall; reach.until = Infinity; light.to = [x / w * 2 - 1, 1 - y / h * 2];
-      const wave = (i: number) => Math.hypot(list[i][0] - lamp[0], list[i][1] - lamp[1]) * .035;
-      if (flash && clock > 2) { pupil.forEach((y, i) => { y.flash = clock + wave(i); }); crowd.flinch(wave); }
+      const deep = wallY - camera[1]; lamp[0] = camera[0] + (px - iw / 2) / big / v.lens * deep; lamp[1] = camera[2] + ((py - ih / 2) / big + v.rise) / v.lens * deep;
+      reach.width = .28 * Math.max(w, h * .9) / cover / big / v.lens * deep; reach.until = Infinity; light.to = [x / w * 2 - 1, 1 - y / h * 2];
+    },
+    poke(x, y) {
+      if (clock < 2 || p > .1) return -1; wall.look(x, y);
+      const far = list.map(([ex, ez, r]) => Math.hypot(ex - lamp[0], ez - lamp[1]) / r), i = far.indexOf(Math.min(...far)); if (far[i] > 1.08) return -1;
+      pupil[i].flash = clock; crowd.poke(i); return i;
     },
     leave(hold = 0) { reach.until = clock + hold; if (!hold) crowd.leave(); },
     dive(value) { p = value; request(); },
     setActive(on) { active = on; if (on) { last = performance.now(); request(); } },
     dispose() { gone = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); },
   };
+  return wall;
 }
