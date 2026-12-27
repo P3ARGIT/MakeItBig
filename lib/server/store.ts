@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:workers';
-export interface Config {DB:D1Database;FILES:R2Bucket;OPENAI_API_KEY?:string;OPENAI_MODEL?:string;TWILIO_ACCOUNT_SID?:string;TWILIO_AUTH_TOKEN?:string;TWILIO_SENDER?:string;TWILIO_CONTENT_SID?:string;OWNER_WHATSAPP?:string;OWNER_OPT_IN?:string;OWNER_ACCESS_KEY?:string;PUBLIC_ORIGIN?:string;DEV_SIMULATOR?:string}
+export interface Config {DB:D1Database;FILES:R2Bucket;OPENAI_API_KEY?:string;OPENAI_MODEL?:string;TWILIO_ACCOUNT_SID?:string;TWILIO_AUTH_TOKEN?:string;TWILIO_SENDER?:string;TWILIO_CONTENT_SID?:string;OWNER_WHATSAPP?:string;OWNER_OPT_IN?:string;OWNER_ACCESS_KEY?:string;PUBLIC_ORIGIN?:string;DEV_SIMULATOR?:string;NOTIFY_WEBHOOK_URL?:string}
 export const config=()=>env as unknown as Config;
 export const db=()=>config().DB;
 export const sql=(q:string,...values:unknown[])=>db().prepare(q).bind(...values);

@@ -53,6 +53,9 @@ Open `/owner`, enter the local owner key and select a project to read transcript
 | `lib/server/relay.ts` | Twilio notifications, validation and exact reply routing |
 | `lib/server/store.ts` | Prepared D1 queries and conversation snapshots |
 | `lib/server/security.ts` | Session isolation, owner authorization and request limits |
+| `lib/server/headers.ts`, `proxy.ts` | Security headers and the script policy of every page |
+| `lib/server/notify.ts` | Optional notice to Dries of a new request or booking |
+| `components/privacy-page.tsx` | Privacy page; the gaps in yellow are for Dries |
 | `lib/server/uploads.ts` | Private upload validation and storage |
 | `db/schema.ts`, `drizzle/` | Schema and generated migrations |
 | `app/owner/page.tsx` | Protected owner console |
@@ -85,6 +88,8 @@ A random 256-bit HttpOnly, SameSite=Strict session cookie authorizes browser acc
 
 The browser receives persisted snapshots over authenticated, reconnecting SSE. React renders messages as plain text. Reference files are private downloads, never executable inline previews. PNG/JPG/PDF/STL/OBJ are accepted, 10 MB each and 10 per project; basic signatures are checked. This is not malware scanning or geometry analysis. The AI receives submitted text and attachment names only. Add an actual document/vision/geometry pipeline before claiming file-content analysis.
 
+New requests and bookings can be announced on a phone. Set the secret `NOTIFY_WEBHOOK_URL` to an ntfy topic (`https://ntfy.sh/<long random name>`), or to a Discord, Slack or Telegram webhook address, then press "Send a test notice" in `/owner`. The notice only holds the project code, the service or the time, and the address of `/owner`. Without the secret nothing is sent. Every request is in `/owner` whether or not the notice arrives; that page shows when the last one failed.
+
 The notification outbox persists failures. Atomic claims prevent concurrent sends. Provider acceptance never means delivery: only signed delivered/read callbacks do. A timeout or ambiguous server error becomes `uncertain`; the owner must check Twilio logs before any retry, avoiding blind duplicates. Failed and unavailable sends can be explicitly retried. Inbound provider IDs are deduplicated and missing/conflicting reply context is never guessed.
 
 ## Checks
@@ -99,10 +104,11 @@ node tests/languages.mjs
 node tests/seo.mjs
 node tests/quotes.mjs
 node tests/workflow.mjs
+node tests/security.mjs
 node tests/journey.mjs
 ```
 
-The journey test requires a running **local simulator** and local test-only Twilio fields in `.dev.vars`: `TWILIO_ACCOUNT_SID=AC00000000000000000000000000000000`, `TWILIO_AUTH_TOKEN=local-test-auth-token-only`, `TWILIO_SENDER=+15005550006`, `OWNER_OPT_IN=false`. It uses these to sign synthetic webhook requests; it never contacts Twilio. It creates disposable test conversations. Repeated runs may reach the intentional 10 new sessions/hour limit; use an isolated local database for repeated CI runs.
+The journey test requires a running **local simulator** and local test-only Twilio fields in `.dev.vars`: `TWILIO_ACCOUNT_SID=AC00000000000000000000000000000000`, `TWILIO_AUTH_TOKEN=local-test-auth-token-only`, `TWILIO_SENDER=+15005550006`, `OWNER_OPT_IN=false`. It uses these to sign synthetic webhook requests; it never contacts Twilio. It creates disposable test conversations. Repeated runs may reach the intentional limit of 30 new sessions an hour per address; use an isolated local database for repeated CI runs.
 
 The video reference could not be loaded. The typing interaction follows the written requirements; no claim is made about inspecting that video's animation.
 

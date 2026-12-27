@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import twilio from 'twilio';
-const origin='http://localhost:3000';
+const origin=process.env.ORIGIN||'http://localhost:3000';
 const vars=Object.fromEntries((await readFile('.dev.vars','utf8')).split(/\r?\n/).filter(l=>l.includes('=')).map(l=>[l.slice(0,l.indexOf('=')),l.slice(l.indexOf('=')+1)]));
 const ownerHeaders={Authorization:'Bearer '+vars.OWNER_ACCESS_KEY};
 async function request(path,{cookie='',body,headers={},method=body===undefined?'GET':'POST'}={}){const r=await fetch(origin+'/api/'+path,{method,headers:{Origin:origin,...(cookie?{Cookie:cookie}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{}),...headers},body:body===undefined?undefined:JSON.stringify(body)});const raw=await r.text();let data;try{data=JSON.parse(raw)}catch{data={error:raw}}return {r,data};}
