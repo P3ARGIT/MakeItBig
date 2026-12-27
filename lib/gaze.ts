@@ -9,11 +9,19 @@
  *
  * Every eye has a temperament. Together they are one crowd: some follow a neighbour that has seen something, now and
  * then a few look down at the small figure, and sometimes two of them look at each other.
+ *
+ * The lids ride on that. The upper lid follows the eyeball up and down with the same jumps, the lower one a little.
+ * On top lies a mood: wide open at something new, a squint at something worth a closer look, a sleepy lid that slips
+ * and catches itself. A blink comes last and pulls both lids together from whatever posture they are in: shut in a
+ * tenth of a second, a short touch, and back up three times slower with an uneven end. Lids draw their chances from
+ * their own source, so they never change where an eye looks.
  */
 export type Point = readonly [x: number, y: number, z: number];
 export type Gaze = {
   /** Four numbers per eye: the direction it looks in (x, y, z) and how far its lid is closed, 0 to 1. */
   eyes: Float32Array;
+  /** Two numbers per eye: the angle of the edge of the upper and of the lower lid on the shell, 0 straight ahead. */
+  lids: Float32Array;
   /** Per eye: 1 when it has just noticed the visitor, about .5 after something else, sinking back to 0. */
   arousal: Float32Array;
   /** Per eye: seconds since it came to rest on something new; 0 during a jump. */
@@ -22,6 +30,8 @@ export type Gaze = {
   look(point: Point): void;
   /** The pointer has left: attention fades sooner. */
   leave(): void;
+  /** A flash of light reaches eye i after so many seconds: it narrows, some blink. */
+  flinch(wait: (i: number) => number): void;
   /** One frame. `hold` turns the first eye to the camera, from 0 (free) to 1 (straight into the lens). */
   step(dt: number, hold?: number): void;
 };
@@ -43,40 +53,59 @@ export const tuning = {
   react: .12, wave: .045,
   /** Seconds between moments of the crowd: a shared discovery, a look at the figure, two eyes that meet. */
   notice: 6, figure: 13, pair: 11,
+  /** How far the upper and the lower lid follow the eye up and down. */
+  ride: [.74, .2],
+  /** Seconds between the moods of one eye, the length of a squint, and the share of the wall that may have a mood at once. */
+  mood: 14, squint: [1.1, 3], few: .14,
+  /** A full squint: how far the edges stay above and below the middle of the pupil, and the highest the lower lid can go. */
+  slit: [.19, .21], raise: .46,
+  /** How fast lids move, per second: lifting, sinking, tightening, letting go, and against a flash. */
+  lift: 15, sink: 3.6, tighten: 10, loosen: 5.5, guard: 30,
 };
-/** pause: length of rests, range: size of jumps, blinks: time between blinks, social: follows others, droop: heavy lid, slow: length of movements. */
+/** drop: how far the lid hangs at rest, as a part of the opening, squint: how often it narrows, doze: how often it slips off, jolt: how hard light hits it.
+ *  pause: length of rests, range: size of jumps, blinks: time between blinks, social: follows others, slow: length of movements. */
 const tempers = {
-  calm: { pause: 1.15, range: 1, blinks: 1.1, social: .5, droop: 0, slow: 1.05 },
-  curious: { pause: .75, range: 1.3, blinks: 1, social: .9, droop: 0, slow: .95 },
-  nervous: { pause: .55, range: .65, blinks: .65, social: .7, droop: 0, slow: .85 },
-  sleepy: { pause: 1.6, range: .85, blinks: .8, social: .15, droop: .15, slow: 1.35 },
-  lazy: { pause: 1.8, range: .7, blinks: 1.3, social: .25, droop: .06, slow: 1.2 },
+  calm: { pause: 1.15, range: 1, blinks: 1.1, social: .5, slow: 1.05, drop: .1, squint: .45, doze: 0, jolt: .7 },
+  curious: { pause: .75, range: 1.3, blinks: 1, social: .9, slow: .95, drop: .07, squint: .8, doze: 0, jolt: .75 },
+  nervous: { pause: .55, range: .65, blinks: .65, social: .7, slow: .85, drop: .05, squint: .5, doze: 0, jolt: 1 },
+  sleepy: { pause: 1.6, range: .85, blinks: .8, social: .15, slow: 1.35, drop: .25, squint: .12, doze: .45, jolt: .45 },
+  lazy: { pause: 1.8, range: .7, blinks: 1.3, social: .25, slow: 1.2, drop: .17, squint: .3, doze: .15, jolt: .5 },
 };
 const order = ['calm', 'curious', 'sleepy', 'nervous', 'calm', 'lazy', 'curious'] as const;
 
 const random = (seed: number) => () => { seed = seed + 0x6d2b79f5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+type Mood = { kind: 'squint' | 'wide' | 'doze'; from: number; until: number; deep: number; next: number };
+type Spring = { x: number; v: number };
+/** Moves towards a target without passing it, exact for any time step. */
+const pull = (s: Spring, to: number, speed: number, dt: number) => { const d = s.x - to, k = exp(-speed * dt), m = (s.v + speed * d) * dt; s.x = to + (d + m) * k; s.v = (s.v - speed * m) * k; };
+/** How far a blink has opened again: most of the way at once, a small sag, then the rest. */
+const opened = (u: number) => { const w = u + .035 * sin(u * 2 * Math.PI); return 1 - (1 - w) ** 3 * (1 + 1.4 * w) - .045 * sin(Math.PI * unit((u - .42) / .58)) ** 2; };
+/** Stops softly at 0. */
+const above = (v: number) => .5 * (v + sqrt(v * v + .0016));
 const unit = (v: number) => min(1, max(0, v)), smooth = (u: number) => u * u * (3 - 2 * u);
 
 export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 }: Scene): Gaze {
-  const n = list.length, eyes = new Float32Array(n * 4), arousal = new Float32Array(n), settled = new Float32Array(n), t = tuning;
+  const n = list.length, eyes = new Float32Array(n * 4), arousal = new Float32Array(n), settled = new Float32Array(n), lids = new Float32Array(n * 2), t = tuning;
   const chance = random(seed * 7919 + 17), between = (a: number, b: number) => a + (b - a) * chance();
   /** The turn (sideways, up) with which eye i looks at a point. */
   const aim = (i: number, [x, y, z]: Point): [number, number] => { const [ex, ez] = list[i], dx = x - ex, dy = wallY - y, dz = z - ez; return [atan2(dx, dy), atan2(dz, hypot(dx, dy))]; };
   /** Keeps an idle eye within a comfortable turn; it gets there softly, not against a wall. */
   const ease = ([a, b]: [number, number]): [number, number] => { const [side, up, down] = t.reach.map((v) => v * deg), top = b > 0 ? up : down, far = hypot(a / side, b / top), k = far > .7 ? (.7 + .3 * Math.tanh((far - .7) / .3)) / far : 1; return [a * k, b * k]; };
 
-  const crowd = list.map(([, , r], i) => {
-    const temper = tempers[i ? order[i % order.length] : 'calm'], rnd = random(seed * 104729 + i * 7451), at = aim(i, start);
+  const crowd = list.map(([, , r, top, low], i) => {
+    const temper = tempers[i ? order[i % order.length] : 'calm'], rnd = random(seed * 104729 + i * 7451), whim = random(seed * 15485863 + i * 3571), at = aim(i, start);
     return {
       temper, rnd, r,
       slow: t.heft * sqrt(r) * temper.slow, pace: 5 + (i * 7 % 11) * .7, lens: aim(i, camera),
       // Between rest and visitor: an idle eye keeps coming back to about here.
       home: aim(i, camera).map((v) => v * .5) as [number, number],
       at, from: at, goal: at, slip: [0, 0], begin: 0, end: 0, moving: false, chase: false, fix: null as null | [number, number],
-      next: .8 + 3.4 * rnd() * temper.pause, looks: 1 + Math.floor(rnd() * 3), cue: null as null | { at: number; to: [number, number]; hold: number },
+      next: .8 + 3.4 * rnd() * temper.pause, looks: 1 + Math.floor(rnd() * 3), cue: null as null | { at: number; to: [number, number]; hold: number; mood?: Mood['kind'] },
       watching: false, heard: Infinity, patience: 0,
       dart: [0, 0], shift: [0, 0], twitch: rnd() * 2, phase: rnd() * 100,
-      wink: { at: 1 + rnd() * t.blink * temper.blinks, from: -9, close: .1, stay: .05, open: .25, deep: 1, twice: false }, lid: .03,
+      wink: { at: 1 + rnd() * t.blink * temper.blinks, from: -9, close: .1, stay: .05, open: .25, deep: 1, twice: false, base: 0, shut: 0 },
+      whim, top, low, span: top + low, ease: (.6 + .45 * sqrt(r)) * (.55 + .45 * temper.slow), mood: null as null | Mood, feel: 2 + whim() * t.mood, drop: { x: temper.drop, v: 0 }, squint: { x: 0, v: 0 },
+      ride: at[1], set: 0, reset: whim() * 4, tense: 0, retense: 0, flash: { at: -9, hard: 0 },
     };
   });
   type Eye = (typeof crowd)[number];
@@ -87,9 +116,9 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 
   const due = { notice: between(3, 6), figure: between(6, 10), pair: between(4, 9) };
 
   const blink = (e: Eye, deep = 1, twice = false) => {
-    const k = (.85 + .4 * sqrt(e.r)) * (.6 + .4 * e.temper.slow) * (.9 + .25 * e.rnd()), w = e.wink;
-    w.from = clock; w.close = .095 * k; w.stay = (deep < 1 ? .015 : .045) * k; w.open = .25 * k; w.deep = deep; w.twice = twice;
-    w.at = clock + max(1.4, t.blink * e.temper.blinks * (.25 + 1.5 * e.rnd() ** 1.3));
+    const k = (.85 + .4 * sqrt(e.r)) * (.6 + .4 * e.temper.slow) * (.9 + .25 * e.whim()), w = e.wink;
+    w.from = clock; w.base = w.shut; w.close = .095 * k; w.stay = (deep < 1 ? .015 : .045) * k; w.open = .4 * k; w.deep = deep; w.twice = twice;
+    w.at = clock + max(1.4, t.blink * e.temper.blinks * (.25 + 1.5 * e.whim() ** 1.3));
   };
   const jump = (e: Eye, i: number, to: [number, number], stay: number, chase = false) => {
     const size = hypot(to[0] - e.at[0], to[1] - e.at[1]) / deg;
@@ -99,7 +128,7 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 
       const k = .06 + .06 * e.rnd(); e.fix = to; e.goal = [to[0] - (to[0] - e.at[0]) * k, to[1] - (to[1] - e.at[1]) * k]; e.next = e.end + (.1 + .1 * e.rnd()) * sqrt(e.slow);
       e.looks++;
     } else if (!chase) { const k = -.02 + .07 * e.rnd(); e.slip = [(to[0] - e.at[0]) * k, (to[1] - e.at[1]) * k]; }
-    if (size > 12 && clock - e.wink.from > 1.6 && e.rnd() < min(.45, (size - 12) / 50) * (chase ? .5 : 1)) blink(e, e.rnd() < .25 ? .6 : 1);
+    if (size > 12 && clock - e.wink.from > 1.6 && e.whim() < min(.45, (size - 12) / 50) * (chase ? .5 : 1)) blink(e, e.whim() < .25 ? .6 : 1);
   };
   /** An idle eye picks its next rest: small steps while it looks around, then a longer stare. */
   const wander = (e: Eye, i: number) => {
@@ -116,8 +145,9 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 
     const to: [number, number] = kind < .34 ? ease([e.lens[0] + loose(3), e.lens[1] + loose(3)]) : kind < .62 ? [e.home[0] + loose(16), e.home[1] + loose(7)] : ease([e.at[0] + loose(5), e.at[1] + loose(3)]);
     jump(e, i, to, t.stare * temper.pause * long());
   };
+  const feel = (e: Eye, kind: Mood['kind'], wait: number, long: number, deep = 1) => { e.mood = { kind, from: clock + wait, until: clock + wait + long, deep, next: 0 }; e.feel = clock + wait + long + t.mood * (.4 + 1.2 * e.whim()); };
   const free = (i: number) => !crowd[i].watching && !crowd[i].cue && (i > 0 || hold < .01);
-  const tell = (i: number, wait: number, point: Point, stay: number) => { crowd[i].cue = { at: clock + wait, to: ease(aim(i, point)), hold: stay }; };
+  const tell = (i: number, wait: number, point: Point, stay: number, mood?: Mood['kind']) => { crowd[i].cue = { at: clock + wait, to: ease(aim(i, point)), hold: stay, mood }; };
   /** Moments that several eyes share. Each one reacts in its own time. */
   const direct = () => {
     if (clock > due.notice) {
@@ -133,12 +163,13 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 
     if (clock > due.pair) {
       due.pair = clock + t.pair * between(.6, 1.5); const i = Math.floor(chance() * n), [x, z] = list[i];
       const other = near[i].find(({ k, far }) => far < 5 && free(k) && Math.abs(list[k][1] - z) < Math.abs(list[k][0] - x));
-      if (other && free(i)) { const [ox, oz, or] = list[other.k], stay = between(1.5, 2.8); tell(i, 0, [ox, wallY - or * 1.5, oz], stay); tell(other.k, between(.5, 1.1), [x, wallY - list[i][2] * 1.5, z], stay * between(.6, 1)); }
+      if (other && free(i)) { const [ox, oz, or] = list[other.k], stay = between(1.5, 2.8), doubt = crowd[i].whim() < .7; // One doubts, the other is all innocence.
+        tell(i, 0, [ox, wallY - or * 1.5, oz], stay, doubt ? 'squint' : undefined); tell(other.k, between(.5, 1.1), [x, wallY - list[i][2] * 1.5, z], stay * between(.6, 1), doubt ? 'wide' : undefined); }
     }
   };
 
   const step = (dt: number, held = 0) => {
-    clock += dt; direct(); hold += (held - hold) * (1 - exp(-dt * 9)); const quiet = clock - moved;
+    clock += dt; direct(); let moods = 0; for (const e of crowd) if (e.mood) moods++; hold += (held - hold) * (1 - exp(-dt * 9)); const quiet = clock - moved;
     for (let i = 0; i < n; i++) {
       const e = crowd[i], { rnd, temper, wink } = e;
       if (!e.watching && clock >= e.heard) {
@@ -156,7 +187,7 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 
         const to = aim(i, pointer), k = 1 - exp(-dt * e.pace); e.at = [e.at[0] + (to[0] - e.at[0]) * k, e.at[1] + (to[1] - e.at[1]) * k];
       } else {
         const k = exp(-dt / (.035 * e.slow)), s = e.slip; e.at = [e.at[0] - s[0] * (1 - k), e.at[1] - s[1] * (1 - k)]; e.slip = [s[0] * k, s[1] * k];
-        if (e.cue && clock >= e.cue.at) { const { to, hold: stay } = e.cue; e.cue = null; arousal[i] = max(arousal[i], .5); e.looks = 1; jump(e, i, to, stay); }
+        if (e.cue && clock >= e.cue.at) { const { to, hold: stay, mood } = e.cue; e.cue = null; if (mood) feel(e, mood, mood === 'wide' ? 0 : .3, stay * .85, .8 + .2 * e.whim()); arousal[i] = max(arousal[i], .5); e.looks = 1; jump(e, i, to, stay); }
         else if (clock >= e.next && !(e.cue && e.cue.at - clock < .4)) wander(e, i);
       }
       settled[i] = e.moving ? 0 : settled[i] + dt;
@@ -167,21 +198,53 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 
       const soon = 1 - exp(-dt * 45 / e.slow), a = clock + e.phase; e.shift = [e.shift[0] + (e.dart[0] - e.shift[0]) * soon, e.shift[1] + (e.dart[1] - e.shift[1]) * soon];
       let side = e.at[0] + e.shift[0] + (.22 * sin(a * .83) + .13 * sin(a * 1.97)) * deg, up = e.at[1] + e.shift[1] + (.16 * sin(a * .71 + 2) + .1 * sin(a * 2.3)) * deg;
 
-      // The lid: it sinks a little when the eye looks down, lifts when something happens, and blinks.
-      const still = i || (hold < .01 && !held); if (clock >= wink.at && still) { const kind = rnd(); blink(e, kind < .2 ? .4 + .3 * rnd() : 1, kind > .94); }
-      const s = clock - wink.from; let shut = 0;
-      if (s < wink.close) shut = smooth(s / wink.close); else if (s < wink.close + wink.stay) shut = 1; else { const u = (s - wink.close - wink.stay) / wink.open; if (u < 1) shut = 1 - smooth(u ** .75); else if (wink.twice) blink(e); }
-      shut *= wink.deep;
-      const rest = min(.2, max(0, .03 - .3 * up)) + temper.droop * (1 + .25 * sin(a * .31)) * (1 - .8 * arousal[i]); e.lid += (rest - e.lid) * (1 - exp(-dt * 11));
-      let lid = max(e.lid, shut + e.lid * .4 * (1 - shut)); up -= .035 * shut;
-      if (!i && hold > .001) { side += (e.lens[0] - side) * hold; up += (e.lens[1] - up) * hold; lid *= 1 - hold; }
-      // Never quite 0: the shadow under the lid would switch off.
-      eyes[i * 4] = sin(side) * cos(up); eyes[i * 4 + 1] = -cos(side) * cos(up); eyes[i * 4 + 2] = sin(up); eyes[i * 4 + 3] = min(1, max(.004, lid));
+      // Moods. They fill the rests that the gaze takes anyway, and only a few eyes have one at the same time.
+      const { whim, squint, drop } = e, pace = 1 / e.ease;
+      if (e.mood && (clock > e.mood.until || (e.moving && e.mood.kind === 'squint' && !e.watching && clock > e.mood.from + .3) || (e.mood.kind === 'doze' && arousal[i] > .3))) { const was = e.mood; e.mood = null; if (was.kind === 'doze') { feel(e, 'wide', 0, .3 + .5 * whim(), .6 + .4 * whim()); if (whim() < .5) wink.at = min(wink.at, clock + .4 + .3 * whim()); } }
+      if (!e.mood && clock > e.feel && settled[i] > .3 && arousal[i] < .75) {
+        const rest = e.watching ? 9 : e.next - clock, kind = whim();
+        if (moods >= max(2, n * t.few) || rest < 1) e.feel = clock + .4 + whim();
+        else if (kind < temper.doze && !e.watching) { moods++; feel(e, 'doze', 0, 5 + 5 * whim()); }
+        else if (whim() < temper.squint) {
+          moods++; const long = min(rest, t.squint[0] + (t.squint[1] - t.squint[0]) * whim()); feel(e, 'squint', 0, long, .6 + .4 * whim());
+          const other = near[i].find(({ k }) => !crowd[k].mood && !crowd[k].moving && crowd[k].temper.doze < .4); if (other && whim() < .35) feel(crowd[other.k], 'wide', .25 + .3 * whim(), long);
+        } else e.feel = clock + t.mood * (.15 + .4 * whim());
+      }
+      const mood = e.mood && clock > e.mood.from ? e.mood : null;
+      // Muscles never hold still: the lid settles anew every few seconds, and the grip of a squint changes.
+      if (clock > e.reset) { e.reset = clock + 1.5 + 4 * whim(); e.set = (whim() - .5) * .07; }
+      if (clock > e.retense) { e.retense = clock + .35 + .7 * whim(); e.tense = (whim() - .5) * .3; }
+      // Dozing: the lid slips down in steps.
+      if (mood?.kind === 'doze' && clock > mood.next) { mood.next = clock + .5 + 1.3 * whim(); mood.deep = mood.next > mood.until ? mood.deep : min(1.5, mood.deep + .06 + .14 * whim()); }
+
+      const awake = max(min(1, arousal[i] * 1.25), mood?.kind === 'wide' ? mood.deep : 0), hang = (temper.drop + (mood?.kind === 'doze' ? mood.deep - 1 : 0) + e.set + .014 * sin(a * .57) + .008 * sin(a * 1.7)) * (1 - awake);
+      pull(drop, hang, (hang < drop.x ? t.lift : t.sink) * pace, dt);
+      // Light in the eyes: narrow at once, then slowly trusting it again.
+      const hit = clock - e.flash.at, guard = hit > 0 && hit < 3 ? e.flash.hard * exp(-max(0, hit - .22) / .35) : 0;
+      const focus = mood?.kind === 'squint' ? mood.deep * (1 + e.tense) : e.watching && settled[i] > .8 ? .16 * temper.squint * (1 + e.tense) : 0, grip = max(focus, guard);
+      pull(squint, grip, grip > squint.x ? (guard > focus ? t.guard : t.tighten * pace) : t.loosen * pace, dt);
+
+      // The posture: riding on the eyeball, narrowed around the pupil by a squint, and never wider than the sculpture is cut.
+      e.ride += (up - e.ride) * (1 - exp(-dt / (.012 * e.slow * (up > e.ride ? 1.4 : 1)))); const { top, low, span, ride } = e, tight = min(1, squint.x);
+      let over = top - drop.x * span + t.ride[0] * ride + .1 * awake, under = -low + .035 + t.ride[1] * ride;
+      over += (min(over - .06, max(ride, -low + .2) + t.slit[0]) - over) * tight; under += (min(-low + t.raise, max(under + .1, ride - t.slit[1])) - under) * tight;
+      over = top - above(top - over); under = -low + above(under + low); over = max(over, under + .07);
+
+      // The blink, on top of any posture. A lid lands hard and leaves slowly.
+      const still = i || (hold < .01 && !held); if (clock >= wink.at && still) { const kind = whim(); blink(e, kind < .22 ? .4 + .3 * whim() : 1, kind > .92); if (mood?.kind === 'doze' || (temper.doze > .4 && whim() < .4)) { wink.close *= 1.9; wink.stay *= 3; wink.open *= 1.7; } }
+      const s = clock - wink.from, u = s < wink.close ? 0 : unit((s - wink.close - wink.stay) / wink.open); let shut = 0;
+      if (s < wink.close) shut = wink.base + (wink.deep - wink.base) * (1 - (1 - (s / wink.close) ** 1.8) ** 1.5); else shut = wink.deep * (1 - opened(u));
+      wink.shut = shut; if (wink.twice && u > .3) blink(e);
+      under += .068 * shut; over += (under - over) * shut; up -= .06 * shut;
+      if (!i && hold > .001) { side += (e.lens[0] - side) * hold; up += (e.lens[1] - up) * hold; over += (top - over) * hold; under -= (under + low) * hold; }
+      lids[i * 2] = over; lids[i * 2 + 1] = under;
+      eyes[i * 4] = sin(side) * cos(up); eyes[i * 4 + 1] = -cos(side) * cos(up); eyes[i * 4 + 2] = sin(up); eyes[i * 4 + 3] = unit(1 - (over - under) / span);
     }
   };
   step(0);
   return {
-    eyes, arousal, settled, step,
+    eyes, lids, arousal, settled, step,
+    flinch(wait) { crowd.forEach((e, i) => { e.flash = { at: clock + wait(i), hard: e.temper.jolt * (.7 + .4 * e.whim()) }; if (e.whim() < .3 * e.temper.jolt && (i || hold < .01)) e.wink.at = min(e.wink.at, clock + wait(i) + .05 + .1 * e.whim()); }); },
     look(point) {
       if (hypot(point[0] - pointer[0], point[2] - pointer[2]) < .01) return;
       pointer = [...point]; moved = clock;
