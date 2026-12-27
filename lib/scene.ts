@@ -54,4 +54,6 @@ export function setScene(el: HTMLElement, p: number, enter: number, leave: numbe
 
 /** 0 before `from`, 1 after `to`, eased in between. */
 export const span = (p: number, from: number, to: number) => { const t = Math.min(1, Math.max(0, (p - from) / (to - from))); return t * t * (3 - 2 * t); };
+/** Phones and tablets have little memory for graphics: there a drawing is thrown away when it is far off screen, and made again on the way back. */
+export const isTouch = () => matchMedia('(pointer: coarse)').matches;
 export const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

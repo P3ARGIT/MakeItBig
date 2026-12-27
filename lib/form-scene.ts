@@ -120,7 +120,7 @@ export async function createFormScene(host: HTMLElement, still: boolean, base = 
       disposed = true; cancelAnimationFrame(raf); observer.disconnect();
       host.removeEventListener('pointerdown', down); host.removeEventListener('pointermove', move); host.removeEventListener('pointerup', up); host.removeEventListener('pointercancel', up);
       scene.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); (m.material as THREE.Material | undefined)?.dispose(); });
-      env.dispose(); renderer.dispose(); renderer.domElement.remove();
+      env.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
     },
   };
 }

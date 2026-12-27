@@ -1,4 +1,8 @@
-@import 'tailwindcss';
+/* Only the files that are in use: components/ui holds many more, and their classes would double this stylesheet. A newly used one gets its name here. */
+@import 'tailwindcss' source(none);
+@source '../app';
+@source '../components/*.tsx';
+@source '../components/ui/{button,calendar,checkbox,progress,radio-group,sheet}.tsx';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 

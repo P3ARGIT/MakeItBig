@@ -2,6 +2,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
+import { isTouch } from '@/lib/scene';
 import type { ArmPlay } from '@/lib/arm-play';
 import type { ArmCopy } from '@/lib/site-copy';
 
@@ -10,12 +11,13 @@ export default function Arm({ alt, t }: { alt: string; t: ArmCopy }) {
   const box = useRef<HTMLDivElement>(null), area = useRef<HTMLDivElement>(null), paper = useRef<HTMLCanvasElement>(null), off = useRef<HTMLImageElement>(null), arm = useRef<ArmPlay | null>(null);
   const [on, setOn] = useState(false), [at, setAt] = useState(1), [turn, setTurn] = useState(0);
   useEffect(() => {
-    let gone = false;
+    let gone = false, asked = false;
     const near = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      near.disconnect();
+      if (!entry.isIntersecting) { if (arm.current && isTouch()) setTurn((n) => n + 1); return; }
+      if (asked) return;
+      asked = true;
       void import('@/lib/arm-play').then(({ playArm }) => { if (!gone) arm.current = playArm({ box: box.current!, area: area.current!, paper: paper.current!, off: off.current!, onSound: setOn, onWalk: setAt }); });
-    }, { rootMargin: '100% 0px' });
+    }, { rootMargin: isTouch() ? '50% 0px' : '100% 0px' });
     near.observe(area.current!);
     // A phone that is turned gets the other picture, and starts again on a fresh canvas.
     const shape = matchMedia('(max-aspect-ratio: 31/50)'), other = () => setTurn((n) => n + 1); shape.addEventListener('change', other);
@@ -28,6 +30,6 @@ export default function Arm({ alt, t }: { alt: string; t: ArmCopy }) {
       <img className="arm-off" ref={off} alt="" /><canvas key={turn} ref={paper} aria-hidden="true" />
     </div>
     <div className="arm-touch" ref={area} role="slider" tabIndex={0} aria-label={t.armLabel} aria-valuemin={1} aria-valuemax={90} aria-valuenow={at} onKeyDown={(e) => { if (!e.altKey && !e.ctrlKey && !e.metaKey && arm.current?.press(e.key)) e.preventDefault(); }} />
-    <button type="button" className="arm-sound" aria-pressed={on} aria-label={t.soundOn} onClick={() => arm.current?.toggleSound()}>{on ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}<span aria-hidden="true">{on ? t.soundOn : t.soundOff}</span></button>
+    <button type="button" className="arm-sound" data-on={on} onClick={() => arm.current?.toggleSound()}>{on ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}<span>{on ? t.soundOn : t.soundOff}</span></button>
   </>;
 }

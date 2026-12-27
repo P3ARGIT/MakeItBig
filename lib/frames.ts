@@ -29,8 +29,12 @@ export const framesAfter = (images: Promise<unknown>) => { before = Promise.race
 /** The smallest size that still looks sharp in motion; a moving picture may be drawn 1.6 times too large. */
 export const pickSize = (sizes: number[], shown: number) => sizes.find((s) => s >= shown * Math.min(devicePixelRatio, 2) / 1.6) ?? sizes[sizes.length - 1];
 
+type Connection = { saveData?: boolean; effectiveType?: string };
+const connectionIs = (slow: RegExp) => { const c = (navigator as { connection?: Connection }).connection; return !!c && (!!c.saveData || slow.test(c.effectiveType ?? '')); };
 /** Visitors who save data, or have a slow connection, keep the still pictures. */
-export const isThrifty = () => { const c = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection; return !!c && (!!c.saveData || /[23]g$/.test(c.effectiveType ?? '')); };
+export const isThrifty = () => connectionIs(/[23]g$/);
+/** The eyes are the opening of the site, so only visitors who ask for less data, or have next to no connection, get them still. */
+export const isSaving = () => connectionIs(/2g$/);
 
 export function playFrames(canvas: HTMLCanvasElement, { count, file, sizes, shape = 1, near, margin = .6, loop, after, onFirst, onAll }: Options): Frames {
   const pen = canvas.getContext('2d'), size = pickSize(sizes, canvas.clientWidth), ready: (HTMLImageElement | undefined)[] = [], asked = new Set<number>();
