@@ -58,6 +58,7 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
 /* A picture that fills its frame from the bottom up, whatever the shape of the frame, so that the film of its moving part (components/stage.tsx) fits to the pixel */
 .stage { --ratio: 16 / 9; --wide: max(100cqw, 100cqh * var(--ratio)); position: absolute; bottom: 0; left: calc((100cqw - var(--wide)) / 2); width: var(--wide); aspect-ratio: var(--ratio); }
 .stage img { max-width: none; }
+@supports not (width: 1cqw) { .stage { inset: 0; width: auto; aspect-ratio: auto; } .stage canvas { display: none; } }
 .stage canvas { position: absolute; left: var(--left); top: var(--top); width: var(--width); height: var(--height); opacity: 0; mask: linear-gradient(to right, #0000, #000 4% 96%, #0000) intersect, linear-gradient(#0000, #000 4% 96%, #0000); }
 
 /* 1. The wall that looks at you */
