@@ -36,9 +36,6 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
 .header-menu nav:first-child { margin: 0 auto; }
 .header-menu a { padding: 14px 0; opacity: .82; transition: opacity .2s; }
 .header-menu a:hover, .header-menu a[aria-current] { opacity: 1; }
-.header-menu .languages { gap: 12px; }
-.header-menu .languages a { padding-inline: 3px; }
-.languages a[aria-current] { font-weight: 700; }
 .header-quote { min-height: 32px; padding: 6px 15px; font-size: 14px; transition: background .35s, color .35s; }
 .site-header[data-on=dark] .header-quote, .site-header:not([data-on]):has(+ main > [data-theme=dark]:first-child) .header-quote { background: #fff; color: var(--ink); }
 .menu-toggle { display: none; border: 0; background: none; color: inherit; width: 44px; height: 44px; place-items: center; margin-inline-end: -10px; }
@@ -214,7 +211,6 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
   .open .header-menu nav:first-child { flex-direction: column; margin: 0; gap: 0; font-size: 44px; font-weight: 640; letter-spacing: -.045em; line-height: 1.1; }
   .open .header-menu a { opacity: 1; }
   .open .header-menu nav:first-child a { padding: 8px 0; }
-  .open .header-menu .languages { font-size: 18px; gap: 22px; }
   .footer-columns { grid-template-columns: 1fr 1fr; }
   .technical { align-items: end; padding-top: 86vw; }
   .rotor { inset: 0 auto auto -40vw; width: 180vw; height: 101vw; mask-image: linear-gradient(#000 62%, transparent); }

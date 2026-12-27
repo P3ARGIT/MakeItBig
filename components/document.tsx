@@ -8,6 +8,7 @@ import '@/app/site.css';
 import '@/app/scroll.css';
 import '@/app/type.css';
 import '@/app/assistant.css';
+import '@/app/language.css';
 import '@/app/world.css';
 
 const archivo = Archivo({ variable: '--font-archivo', subsets: ['latin'], axes: ['wdth'], display: 'swap' });

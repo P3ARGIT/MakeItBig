@@ -30,6 +30,7 @@ for (const url of urls) {
   for (const m of html.matchAll(/\/(?:visuals|assets)\/[\w/-]+\.webp/g)) assets.add(m[0]);
   for (const m of html.matchAll(/<img\b[^>]*>/g)) assert.ok(/alt="/.test(m[0]), 'alt ' + at);
 }
+for (const l of languages) assets.add(`/flags/${l.flag}.svg`);
 // Loaded by the scenes on the homepage.
 for (let i = 1; i <= 32; i++) for (const size of [640, 1100]) assets.add(`/visuals/face/${size}-${String(i).padStart(2, '0')}.webp`);
 for (const k of ['white', 'black', 'shut']) for (const f of [`${k}-3000`, `tall-${k}-1080`]) assets.add(`/visuals/eyes-${f}.webp`);
