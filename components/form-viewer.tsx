@@ -46,7 +46,8 @@ export default function FormViewer({ t }: { t: ViewerCopy }) {
     <h2 id="making-title" className="sr-only">{t.processTitle}</h2>
     <div className="making-words" aria-hidden="true" style={{ '--letters': widest(words) } as React.CSSProperties}>{words.map((w, i) => <span key={w} className={(isLatin(w) ? '' : 'still-word ') + (i === stage ? 'on' : i < stage ? 'past' : '')}>{w}</span>)}</div>
     <div className="viewer-stage" ref={box} role="img" tabIndex={0} aria-label={t.viewerLabel} onKeyDown={(e) => {
-      const d = ({ ArrowLeft: [-.25, 0], ArrowRight: [.25, 0] } as Record<string, [number, number]>)[e.key];
+      // Up and down alone keep scrolling the page.
+      const d = ({ ArrowLeft: [-.25, 0], ArrowRight: [.25, 0], ...(e.shiftKey && { ArrowUp: [0, -.25], ArrowDown: [0, .25] }) } as Record<string, [number, number]>)[e.key];
       if (d) { e.preventDefault(); scene.current?.turn(...d); }
     }} />
     {failed && <p className="viewer-fail" role="status">{t.viewerFail}</p>}

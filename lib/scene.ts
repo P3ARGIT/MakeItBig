@@ -1,12 +1,12 @@
 type Draw = (progress: number, enter: number, leave: number) => void;
 type Watched = { el: HTMLElement; draw: Draw; top: number; shown: number; goal: number; enter: number; leave: number };
 const scenes = new Set<Watched>(), unit = (v: number) => Math.min(1, Math.max(0, v));
-let raf = 0, last = 0;
+let raf = 0, last = 0, lag = 0;
 
 /** One frame for all scenes: first measure, then draw only what changed. */
 function step(now: number) {
   raf = 0;
-  const view = window.innerHeight, blend = 1 - Math.exp(-Math.min(64, now - last) / 90); last = now;
+  const view = window.innerHeight, blend = lag ? 1 - Math.exp(-Math.min(64, now - last) / lag) : 1; last = now;
   const changed = [...scenes].filter((s) => {
     const { top, bottom, height } = s.el.getBoundingClientRect(), { shown, enter, leave } = s, far = s.shown < 0 || Math.abs(top - s.top) > view * 1.2;
     s.top = top; s.goal = unit(-top / Math.max(1, height - view)); s.enter = unit(1 - top / view); s.leave = unit(1 - bottom / view);
@@ -17,12 +17,13 @@ function step(now: number) {
   for (const s of changed) s.draw(s.shown, s.enter, s.leave);
   if (changed.some((s) => s.shown !== s.goal)) raf = requestAnimationFrame(step);
 }
-const queue = () => { if (!raf) { last = performance.now() - 16; raf = requestAnimationFrame(step); } };
+// Under a finger the scene stays exactly where the finger is; the steps of a mouse wheel are smoothed.
+const queue = () => { if (!raf) { last = performance.now() - 16; lag = matchMedia('(pointer: coarse)').matches ? 0 : 70; raf = requestAnimationFrame(step); } };
 
 /**
  * Follows a tall section whose first child sticks to the screen. Calls `draw` with 0 when the section
  * reaches the top of the screen and 1 when it is about to leave, and with how far it has come into view and gone out of it.
- * The first value trails the scroll position a little, so that a mouse wheel does not make the scene jump.
+ * With a mouse the first value trails the scroll position a little, so that the wheel does not make the scene jump.
  */
 export function watchScene(el: HTMLElement, draw: Draw) {
   const scene: Watched = { el, draw, top: 0, shown: -1, goal: 0, enter: -1, leave: -1 };
@@ -32,6 +33,18 @@ export function watchScene(el: HTMLElement, draw: Draw) {
     scenes.delete(scene); if (scenes.size) return;
     cancelAnimationFrame(raf); raf = 0; window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue);
   };
+}
+
+/**
+ * A link in a pinned scene can be out of sight while the keyboard reaches it. This scrolls to `rest`, the moment of the
+ * scene from 0 to 1 at which its links can be read.
+ */
+export function showOnFocus(el: HTMLElement, rest: number) {
+  const go = (e: FocusEvent) => {
+    if ((e.target as HTMLElement).matches(':focus-visible')) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + rest * (el.offsetHeight - innerHeight), behavior: 'instant' });
+  };
+  el.addEventListener('focusin', go);
+  return () => el.removeEventListener('focusin', go);
 }
 
 /** Writes the scene values that the styles use. */

@@ -2,6 +2,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import type { EyeWall as Wall } from '@/lib/eye-wall';
+import { framesAfter } from '@/lib/frames';
 import { isStill, span, watchScene } from '@/lib/scene';
 
 /** Opening scene: the eyes follow the visitor, and scrolling dives through one pupil into the dark. */
@@ -12,6 +13,9 @@ export default function EyeWall({ alt, children }: { alt: string; children: Reac
     if (!el || !surface || isStill()) return;
     let wall: Wall | null = null, gone = false, progress = 0;
     const layout = innerWidth / innerHeight < .62 ? 'tall' : 'wide';
+    // The layers of lib/eye-wall.ts are fetched meanwhile, before the frames of the next scene.
+    const layers = ['white', 'black', 'shut'].map((k) => { const i = new Image(); i.src = `/visuals/${layout === 'tall' ? 'eyes-tall' : 'eyes'}-${k}-${layout === 'tall' ? 1080 : 3000}.webp`; return i.decode(); });
+    framesAfter(Promise.allSettled(layers));
     // The title grows first: setting up the drawing would make it stutter.
     const title = Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished));
     void Promise.all([import('@/lib/eye-wall'), title]).then(([{ createEyeWall }]) => createEyeWall(surface, layout)).then((made) => {

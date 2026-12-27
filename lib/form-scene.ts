@@ -65,7 +65,7 @@ export async function createFormScene(host: HTMLElement, still: boolean, base = 
   pivot.add(...Object.values(stages));
 
   let stage: Stage = still ? 'final' : 'points', previous: Stage | null = null, sweep = 1, spin = 0, distance = 7.6;
-  let active = true, disposed = false, raf = 0, dragging = false, vx = 0, vy = 0;
+  let active = true, disposed = false, raf = 0, dragging = false, before = 0, vx = 0, vy = 0;
   pivot.rotation.set(.06, -.55, 0);
 
   const clip = (g: THREE.Group, plane: THREE.Plane) => g.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m) m.clippingPlanes = [plane]; });
@@ -80,24 +80,28 @@ export async function createFormScene(host: HTMLElement, still: boolean, base = 
     renderer.setSize(w, h); camera.aspect = w / h;
     distance = 7.6 * Math.max(1, .84 / camera.aspect); camera.updateProjectionMatrix(); approach(); request();
   };
-  const draw = () => {
+  const draw = (now: number) => {
     raf = 0; if (disposed || !active) return;
+    // Speed is in turns per sixtieth of a second, so that a throw rolls out the same on every screen.
+    const beats = Math.min(3, Math.max(.2, (now - before) / 16.7)), brake = .93 ** beats; before = now;
     const eased = sweep < .5 ? 2 * sweep * sweep : 1 - (-2 * sweep + 2) ** 2 / 2, level = sweep === 1 ? 9 : -2 + 4 * eased;
     below.constant = level; above.constant = -level; cut.visible = sweep < 1; cut.position.y = level;
-    if (!dragging) { pivot.rotation.y += vx; pivot.rotation.x = THREE.MathUtils.clamp(pivot.rotation.x + vy, -1.3, 1.45); vx *= .93; vy *= .93; }
+    if (!dragging) { pivot.rotation.y += vx * beats; pivot.rotation.x = THREE.MathUtils.clamp(pivot.rotation.x + vy * beats, -1.3, 1.45); vx *= brake; vy *= brake; }
     renderer.render(scene, camera);
     if (dragging || Math.abs(vx) + Math.abs(vy) > .0002) request();
   };
-  const request = () => { if (!raf && active && !disposed) raf = requestAnimationFrame(draw); };
+  const request = () => { if (!raf && active && !disposed) { if (performance.now() - before > 100) before = performance.now() - 16.7; raf = requestAnimationFrame(draw); } };
 
-  let px = 0, py = 0;
-  const down = (e: PointerEvent) => { dragging = true; px = e.clientX; py = e.clientY; vx = vy = 0; host.setPointerCapture(e.pointerId); request(); };
+  let px = 0, py = 0, moved = 0;
+  const down = (e: PointerEvent) => { dragging = true; px = e.clientX; py = e.clientY; moved = e.timeStamp; vx = vy = 0; host.setPointerCapture(e.pointerId); request(); };
   const move = (e: PointerEvent) => {
     if (!dragging) return;
-    vx = (e.clientX - px) * .008; vy = (e.clientY - py) * .006; px = e.clientX; py = e.clientY;
-    pivot.rotation.y += vx; pivot.rotation.x = THREE.MathUtils.clamp(pivot.rotation.x + vy, -1.3, 1.45); request();
+    const dx = (e.clientX - px) * .008, dy = (e.clientY - py) * .006, pace = 16.7 / Math.max(4, e.timeStamp - moved);
+    vx += (dx * pace - vx) * .6; vy += (dy * pace - vy) * .6; px = e.clientX; py = e.clientY; moved = e.timeStamp;
+    pivot.rotation.y += dx; pivot.rotation.x = THREE.MathUtils.clamp(pivot.rotation.x + dy, -1.3, 1.45); request();
   };
-  const up = () => { dragging = false; request(); };
+  // Held still before letting go: the head stays where it was put.
+  const up = (e: PointerEvent) => { if (e.timeStamp - moved > 60) vx = vy = 0; dragging = false; request(); };
   host.addEventListener('pointerdown', down); host.addEventListener('pointermove', move); host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
   const observer = new ResizeObserver(resize); observer.observe(host);
   show(); resize();
