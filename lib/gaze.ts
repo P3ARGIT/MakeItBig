@@ -15,6 +15,9 @@
  * and catches itself. A blink comes last and pulls both lids together from whatever posture they are in: shut in a
  * tenth of a second, a short touch, and back up three times slower with an uneven end. Lids draw their chances from
  * their own source, so they never change where an eye looks.
+ *
+ * Every eye also plays a role (`cast`): one scowls, one is bored, one smiles. The role shapes the lids at rest, and now
+ * and then an eye that nobody disturbs gives a short act: it rolls, glares, bounces or spins.
  */
 export type Point = readonly [x: number, y: number, z: number];
 export type Gaze = {
@@ -22,6 +25,8 @@ export type Gaze = {
   eyes: Float32Array;
   /** Two numbers per eye: the angle of the edge of the upper and of the lower lid on the shell, 0 straight ahead. */
   lids: Float32Array;
+  /** Four numbers per eye that bend its lids: the slant of the upper lid, how much its middle rises, how much the middle of the lower lid rises, and the size of the pupil (1 is normal). */
+  shape: Float32Array;
   /** Per eye: 1 when it has just noticed the visitor, about .5 after something else, sinking back to 0. */
   arousal: Float32Array;
   /** Per eye: seconds since it came to rest on something new; 0 during a jump. */
@@ -35,7 +40,7 @@ export type Gaze = {
   /** One frame. `hold` turns the first eye to the camera, from 0 (free) to 1 (straight into the lens). */
   step(dt: number, hold?: number): void;
 };
-type Scene = { eyes: number[][]; wallY: number; camera: Point; figure: Point; start: Point; seed?: number };
+type Scene = { eyes: number[][]; wallY: number; camera: Point; figure: Point; start: Point; cast?: Role[]; seed?: number };
 
 const deg = Math.PI / 180, { min, max, exp, hypot, sqrt, sin, cos, atan2 } = Math;
 export const tuning = {
@@ -71,6 +76,22 @@ const tempers = {
   sleepy: { pause: 1.6, range: .85, blinks: .8, social: .15, slow: 1.35, drop: .25, squint: .12, doze: .45, jolt: .45 },
   lazy: { pause: 1.8, range: .7, blinks: 1.3, social: .25, slow: 1.2, drop: .17, squint: .3, doze: .15, jolt: .5 },
 };
+/** What a role does to a face without a face. `lid` and `floor`: how far the upper lid stays above and the lower lid below the middle of the pupil. `slant` lowers the upper
+ *  lid on the side of the main eye, `arch` lifts its middle, `smile` lifts the middle of the lower lid. `wide`: how far the lid is pulled open. `lens`: how often it stares at the visitor. */
+type Part = { temper: Temper; lid: number; floor: number; slant: number; arch: number; smile: number; wide: number; pupil: number; away: [number, number]; lens: number; act: number; long: [number, number] };
+const plain: Part = { temper: { pause: 1, range: 1, blinks: 1, social: .5, slow: 1, drop: .1, squint: .4, doze: 0, jolt: .7 }, lid: 9, floor: 9, slant: 0, arch: 0, smile: 0, wide: 0, pupil: 1, away: [0, 0], lens: .34, act: 0, long: [0, 0] };
+export const roles = {
+  normal: plain,
+  bored: { ...plain, temper: { pause: 1.9, range: .7, blinks: 1.1, social: .08, slow: 1.4, drop: .2, squint: 0, doze: .1, jolt: .35 }, lid: .13, floor: .5, slant: -.12, arch: -.05, pupil: .85, away: [.3, .05], lens: .1, act: 9, long: [1.9, 2.5] },
+  angry: { ...plain, temper: { pause: 1.7, range: .9, blinks: 1.7, social: .15, slow: .8, drop: .08, squint: .25, doze: 0, jolt: .9 }, lid: .27, floor: .33, slant: .5, arch: -.1, smile: .05, pupil: .62, lens: .7, act: 8, long: [1.6, 3] },
+  curious: { ...plain, temper: { pause: .7, range: 1.4, blinks: .9, social: 1, slow: .9, drop: .02, squint: .35, doze: 0, jolt: .75 }, floor: .5, slant: -.2, arch: .12, wide: .8, pupil: 1.3, lens: .4, act: 7, long: [1.4, 2.2] },
+  happy: { ...plain, temper: { pause: .9, range: .9, blinks: .6, social: .7, slow: .9, drop: .05, squint: 0, doze: 0, jolt: .5 }, lid: 9, floor: .33, arch: -.05, smile: .17, wide: .35, pupil: 1.35, away: [0, .07], lens: .55, act: 6, long: [1.3, 1.9] },
+  silly: { ...plain, temper: { pause: .55, range: 1.6, blinks: .7, social: .4, slow: .85, drop: .05, squint: 0, doze: 0, jolt: 1 }, lid: .42, floor: .4, slant: -.45, arch: .04, smile: -.08, pupil: 1.05, lens: .2, act: 6, long: [1.8, 2.6] },
+} satisfies Record<string, Part>;
+export type Role = keyof typeof roles;
+type Temper = { pause: number; range: number; blinks: number; social: number; slow: number; drop: number; squint: number; doze: number; jolt: number };
+/** Acts at the same time, as a share of the wall, and how strong a role shows: at rest, during an act and towards the visitor. */
+const stage = { few: .16, rest: .85, act: 1.3, visitor: .7 };
 const order = ['calm', 'curious', 'sleepy', 'nervous', 'calm', 'lazy', 'curious'] as const;
 
 const random = (seed: number) => () => { seed = seed + 0x6d2b79f5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -84,8 +105,8 @@ const opened = (u: number) => { const w = u + .035 * sin(u * 2 * Math.PI); retur
 const above = (v: number) => .5 * (v + sqrt(v * v + .0016));
 const unit = (v: number) => min(1, max(0, v)), smooth = (u: number) => u * u * (3 - 2 * u);
 
-export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 }: Scene): Gaze {
-  const n = list.length, eyes = new Float32Array(n * 4), arousal = new Float32Array(n), settled = new Float32Array(n), lids = new Float32Array(n * 2), t = tuning;
+export function createGaze({ eyes: list, wallY, camera, figure, start, cast = [], seed = 1 }: Scene): Gaze {
+  const n = list.length, eyes = new Float32Array(n * 4), arousal = new Float32Array(n), settled = new Float32Array(n), lids = new Float32Array(n * 2), shape = new Float32Array(n * 4), t = tuning;
   const chance = random(seed * 7919 + 17), between = (a: number, b: number) => a + (b - a) * chance();
   /** The turn (sideways, up) with which eye i looks at a point. */
   const aim = (i: number, [x, y, z]: Point): [number, number] => { const [ex, ez] = list[i], dx = x - ex, dy = wallY - y, dz = z - ez; return [atan2(dx, dy), atan2(dz, hypot(dx, dy))]; };
@@ -93,12 +114,13 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 
   const ease = ([a, b]: [number, number]): [number, number] => { const [side, up, down] = t.reach.map((v) => v * deg), top = b > 0 ? up : down, far = hypot(a / side, b / top), k = far > .7 ? (.7 + .3 * Math.tanh((far - .7) / .3)) / far : 1; return [a * k, b * k]; };
 
   const crowd = list.map(([, , r, top, low], i) => {
-    const temper = tempers[i ? order[i % order.length] : 'calm'], rnd = random(seed * 104729 + i * 7451), whim = random(seed * 15485863 + i * 3571), at = aim(i, start);
+    const role = cast[i] ?? 'normal', part: Part = roles[role], temper: Temper = role === 'normal' ? tempers[i ? order[i % order.length] : 'calm'] : part.temper, rnd = random(seed * 104729 + i * 7451), whim = random(seed * 15485863 + i * 3571), at = aim(i, start);
     return {
       temper, rnd, r,
       slow: t.heft * sqrt(r) * temper.slow, pace: 5 + (i * 7 % 11) * .7, lens: aim(i, camera),
       // Between rest and visitor: an idle eye keeps coming back to about here.
-      home: aim(i, camera).map((v) => v * .5) as [number, number],
+      home: aim(i, camera).map((v, k) => v * .5 + part.away[k] * (k || i % 2 ? 1 : -1)) as [number, number],
+      role, part, turn: list[0][0] >= list[i][0] ? 1 : -1, mien: { x: stage.rest, v: 0 }, grin: { x: 0, v: 0 }, lean: { x: list[0][0] >= list[i][0] ? 1 : -1, v: 0 }, shown: at, act: null as null | { from: number; until: number; way: number; kind: number }, next2: 1.2 + whim() * part.act,
       at, from: at, goal: at, slip: [0, 0], begin: 0, end: 0, moving: false, chase: false, fix: null as null | [number, number],
       next: .8 + 3.4 * rnd() * temper.pause, looks: 1 + Math.floor(rnd() * 3), cue: null as null | { at: number; to: [number, number]; hold: number; mood?: Mood['kind'] },
       watching: false, heard: Infinity, patience: 0,
@@ -142,11 +164,11 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 
     }
     e.looks = 1 + Math.floor(rnd() * 3.4); const kind = rnd(), loose = (v: number) => (rnd() - .5) * v * deg;
     // The stare: at the visitor, near home, or simply where the last look ended.
-    const to: [number, number] = kind < .34 ? ease([e.lens[0] + loose(3), e.lens[1] + loose(3)]) : kind < .62 ? [e.home[0] + loose(16), e.home[1] + loose(7)] : ease([e.at[0] + loose(5), e.at[1] + loose(3)]);
+    const eager = e.part.lens, to: [number, number] = kind < eager ? ease([e.lens[0] + loose(3), e.lens[1] + loose(3)]) : kind < eager + (1 - eager) * .42 ? [e.home[0] + loose(16), e.home[1] + loose(7)] : ease([e.at[0] + loose(5), e.at[1] + loose(3)]);
     jump(e, i, to, t.stare * temper.pause * long());
   };
   const feel = (e: Eye, kind: Mood['kind'], wait: number, long: number, deep = 1) => { e.mood = { kind, from: clock + wait, until: clock + wait + long, deep, next: 0 }; e.feel = clock + wait + long + t.mood * (.4 + 1.2 * e.whim()); };
-  const free = (i: number) => !crowd[i].watching && !crowd[i].cue && (i > 0 || hold < .01);
+  const free = (i: number) => !crowd[i].watching && !crowd[i].cue && !crowd[i].act && (i > 0 || hold < .01);
   const tell = (i: number, wait: number, point: Point, stay: number, mood?: Mood['kind']) => { crowd[i].cue = { at: clock + wait, to: ease(aim(i, point)), hold: stay, mood }; };
   /** Moments that several eyes share. Each one reacts in its own time. */
   const direct = () => {
@@ -169,11 +191,12 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 
   };
 
   const step = (dt: number, held = 0) => {
-    clock += dt; direct(); let moods = 0; for (const e of crowd) if (e.mood) moods++; hold += (held - hold) * (1 - exp(-dt * 9)); const quiet = clock - moved;
+    clock += dt; direct(); let moods = 0, acts = 0; for (const e of crowd) { if (e.mood) moods++; if (e.act) acts++; } hold += (held - hold) * (1 - exp(-dt * 9)); const quiet = clock - moved;
     for (let i = 0; i < n; i++) {
       const e = crowd[i], { rnd, temper, wink } = e;
       if (!e.watching && clock >= e.heard) {
         e.heard = Infinity; e.watching = true; e.cue = null; e.patience = t.patience + min(3.2, -Math.log(1 - rnd() * .99)) * t.linger * (.6 + .4 * temper.pause); arousal[i] = 1;
+        if (e.act) { e.at = [...e.shown]; e.act = null; } // From where the act has brought it.
         jump(e, i, aim(i, pointer), 0, true);
       } else if (e.watching && quiet > e.patience) { e.watching = false; e.looks = rnd() < .5 ? 0 : 1; e.next = clock; }
 
@@ -188,7 +211,7 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 
       } else {
         const k = exp(-dt / (.035 * e.slow)), s = e.slip; e.at = [e.at[0] - s[0] * (1 - k), e.at[1] - s[1] * (1 - k)]; e.slip = [s[0] * k, s[1] * k];
         if (e.cue && clock >= e.cue.at) { const { to, hold: stay, mood } = e.cue; e.cue = null; if (mood) feel(e, mood, mood === 'wide' ? 0 : .3, stay * .85, .8 + .2 * e.whim()); arousal[i] = max(arousal[i], .5); e.looks = 1; jump(e, i, to, stay); }
-        else if (clock >= e.next && !(e.cue && e.cue.at - clock < .4)) wander(e, i);
+        else if (clock >= e.next && !e.act && !(e.cue && e.cue.at - clock < .4)) wander(e, i);
       }
       settled[i] = e.moving ? 0 : settled[i] + dt;
       arousal[i] *= exp(-dt / 1.3);
@@ -198,10 +221,37 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 
       const soon = 1 - exp(-dt * 45 / e.slow), a = clock + e.phase; e.shift = [e.shift[0] + (e.dart[0] - e.shift[0]) * soon, e.shift[1] + (e.dart[1] - e.shift[1]) * soon];
       let side = e.at[0] + e.shift[0] + (.22 * sin(a * .83) + .13 * sin(a * 1.97)) * deg, up = e.at[1] + e.shift[1] + (.16 * sin(a * .71 + 2) + .1 * sin(a * 2.3)) * deg;
 
+      // The role, and its acts. An act needs an eye at rest and gives way as soon as the visitor is there.
+      const { part, mien, whim: luck } = e;
+      if (e.act && (clock > e.act.until || arousal[i] > .7)) { e.act = null; e.next = min(e.next, clock + .3 + .5 * luck()); }
+      if (part.act && !e.act && clock > e.next2) {
+        if (e.watching || e.moving || e.cue || e.mood || acts >= max(2, n * stage.few) || (!i && held > 0)) e.next2 = clock + .5 + luck();
+        else { const long = (part.long[0] + (part.long[1] - part.long[0]) * luck()) * (.75 + .25 * sqrt(e.r)); acts++; e.act = { from: clock, until: clock + long, way: luck() < .5 ? -1 : 1, kind: luck() }; e.next2 = clock + long + part.act * (.5 + luck()); }
+      }
+      let show = e.watching ? stage.visitor : stage.rest + .1 * sin(a * .31), lean = e.turn, swell = 1, nod = 0, laugh = 0;
+      if (e.act) {
+        const { from, until, way, kind } = e.act, long = until - from, u = unit((clock - from) / long), hush = smooth(unit(min(u, 1 - u) * 5)); show = stage.rest + (stage.act - stage.rest) * hush;
+        const go = (x: number, y: number, k: number) => { side += (x - side) * k; up += (y - up) * k; };
+        if (e.role === 'bored') { // The eye rolls over the top, the lid follows late, then it sinks with a sigh.
+          const w = smooth(unit(u / .62)), k = smooth(unit(u * 7)) * (1 - smooth(unit((u - .6) / .3))); go(e.home[0] * .3 - way * cos(w * Math.PI) * 34 * deg, (-4 + 21 * sin(w * Math.PI)) * deg, k); nod = -.5 * k; show += .35 * smooth(unit((u - .6) / .2)) * hush;
+        } else if (e.role === 'angry') { // It fixes the visitor, or a neighbour, and trembles with rage.
+          const at = kind < .6 ? e.lens : ease(aim(i, [list[near[i][0].k][0], wallY - 1.6, list[near[i][0].k][1]])); go(at[0], at[1], smooth(unit(u * 9)) * (1 - smooth(unit((u - .9) * 10)))); side += .5 * deg * sin(clock * 47) * hush * unit(sin(u * 9)); swell = 1 - .25 * hush;
+        } else if (e.role === 'curious') { // A double take: a glance aside, straight back, lids wide, head to the other side.
+          const k = u < .22 ? smooth(unit(u * 14)) : 1 - smooth(unit((u - .3) * 16)); go(e.at[0] + way * 17 * deg, e.at[1] + 3 * deg, k); lean *= 1 - 2 * smooth(unit((u - .3) * 9)) * (1 - smooth(unit((u - .85) * 7))); swell = 1 + .3 * hush;
+        } else if (e.role === 'happy') { // It laughs: small bounces that die down, and a cheek that pushes the eye into an arc.
+          const v = (clock - from) * 2.6; up += Math.abs(sin(v * Math.PI)) * 5.5 * deg * (1 - u) * smooth(unit(u * 12)); laugh = hush * (.8 + .2 * Math.abs(cos(v * Math.PI))) * unit((.8 - u) * 5);
+        } else if (e.role === 'silly') {
+          if (kind < .62) { const w = u * u * (3 - 2 * u) * (kind < .3 ? 3 : 2) * 2 * Math.PI * way; go(sin(w) * 25 * deg, (3 + cos(w) * 13) * deg, hush); swell = 1 + .5 * sin(u * 21) * hush; } // Round and round.
+          else { go(e.turn * 38 * deg, -8 * deg, hush); swell = 1 + (way > 0 ? .5 : -.45) * hush; lean = e.turn * (1 + sin(clock * 9) * .5 * hush); } // Squinting at its own nose.
+        }
+      } else if (e.role === 'silly') swell = 1 + .32 * sin(a * .9) + .1 * sin(a * 3.1);
+      e.shown = [side, up]; pull(e.lean, lean, 16, dt); lean = e.lean.x;
+      pull(mien, show * (1 - .75 * unit(arousal[i] * 1.3 - .3)), show > mien.x ? 9 : 6, dt);
+
       // Moods. They fill the rests that the gaze takes anyway, and only a few eyes have one at the same time.
       const { whim, squint, drop } = e, pace = 1 / e.ease;
       if (e.mood && (clock > e.mood.until || (e.moving && e.mood.kind === 'squint' && !e.watching && clock > e.mood.from + .3) || (e.mood.kind === 'doze' && arousal[i] > .3))) { const was = e.mood; e.mood = null; if (was.kind === 'doze') { feel(e, 'wide', 0, .3 + .5 * whim(), .6 + .4 * whim()); if (whim() < .5) wink.at = min(wink.at, clock + .4 + .3 * whim()); } }
-      if (!e.mood && clock > e.feel && settled[i] > .3 && arousal[i] < .75) {
+      if (!e.mood && !e.act && clock > e.feel && settled[i] > .3 && arousal[i] < .75) {
         const rest = e.watching ? 9 : e.next - clock, kind = whim();
         if (moods >= max(2, n * t.few) || rest < 1) e.feel = clock + .4 + whim();
         else if (kind < temper.doze && !e.watching) { moods++; feel(e, 'doze', 0, 5 + 5 * whim()); }
@@ -217,7 +267,7 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 
       // Dozing: the lid slips down in steps.
       if (mood?.kind === 'doze' && clock > mood.next) { mood.next = clock + .5 + 1.3 * whim(); mood.deep = mood.next > mood.until ? mood.deep : min(1.5, mood.deep + .06 + .14 * whim()); }
 
-      const awake = max(min(1, arousal[i] * 1.25), mood?.kind === 'wide' ? mood.deep : 0), hang = (temper.drop + (mood?.kind === 'doze' ? mood.deep - 1 : 0) + e.set + .014 * sin(a * .57) + .008 * sin(a * 1.7)) * (1 - awake);
+      const awake = max(min(1, arousal[i] * 1.25), mood?.kind === 'wide' ? mood.deep : 0, part.wide * unit(mien.x)), hang = (temper.drop + (mood?.kind === 'doze' ? mood.deep - 1 : 0) + e.set + .014 * sin(a * .57) + .008 * sin(a * 1.7)) * (1 - awake);
       pull(drop, hang, (hang < drop.x ? t.lift : t.sink) * pace, dt);
       // Light in the eyes: narrow at once, then slowly trusting it again.
       const hit = clock - e.flash.at, guard = hit > 0 && hit < 3 ? e.flash.hard * exp(-max(0, hit - .22) / .35) : 0;
@@ -228,6 +278,10 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 
       e.ride += (up - e.ride) * (1 - exp(-dt / (.012 * e.slow * (up > e.ride ? 1.4 : 1)))); const { top, low, span, ride } = e, tight = min(1, squint.x);
       let over = top - drop.x * span + t.ride[0] * ride + .1 * awake, under = -low + .035 + t.ride[1] * ride;
       over += (min(over - .06, max(ride, -low + .2) + t.slit[0]) - over) * tight; under += (min(-low + t.raise, max(under + .1, ride - t.slit[1])) - under) * tight;
+      // The role bends that posture: a heavy lid, a frown, a cheek that pushes up.
+      const much = unit(mien.x), extra = max(0, mien.x - 1); let slant = part.slant * mien.x * lean, arch = part.arch * mien.x, smile = part.smile * mien.x; const grin = e.grin; pull(grin, laugh, 11, dt);
+      over += (min(over, max(ride, -low + .2) + part.lid * (1 - .55 * extra) + (part.lid > 1 ? 0 : nod * -.35)) - over) * much * (1 - tight); under += (max(under, min(-low + t.raise + .06, ride - part.floor * (1 - .35 * extra))) - under) * much * (1 - tight);
+      if (grin.x > .001) { const mid = ride + .02; over += (mid + .1 - over) * grin.x; under += (mid - .1 - under) * grin.x; arch += (.2 - arch) * grin.x; smile += (.27 - smile) * grin.x; }
       over = top - above(top - over); under = -low + above(under + low); over = max(over, under + .07);
 
       // The blink, on top of any posture. A lid lands hard and leaves slowly.
@@ -237,13 +291,15 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, seed = 1 
       wink.shut = shut; if (wink.twice && u > .3) blink(e);
       under += .068 * shut; over += (under - over) * shut; up -= .06 * shut;
       if (!i && hold > .001) { side += (e.lens[0] - side) * hold; up += (e.lens[1] - up) * hold; over += (top - over) * hold; under -= (under + low) * hold; }
+      const calm = (1 - shut) * (i ? 1 : 1 - hold); slant *= calm; arch *= calm; smile *= calm;
+      shape[i * 4] = slant; shape[i * 4 + 1] = arch; shape[i * 4 + 2] = smile; shape[i * 4 + 3] = 1 + (part.pupil * swell - 1) * unit(mien.x + .1);
       lids[i * 2] = over; lids[i * 2 + 1] = under;
       eyes[i * 4] = sin(side) * cos(up); eyes[i * 4 + 1] = -cos(side) * cos(up); eyes[i * 4 + 2] = sin(up); eyes[i * 4 + 3] = unit(1 - (over - under) / span);
     }
   };
   step(0);
   return {
-    eyes, lids, arousal, settled, step,
+    eyes, lids, shape, arousal, settled, step,
     flinch(wait) { crowd.forEach((e, i) => { e.flash = { at: clock + wait(i), hard: e.temper.jolt * (.7 + .4 * e.whim()) }; if (e.whim() < .3 * e.temper.jolt && (i || hold < .01)) e.wink.at = min(e.wink.at, clock + wait(i) + .05 + .1 * e.whim()); }); },
     look(point) {
       if (hypot(point[0] - pointer[0], point[2] - pointer[2]) < .01) return;

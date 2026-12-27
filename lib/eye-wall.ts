@@ -1,5 +1,5 @@
 import eyes from './eyes.json';
-import { createGaze } from './gaze';
+import { createGaze, type Role } from './gaze';
 
 /**
  * Draws the eye wall. The render supplies three layers of one view: white eyeballs, black eyeballs (which
@@ -26,9 +26,15 @@ const people: Record<Layout, Colour[]> = {
   tall: ['brand', 'blue', 'green', 'brown', 'ice', 'hazel', 'dark', 'deep', 'mixed', 'brown', 'grey', 'green', 'blue', 'hazel', 'dark', 'ice', 'amber', 'deep', 'brown', 'green'],
 };
 
+/** Who is who on the wall. The large eyes, first in the list, show every role; neighbours never have the same one. */
+const cast: Record<Layout, Role[]> = {
+  wide: ['curious', 'bored', 'angry', 'happy', 'silly', 'happy', 'angry', 'curious', 'bored', 'normal', 'happy', 'bored', 'silly', 'curious', 'normal', 'silly', 'angry', 'angry', 'bored', 'normal', 'curious', 'happy', 'normal', 'silly', 'happy', 'curious', 'bored', 'angry', 'silly', 'normal', 'happy', 'curious', 'angry', 'bored', 'silly', 'happy'],
+  tall: ['curious', 'bored', 'angry', 'happy', 'silly', 'normal', 'angry', 'happy', 'curious', 'bored', 'silly', 'happy', 'normal', 'angry', 'bored', 'curious', 'happy', 'silly', 'normal', 'angry'],
+};
+
 const fragment = (n: number) => `precision highp float;
-uniform sampler2D white, black, shut; uniform vec2 screen, image; uniform vec4 view; uniform vec4 eye[${n}]; uniform vec4 gaze[${n}]; uniform vec4 outer[${n}]; uniform vec4 inner[${n}];
-uniform float fade, night, glow; uniform vec3 lamp; // gaze: the direction sideways and up, the edge of the upper and of the lower lid.
+uniform sampler2D white, black, shut; uniform vec2 screen, image; uniform vec4 view; uniform vec4 eye[${n}]; uniform vec4 gaze[${n}]; uniform vec4 outer[${n}]; uniform vec4 inner[${n}]; uniform vec4 shape[${n}];
+uniform float fade, night, glow; uniform vec3 lamp; // gaze: the direction sideways and up, the edge of the upper and of the lower lid. shape: see lib/gaze.ts.
 const vec3 cam = vec3(${camera.map((v) => v.toFixed(2)).join(',')});
 vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
 float hash(float x) { x = fract(floor(x + .5) * .1031); x *= x + 33.33; return fract(x * (x + x)); }
@@ -63,16 +69,16 @@ void main() {
   vec3 d = normalize(vec3((at.x - image.x * .5) / big / f, 1., ((at.y - image.y * .5) / big + VIEWRISE) / f));
   vec3 W = lin(texture2D(white, uv).rgb), B = lin(texture2D(black, uv).rgb), color = W;
   for (int i = 0; i < ${n}; i++) {
-    vec4 e = eye[i], g = gaze[i]; vec3 c = vec3(e.x, ${wallY}, e.y), o = cam - c; float r = e.z, b = dot(o, d), q = dot(o, o) - b * b;
+    vec4 e = eye[i], g = gaze[i], s = shape[i]; vec3 c = vec3(e.x, ${wallY}, e.y), o = cam - c; float r = e.z, b = dot(o, d), q = dot(o, o) - b * b;
     if (q > r * r * 1.21) continue;
     // The lids are a shell between 1.05 and 1.1 times the eyeball. A ray meets its outside (rind) and its inside (lift) at two angles; what lies between them is the thickness of a lid.
     vec3 h = o + d * (-b - sqrt(r * r * 1.21 - q)), m = o + d * (-b - sqrt(max(0., r * r * 1.1025 - q)));
     float rind = atan(h.z, -h.y), lift = atan(m.z, -m.y), up = floor(e.w) / 1000., low = fract(e.w), across = h.x / r / 1.1, fine = min(.5, fwidthish(q, r * 1.1) * .8 / max(.05, length(h.yz) / r));
     // Half closed, the upper edge stays an arch with its top a little to one side. Wide open and shut it runs as the sculpture is cut.
-    float gap = g.z - g.w, part = gap / (up + low), under = g.w, bend = across * across, slant = (fract(float(i) * .618) - .5) * across, over = max(under, g.z - max(0., part * (1. - part)) * (.65 * bend + .75 * slant));
+    float gap = g.z - g.w, part = gap / (up + low), bend = across * across, under = max(-low, g.w + s.z * (1. - 1.7 * bend)), slant = (fract(float(i) * .618) - .5) * across, spare = up - g.z + max(0., part * (1. - part)) * (.65 * bend + .75 * slant) + s.x * across - s.y * (1. - 1.7 * bend), over = max(under, up - .5 * (spare + sqrt(spare * spare + .02 * min(1., abs(s.x) + abs(s.y)))));
     float upper = smoothstep(-fine, fine, rind - over), lower = smoothstep(fine, -fine, rind - under), shutter = max(max(upper, lower), max(smoothstep(-fine, fine, lift - over), smoothstep(fine, -fine, lift - under))), roof = over - lift;
     // Fully open, as in the dive, the lids are the sculpture itself: its render has the finer corners. Otherwise skin closes the corner where the shell ends beside the ball.
-    float drawn = smoothstep(.002, .03, max(up - g.z, under + low)); shutter = max(shutter, drawn * smoothstep(1.085, 1.105, q / r / r) * smoothstep(.945, .965, abs(across)));
+    float drawn = smoothstep(.002, .03, max(max(up - g.z, under + low), abs(s.x) + abs(s.y) + abs(s.z))); shutter = max(shutter, drawn * smoothstep(1.085, 1.105, q / r / r) * smoothstep(.945, .965, abs(across)));
     vec3 lid = vec3(0.);
     if (shutter > .001) {
       // The skin comes from the render with closed lids. The lower lid stretches when it rises and takes its light along, so the seam stays on its edge.
@@ -148,7 +154,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
   });
   const [iw, ih] = v.size, big = Math.max(iw, ih); gl.uniform2f(at('image'), iw, ih);
   gl.uniform4fv(at('eye'), list.flatMap(([x, z, r, up, low]) => [x, z, r, Math.round(up * 1000) + low]));
-  const uScreen = at('screen'), uView = at('view'), uGaze = at('gaze'), uFade = at('fade'), uOuter = at('outer'), uInner = at('inner'), uNight = at('night'), uGlow = at('glow'), uLamp = at('lamp');
+  const uScreen = at('screen'), uView = at('view'), uGaze = at('gaze'), uFade = at('fade'), uShape = at('shape'), uOuter = at('outer'), uInner = at('inner'), uNight = at('night'), uGlow = at('glow'), uLamp = at('lamp');
 
   const chance = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5; return x - Math.floor(x); };
   const linear = (hex: string, i: number) => [1, 3, 5].map((k) => (parseInt(hex.slice(k, k + 2), 16) / 255) ** 2.2 * 1.35 * (.86 + .28 * chance(i, 1)) * (.97 + .06 * chance(i, k + 1)));
@@ -161,7 +167,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
   const light = { rest: [-6, -13.5, 7.5], at: [0, 0], to: [0, 0] };
 
   // Where every eye looks and when it blinks. Left alone, the eyes look around by themselves.
-  const wanted: [number, number, number] = [.2, -6.5, 1.2], crowd = createGaze({ eyes: list, wallY, camera, start: wanted, figure: [layout === 'wide' ? -2.4 : .2, -4.2, 1.05], seed: Math.floor(Math.random() * 1e6) }), gaze = crowd.eyes, pose = new Float32Array(n * 4);
+  const wanted: [number, number, number] = [.2, -6.5, 1.2], crowd = createGaze({ eyes: list, wallY, camera, start: wanted, figure: [layout === 'wide' ? -2.4 : .2, -4.2, 1.05], cast: cast[layout], seed: Math.floor(Math.random() * 1e6) }), gaze = crowd.eyes, pose = new Float32Array(n * 4);
   let active = true, gone = false, raf = 0, last = 0, clock = 0, p = 0, touched = -9, ratio = Math.min(devicePixelRatio, layout === 'wide' ? 1.5 : 2), slow = 0;
   // On a narrow screen the view shifts left, so that the visitor stays in the picture next to the main eye.
   const middle = (w: number, h: number) => layout === 'wide' && w / h < 1 ? Math.max(w / Math.max(w / iw, h / ih) / 2, iw * .44) : iw / 2;
@@ -185,7 +191,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
       const far = Math.hypot(x - lamp[0], z - lamp[1]), close = Math.exp(-((far / reach.width) ** 2)), after = clock - y.flash;
       y.near += (close - y.near) * (1 - Math.exp(-dt / (y.late + .016 * far)));
       const breath = 1 + .067 * Math.sin(clock * y.beat * 1.9 + i) + .048 * Math.sin(clock * y.beat * 4.3 + i * 2.1), flash = after < 0 ? 0 : Math.exp(-Math.max(0, after - .16) / .3);
-      const open = Math.max(i ? .16 : .2, (y.rest + (.16 + .32 * y.near - y.rest) * reach.here) * breath + shut * .1), goal = open + ((i ? .16 : .2) - open) * flash;
+      const open = Math.min(.68, Math.max(i ? .13 : .2, (y.rest + (.16 + .32 * y.near - y.rest) * reach.here) * breath * crowd.shape[i * 4 + 3] + shut * .1)), goal = open + ((i ? .16 : .2) - open) * flash;
       y.size += (goal - y.size) * (1 - Math.exp(-dt * (flash > .5 ? 14 : goal < y.size ? 5 : 8.5)));
       outer[i * 4 + 3] = y.rim * (y.size + ((i ? .65 : .8) - y.size) * Math.min(1, p * 1.6));
     });
@@ -195,7 +201,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
     const rest = [middle(w, h), h / cover / 2];
     gl.uniform2f(uScreen, w, h); gl.uniform4f(uView, rest[0] + (ex - rest[0]) * pull, rest[1] + (ey - rest[1]) * pull, cover, zoom);
     for (let i = 0; i < n; i++) { pose[i * 4] = gaze[i * 4]; pose[i * 4 + 1] = gaze[i * 4 + 2]; pose[i * 4 + 2] = crowd.lids[i * 2]; pose[i * 4 + 3] = crowd.lids[i * 2 + 1]; }
-    gl.uniform4fv(uGaze, pose); gl.uniform4fv(uOuter, outer); gl.uniform1f(uFade, Math.min(1, Math.max(0, p * 2 - .35))); gl.uniform1f(uNight, ramp(p, .92, .975));
+    gl.uniform4fv(uGaze, pose); gl.uniform4fv(uShape, crowd.shape); gl.uniform4fv(uOuter, outer); gl.uniform1f(uFade, Math.min(1, Math.max(0, p * 2 - .35))); gl.uniform1f(uNight, ramp(p, .92, .975));
     gl.uniform1f(uGlow, 1 - ramp(p, .4, .6)); gl.uniform3f(uLamp, light.rest[0] + light.at[0] * 3.5, light.rest[1], light.rest[2] + light.at[1] * 1.5);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (p < 1) request();
