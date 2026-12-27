@@ -34,6 +34,10 @@ Each service and sector image has three crops: `-card` (640 and 1200 wide, 4:5),
 
 `scripts/visuals/publish.py` turns the renders into the web images and moves every strong red to the brand orange, so that all scenes share one colour.
 
+No render shows a square studio lamp. Glossy objects reflect one shape, an arched doorway with a small person in it (`area` lights with the `doorway` mask in `render.py`); the eyes get the same doorway from the shader.
+
+The head (`opening` in `giants.py`) opens the way it would be built: a glass fibre shell with a foam core, birch plywood ribs, a galvanised steel frame and telescopic slides that carry the face on an orange frame.
+
 The eye wall is live. `lib/eye-wall.ts` draws the irises, their colours and the reaction of the pupils in WebGL on top of three renders of the same view: white eyeballs, black eyeballs (which leave only the reflections) and closed lids. `lib/eyes.json` holds the position of every eye and is shared by the shader and the Blender scene, so render all three layers again after changing it. The colour of each eye is set in `people` in `lib/eye-wall.ts`; the main eye wears the brand orange. `eyes-1600`, `eyes-2400` and `eyes-tall-1080` are stills of that wall, shown while it loads and to visitors who prefer reduced motion.
 
 Models and light are CC0 from Poly Haven: Marble Bust 01, Lion Head, Horse Statue 01, Concrete Cat Statue and Carved Wooden Elephant, with the HDRIs Studio Small 08 and Dresden Square.

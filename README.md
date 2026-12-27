@@ -1,6 +1,6 @@
 # MAKE IT BIG
 
-Website of a production partner for monumental sculptures, retail installations and technical 3D work in the Benelux, in Dutch, French and English. Built with React, TypeScript and Vinext (Next.js-compatible routing), Cloudflare D1 and private R2 storage. It has ten service pages, three sector pages (marketing agencies first), a rotatable 3D model (three.js), a guided project assistant, private reference uploads, website-managed meeting bookings and a direct WhatsApp draft. The optional legacy Twilio relay is not configured.
+Website of a production partner for monumental sculptures, retail installations and technical 3D work in the Benelux, in Dutch, French and English, and machine-assisted translations in 27 more languages. Built with React, TypeScript and Vinext (Next.js-compatible routing), Cloudflare D1 and private R2 storage. It has ten service pages, three sector pages (marketing agencies first), a rotatable 3D model (three.js), a guided project assistant, private reference uploads, website-managed meeting bookings and a direct WhatsApp draft. The optional legacy Twilio relay is not configured.
 
 ## Local development
 
@@ -34,6 +34,8 @@ Open `/owner`, enter the local owner key and select a project to read transcript
 | `lib/seo.ts` | Titles (60 characters), descriptions (155), language alternates, share images and structured data; `node tests/seo.mjs` checks them |
 | `app/sitemap.ts` | Pages for search engines. Set `changed` by hand when text or images really change |
 | `components/home-page.tsx`, `service-page.tsx`, `sector-page.tsx` | Page layouts |
+| `components/language-menu.tsx`, `app/language.css` | The flag in the bar and the sheet with all languages |
+| `lib/gaze.ts` | How each eye looks around by itself: rests, quick jumps, small drifts and blinks |
 | `components/form-viewer.tsx`, `lib/form-scene.ts` | Rotatable 3D model |
 | `app/site.css`, `app/assistant.css` | Styles of the public site, and of the assistant and owner studio |
 | `app/feel.css`, `lib/closed-room.ts` | Press states, contrast and transparency settings; the phone menu that closes off the page behind it |
@@ -58,6 +60,8 @@ Open `/owner`, enter the local owner key and select a project to read transcript
 | `docs/VALIDATION.md` | Test coverage and remaining live checks |
 
 `docs/ASSETS.md` describes every image. The earlier robot artwork is kept in `public/assets` but no longer shown. The renders in `public/visuals` are our own illustrations (partly based on CC0 scans), and the footer says so. There are no invented client facts or statistics. The font is Archivo (SIL Open Font License), served through `next/font`.
+
+A translated language is hidden from search engines (`noindex`) until a native speaker has read it and `reviewed` is set to `true` in `lib/languages.ts`.
 
 ## Live deployment
 
@@ -88,6 +92,7 @@ The notification outbox persists failures. Atomic claims prevent concurrent send
 ```powershell
 npx tsc --noEmit
 npm run build
+node tests/languages.mjs
 node tests/seo.mjs
 node tests/quotes.mjs
 node tests/workflow.mjs
