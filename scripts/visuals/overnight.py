@@ -59,11 +59,11 @@ def blender(args, env=None):
 
 
 def packages():
-    """trimesh, shapely, scikit-image and friends, next to Blender's own packages and not in them."""
+    """trimesh, rtree, shapely, scikit-image and friends, next to Blender's own packages and not in them."""
     if (work / 'lib' / 'done').exists(): return
     script = work / 'packages.py'
     script.write_text("import subprocess, sys, glob, os\nexe = sys.executable\nif 'python' not in os.path.basename(exe).lower():\n    exe = next(iter(glob.glob(os.path.join(sys.prefix, 'bin', 'python*')) + glob.glob(os.path.join(sys.prefix, 'python.exe'))))\n"
-                      f"subprocess.run([exe, '-m', 'ensurepip'], check=False)\nsubprocess.run([exe, '-m', 'pip', 'install', '--target', {str(work / 'lib')!r}, 'scikit-image', 'trimesh', 'shapely', 'mapbox-earcut', 'pillow'], check=True)\n")
+                      f"subprocess.run([exe, '-m', 'ensurepip'], check=False)\nsubprocess.run([exe, '-m', 'pip', 'install', '--target', {str(work / 'lib')!r}, 'scikit-image', 'trimesh', 'rtree', 'shapely', 'mapbox-earcut', 'pillow'], check=True)\n")
     r = blender([str(script)])
     if r.returncode: raise SystemExit((r.stdout + r.stderr)[-3000:])
     (work / 'lib' / 'done').touch()
