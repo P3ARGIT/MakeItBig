@@ -1,14 +1,17 @@
 """Turns the finished renders into the web images: python publish.py <folder with PNG renders>
+Or only a part of them:                        python publish.py --stills|--face|--moves <folder> [names]
 
 Expects one PNG per line of framings.txt, named after its first word. The line `face` stands for 32 frames of the scene `opening`:
 op-01.png, op-03.png ... op-63.png.
+`--moves` expects the frames of the films in lib/moves.json as <scene>-<kk>.png, kk from 00, in one folder.
 Writes to public/visuals and public/og. Needs Pillow and numpy.
 """
+import json
 import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = HERE.parents[1] / 'public'
@@ -75,8 +78,8 @@ def opening(source):
         face = Image.new('RGBA', cut.size, (*NIGHT, 255))
         face.alpha_composite(cut)
         face = face.convert('RGB')
-        for width, quality in ((640, 78), (1100, 80)):
-            face.resize((width, width), Image.LANCZOS).save(VISUALS / 'face' / f'{width}-{k + 1:02d}.webp', quality=quality, method=6)
+        for width in (640, 1100):
+            face.resize((width, width), Image.LANCZOS).save(VISUALS / 'face' / f'{width}-{k + 1:02d}.webp', quality=70, method=6)
     save(on_night(face, (1200, 1500), 1240, (-20, 360)), 'interactive-card', (640, 1200))
     save(on_night(face, (1080, 1920), 990, (45, 840)), 'interactive-tall', (1080,))
     page = on_night(face, (1920, 1080), 1120, (815, -20))
@@ -84,12 +87,50 @@ def opening(source):
     share(page.crop((0, 72, 1920, 1080)), 'interactive')
 
 
-if __name__ == '__main__':
-    folder = Path(sys.argv[1])
+def peeled(source):
+    """The cat in 24 steps out of three renders: whole (00), without glaze (01) and the height of the glaze (02)."""
+    whole, bare = (np.asarray(grade(Image.open(source / f'square-{k}.png').convert('RGB'))).astype(np.float32) for k in ('00', '01'))
+    height = np.asarray(Image.open(source / 'square-02.png').convert('L').filter(ImageFilter.MaxFilter(5))) / 255
+    for k in range(24):
+        gone = k / 23
+        share = np.where(height > .01, np.clip((height - (1 - gone) * 1.02) / .012 + 1, 0, 1), gone)[..., None] if gone else 0
+        yield Image.fromarray((whole * (1 - share) + bare * share).round().astype(np.uint8))
+
+
+def moves(source, wanted):
+    """The films that follow the scroll position (lib/moves.json). A scene of which a frame is missing is left alone."""
+    for scene, m in json.loads((HERE.parents[1] / 'lib' / 'moves.json').read_text()).items():
+        if scene == 'opening' or wanted and scene not in wanted:
+            continue
+        files = [source / f'{scene}-{k:02d}.png' for k in range(3 if scene == 'square' else m['frames'])]
+        if missing := [f.name for f in files if not f.exists()]:
+            print(f'{scene}: skipped, {len(missing)} missing, first {missing[0]}')
+            continue
+        folder, total = VISUALS / 'moves' / scene, {}
+        folder.mkdir(parents=True, exist_ok=True)
+        for k, image in enumerate(peeled(source) if scene == 'square' else (grade(Image.open(f).convert('RGB')) for f in files)):
+            for width in (m['small'][0], m['size'][0]):
+                file = folder / f'{width}-{k + 1:02d}.webp'
+                image.resize((width, round(image.height * width / image.width)), Image.LANCZOS).save(file, quality=66, method=6)
+                total[width] = total.get(width, 0) + file.stat().st_size
+        print(f'{scene}: {k + 1} frames, ' + ', '.join(f'{w} px {t / 1000:.0f} KB' for w, t in total.items()))
+
+
+def stills(source, wanted):
     for line in (HERE / 'framings.txt').read_text().splitlines():
         if not line.strip() or line.startswith('#'):
             continue
         name, _, size = line.split()[:3]
-        if name != 'face':
-            still(folder, name, tuple(map(int, size.split('x'))))
-    opening(folder)
+        if name != 'face' and (not wanted or name in wanted):
+            still(source, name, tuple(map(int, size.split('x'))))
+
+
+if __name__ == '__main__':
+    part = sys.argv.pop(1) if sys.argv[1].startswith('--') else ''
+    folder, names = Path(sys.argv[1]), sys.argv[2:]
+    if part in ('', '--stills'):
+        stills(folder, names)
+    if part in ('', '--face'):
+        opening(folder)
+    if part == '--moves':
+        moves(folder, names)

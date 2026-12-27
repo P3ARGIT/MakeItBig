@@ -14,12 +14,12 @@
 /* The elephant's window rises over the head that is still there, and leaves as a card */
 .retail { margin-top: -140vh; background: none; }
 .retail-window { clip-path: inset(calc((1 - var(--grow)) * 13svh) calc((1 - var(--grow)) * 12vw + var(--out) * 2vw) round calc((1 - var(--grow)) * 44px + min(1, var(--out) * 4) * var(--round))); }
-.retail-window picture { transform: scale(calc(1.28 - var(--grow) * .22 - var(--p) * .06)); }
+.retail-window .stage { transform: scale(calc(1.28 - var(--grow) * .22 - var(--p) * .06)); }
 
 /* Black rooms open out of the row of cards and close into one */
 .making, .technical { --side: 2vw; clip-path: inset(0 calc((1 - var(--in)) * var(--side) + var(--out) * 2vw) round calc(min(1, (1 - var(--in)) * 4) * var(--round)) calc(min(1, (1 - var(--in)) * 4) * var(--round)) calc(min(1, var(--out) * 4) * var(--round)) calc(min(1, var(--out) * 4) * var(--round))); }
 .making { --side: 11vw; height: 380vh; }
-.rotor img { width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: center bottom; transform-origin: 43% 70%; transform: rotate(calc((var(--in) + var(--out) - 1) * 7deg)) scale(calc(1.2 - (var(--in) + var(--out)) * .04)); }
+.rotor .stage { transform-origin: 43% 70%; transform: scale(1.16); }
 
 /* One orange: a ball that rises over the questions until there is nothing else */
 .contact { min-height: 112svh; --swell: calc(var(--in) * var(--in) * var(--in) * var(--in) * var(--in)); --ball: calc(32vw + var(--swell) * 1400vmax); clip-path: circle(var(--ball) at 50% calc(var(--ball) - var(--swell) * 16px)); }
@@ -36,22 +36,21 @@
 
 /* Depth inside the frames. Browsers without scroll timelines show the same pictures at rest. */
 @media (prefers-reduced-motion: no-preference) {
-  .page-hero picture { display: block; position: absolute; inset: 0; animation: settle 1.8s var(--swift) both; }
+  .page-hero .stage { animation: settle 1.8s var(--swift) both; }
   @supports (animation-timeline: view()) {
     .card { view-timeline: --card block; }
-    .card-image img { transform-origin: 50% 100%; scale: 1.08; animation: drift linear both; animation-timeline: --card; }
+    .card-image .stage { transform-origin: 50% 100%; scale: 1.08; animation: drift linear both; animation-timeline: --card; }
     .page-hero { view-timeline: --room block; }
-    .page-hero img { animation: sink linear both; animation-timeline: --room; animation-range: exit; }
+    .page-hero .stage { animation: settle 1.8s var(--swift) both, sink linear both; animation-timeline: auto, --room; animation-range: normal, exit; }
     @media (min-width: 761px) {
       .gallery .card { animation: line-up cubic-bezier(.3, .5, .5, 1) both; animation-timeline: --card; animation-range: entry 0% cover 50%; }
       .card:nth-child(2) { --late: 13vh; }
       .card:nth-child(3) { --late: 26vh; }
-      .sectors .card-image { position: relative; }
-      .sectors .card-image img { position: absolute; bottom: 0; height: auto; aspect-ratio: 4 / 5; scale: 1; }
+      .sectors .stage { scale: 1; }
     }
     @media (max-width: 760px) {
       .card { view-timeline: --card inline; }
-      .card-image img { animation-name: drift-aside; }
+      .card-image .stage { animation-name: drift-aside; }
     }
   }
 }
@@ -59,7 +58,7 @@
 @keyframes drift { from { translate: 0; } to { translate: 0 7.5%; } }
 @keyframes drift-aside { from { translate: -3.6%; } to { translate: 3.6%; } }
 @keyframes line-up { from { transform: translateY(var(--late, 0)); } to { transform: none; } }
-@keyframes sink { to { transform: translateY(16%) scale(1.06); } }
+@keyframes sink { to { translate: 0 16%; scale: 1.06; } }
 
 /* Without motion or scripts every scene is one still screen */
 @media (prefers-reduced-motion: reduce) {

@@ -53,7 +53,12 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
 /* Scenes: a tall track with one screen that stays put while --p runs from 0 to 1 */
 .scene { position: relative; --p: 0; --in: 1; }
 .pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; }
-.pin img, .page-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+.pin img, .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+
+/* A picture that fills its frame from the bottom up, whatever the shape of the frame, so that the film of its moving part (components/stage.tsx) fits to the pixel */
+.stage { --ratio: 16 / 9; --wide: max(100cqw, 100cqh * var(--ratio)); position: absolute; bottom: 0; left: calc((100cqw - var(--wide)) / 2); width: var(--wide); aspect-ratio: var(--ratio); }
+.stage img { max-width: none; }
+.stage canvas { position: absolute; left: var(--left); top: var(--top); width: var(--width); height: var(--height); opacity: 0; mask: linear-gradient(to right, #0000, #000 4% 96%, #0000) intersect, linear-gradient(#0000, #000 4% 96%, #0000); }
 
 /* 1. The wall that looks at you */
 .hero { height: 270vh; background: linear-gradient(var(--studio) 60%, var(--night) 60%); }
@@ -82,8 +87,8 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
 
 /* 3. The elephant: a window that grows until it fills the screen */
 .retail { height: 190vh; background: var(--night); }
-.retail-window { --grow: min(1, var(--p) * 2.2 + var(--in) * .35); position: absolute; inset: 0; clip-path: inset(calc((1 - var(--grow)) * 13svh) calc((1 - var(--grow)) * 12vw) round calc((1 - var(--grow)) * 44px)); }
-.retail-window picture { position: absolute; inset: 0; transform: scale(calc(1.22 - var(--grow) * .22)); transform-origin: 50% 80%; }
+.retail-window { container-type: size; --grow: min(1, var(--p) * 2.2 + var(--in) * .35); position: absolute; inset: 0; clip-path: inset(calc((1 - var(--grow)) * 13svh) calc((1 - var(--grow)) * 12vw) round calc((1 - var(--grow)) * 44px)); }
+.retail-window .stage { transform: scale(calc(1.22 - var(--grow) * .22)); transform-origin: 50% calc(100% - 20cqh); }
 .retail-copy { position: absolute; top: calc(var(--header) + 3.4svh); left: var(--gutter); opacity: calc((var(--p) - .3) * 6); transform: translateY(calc((1 - min(1, var(--p) * 2)) * 50px)); }
 .retail-copy h2 { font-size: clamp(20px, 1.7vw, 27px); font-weight: 560; letter-spacing: -.02em; }
 .retail-copy p { margin: .12em 0 .1em; font-size: min(5.1vw, 10.5svh); font-weight: 640; letter-spacing: -.055em; line-height: .95; }
@@ -93,15 +98,15 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
 .gallery, .sectors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: clamp(20px, 2vw, 32px); padding-block: var(--band); }
 .sectors { grid-template-columns: 1fr 1fr; }
 .card { position: relative; }
-.card-image { overflow: hidden; border-radius: var(--round); aspect-ratio: 4 / 5; background: var(--studio); isolation: isolate; }
+.card-image { container-type: size; position: relative; overflow: hidden; border-radius: var(--round); aspect-ratio: 4 / 5; background: var(--studio); isolation: isolate; }
 .sectors .card-image { aspect-ratio: 1 / 1; max-height: 92svh; width: 100%; }
-.card-image img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; transition: transform .6s var(--swift); }
+.card-image .stage { --ratio: 4 / 5; transition: transform .6s var(--swift); }
 .card :is(h2, h3) { margin-top: 20px; font-size: clamp(25px, 2.2vw, 36px); letter-spacing: -.035em; }
 .card a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round); }
 .card a:focus-visible { outline: 0; box-shadow: none; }
 .card:has(a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: var(--round); }
 .card p { margin: 6px 0 0; font-size: clamp(18px, 1.35vw, 21px); color: var(--soft); }
-@media (hover: hover) { .card:hover img { transform: scale(1.03); } }
+@media (hover: hover) { .card:hover .stage { transform: scale(1.03); } }
 
 /* 5. Sketch, model, build, opening */
 .making { height: 420vh; background: var(--night); color: #fff; }
@@ -122,7 +127,7 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
 
 /* 7. Technical */
 .technical { position: relative; display: grid; align-items: center; min-height: 100svh; overflow: hidden; background: var(--night); color: #fff; padding: var(--band) var(--gutter); isolation: isolate; }
-.rotor { position: absolute; z-index: -1; right: -26vw; bottom: 0; width: 100vw; height: 100%; overflow: hidden; mask-image: linear-gradient(to right, transparent 4%, #000 46%); }
+.rotor { container-type: size; position: absolute; z-index: -1; right: -26vw; bottom: 0; width: 100vw; height: 100%; overflow: hidden; mask-image: linear-gradient(to right, transparent 4%, #000 46%); }
 .technical ul { list-style: none; margin: 34px 0 0; padding: 0; width: min(100%, 520px); font-size: clamp(22px, 2.1vw, 33px); font-weight: 520; letter-spacing: -.03em; }
 .technical li a { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-top: 1px solid #ffffff38; transition: color .2s; }
 .technical li:last-child a { border-bottom: 1px solid #ffffff38; }
@@ -170,15 +175,17 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
 .language-hint button { background: none; border: 0; color: inherit; width: 40px; height: 40px; display: grid; place-items: center; }
 
 /* Service, sector and quote pages */
-.page-hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: var(--studio); }
+/* The picture stays on screen for the length of --hold and moves; the words are not pinned and scroll away */
+.page-hero { --screen: max(100svh, 600px); --hold: 70svh; position: relative; height: calc(var(--screen) + var(--hold)); overflow: clip; background: var(--studio); }
+.room { position: sticky; top: 0; height: var(--screen); overflow: hidden; container-type: size; }
 .page-hero[data-theme=dark] { color: #fff; background: var(--night); }
 .crumbs { position: absolute; top: calc(var(--header) + 8px); left: var(--gutter); z-index: 1; display: flex; gap: 8px; font-size: 14px; }
 .crumbs a { padding: 8px 0; }
 .crumbs a + a::before { content: '/'; margin-inline-end: 8px; }
 .crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.page-copy { position: absolute; inset: var(--header) auto 0 var(--gutter); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: min(43vw, 860px); padding-bottom: 7svh; }
+.page-copy { position: absolute; top: var(--header); left: var(--gutter); height: calc(var(--screen) - var(--header)); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: min(43vw, 860px); padding-bottom: 7svh; }
 .page-hero:has([src*='/big-page'], [src*='/prototyping-page']) .page-copy { justify-content: flex-start; width: min(74vw, 1200px); padding-top: 9svh; }
-.page-copy p { margin: 0 0 1.2svh; font-size: clamp(19px, 1.6vw, 25px); font-weight: 560; letter-spacing: -.02em; }
+.page-copy h1 small { display: block; margin: 0 0 1.2svh; font-size: clamp(19px, 1.6vw, 25px); font-weight: 560; letter-spacing: -.02em; line-height: 1.5; }
 .page-copy h1 { font-size: clamp(42px, min(5.3vw, 10.5svh), 104px); }
 .page-copy .button { margin-top: 2.6svh; }
 .gets { padding: var(--band) var(--edge) 0; }
@@ -254,10 +261,13 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
   .gallery, .sectors { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 20px; gap: 14px; padding-inline: 20px; scrollbar-width: none; }
   .gallery .card, .sectors .card { flex: 0 0 82%; scroll-snap-align: start; }
   .sectors .card-image { aspect-ratio: 4 / 5; }
-  .page-hero { height: 92svh; }
+  /* Also covers the screen when the bars of the browser slide away */
+  .page-hero { --screen: 100lvh; --hold: 60svh; }
 }
 @media (max-aspect-ratio: 1/1) {
-  .page-hero .page-copy, .page-hero:has([src*='/big-page'], [src*='/prototyping-page']) .page-copy { inset: var(--header) 0 auto; align-items: center; width: auto; padding: 7.5svh var(--gutter) 0; text-align: center; }
+  .page-hero .stage { --ratio: 9 / 16; }
+  .page-hero canvas { left: var(--left-tall); top: var(--top-tall); width: var(--width-tall); height: var(--height-tall); }
+  .page-hero .page-copy, .page-hero:has([src*='/big-page'], [src*='/prototyping-page']) .page-copy { right: 0; left: 0; height: auto; align-items: center; width: auto; padding: 7.5svh var(--gutter) 0; text-align: center; }
   .page-copy h1 { max-width: 11em; font-size: clamp(40px, min(10.6vw, 7svh), 92px); }
   .face-frames { right: auto; left: 50%; translate: -48%; bottom: 0; width: min(112vw, 66svh); }
   .making-words { place-items: start center; top: calc(var(--header) + 5svh); }
@@ -267,6 +277,10 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
   .face-line { left: var(--gutter); right: var(--gutter); font-size: min(14.6vw, 9svh); max-width: none; }
   .face-outside { top: calc(var(--header) + 5svh); }
   .face-inside { top: calc(var(--header) + 5svh); bottom: auto; }
+}
+@media (max-aspect-ratio: 4/5) {
+  .retail .stage { --ratio: 9 / 16; }
+  .retail canvas { left: var(--left-tall); top: var(--top-tall); width: var(--width-tall); height: var(--height-tall); }
 }
 @media (max-width: 480px) {
   .header-quote .long { display: none; }
@@ -286,5 +300,6 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
   .scene { height: auto; --p: 1; }
   .pin { position: relative; }
   .hero { --p: 0; }
+  .page-hero { --hold: 0svh; }
   .face-outside { opacity: 0; }
 }

@@ -14,8 +14,12 @@ type Options = {
   sizes: number[]; shape?: number;
   /** Loading starts when this element is less than `margin` screens away. */
   near: Element; margin?: number;
-  /** Called once, when the canvas has its first picture. */
-  onFirst?: () => void;
+  /** The last frame leads back to the first: `at` then counts whole rounds, below 0 and above 1 too. */
+  loop?: boolean;
+  /** Nothing is fetched before this. */
+  after?: Promise<unknown>;
+  /** Called once, when the canvas has its first picture, and once when every frame is there. */
+  onFirst?: () => void; onAll?: () => void;
 };
 
 let before: Promise<unknown> = Promise.resolve();
@@ -25,20 +29,26 @@ export const framesAfter = (images: Promise<unknown>) => { before = Promise.race
 /** The smallest size that still looks sharp in motion; a moving picture may be drawn 1.6 times too large. */
 export const pickSize = (sizes: number[], shown: number) => sizes.find((s) => s >= shown * Math.min(devicePixelRatio, 2) / 1.6) ?? sizes[sizes.length - 1];
 
-export function playFrames(canvas: HTMLCanvasElement, { count, file, sizes, shape = 1, near, margin = .6, onFirst }: Options): Frames {
+/** Visitors who save data, or have a slow connection, keep the still pictures. */
+const isThrifty = () => { const c = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection; return !!c && (!!c.saveData || /[23]g$/.test(c.effectiveType ?? '')); };
+
+export function playFrames(canvas: HTMLCanvasElement, { count, file, sizes, shape = 1, near, margin = .6, loop, after, onFirst, onAll }: Options): Frames {
   const pen = canvas.getContext('2d'), size = pickSize(sizes, canvas.clientWidth), ready: (HTMLImageElement | undefined)[] = [], asked = new Set<number>();
-  let wanted = 0, drawn = -1, gone = false;
+  let wanted = 0, drawn = -1, gone = false, open = false;
   canvas.width = size; canvas.height = Math.round(size * shape);
+  const away = (i: number) => { const d = Math.abs(i - wanted); return loop ? Math.min(d, count - d) : d; };
   const draw = () => {
+    // With one or two frames there would be nothing but a jump: the still picture stays until the first round is in.
+    if (!open) return;
     let best = -1;
-    ready.forEach((_, i) => { if (best < 0 || Math.abs(i - wanted) < Math.abs(best - wanted)) best = i; });
+    ready.forEach((_, i) => { if (best < 0 || away(i) < away(best)) best = i; });
     if (!pen || best < 0 || best === drawn) return;
     pen.drawImage(ready[best]!, 0, 0, canvas.width, canvas.height);
     const first = drawn < 0; drawn = best; if (first) onFirst?.();
   };
   // Decoding happens before a frame counts as ready, so that drawing it never holds up the scroll.
   const load = (i: number) => {
-    asked.add(i); const image = new Image(); image.src = file(i, size);
+    asked.add(i); const image = new Image(); image.fetchPriority = 'low'; image.src = file(i, size);
     return image.decode().then(() => { if (!gone) { ready[i] = image; draw(); } }, () => {});
   };
   const round = (step: number) => {
@@ -47,13 +57,15 @@ export function playFrames(canvas: HTMLCanvasElement, { count, file, sizes, shap
   };
   const start = async () => {
     let step = 2 ** Math.max(0, Math.floor(Math.log2(count / 4)));
-    await round(step); await before;
+    await after; if (gone) return;
+    await round(step); open = true; draw(); await before;
     while (step > 1 && !gone) await round(step /= 2);
+    if (!gone && ready.filter(Boolean).length === count) onAll?.();
   };
   const watch = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { watch.disconnect(); void start(); } }, { rootMargin: `${margin * 100}% 0px` });
-  watch.observe(near);
+  if (!isThrifty()) watch.observe(near);
   return {
-    show(at) { wanted = Math.round(Math.min(1, Math.max(0, at)) * (count - 1)); draw(); },
+    show(at) { wanted = loop ? Math.floor((((at % 1) + 1) % 1) * count) : Math.round(Math.min(1, Math.max(0, at)) * (count - 1)); draw(); },
     dispose() { gone = true; watch.disconnect(); ready.length = 0; },
   };
 }

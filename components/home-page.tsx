@@ -10,6 +10,7 @@ import OpeningFace from './opening-face';
 import Scene from './scene';
 import SiteFooter from './site-footer';
 import SiteHeader from './site-header';
+import Stage from './stage';
 import TypeStart from './type-start';
 import Card, { ServiceCard } from './card';
 import { copyOf, headerCopy, serviceNames, viewerCopy } from '@/lib/copy';
@@ -34,8 +35,8 @@ export default function HomePage({ locale }: { locale: Locale }) {
         </OpeningFace>
 
         <Scene className="retail" theme="light" darkUntil={.18} rest={.56}><div className="pin"><div className="retail-window">
-          <picture><source media="(max-aspect-ratio: 4/5)" srcSet="/visuals/retail-tall-1080.webp" width={1080} height={1920} />
-            <img src="/visuals/retail-wide-2400.webp" srcSet="/visuals/retail-wide-1200.webp 1200w, /visuals/retail-wide-2400.webp 2400w" sizes="max(100vw, 178vh)" width={2400} height={1350} alt={retail.alt} loading="lazy" decoding="async" /></picture>
+          <Stage image="retail" crop="wide" play="step"><picture><source media="(max-aspect-ratio: 4/5)" srcSet="/visuals/retail-tall-1080.webp" width={1080} height={1920} />
+            <img src="/visuals/retail-wide-2400.webp" srcSet="/visuals/retail-wide-1200.webp 1200w, /visuals/retail-wide-2400.webp 2400w" sizes="max(100vw, 178vh)" width={2400} height={1350} alt={retail.alt} loading="lazy" decoding="async" /></picture></Stage>
           <div className="retail-copy"><h2>{retail.name}</h2><p><Headline text={retail.line} /></p><a className="more" href={servicePath(locale, 'retail-installations')} aria-label={`${t.more}: ${retail.name}`}>{t.more}<ChevronRight aria-hidden="true" /></a></div>
         </div></div></Scene>
 
@@ -50,7 +51,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
 
       <Scene className="technical" theme="dark">
         <div><h2><Headline text={t.technicalTitle} seen /></h2><ul>{technicalSlugs.map((slug) => <li key={slug}><a href={servicePath(locale, slug)}>{copy.services[slug].name}<ChevronRight aria-hidden="true" /></a></li>)}</ul></div>
-        <div className="rotor"><img src="/visuals/rotor-wide-2400.webp" srcSet="/visuals/rotor-wide-1200.webp 1200w, /visuals/rotor-wide-2400.webp 2400w" sizes="(max-width: 900px) 180vw, 110vw" width={2400} height={1350} alt={t.technicalAlt} loading="lazy" decoding="async" /></div>
+        <div className="rotor"><Stage image="rotor" crop="wide" play="turn"><img src="/visuals/rotor-wide-2400.webp" srcSet="/visuals/rotor-wide-1200.webp 1200w, /visuals/rotor-wide-2400.webp 2400w" sizes="(max-width: 900px) 180vw, 110vw" width={2400} height={1350} alt={t.technicalAlt} loading="lazy" decoding="async" /></Stage></div>
       </Scene>
 
       <section className="faq" data-theme="light"><h2>{t.faqTitle}</h2>{t.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
