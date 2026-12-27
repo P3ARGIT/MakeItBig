@@ -21,7 +21,7 @@ modelling-page contour 1920x1080 .78 .075 -.2
 visualisation-page square 1920x1080 .72 .125 -.17
 maquette-page city 1920x1080 .72 .13 -.15
 retail-page elephant 1920x1080 1.02 .085 -.19
-retail-card elephant 1200x1500 1.25 .2 -.03
+retail-card elephant 1200x1500 1.25 .2 -.065
 cad-card cad 1200x1500 .95 .13 0 #0e0e10
 reverse-card reverse 1200x1500 .95 .13 0 #e4dccf
 prototyping-card prototyping 1200x1500 1.02 .13 0 #e4dccf

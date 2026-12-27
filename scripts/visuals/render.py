@@ -121,7 +121,7 @@ def prism(name, poly, z0, z1, material, hole=None, w=.01):
         for i in range(k):
             j = (i + 1) % k
             F += [(2 * k + j, 2 * k + i, 3 * k + i, 3 * k + j), (k + i, k + j, 3 * k + j, 3 * k + i), (j, i, 2 * k + i, 2 * k + j)]
-    return sharp(bevel(mesh(name, V, F, material), w), 28)
+    return mod(sharp(bevel(mesh(name, V, F, material), w), 28), 'WEIGHTED_NORMAL', keep_sharp=True, weight=100)
 
 
 def circle(r, k, ph=0):
@@ -326,24 +326,26 @@ SKIN = mat('skin', '#e64607', rough=.62)
 
 
 def cad():
-    ink = mat('gunmetal', '#4a4d52', metal=1, rough=.3)
+    ink = worn(mat('gunmetal', '#6a6d72', metal=1, rough=.4), .32, .5, 3, .08, 60, .003); steel = worn(mat('ground', '#c4c6c8', metal=1, rough=.32, aniso=.6), .24, .42, 5, .06, 90, .002); dark = worn(mat('oxide', '#4a4c50', metal=1, rough=.4), .32, .5, 5)
+    worn(ORANGE, .34, .48, 4, .06, 50, .003)
     m = .06; gear(54, m, 0, .36, ink, 0, internal=True, rim=.34)
     for i in range(12):
         t = TAU * (i + .5) / 12; r = 1.83
-        prism('bolt', circle(.055, 6), 0, .43, STEEL, w=.006).location = (r * math.cos(t), r * math.sin(t), 0)
+        prism('bolt', circle(.055, 6), 0, .43, steel, w=.006).location = (r * math.cos(t), r * math.sin(t), 0)
     gear(18, m, 0, .42, ORANGE, .2)
-    revolve('shaft', [(.001, 1.0), (.17, 1.0), (.19, .97), (.19, -.2), (.001, -.2)][::-1], STEEL)
+    revolve('shaft', [(.001, 1.0), (.17, 1.0), (.19, .97), (.19, -.2), (.001, -.2)][::-1], steel)
     for i in range(3):
         f = TAU * i / 3 + math.pi / 2
         # The sun has a tooth every 20 degrees; quarter turns fall on a gap, so shift by phase.
         ph = (f * 18 / TAU) % 1
         rot = f + math.pi + TAU * (.5 - ph) / 18
-        g = gear(18, m, .02, .38, STEEL, .16, rot); g.location = (1.08 * math.cos(f), 1.08 * math.sin(f), 0)
+        g = gear(18, m, .02, .38, steel, .16, rot); g.location = (1.08 * math.cos(f), 1.08 * math.sin(f), 0)
         for z in (.38,):
-            place(revolve('pin', [(.001, .16), (.12, .16), (.14, .14), (.14, -.3), (.001, -.3)][::-1], DARK), (1.08 * math.cos(f), 1.08 * math.sin(f), z))
-            c = place(revolve('hub', [(.17, .0), (.27, 0), (.27, .035), (.17, .035), (.17, 0)], DARK), (1.08 * math.cos(f), 1.08 * math.sin(f), z))
-    prism('plate', circle(2.25, 160), -.22, -.01, mat('base', '#2a2c2f', metal=.6, rough=.4), w=.02)
-    studio('#c4c5c4', 900, 260, .5, 9)
+            place(revolve('pin', [(.001, .16), (.12, .16), (.14, .14), (.14, -.3), (.001, -.3)][::-1], dark), (1.08 * math.cos(f), 1.08 * math.sin(f), z))
+            c = place(revolve('hub', [(.141, .0), (.27, 0), (.27, .035), (.141, .035), (.141, 0)], dark), (1.08 * math.cos(f), 1.08 * math.sin(f), z))
+    prism('plate', circle(2.25, 160), -.22, -.01, worn(mat('base', '#3a3c40', metal=.9, rough=.45), .36, .6, 2), w=.02)
+    studio('#c4c5c4', 0, 0, .5, 9); S.world.cycles_visibility.glossy = False
+    strip((-1.5, 5.5, 5.5), (0, 0, .3), 9, 2.4, 650); strip((-6.5, -1, 2.6), (0, 0, .2), 5, 1, 260, (1, .86, .74))
     camera((-1.5, -4.6, 4.3), (.05, -.05, .1), 58, fstop=2.2)
 
 
