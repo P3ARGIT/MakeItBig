@@ -451,9 +451,9 @@
    488
   ],
   "render": "--size 960x888 --zoom 1.8555 --rise 0.1278 --pan=0.0832",
-  "minutes": 0,
-  "kb": 0,
-  "kbSmall": 0,
+  "minutes": 7,
+  "kb": 650,
+  "kbSmall": 310,
   "crops": {
    "page": {
     "left": 41.17,
