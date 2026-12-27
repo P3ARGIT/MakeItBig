@@ -7,16 +7,16 @@ import { quoteShort, siteCopy, type HeaderCopy, type SiteCopy, type ViewerCopy }
 
 /** `long` holds what only nl, fr and en have. Pages in the other languages leave those sections out. */
 type ServiceLong = Pick<ServiceCopy, 'uses' | 'gets' | 'bring' | 'choices' | 'faq'>;
-type SectorLong = Pick<SectorCopy, 'who' | 'needs'>;
+type SectorLong = Pick<SectorCopy, 'who' | 'needs' | 'faq'>;
 type ServiceText = Omit<ServiceCopy, keyof ServiceLong> & { alt: string; long?: ServiceLong };
-type SectorText = Omit<SectorCopy, keyof SectorLong> & { long?: SectorLong };
+type SectorText = Omit<SectorCopy, keyof SectorLong> & { alt: string; long?: SectorLong };
 export type Copy = { site: SiteCopy; quote: QuoteCopy; assistant: AssistantCopy; services: Record<ServiceSlug, ServiceText>; sectors: Record<SectorSlug, SectorText> };
 
 const each = <K extends string, V>(keys: readonly K[], make: (key: K) => V) => Object.fromEntries(keys.map((key) => [key, make(key)])) as Record<K, V>;
 const written = each(sourceLocales, (l: SourceLocale): Copy => ({
   site: siteCopy[l], quote: quoteCopy[l], assistant: assistantCopy[l],
   services: each(serviceSlugs, (slug) => ({ ...services[slug][l], alt: services[slug].alt[l], long: services[slug][l] })),
-  sectors: each(sectorSlugs, (slug) => ({ ...sectors[slug][l], long: sectors[slug][l] })),
+  sectors: each(sectorSlugs, (slug) => ({ ...sectors[slug][l], alt: sectors[slug].alt[l], long: sectors[slug][l] })),
 }));
 
 /** One file per translated language, lib/i18n/<code>.json. `node tests/languages.mjs` compares each with the English text. */

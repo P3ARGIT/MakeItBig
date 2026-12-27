@@ -16,7 +16,7 @@
     "seoTitle": "Tượng và sắp đặt cửa hàng theo yêu cầu | MAKE IT BIG",
     "seoDescription": "Đối tác sản xuất tượng khổ lớn, tác phẩm sắp đặt cho cửa hàng và vật thể chuyển động, từ ý tưởng đến lắp đặt. Studio gần Antwerp, phục vụ toàn Benelux.",
     "heroTitle": "The future of marketing.",
-    "heroText": "Những bức tượng khiến người ta tìm đến.",
+    "heroText": "Bạn có ý tưởng. Chúng tôi dựng nó thật lớn.",
     "heroAlt": "Hình 3D một bức tường đầy những con mắt khổng lồ nhiều màu, tất cả cùng nhìn vào một vị khách",
     "insideTitle": "Ngoài là nghệ thuật. Trong là kỹ thuật.",
     "insideAlt": "Hình 3D một chiếc đầu khổng lồ có khuôn mặt trượt mở, để lộ cơ cấu truyền động và ánh sáng bên trong",
@@ -54,7 +54,7 @@
       ]
     ],
     "contactTitle": "Chúng ta làm gì thật lớn?",
-    "contactText": "Từ Ranst, cho toàn Benelux.",
+    "contactText": "Từ Ranst gần Antwerp, cho toàn Benelux.",
     "whatsapp": "WhatsApp Dries",
     "address": "Ter Stratenweg 29\n2520 Ranst, Bỉ",
     "visualsNote": "Hình ảnh trên trang này là hình dựng 3D do chúng tôi tự làm để minh họa, không phải dự án của khách hàng.",
@@ -75,7 +75,7 @@
       "seo": "Báo giá tượng hoặc tác phẩm sắp đặt | MAKE IT BIG",
       "description": "Yêu cầu báo giá không ràng buộc cho tượng, tác phẩm sắp đặt cửa hàng, thiết kế 3D, nguyên mẫu hoặc gia công CNC. Hãy gửi bản mô tả và tệp của bạn.",
       "title": "Hãy kể ý tưởng của bạn.",
-      "text": "Dries xem xét và trao đổi với bạn về cách làm và giá."
+      "text": "Dries trao đổi với bạn về cách làm và giá. Báo giá ghi rõ bạn nhận được gì, ở định dạng nào và có bao nhiêu lần chỉnh sửa."
     },
     "notFound": [
       "Trang này không tồn tại.",
@@ -89,18 +89,22 @@
     "choose": "Chọn dịch vụ",
     "describe": "Mô tả dự án của bạn",
     "example": "Bạn muốn làm gì? Hãy ghi kích thước, số lượng, vật liệu và cách hoàn thiện nếu bạn đã biết.",
+    "briefing": "Dùng danh sách brief",
+    "briefingList": "Ý tưởng:\nCao, rộng, sâu:\nSố lượng:\nĐịa điểm và thành phố:\nTrong nhà hay ngoài trời:\nTừ khi nào đến khi nào:\nCửa hoặc thang máy hẹp nhất:\nChuyển động hoặc ánh sáng:\nNgười duyệt:",
     "name": "Tên của bạn",
-    "organisation": "Tổ chức",
+    "organisation": "Agency hoặc công ty",
     "email": "Địa chỉ email",
     "phone": "Số điện thoại",
     "contactNote": "Hãy điền ít nhất một địa chỉ email hoặc số điện thoại để Dries có thể trả lời.",
     "location": "Địa điểm dự án",
     "locationExample": "Ghent, Rotterdam, Luxembourg…",
-    "deadline": "Thời hạn",
+    "deadline": "Ngày khai trương hoặc thời hạn",
     "deadlineExample": "Một ngày cụ thể, hoặc còn linh hoạt",
+    "budget": "Ngân sách dự kiến",
+    "budgetExample": "Một con số, một khoảng, hoặc còn để ngỏ",
     "optional": "không bắt buộc",
     "files": "Tệp",
-    "fileNote": "JPG, PNG, PDF, STL hoặc OBJ. Tối đa 10 tệp, mỗi tệp 10 MB.",
+    "fileNote": "JPG, PNG, PDF, STL hoặc OBJ. Tối đa 10 tệp, mỗi tệp 10 MB. Tệp lớn hơn hoặc định dạng khác? Hãy đặt liên kết tải xuống trong phần mô tả.",
     "attached": "Đã đính kèm vào dự án này",
     "consent": "Dries được phép dùng thông tin, bản mô tả và tệp của tôi để trao đổi về dự án này. Tôi có thể yêu cầu xóa chúng bất cứ lúc nào.",
     "privacy": "Quyền riêng tư",
@@ -293,19 +297,29 @@
     }
   },
   "sectors": {
+    "marketing-agencies": {
+      "name": "Agency marketing",
+      "line": "Bạn đi pitch. Chúng tôi dựng.",
+      "seo": "Đối tác sản xuất cho agency marketing",
+      "title": "Từ slide ra phố.",
+      "intro": "Bạn nghĩ ra. Make It Big làm nên: tượng, cửa kính trưng bày và pop-up cho các chiến dịch kích hoạt thương hiệu. Dành cho agency tại Bỉ, Hà Lan và Luxembourg.",
+      "alt": "Ảnh dựng 3D một con mèo cam khổng lồ giữa quảng trường, bên cạnh một người duy nhất"
+    },
     "creative": {
       "name": "Lĩnh vực sáng tạo",
       "line": "Thương hiệu, bán lẻ, nghệ thuật và sự kiện",
       "seo": "Sản xuất tượng cho bán lẻ và nghệ thuật",
       "title": "Bạn giữ ý tưởng. Chúng tôi giúp nó đứng vững.",
-      "intro": "Một hình khối mạnh sẽ nhanh chóng mất sức hút khi phần kỹ thuật vào cuộc quá muộn. Studio cùng bạn suy nghĩ ngay từ bản phác thảo, để tác phẩm hoàn chỉnh vẫn là tác phẩm của bạn."
+      "intro": "Một hình khối mạnh sẽ nhanh chóng mất sức hút khi phần kỹ thuật vào cuộc quá muộn. Studio cùng bạn suy nghĩ ngay từ bản phác thảo, để tác phẩm hoàn chỉnh vẫn là tác phẩm của bạn.",
+      "alt": "Ảnh dựng 3D một chiếc đầu khổng lồ màu cam bóng nằm trên mặt đất, bên cạnh một người duy nhất"
     },
     "industry-public": {
       "name": "Công nghiệp và khu vực công",
       "line": "Sản xuất, xây dựng, chính quyền và giáo dục",
       "seo": "Kỹ thuật 3D cho công nghiệp và nhà nước",
       "title": "Bản vẽ, thỏa thuận và tệp rõ ràng.",
-      "intro": "Bộ phận kỹ thuật, kiến trúc sư hay chính quyền địa phương không cần một bức hình đẹp mà rỗng. Bạn nhận được những tệp mà tổ chức của bạn dùng được ngay, và một đề xuất rõ ràng từ trước."
+      "intro": "Bộ phận kỹ thuật, kiến trúc sư hay chính quyền địa phương không cần một bức hình đẹp mà rỗng. Bạn nhận được những tệp mà tổ chức của bạn dùng được ngay, và một đề xuất rõ ràng từ trước.",
+      "alt": "Hình 3D mô hình thu nhỏ màu trắng của một thành phố nhìn từ mặt đường, với một tòa tháp màu cam"
     }
   }
 }

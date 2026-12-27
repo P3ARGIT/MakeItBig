@@ -10,10 +10,14 @@ export const sculptureSlugs = ['retail-installations', 'interactive-sculptures',
 export const technicalSlugs = ['cad-engineering', 'reverse-engineering', 'prototyping', '3d-printing', 'scale-models'] as const;
 export const serviceSlugs = [...sculptureSlugs, ...technicalSlugs] as const;
 export type ServiceSlug = (typeof serviceSlugs)[number];
-export const sectorSlugs = ['creative', 'industry-public'] as const;
+export const sectorSlugs = ['marketing-agencies', 'creative', 'industry-public'] as const;
 export type SectorSlug = (typeof sectorSlugs)[number];
 export const isService = (s: string): s is ServiceSlug => (serviceSlugs as readonly string[]).includes(s);
-export const isSector = (s: string): s is SectorSlug => (sectorSlugs as readonly string[]).includes(s);
+/** The slug in the address is English, unless a language has its own word for it. */
+const sectorWords: Partial<Record<SectorSlug, Partial<Record<Locale, string>>>> = { 'marketing-agencies': { nl: 'marketingbureaus', fr: 'agences-de-communication' } };
+export const sectorWord = (l: Locale, slug: SectorSlug) => sectorWords[slug]?.[l] ?? slug;
+/** From the word in an address back to the sector. */
+export const sectorOf = (l: Locale, word: string) => sectorSlugs.find((slug) => sectorWord(l, slug) === word);
 
 /**
  * One page in every language. A page only passes its three written addresses (`paths`); `pathIn(paths, 'ja')` works out
@@ -25,9 +29,9 @@ export const pathIn = (paths: Paths, l: Locale) => (isSource(l) ? paths[l] : '/'
 export const homePaths: Paths = { en: '/', nl: '/nl', fr: '/fr' };
 export const quotePaths: Paths = { en: '/quote', nl: '/nl/offerte', fr: '/fr/devis' };
 export const servicePaths = (slug: string): Paths => ({ en: '/services/' + slug, nl: '/nl/diensten/' + slug, fr: '/fr/services/' + slug });
-export const sectorPaths = (slug: string): Paths => ({ en: '/sectors/' + slug, nl: '/nl/sectoren/' + slug, fr: '/fr/secteurs/' + slug });
+export const sectorPaths = (slug: SectorSlug): Paths => ({ en: '/sectors/' + sectorWord('en', slug), nl: '/nl/sectoren/' + sectorWord('nl', slug), fr: '/fr/secteurs/' + sectorWord('fr', slug) });
 
 export const homePath = (l: Locale) => pathIn(homePaths, l);
 export const servicePath = (l: Locale, slug: string) => pathIn(servicePaths(slug), l);
-export const sectorPath = (l: Locale, slug: string) => pathIn(sectorPaths(slug), l);
+export const sectorPath = (l: Locale, slug: SectorSlug) => pathIn(sectorPaths(slug), l);
 export const quotePath = (l: Locale, slug = '') => pathIn(quotePaths, l) + (slug ? '?service=' + slug : '');

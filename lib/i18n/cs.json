@@ -16,7 +16,7 @@
     "seoTitle": "Sochy a instalace do obchodů na zakázku | MAKE IT BIG",
     "seoDescription": "Výroba monumentálních soch, instalací do obchodů a kinetických objektů. Od konceptu a 3D modelu po montáž. Studio u Antverp, pro celý Benelux.",
     "heroTitle": "The future of marketing.",
-    "heroText": "Sochy, na které se lidé chodí dívat.",
+    "heroText": "Vy máte koncept. My ho postavíme ve velkém.",
     "heroAlt": "3D render stěny plné obřích očí různých barev, které se všechny dívají na jednoho návštěvníka",
     "insideTitle": "Zvenku umění. Uvnitř technika.",
     "insideAlt": "3D render obří hlavy, jejíž tvář se rozevírá a odhaluje aktuátory a světlo uvnitř",
@@ -54,7 +54,7 @@
       ]
     ],
     "contactTitle": "Co uděláme ve velkém?",
-    "contactText": "Z Ranstu, pro celý Benelux.",
+    "contactText": "Z Ranstu u Antverp, pro celý Benelux.",
     "whatsapp": "WhatsApp Dries",
     "address": "Ter Stratenweg 29\n2520 Ranst, Belgie",
     "visualsNote": "Obrázky na tomto webu jsou naše vlastní 3D vizualizace pro ilustraci, nikoli projekty klientů.",
@@ -75,7 +75,7 @@
       "seo": "Nabídka na sochu nebo instalaci | MAKE IT BIG",
       "description": "Požádejte o nezávaznou nabídku na sochu, instalaci do obchodu, 3D design, prototyp nebo CNC práci. Sdílejte své zadání a soubory.",
       "title": "Řekněte nám svůj nápad.",
-      "text": "Dries si ho projde a probere s vámi postup i cenu."
+      "text": "Dries s vámi probere postup i cenu. V nabídce stojí, co dostanete, v jakém formátu a s kolika koly úprav."
     },
     "notFound": [
       "Tato stránka neexistuje.",
@@ -89,18 +89,22 @@
     "choose": "Vyberte službu",
     "describe": "Popište svůj projekt",
     "example": "Co chcete vyrobit? Uveďte rozměry, počet kusů, materiál a povrchovou úpravu, pokud je znáte.",
+    "briefing": "Použít seznam pro brief",
+    "briefingList": "Nápad:\nVýška, šířka, hloubka:\nPočet kusů:\nMísto a město:\nUvnitř nebo venku:\nOd kdy do kdy:\nNejužší dveře nebo výtah:\nPohyb nebo světlo:\nSchvaluje:",
     "name": "Vaše jméno",
-    "organisation": "Organizace",
+    "organisation": "Agentura nebo firma",
     "email": "E-mailová adresa",
     "phone": "Telefonní číslo",
     "contactNote": "Vyplňte alespoň e-mailovou adresu nebo telefonní číslo, aby vám Dries mohl odpovědět.",
     "location": "Místo projektu",
     "locationExample": "Gent, Rotterdam, Lucemburk…",
-    "deadline": "Termín",
+    "deadline": "Datum otevření nebo termín",
     "deadlineExample": "Datum, nebo zatím flexibilní",
+    "budget": "Orientační rozpočet",
+    "budgetExample": "Částka, rozpětí, nebo zatím otevřené",
     "optional": "nepovinné",
     "files": "Soubory",
-    "fileNote": "JPG, PNG, PDF, STL nebo OBJ. Až 10 souborů, každý do 10 MB.",
+    "fileNote": "JPG, PNG, PDF, STL nebo OBJ. Až 10 souborů, každý do 10 MB. Větší soubor nebo jiný formát? Vložte do popisu odkaz ke stažení.",
     "attached": "Již přiloženo k tomuto projektu",
     "consent": "Dries smí použít mé údaje, zadání a soubory k projednání tohoto projektu. Kdykoli mohu požádat o jejich odstranění.",
     "privacy": "Soukromí",
@@ -293,19 +297,29 @@
     }
   },
   "sectors": {
+    "marketing-agencies": {
+      "name": "Marketingové agentury",
+      "line": "Vy prezentujete. My stavíme.",
+      "seo": "Výrobní partner pro marketingové agentury",
+      "title": "Ze slajdu do ulic.",
+      "intro": "Vy to vymyslíte. Make It Big to vyrobí: sochy, výlohy a pop-upy pro aktivace značek. Pro agentury v Belgii, Nizozemsku a Lucembursku.",
+      "alt": "3D render obří oranžové kočky na náměstí, vedle jediného člověka"
+    },
     "creative": {
       "name": "Kreativní sektor",
       "line": "Značky, maloobchod, umění a akce",
       "seo": "Výroba soch pro obchody, umění a design",
       "title": "Vy hlídáte nápad. My zajistíme, že bude stát.",
-      "intro": "Silný tvar rychle ztrácí sílu, když technika přijde příliš pozdě. Studio přemýšlí s vámi už od skici, aby hotové dílo zůstalo vaším dílem."
+      "intro": "Silný tvar rychle ztrácí sílu, když technika přijde příliš pozdě. Studio přemýšlí s vámi už od skici, aby hotové dílo zůstalo vaším dílem.",
+      "alt": "3D render obří lesklé oranžové hlavy ležící na zemi, vedle jediného člověka"
     },
     "industry-public": {
       "name": "Průmysl a veřejný sektor",
       "line": "Výroba, stavebnictví, veřejná správa a vzdělávání",
       "seo": "3D konstrukce pro průmysl a veřejnou správu",
       "title": "Jasné výkresy, dohody a soubory.",
-      "intro": "Technickému oddělení, architektovi nebo obci je hezký obrázek bez obsahu málo platný. Dostanete soubory, se kterými může vaše organizace pracovat, a předem jasný návrh."
+      "intro": "Technickému oddělení, architektovi nebo obci je hezký obrázek bez obsahu málo platný. Dostanete soubory, se kterými může vaše organizace pracovat, a předem jasný návrh.",
+      "alt": "3D render bílé makety města z pohledu z ulice, s jednou oranžovou věží"
     }
   }
 }

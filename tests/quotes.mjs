@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const origin = 'http://localhost:3000';
+const origin = process.env.ORIGIN || 'http://localhost:3000';
 const key = fs.readFileSync('.dev.vars', 'utf8').match(/^OWNER_ACCESS_KEY=["']?([^\r\n"']+)/m)?.[1];
 assert.ok(key, 'Local owner key is required for integration tests');
 async function req(path, cookie = '', body, owner = false) {

@@ -16,9 +16,9 @@ import Card, { ServiceCard } from './card';
 import { copyOf, headerCopy, serviceNames, viewerCopy } from '@/lib/copy';
 import { sentences } from '@/lib/headline';
 import type { Locale } from '@/lib/languages';
-import { businessData } from '@/lib/seo';
+import { homeData } from '@/lib/seo';
 import { homePaths, sectorPath, sectors, sectorSlugs, servicePath, technicalSlugs, whatsapp } from '@/lib/services';
-import { siteCopy } from '@/lib/site-copy';
+import { aboutStudio, siteCopy } from '@/lib/site-copy';
 
 export default function HomePage({ locale }: { locale: Locale }) {
   const copy = copyOf(locale), t = copy.site, retail = copy.services['retail-installations'];
@@ -39,26 +39,26 @@ export default function HomePage({ locale }: { locale: Locale }) {
             <img src="/visuals/retail-wide-2400.webp" srcSet="/visuals/retail-wide-1200.webp 1200w, /visuals/retail-wide-2400.webp 2400w" sizes="max(100vw, 178vh)" width={2400} height={1350} alt={retail.alt} loading="lazy" decoding="async" /></picture></Stage>
           <div className="retail-copy"><h2>{retail.name}</h2><p><Headline text={retail.line} /></p><a className="more" href={servicePath(locale, 'retail-installations')} aria-label={`${t.more}: ${retail.name}`}>{t.more}<ChevronRight aria-hidden="true" /></a></div>
         </div></div></Scene>
-
-        <section className="gallery" data-theme="light">{(['cnc-sculptures', '3d-modeling', '3d-visualisation'] as const).map((slug) => <ServiceCard key={slug} slug={slug} locale={locale} />)}</section>
       </div>
-
-      <FormViewer t={viewerCopy(locale)} />
 
       <section id="sectors" className="sectors" data-theme="light" aria-label={t.nav.sectors}>
         {sectorSlugs.map((slug) => <Card key={slug} href={sectorPath(locale, slug)} name={copy.sectors[slug].name} line={copy.sectors[slug].line} image={sectors[slug].image} alt="" />)}
       </section>
+
+      <FormViewer t={viewerCopy(locale)} />
+
+      <section className="gallery" data-theme="light">{(['cnc-sculptures', '3d-modeling', '3d-visualisation'] as const).map((slug) => <ServiceCard key={slug} slug={slug} locale={locale} />)}</section>
 
       <Scene className="technical" theme="dark">
         <div><h2><Headline text={t.technicalTitle} seen /></h2><ul>{technicalSlugs.map((slug) => <li key={slug}><a href={servicePath(locale, slug)}>{copy.services[slug].name}<ChevronRight aria-hidden="true" /></a></li>)}</ul></div>
         <div className="rotor"><Stage image="rotor" crop="wide" play="turn"><img src="/visuals/rotor-wide-2400.webp" srcSet="/visuals/rotor-wide-1200.webp 1200w, /visuals/rotor-wide-2400.webp 2400w" sizes="(max-width: 900px) 180vw, 110vw" width={2400} height={1350} alt={t.technicalAlt} loading="lazy" decoding="async" /></Stage></div>
       </Scene>
 
-      <section className="faq" data-theme="light"><h2>{t.faqTitle}</h2>{t.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+      <section className="faq" data-theme="light"><h2>{t.faqTitle}</h2>{[...(aboutStudio[locale] ? [aboutStudio[locale]] : []), ...t.faq].map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
       <Scene id="contact" className="contact" theme="orange"><h2><Headline text={t.contactTitle} seen big /></h2><GuidedAssistant locale={locale} t={copy.assistant} services={serviceNames(locale)} /><p>{t.contactText} <a href={whatsapp}>{t.whatsapp}</a></p></Scene>
     </main>
     <SiteFooter locale={locale} paths={homePaths} />
     <LanguageHint locale={locale} />
-    <JsonLd data={businessData(locale)} />
+    <JsonLd data={homeData(locale)} />
   </>;
 }

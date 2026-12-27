@@ -14,7 +14,7 @@ const pick = (from, keys) => Object.fromEntries(keys.map((k) => [k, from[k]]));
 export const english = {
   site: siteCopy.en, quote: quoteCopy.en, assistant: assistantCopy.en,
   services: Object.fromEntries(Object.entries(services).map(([slug, s]) => [slug, { ...pick(s.en, ['name', 'line', 'seo', 'title', 'intro']), alt: s.alt.en }])),
-  sectors: Object.fromEntries(Object.entries(sectors).map(([slug, s]) => [slug, pick(s.en, ['name', 'line', 'seo', 'title', 'intro'])])),
+  sectors: Object.fromEntries(Object.entries(sectors).map(([slug, s]) => [slug, { ...pick(s.en, ['name', 'line', 'seo', 'title', 'intro']), alt: s.alt.en }])),
 };
 export const translated = languages.filter((l) => !isSource(l.code));
 export const readLanguage = (code) => { const file = new URL(`../lib/i18n/${code}.json`, import.meta.url); return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null; };
@@ -29,6 +29,8 @@ export const problems = (copy) => {
   return [
     ...[...expected.keys()].filter((k) => !found.has(k)).map((k) => 'missing ' + k),
     ...[...found.keys()].filter((k) => !expected.has(k)).map((k) => 'extra ' + k),
+    // The form puts the labels of the briefing list back in English line by line.
+    ...(copy.quote.briefingList?.split('\n').length === english.quote.briefingList.split('\n').length ? [] : ['quote.briefingList has another number of lines']),
     ...[...found].filter(([k, v]) => expected.has(k) && (typeof v !== 'string' || !v.trim())).map(([k]) => 'empty ' + k),
   ];
 };

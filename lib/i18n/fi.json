@@ -16,7 +16,7 @@
     "seoTitle": "Veistoksia ja myymäläinstallaatioita | MAKE IT BIG",
     "seoDescription": "Monumentaalisia veistoksia, myymäläinstallaatioita ja kineettisiä teoksia konseptista asennukseen. Studio lähellä Antwerpenia, koko Beneluxin alueelle.",
     "heroTitle": "The future of marketing.",
-    "heroText": "Veistoksia, joita tullaan katsomaan.",
+    "heroText": "Sinulla on konsepti. Me rakennamme sen suurena.",
     "heroAlt": "3D-kuva seinästä, joka on täynnä erivärisiä jättiläissilmiä. Kaikki katsovat yhtä kävijää",
     "insideTitle": "Päältä taidetta. Sisältä tekniikkaa.",
     "insideAlt": "3D-kuva jättiläispäästä, jonka kasvot liukuvat auki ja paljastavat toimilaitteet ja valon",
@@ -54,7 +54,7 @@
       ]
     ],
     "contactTitle": "Mistä teemme suuren?",
-    "contactText": "Ranstista, koko Beneluxille.",
+    "contactText": "Ranstista, läheltä Antwerpenia, koko Beneluxille.",
     "whatsapp": "WhatsApp Dries",
     "address": "Ter Stratenweg 29\n2520 Ranst, Belgia",
     "visualsNote": "Sivuston kuvat ovat omia 3D-visualisointejamme havainnollistamista varten, eivät asiakasprojekteja.",
@@ -75,7 +75,7 @@
       "seo": "Tarjous veistoksesta tai installaatiosta | MAKE IT BIG",
       "description": "Pyydä sitoumukseton tarjous veistoksesta, myymäläinstallaatiosta, 3D-suunnittelusta, prototyypistä tai CNC-työstä. Jaa toimeksiantosi ja tiedostosi.",
       "title": "Kerro ideasi.",
-      "text": "Dries tutustuu siihen ja keskustelee kanssasi toteutustavasta ja hinnasta."
+      "text": "Dries keskustelee kanssasi toteutustavasta ja hinnasta. Tarjouksessa kerrotaan, mitä saat, missä muodossa ja kuinka monella korjauskierroksella."
     },
     "notFound": [
       "Tätä sivua ei ole.",
@@ -89,18 +89,22 @@
     "choose": "Valitse palvelu",
     "describe": "Kuvaile projektisi",
     "example": "Mitä haluat tehdä? Kerro mitat, määrä, materiaali ja viimeistely, jos tiedät ne.",
+    "briefing": "Käytä briiffilistaa",
+    "briefingList": "Idea:\nKorkeus, leveys, syvyys:\nMäärä:\nPaikka ja kaupunki:\nSisällä vai ulkona:\nMistä mihin asti:\nKapein ovi tai hissi:\nLiike tai valo:\nHyväksyjä:",
     "name": "Nimesi",
-    "organisation": "Organisaatio",
+    "organisation": "Toimisto tai yritys",
     "email": "Sähköpostiosoite",
     "phone": "Puhelinnumero",
     "contactNote": "Anna vähintään sähköpostiosoite tai puhelinnumero, jotta Dries voi vastata.",
     "location": "Projektin sijainti",
     "locationExample": "Gent, Rotterdam, Luxemburg…",
-    "deadline": "Määräaika",
+    "deadline": "Avajaispäivä tai määräaika",
     "deadlineExample": "Päivämäärä tai vielä joustava",
+    "budget": "Suuntaa antava budjetti",
+    "budgetExample": "Summa, haarukka tai vielä avoin",
     "optional": "valinnainen",
     "files": "Tiedostot",
-    "fileNote": "JPG, PNG, PDF, STL tai OBJ. Enintään 10 tiedostoa, 10 MB kukin.",
+    "fileNote": "JPG, PNG, PDF, STL tai OBJ. Enintään 10 tiedostoa, 10 MB kukin. Isompi tiedosto tai muu muoto? Lisää kuvaukseen latauslinkki.",
     "attached": "Jo liitetty tähän projektiin",
     "consent": "Dries saa käyttää tietojani, toimeksiantoani ja tiedostojani tästä projektista keskustelemiseen. Voin milloin tahansa pyytää niiden poistamista.",
     "privacy": "Tietosuoja",
@@ -293,19 +297,29 @@
     }
   },
   "sectors": {
+    "marketing-agencies": {
+      "name": "Markkinointitoimistot",
+      "line": "Te pitchaatte. Me rakennamme.",
+      "seo": "Tuotantokumppani markkinointitoimistoille",
+      "title": "Kalvolta kaupungille.",
+      "intro": "Te keksitte sen. Make It Big tekee sen: veistoksia, näyteikkunoita ja pop-upeja brändiaktivointeihin. Toimistoille Belgiassa, Alankomaissa ja Luxemburgissa.",
+      "alt": "3D-renderöinti jättimäisestä oranssista kissasta aukiolla, vieressä yksi ihminen"
+    },
     "creative": {
       "name": "Luova ala",
       "line": "Brändit, myymälät, taide ja tapahtumat",
       "seo": "Veistostuotanto myymälöille ja taiteelle",
       "title": "Sinä varjelet ideaa. Me pidämme sen pystyssä.",
-      "intro": "Vahva muoto menettää voimansa nopeasti, jos tekniikka tulee mukaan liian myöhään. Studio ajattelee mukana luonnoksesta alkaen, jotta valmis teos on yhä sinun teoksesi."
+      "intro": "Vahva muoto menettää voimansa nopeasti, jos tekniikka tulee mukaan liian myöhään. Studio ajattelee mukana luonnoksesta alkaen, jotta valmis teos on yhä sinun teoksesi.",
+      "alt": "3D-renderöinti jättimäisestä kiiltävän oranssista päästä, joka makaa maassa, vieressä yksi ihminen"
     },
     "industry-public": {
       "name": "Teollisuus ja julkinen sektori",
       "line": "Valmistus, rakentaminen, julkishallinto ja koulutus",
       "seo": "3D-suunnittelu teollisuudelle ja kunnille",
       "title": "Selkeät piirustukset, sopimukset ja tiedostot.",
-      "intro": "Tekninen osasto, arkkitehti tai kunta hyötyy vain vähän kauniista kuvasta ilman sisältöä. Saat tiedostot, joiden kanssa organisaatiosi voi työskennellä, ja etukäteen selkeän ehdotuksen."
+      "intro": "Tekninen osasto, arkkitehti tai kunta hyötyy vain vähän kauniista kuvasta ilman sisältöä. Saat tiedostot, joiden kanssa organisaatiosi voi työskennellä, ja etukäteen selkeän ehdotuksen.",
+      "alt": "3D-kuva valkoisesta kaupungin pienoismallista kadulta nähtynä, yksi torni on oranssi"
     }
   }
 }

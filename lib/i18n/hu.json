@@ -16,7 +16,7 @@
     "seoTitle": "Egyedi szobrok és üzletinstallációk | MAKE IT BIG",
     "seoDescription": "Monumentális szobrok, üzletinstallációk és kinetikus tárgyak gyártása, a koncepciótól és a 3D modelltől a telepítésig. Antwerpen mellől, az egész Beneluxnak.",
     "heroTitle": "The future of marketing.",
-    "heroText": "Szobrok, amelyekért eljönnek az emberek.",
+    "heroText": "Öné a koncepció. Mi megépítjük nagyban.",
     "heroAlt": "3D látványterv: egy fal tele különböző színű óriásszemekkel, amelyek mind egyetlen látogatót néznek",
     "insideTitle": "Kívül művészet. Belül mérnöki munka.",
     "insideAlt": "3D látványterv: egy óriásfej arca szétnyílik, és láthatóvá válnak belül a működtetők és a fény",
@@ -54,7 +54,7 @@
       ]
     ],
     "contactTitle": "Mi legyen óriási?",
-    "contactText": "Ranstból, az egész Beneluxnak.",
+    "contactText": "Az Antwerpen melletti Ranstból, az egész Beneluxnak.",
     "whatsapp": "WhatsApp Dries",
     "address": "Ter Stratenweg 29\n2520 Ranst, Belgium",
     "visualsNote": "Az oldalon látható képek saját 3D látványterveink, illusztrációként szolgálnak, nem ügyfélprojektek.",
@@ -75,7 +75,7 @@
       "seo": "Ajánlatkérés szoborra vagy installációra | MAKE IT BIG",
       "description": "Kérjen kötelezettség nélküli ajánlatot szoborra, üzletinstallációra, 3D tervezésre, prototípusra vagy CNC munkára. Ossza meg leírását és fájljait.",
       "title": "Mesélje el az ötletét.",
-      "text": "Dries átnézi, és megbeszéli Önnel a megoldást és az árat."
+      "text": "Dries megbeszéli Önnel a megoldást és az árat. Az ajánlatban szerepel, mit kap, milyen formátumban és hány javítási körrel."
     },
     "notFound": [
       "Ez az oldal nem létezik.",
@@ -89,18 +89,22 @@
     "choose": "Válasszon szolgáltatást",
     "describe": "Írja le a projektjét",
     "example": "Mit szeretne készíttetni? Adja meg a méreteket, a darabszámot, az anyagot és a felületet, ha ismeri.",
+    "briefing": "Briefinglista használata",
+    "briefingList": "Ötlet:\nMagasság, szélesség, mélység:\nDarabszám:\nHelyszín és város:\nBeltér vagy kültér:\nMettől meddig:\nLegszűkebb ajtó vagy lift:\nMozgás vagy fény:\nJóváhagyja:",
     "name": "Az Ön neve",
-    "organisation": "Szervezet",
+    "organisation": "Ügynökség vagy cég",
     "email": "E-mail-cím",
     "phone": "Telefonszám",
     "contactNote": "Adjon meg legalább egy e-mail-címet vagy telefonszámot, hogy Dries válaszolni tudjon.",
     "location": "A projekt helyszíne",
     "locationExample": "Gent, Rotterdam, Luxembourg…",
-    "deadline": "Határidő",
+    "deadline": "Megnyitó dátuma vagy határidő",
     "deadlineExample": "Egy dátum, vagy még rugalmas",
+    "budget": "Tervezett keret",
+    "budgetExample": "Egy összeg, egy sáv, vagy még nyitott",
     "optional": "nem kötelező",
     "files": "Fájlok",
-    "fileNote": "JPG, PNG, PDF, STL vagy OBJ. Legfeljebb 10 fájl, egyenként 10 MB.",
+    "fileNote": "JPG, PNG, PDF, STL vagy OBJ. Legfeljebb 10 fájl, egyenként 10 MB. Nagyobb fájl vagy más formátum? Tegyen letöltési linket a leírásba.",
     "attached": "Már csatolva ehhez a projekthez",
     "consent": "Dries felhasználhatja adataimat, leírásomat és fájljaimat a projekt megbeszéléséhez. Bármikor kérhetem az eltávolításukat.",
     "privacy": "Adatvédelem",
@@ -293,19 +297,29 @@
     }
   },
   "sectors": {
+    "marketing-agencies": {
+      "name": "Marketingügynökségek",
+      "line": "Önök prezentálnak. Mi megépítjük.",
+      "seo": "Gyártópartner marketingügynökségeknek",
+      "title": "A diáról egyenesen a térre.",
+      "intro": "Önök kitalálják. A Make It Big elkészíti: szobrok, kirakatok és pop-upok márkaaktivációkhoz. Ügynökségeknek Belgiumban, Hollandiában és Luxemburgban.",
+      "alt": "3D render egy óriási narancssárga macskáról egy városi téren, mellette egyetlen emberrel"
+    },
     "creative": {
       "name": "Kreatív szektor",
       "line": "Márkák, üzletek, művészet és események",
       "seo": "Szoborgyártás üzleteknek és művészeknek",
       "title": "Ön őrzi az ötletet. Mi gondoskodunk róla, hogy meg is álljon.",
-      "intro": "Egy erős forma gyorsan veszít az erejéből, ha a műszaki tervezés túl későn érkezik. A stúdió a vázlattól kezdve Önnel gondolkodik, hogy a kész mű továbbra is az Ön műve legyen."
+      "intro": "Egy erős forma gyorsan veszít az erejéből, ha a műszaki tervezés túl későn érkezik. A stúdió a vázlattól kezdve Önnel gondolkodik, hogy a kész mű továbbra is az Ön műve legyen.",
+      "alt": "3D render egy óriási, fényes narancssárga fejről, amely a földön fekszik, mellette egyetlen emberrel"
     },
     "industry-public": {
       "name": "Ipar és közszféra",
       "line": "Gyártás, építőipar, közigazgatás és oktatás",
       "seo": "3D tervezés az iparnak és a közszférának",
       "title": "Világos rajzok, megállapodások és fájlok.",
-      "intro": "Egy műszaki osztály, építész vagy önkormányzat nem sokra megy egy szép, de tartalom nélküli képpel. Olyan fájlokat kap, amelyekkel a szervezete dolgozni tud, és előzetesen egy világos ajánlatot."
+      "intro": "Egy műszaki osztály, építész vagy önkormányzat nem sokra megy egy szép, de tartalom nélküli képpel. Olyan fájlokat kap, amelyekkel a szervezete dolgozni tud, és előzetesen egy világos ajánlatot.",
+      "alt": "3D látványterv: fehér városmakett az utcáról nézve, egyetlen narancssárga toronnyal"
     }
   }
 }

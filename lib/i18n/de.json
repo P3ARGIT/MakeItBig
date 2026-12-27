@@ -16,7 +16,7 @@
     "seoTitle": "Skulpturen und Shop-Installationen nach Maß | MAKE IT BIG",
     "seoDescription": "Produktionspartner für monumentale Skulpturen, Shop-Installationen und kinetische Objekte. Vom Konzept bis zum Aufbau. Studio bei Antwerpen, für ganz Benelux.",
     "heroTitle": "The future of marketing.",
-    "heroText": "Skulpturen, für die man hingeht.",
+    "heroText": "Sie haben das Konzept. Wir bauen es groß.",
     "heroAlt": "3D-Rendering einer Wand aus riesigen Augen in verschiedenen Farben, die alle auf eine einzige Person blicken",
     "insideTitle": "Außen Kunst. Innen Technik.",
     "insideAlt": "3D-Rendering eines riesigen Kopfes, dessen Gesicht sich öffnet und Aktuatoren und Licht im Inneren zeigt",
@@ -54,7 +54,7 @@
       ]
     ],
     "contactTitle": "Was machen wir groß?",
-    "contactText": "Aus Ranst, für ganz Benelux.",
+    "contactText": "Aus Ranst bei Antwerpen, für ganz Benelux.",
     "whatsapp": "WhatsApp Dries",
     "address": "Ter Stratenweg 29\n2520 Ranst, Belgien",
     "visualsNote": "Die Bilder auf dieser Website sind eigene 3D-Visualisierungen zur Veranschaulichung, keine Kundenprojekte.",
@@ -75,7 +75,7 @@
       "seo": "Angebot für Skulptur oder Installation | MAKE IT BIG",
       "description": "Fragen Sie unverbindlich ein Angebot für Skulptur, Shop-Installation, 3D-Design, Prototyp oder CNC-Arbeit an. Teilen Sie Briefing und Dateien.",
       "title": "Erzählen Sie uns Ihre Idee.",
-      "text": "Dries sieht sie sich an und bespricht mit Ihnen Vorgehen und Preis."
+      "text": "Dries bespricht mit Ihnen Vorgehen und Preis. Im Angebot steht, was Sie bekommen, in welchem Format und mit wie vielen Korrekturrunden."
     },
     "notFound": [
       "Diese Seite gibt es nicht.",
@@ -89,18 +89,22 @@
     "choose": "Leistung wählen",
     "describe": "Beschreiben Sie Ihr Projekt",
     "example": "Was möchten Sie herstellen lassen? Nennen Sie Maße, Stückzahl, Material und Oberfläche, falls bekannt.",
+    "briefing": "Briefing-Liste verwenden",
+    "briefingList": "Idee:\nHöhe, Breite, Tiefe:\nStückzahl:\nOrt und Stadt:\nInnen oder außen:\nVon wann bis wann:\nSchmalste Tür oder engster Aufzug:\nBewegung oder Licht:\nFreigabe durch:",
     "name": "Ihr Name",
-    "organisation": "Unternehmen oder Organisation",
+    "organisation": "Agentur oder Unternehmen",
     "email": "E-Mail-Adresse",
     "phone": "Telefonnummer",
     "contactNote": "Geben Sie mindestens eine E-Mail-Adresse oder Telefonnummer an, damit Dries antworten kann.",
     "location": "Projektstandort",
     "locationExample": "Gent, Rotterdam, Luxemburg…",
-    "deadline": "Termin",
+    "deadline": "Eröffnungstermin oder Deadline",
     "deadlineExample": "Ein Datum oder noch flexibel",
+    "budget": "Budgetrahmen",
+    "budgetExample": "Ein Betrag, eine Spanne oder noch offen",
     "optional": "optional",
     "files": "Dateien",
-    "fileNote": "JPG, PNG, PDF, STL oder OBJ. Bis zu 10 Dateien mit je 10 MB.",
+    "fileNote": "JPG, PNG, PDF, STL oder OBJ. Bis zu 10 Dateien mit je 10 MB. Größere Datei oder anderes Format? Fügen Sie einen Download-Link in Ihre Beschreibung ein.",
     "attached": "Diesem Projekt bereits hinzugefügt",
     "consent": "Dries darf meine Angaben, mein Briefing und meine Dateien verwenden, um dieses Projekt zu besprechen. Ich kann jederzeit ihre Löschung verlangen.",
     "privacy": "Datenschutz",
@@ -293,19 +297,29 @@
     }
   },
   "sectors": {
+    "marketing-agencies": {
+      "name": "Marketingagenturen",
+      "line": "Sie pitchen. Wir bauen.",
+      "seo": "Produktionspartner für Marketingagenturen",
+      "title": "Von der Folie in die Stadt.",
+      "intro": "Sie haben die Idee. Make It Big baut sie: Skulpturen, Schaufenster und Pop-ups für Markenaktivierungen. Für Agenturen in Belgien, den Niederlanden und Luxemburg.",
+      "alt": "3D-Rendering einer riesigen orangefarbenen Katze auf einem Stadtplatz, neben einer einzelnen Person"
+    },
     "creative": {
       "name": "Kreativbranche",
       "line": "Marken, Retail, Kunst und Events",
       "seo": "Skulpturenbau für Retail, Kunst und Design",
       "title": "Sie hüten die Idee. Wir sorgen dafür, dass sie steht.",
-      "intro": "Eine starke Form verliert schnell ihre Kraft, wenn die Technik zu spät kommt. Das Studio denkt ab der ersten Skizze mit, damit das fertige Werk immer noch Ihr Werk ist."
+      "intro": "Eine starke Form verliert schnell ihre Kraft, wenn die Technik zu spät kommt. Das Studio denkt ab der ersten Skizze mit, damit das fertige Werk immer noch Ihr Werk ist.",
+      "alt": "3D-Rendering eines riesigen, glänzend orangefarbenen Kopfes, der am Boden liegt, neben einer einzelnen Person"
     },
     "industry-public": {
       "name": "Industrie und öffentlicher Sektor",
       "line": "Fertigung, Bau, Behörden und Bildung",
       "seo": "3D-Konstruktion für Industrie und Behörden",
       "title": "Klare Zeichnungen, Absprachen und Dateien.",
-      "intro": "Eine technische Abteilung, ein Architekturbüro oder eine Gemeinde hat wenig von einem schönen Bild ohne Substanz. Sie erhalten Dateien, mit denen Ihre Organisation arbeiten kann, und vorab einen klaren Vorschlag."
+      "intro": "Eine technische Abteilung, ein Architekturbüro oder eine Gemeinde hat wenig von einem schönen Bild ohne Substanz. Sie erhalten Dateien, mit denen Ihre Organisation arbeiten kann, und vorab einen klaren Vorschlag.",
+      "alt": "3D-Rendering eines weißen Stadtmodells aus der Straßenperspektive, mit einem orangefarbenen Turm"
     }
   }
 }

@@ -49,6 +49,7 @@ html:is([lang=ja], [lang=ko], [lang^=zh]) .contact h2 { font-size: clamp(34px, 8
 /* The short service and sector pages: the introduction takes the place of the lists */
 .gets > p { max-width: 24em; margin: 22px 0 0; font-size: clamp(24px, 2.7vw, 44px); font-weight: 520; letter-spacing: -.03em; line-height: 1.24; text-wrap: pretty; }
 .gets:has(> p) { padding-bottom: var(--band); }
+.gets:has(> p) + .faq { padding-top: 0; }
 
 /* From right to left. The images do not turn, so words stay on the empty side of a picture, even when that is the left. */
 [dir=rtl] { --flow: -1; }

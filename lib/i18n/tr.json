@@ -16,7 +16,7 @@
     "seoTitle": "Özel heykeller ve mağaza enstalasyonları | MAKE IT BIG",
     "seoDescription": "Anıtsal heykeller, mağaza enstalasyonları ve kinetik objeler için üretim ortağı. Konsept ve 3D modelden kuruluma. Stüdyo Anvers yakınında, tüm Benelüks için.",
     "heroTitle": "The future of marketing.",
-    "heroText": "İnsanların görmeye geldiği heykeller.",
+    "heroText": "Konsept sizde. Büyüğünü yapmak bizde.",
     "heroAlt": "Farklı renklerde dev gözlerle kaplı, hepsi tek bir ziyaretçiye bakan bir duvarın 3D görseli",
     "insideTitle": "Dışı sanat. İçi mühendislik.",
     "insideAlt": "Yüzü kayarak açılan ve içindeki aktüatörlerle ışığı gösteren dev bir başın 3D görseli",
@@ -54,7 +54,7 @@
       ]
     ],
     "contactTitle": "Neyi büyütüyoruz?",
-    "contactText": "Ranst’tan tüm Benelüks’e.",
+    "contactText": "Anvers yakınındaki Ranst’tan tüm Benelüks’e.",
     "whatsapp": "WhatsApp Dries",
     "address": "Ter Stratenweg 29\n2520 Ranst, Belçika",
     "visualsNote": "Bu sitedeki görseller, örnek amacıyla hazırladığımız kendi 3D görselleştirmelerimizdir; müşteri projeleri değildir.",
@@ -75,7 +75,7 @@
       "seo": "Heykel veya enstalasyon için teklif | MAKE IT BIG",
       "description": "Heykel, mağaza enstalasyonu, 3D tasarım, prototip veya CNC işi için bağlayıcı olmayan bir teklif isteyin. Briefinizi ve dosyalarınızı paylaşın.",
       "title": "Bize fikrinizi anlatın.",
-      "text": "Dries inceler, yöntemi ve fiyatı sizinle görüşür."
+      "text": "Dries yöntemi ve fiyatı sizinle görüşür. Teklifte ne alacağınız, hangi formatta ve kaç düzeltme turuyla alacağınız yazar."
     },
     "notFound": [
       "Bu sayfa yok.",
@@ -89,18 +89,22 @@
     "choose": "Bir hizmet seçin",
     "describe": "Projenizi anlatın",
     "example": "Ne yaptırmak istiyorsunuz? Biliyorsanız ölçüleri, adedi, malzemeyi ve yüzey işlemini ekleyin.",
+    "briefing": "Brief listesini kullan",
+    "briefingList": "Fikir:\nYükseklik, genişlik, derinlik:\nAdet:\nMekân ve şehir:\nİç veya dış mekân:\nNe zamandan ne zamana:\nEn dar kapı veya asansör:\nHareket veya ışık:\nOnaylayan:",
     "name": "Adınız",
-    "organisation": "Kurum",
+    "organisation": "Ajans veya şirket",
     "email": "E-posta adresi",
     "phone": "Telefon numarası",
     "contactNote": "Dries’in yanıt verebilmesi için en az bir e-posta adresi veya telefon numarası girin.",
     "location": "Projenin yeri",
     "locationExample": "Gent, Rotterdam, Lüksemburg…",
-    "deadline": "Son tarih",
+    "deadline": "Açılış tarihi veya son tarih",
     "deadlineExample": "Bir tarih ya da henüz esnek",
+    "budget": "Yaklaşık bütçe",
+    "budgetExample": "Bir tutar, bir aralık ya da henüz açık",
     "optional": "isteğe bağlı",
     "files": "Dosyalar",
-    "fileNote": "JPG, PNG, PDF, STL veya OBJ. Her biri 10 MB’a kadar en fazla 10 dosya.",
+    "fileNote": "JPG, PNG, PDF, STL veya OBJ. Her biri 10 MB’a kadar en fazla 10 dosya. Daha büyük bir dosya ya da başka bir format mı? Açıklamanıza bir indirme bağlantısı ekleyin.",
     "attached": "Bu projeye zaten eklendi",
     "consent": "Dries, bu projeyi görüşmek için bilgilerimi, briefimi ve dosyalarımı kullanabilir. Bunların silinmesini istediğim zaman talep edebilirim.",
     "privacy": "Gizlilik",
@@ -293,19 +297,29 @@
     }
   },
   "sectors": {
+    "marketing-agencies": {
+      "name": "Reklam ajansları",
+      "line": "Siz sunun. Biz inşa edelim.",
+      "seo": "Ajanslar için üretim ortağı",
+      "title": "Slayttan şehir meydanına.",
+      "intro": "Siz düşünün. Make It Big yapsın: marka aktivasyonları için heykeller, vitrinler ve pop-up’lar. Belçika, Hollanda ve Lüksemburg’daki ajanslar için.",
+      "alt": "Bir şehir meydanında dev turuncu kedinin 3D görselleştirmesi, yanında tek bir insan"
+    },
     "creative": {
       "name": "Yaratıcı sektör",
       "line": "Markalar, perakende, sanat ve etkinlikler",
       "seo": "Perakende ve sanat için heykel üretimi",
       "title": "Fikri siz korursunuz. Ayakta durmasını biz sağlarız.",
-      "intro": "Mühendislik çok geç geldiğinde güçlü bir form gücünü çabuk kaybeder. Stüdyo eskizden itibaren sizinle birlikte düşünür; böylece biten eser yine sizin eseriniz olur."
+      "intro": "Mühendislik çok geç geldiğinde güçlü bir form gücünü çabuk kaybeder. Stüdyo eskizden itibaren sizinle birlikte düşünür; böylece biten eser yine sizin eseriniz olur.",
+      "alt": "Yerde yatan dev, parlak turuncu bir başın 3D görselleştirmesi, yanında tek bir insan"
     },
     "industry-public": {
       "name": "Sanayi ve kamu sektörü",
       "line": "İmalat, inşaat, kamu ve eğitim",
       "seo": "Sanayi, inşaat ve kamu için 3D mühendislik",
       "title": "Net çizimler, anlaşmalar ve dosyalar.",
-      "intro": "Bir teknik departmanın, mimarın veya belediyenin içi boş güzel bir görselle işi olmaz. Kurumunuzun çalışabileceği dosyaları ve öncesinde net bir teklif alırsınız."
+      "intro": "Bir teknik departmanın, mimarın veya belediyenin içi boş güzel bir görselle işi olmaz. Kurumunuzun çalışabileceği dosyaları ve öncesinde net bir teklif alırsınız.",
+      "alt": "Sokaktan görülen, tek bir turuncu kulesi olan beyaz bir şehir maketinin 3D görseli"
     }
   }
 }
