@@ -20,6 +20,12 @@
     "heroAlt": "Render 3D de uma parede de olhos gigantes de várias cores, todos a olhar para um único visitante",
     "insideTitle": "Arte por fora. Engenharia por dentro.",
     "insideAlt": "Render 3D de uma cabeça gigante cujo rosto se abre e revela atuadores e luz no interior",
+    "armTitle": "Toque-lhe. Ele responde.",
+    "armLine": "Construímos. E programamos.",
+    "armLabel": "Braço com lâmpadas e altifalantes. Use as setas do teclado para o tocar.",
+    "soundOn": "Som ligado",
+    "soundOff": "Som desligado",
+    "armAlt": "Render 3D de um braço de polvo branco gigante que se enrola sobre um pequeno visitante; as ventosas são lâmpadas laranja à volta de altifalantes",
     "more": "Saber mais",
     "start": "Comece o seu projeto",
     "viewerStages": {
@@ -300,7 +306,7 @@
       "seo": "Instalações interativas de luz e som",
       "title": "Aproxime-se. Ele responde.",
       "intro": "Luz que respira. Som que começa quando alguém se aproxima. Programamos a pequena eletrónica por trás de tudo: sensores, microcontroladores, motores, luz e som. Para agências de marketing, marcas, designers de retalho, festivais e museus na Bélgica, nos Países Baixos e no Luxemburgo.",
-      "alt": "Render 3D de um objeto gigante que responde a um visitante com luz e som"
+      "alt": "Render 3D de um braço de polvo gigante meio acabado: em baixo, anéis de luz laranja acesos; em cima, nervuras de aço, cabos e placas LED ainda à vista, ao lado de um pequeno visitante"
     }
   },
   "sectors": {

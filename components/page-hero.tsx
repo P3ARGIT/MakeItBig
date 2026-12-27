@@ -6,7 +6,7 @@ import type { Locale } from '@/lib/languages';
 import { homePath } from '@/lib/paths';
 
 // Images on which white text reads best.
-const dark = ['interactive', 'modelling', 'cad', 'printing', 'big'];
+const dark = ['interactive', 'modelling', 'cad', 'printing', 'big', 'light'];
 type Props = { locale: Locale; parent: [name: string, anchor: string]; name: string; title: string; image: string; alt: string; cta: string; href: string };
 
 /**

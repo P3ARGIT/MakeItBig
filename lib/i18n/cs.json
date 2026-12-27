@@ -20,6 +20,12 @@
     "heroAlt": "3D render stěny plné obřích očí různých barev, které se všechny dívají na jednoho návštěvníka",
     "insideTitle": "Zvenku umění. Uvnitř technika.",
     "insideAlt": "3D render obří hlavy, jejíž tvář se rozevírá a odhaluje aktuátory a světlo uvnitř",
+    "armTitle": "Dotkněte se. Odpoví vám.",
+    "armLine": "Stavíme to. A programujeme to.",
+    "armLabel": "Chapadlo s lampami a reproduktory. Hrajte na něj šipkami.",
+    "soundOn": "Zvuk zapnutý",
+    "soundOff": "Zvuk vypnutý",
+    "armAlt": "3D render obřího bílého chapadla chobotnice, které se stáčí nad jedním malým návštěvníkem; přísavky jsou oranžové lampy kolem reproduktorů",
     "more": "Zjistit více",
     "start": "Začněte svůj projekt",
     "viewerStages": {
@@ -300,7 +306,7 @@
       "seo": "Interaktivní světelné a zvukové instalace",
       "title": "Pojďte blíž. Odpoví vám.",
       "intro": "Světlo, které dýchá. Zvuk, který začne, když se někdo přiblíží. Programujeme drobnou elektroniku, která za tím stojí: senzory, mikrokontroléry, motory, světlo a zvuk. Pro marketingové agentury, značky, designéry prodejen, festivaly a muzea v Belgii, Nizozemsku a Lucembursku.",
-      "alt": "3D render obřího objektu, který návštěvníkovi odpovídá světlem a zvukem"
+      "alt": "3D render obřího, napůl hotového chapadla chobotnice: dole svítí oranžové prstence lamp, nahoře jsou ještě vidět ocelová žebra, kabely a desky LED, vedle stojí jeden malý návštěvník"
     }
   },
   "sectors": {

@@ -20,6 +20,12 @@
     "heroAlt": "Render 3D ściany pełnej olbrzymich oczu w różnych kolorach, wszystkie patrzą na jednego odwiedzającego",
     "insideTitle": "Na zewnątrz sztuka. W środku inżynieria.",
     "insideAlt": "Render 3D olbrzymiej głowy, której twarz rozsuwa się i odsłania siłowniki oraz światło",
+    "armTitle": "Dotknij. Odpowie.",
+    "armLine": "My to budujemy. I programujemy.",
+    "armLabel": "Ramię z lampami i głośnikami. Graj na nim klawiszami strzałek.",
+    "soundOn": "Dźwięk włączony",
+    "soundOff": "Dźwięk wyłączony",
+    "armAlt": "Render 3D olbrzymiego białego ramienia ośmiornicy, które zwija się nad jednym małym odwiedzającym; jego przyssawki to pomarańczowe lampy wokół głośników",
     "more": "Dowiedz się więcej",
     "start": "Zacznij swój projekt",
     "viewerStages": {
@@ -300,7 +306,7 @@
       "seo": "Interaktywne instalacje świetlne i dźwiękowe",
       "title": "Podejdź bliżej. Odpowie.",
       "intro": "Światło, które oddycha. Dźwięk, który zaczyna się, gdy ktoś podchodzi bliżej. Programujemy małą elektronikę, która za tym stoi: czujniki, mikrokontrolery, silniki, światło i dźwięk. Dla agencji marketingowych, marek, projektantów wnętrz handlowych, festiwali i muzeów w Belgii, Holandii i Luksemburgu.",
-      "alt": "Render 3D olbrzymiego obiektu, który odpowiada odwiedzającemu światłem i dźwiękiem"
+      "alt": "Render 3D olbrzymiego, na wpół ukończonego ramienia ośmiornicy: na dole świecą pomarańczowe pierścienie lamp, u góry widać jeszcze stalowe żebra, kable i płytki LED, obok stoi jeden mały odwiedzający"
     }
   },
   "sectors": {

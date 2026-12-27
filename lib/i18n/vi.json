@@ -20,6 +20,12 @@
     "heroAlt": "Hình 3D một bức tường đầy những con mắt khổng lồ nhiều màu, tất cả cùng nhìn vào một vị khách",
     "insideTitle": "Ngoài là nghệ thuật. Trong là kỹ thuật.",
     "insideAlt": "Hình 3D một chiếc đầu khổng lồ có khuôn mặt trượt mở, để lộ cơ cấu truyền động và ánh sáng bên trong",
+    "armTitle": "Chạm vào đi. Nó đáp lời.",
+    "armLine": "Chúng tôi chế tạo. Và chúng tôi lập trình.",
+    "armLabel": "Cánh tay gắn đèn và loa. Dùng các phím mũi tên để chơi.",
+    "soundOn": "Tiếng đang bật",
+    "soundOff": "Tiếng đang tắt",
+    "armAlt": "Hình 3D một xúc tu bạch tuộc trắng khổng lồ cuộn phía trên một khách tham quan nhỏ bé; các giác hút là đèn màu cam bao quanh loa",
     "more": "Tìm hiểu thêm",
     "start": "Bắt đầu dự án của bạn",
     "viewerStages": {
@@ -300,7 +306,7 @@
       "seo": "Sắp đặt ánh sáng và âm thanh tương tác",
       "title": "Lại gần đi. Nó sẽ đáp lời.",
       "intro": "Ánh sáng biết thở. Âm thanh cất lên khi có người lại gần. Chúng tôi lập trình phần điện tử nhỏ ở phía sau: cảm biến, vi điều khiển, động cơ, ánh sáng và âm thanh. Dành cho agency marketing, thương hiệu, nhà thiết kế bán lẻ, lễ hội và bảo tàng tại Bỉ, Hà Lan và Luxembourg.",
-      "alt": "Hình 3D một vật thể khổng lồ đáp lại khách tham quan bằng ánh sáng và âm thanh"
+      "alt": "Hình 3D một xúc tu bạch tuộc khổng lồ mới hoàn thiện một nửa: phía dưới là các vòng đèn cam đang sáng, phía trên còn lộ sườn thép, dây cáp và bo mạch LED, bên cạnh một khách tham quan nhỏ bé"
     }
   },
   "sectors": {

@@ -20,6 +20,12 @@
     "heroAlt": "Farklı renklerde dev gözlerle kaplı, hepsi tek bir ziyaretçiye bakan bir duvarın 3D görseli",
     "insideTitle": "Dışı sanat. İçi mühendislik.",
     "insideAlt": "Yüzü kayarak açılan ve içindeki aktüatörlerle ışığı gösteren dev bir başın 3D görseli",
+    "armTitle": "Dokunun. Yanıt verir.",
+    "armLine": "Biz yaparız. Biz programlarız.",
+    "armLabel": "Lambalı ve hoparlörlü kol. Ok tuşlarıyla çalın.",
+    "soundOn": "Ses açık",
+    "soundOff": "Ses kapalı",
+    "armAlt": "Küçük bir ziyaretçinin üzerine kıvrılan dev beyaz bir ahtapot kolunun 3D görseli; vantuzları, hoparlörlerin çevresindeki turuncu lambalar",
     "more": "Daha fazla bilgi",
     "start": "Projenizi başlatın",
     "viewerStages": {
@@ -300,7 +306,7 @@
       "seo": "Etkileşimli ışık ve ses enstalasyonları",
       "title": "Yaklaşın. Size yanıt verir.",
       "intro": "Nefes alan ışık. Biri yaklaştığında başlayan ses. Arkasındaki küçük elektroniği biz programlarız: sensörler, mikrodenetleyiciler, motorlar, ışık ve ses. Belçika, Hollanda ve Lüksemburg’daki reklam ajansları, markalar, mağaza tasarımcıları, festivaller ve müzeler için.",
-      "alt": "Bir ziyaretçiye ışık ve sesle yanıt veren dev bir objenin 3D görseli"
+      "alt": "Yarısı tamamlanmış dev bir ahtapot kolunun 3D görseli: altta yanan turuncu lamba halkaları, üstte hâlâ açıkta duran çelik kaburgalar, kablolar ve LED kartları, yanında küçük bir ziyaretçi"
     }
   },
   "sectors": {

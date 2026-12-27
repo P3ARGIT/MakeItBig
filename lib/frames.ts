@@ -30,7 +30,7 @@ export const framesAfter = (images: Promise<unknown>) => { before = Promise.race
 export const pickSize = (sizes: number[], shown: number) => sizes.find((s) => s >= shown * Math.min(devicePixelRatio, 2) / 1.6) ?? sizes[sizes.length - 1];
 
 /** Visitors who save data, or have a slow connection, keep the still pictures. */
-const isThrifty = () => { const c = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection; return !!c && (!!c.saveData || /[23]g$/.test(c.effectiveType ?? '')); };
+export const isThrifty = () => { const c = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection; return !!c && (!!c.saveData || /[23]g$/.test(c.effectiveType ?? '')); };
 
 export function playFrames(canvas: HTMLCanvasElement, { count, file, sizes, shape = 1, near, margin = .6, loop, after, onFirst, onAll }: Options): Frames {
   const pen = canvas.getContext('2d'), size = pickSize(sizes, canvas.clientWidth), ready: (HTMLImageElement | undefined)[] = [], asked = new Set<number>();

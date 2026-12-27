@@ -20,6 +20,12 @@
     "heroAlt": "3D-Rendering einer Wand aus riesigen Augen in verschiedenen Farben, die alle auf eine einzige Person blicken",
     "insideTitle": "Außen Kunst. Innen Technik.",
     "insideAlt": "3D-Rendering eines riesigen Kopfes, dessen Gesicht sich öffnet und Aktuatoren und Licht im Inneren zeigt",
+    "armTitle": "Berühren Sie es. Es antwortet.",
+    "armLine": "Wir bauen es. Und wir programmieren es.",
+    "armLabel": "Arm mit Lampen und Lautsprechern. Spielen Sie ihn mit den Pfeiltasten.",
+    "soundOn": "Ton an",
+    "soundOff": "Ton aus",
+    "armAlt": "3D-Rendering eines riesigen weißen Krakenarms, der sich über eine kleine Person rollt; seine Saugnäpfe sind orangefarbene Lampen um Lautsprecher",
     "more": "Mehr erfahren",
     "start": "Projekt starten",
     "viewerStages": {
@@ -300,7 +306,7 @@
       "seo": "Interaktive Licht- und Klanginstallationen",
       "title": "Kommen Sie näher. Es antwortet.",
       "intro": "Licht, das atmet. Klang, der einsetzt, wenn jemand näher kommt. Wir programmieren die kleine Elektronik dahinter: Sensoren, Mikrocontroller, Motoren, Licht und Klang. Für Marketingagenturen, Marken, Retaildesigner, Festivals und Museen in Belgien, den Niederlanden und Luxemburg.",
-      "alt": "3D-Rendering eines riesigen Objekts, das mit Licht und Klang auf eine Person reagiert"
+      "alt": "3D-Rendering eines riesigen, halb fertigen Krakenarms: unten leuchtende orangefarbene Lampenringe, oben noch offen mit Stahlrippen, Kabeln und LED-Platinen, neben einer kleinen Person"
     }
   },
   "sectors": {

@@ -20,6 +20,12 @@
     "heroAlt": "Randare 3D a unui perete de ochi uriași, de diferite culori, care privesc toți spre un singur vizitator",
     "insideTitle": "Artă la exterior. Inginerie la interior.",
     "insideAlt": "Randare 3D a unui cap uriaș a cărui față se deschide și arată actuatoare și lumină în interior",
+    "armTitle": "Atinge-l. Îți răspunde.",
+    "armLine": "Noi îl construim. Și îl programăm.",
+    "armLabel": "Braț cu lămpi și difuzoare. Cântă la el cu tastele săgeți.",
+    "soundOn": "Sunet pornit",
+    "soundOff": "Sunet oprit",
+    "armAlt": "Randare 3D a unui braț uriaș și alb de caracatiță care se încolăcește deasupra unui mic vizitator; ventuzele sunt lămpi portocalii în jurul unor difuzoare",
     "more": "Află mai multe",
     "start": "Începe-ți proiectul",
     "viewerStages": {
@@ -300,7 +306,7 @@
       "seo": "Instalații interactive de lumină și sunet",
       "title": "Apropie-te. Îți răspunde.",
       "intro": "Lumină care respiră. Sunet care începe când se apropie cineva. Programăm electronica mică din spate: senzori, microcontrolere, motoare, lumină și sunet. Pentru agenții de marketing, branduri, designeri de retail, festivaluri și muzee din Belgia, Țările de Jos și Luxemburg.",
-      "alt": "Randare 3D a unui obiect uriaș care îi răspunde unui vizitator cu lumină și sunet"
+      "alt": "Randare 3D a unui braț uriaș de caracatiță, terminat pe jumătate: jos inele de lămpi portocalii aprinse, sus nervuri de oțel, cabluri și plăci LED încă la vedere, lângă un mic vizitator"
     }
   },
   "sectors": {

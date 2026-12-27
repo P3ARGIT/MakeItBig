@@ -20,6 +20,12 @@
     "heroAlt": "Render 3D di una parete di occhi giganti di vari colori, tutti rivolti verso un unico visitatore",
     "insideTitle": "Arte fuori. Ingegneria dentro.",
     "insideAlt": "Render 3D di una testa gigante il cui volto si apre e mostra attuatori e luce all’interno",
+    "armTitle": "Toccalo. Ti risponde.",
+    "armLine": "Lo costruiamo. E lo programmiamo.",
+    "armLabel": "Braccio con lampade e altoparlanti. Suonalo con i tasti freccia.",
+    "soundOn": "Audio attivo",
+    "soundOff": "Audio spento",
+    "armAlt": "Render 3D di un gigantesco braccio di polpo bianco che si arriccia sopra un piccolo visitatore; le ventose sono lampade arancioni attorno ad altoparlanti",
     "more": "Scopri di più",
     "start": "Inizia il tuo progetto",
     "viewerStages": {
@@ -300,7 +306,7 @@
       "seo": "Installazioni interattive di luce e suono",
       "title": "Avvicinati. Ti risponde.",
       "intro": "Luce che respira. Suono che parte quando qualcuno si avvicina. Programmiamo la piccola elettronica che c’è dietro: sensori, microcontrollori, motori, luce e suono. Per agenzie di comunicazione, brand, retail designer, festival e musei in Belgio, Paesi Bassi e Lussemburgo.",
-      "alt": "Render 3D di un oggetto gigante che risponde a un visitatore con luce e suono"
+      "alt": "Render 3D di un gigantesco braccio di polpo finito a metà: in basso anelli luminosi arancioni accesi, in alto costole d’acciaio, cavi e schede LED ancora a vista, accanto a un piccolo visitatore"
     }
   },
   "sectors": {

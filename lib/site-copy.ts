@@ -7,6 +7,7 @@ const nl = {
   seoDescription: 'Reuzensculpturen, winkelinstallaties en bewegende objecten voor merken en bureaus. Van 3D-model tot bouw en plaatsing. Studio bij Antwerpen, hele Benelux.',
   heroTitle: 'The future of marketing.', heroText: 'Jij hebt het concept. Wij bouwen het groot.', heroAlt: '3D-render van een muur vol reusachtige ogen in verschillende kleuren, allemaal gericht op één bezoeker',
   insideTitle: 'Kunst vanbuiten. Engineering vanbinnen.', insideAlt: '3D-render van een reuzenhoofd waarvan het gezicht openschuift, met cilinders en licht binnenin',
+  armTitle: 'Raak het aan. Het antwoordt.', armLine: 'Wij bouwen het. En wij programmeren het.', armLabel: 'Arm met lampen en luidsprekers. Speel erop met de pijltjestoetsen.', soundOn: 'Geluid aan', soundOff: 'Geluid uit', armAlt: '3D-render van een reusachtige witte octopusarm die over één kleine bezoeker krult; de zuignappen zijn oranje lampen rond luidsprekers',
   more: 'Meer info', start: 'Start je project',
   viewerStages: { points: 'Scan', mesh: 'Mesh', cad: 'Engineering', final: 'Klaar' },
   viewerLabel: '3D-model van een hoofd. Gebruik de pijltjestoetsen om het te draaien.', viewerStage: 'Fase', viewerFail: 'Je browser kan dit 3D-model niet tonen.',
@@ -24,6 +25,8 @@ const nl = {
   privacy: 'Je briefing en bestanden worden privé bewaard zodat Dries ze kan bekijken. In deze browser blijven ze 7 dagen beschikbaar. Offerteaanvragen en de bijbehorende bestanden bewaren we voor de opvolging tot je vraagt om ze te verwijderen. Geboekte projecten worden bewaard tot 7 dagen na de afspraak en daarna opgeruimd. Een noodzakelijke sessiecookie zorgt dat je na het herladen verder kunt. De projectassistent stuurt je tekst niet naar een AI-dienst. Een boeking reserveert 30 minuten in Belgische tijd en deelt je naam, e-mailadres en briefing met Dries. Er wordt geen automatische uitnodiging verstuurd. De WhatsApp-link opent je briefing als concept dat je zelf verstuurt. Wil je je gegevens laten verwijderen? Neem contact op met Dries via WhatsApp en vermeld je projectcode.',
 };
 export type SiteCopy = typeof nl;
+/** What the controls of the arm need in the browser. */
+export type ArmCopy = Pick<SiteCopy, 'armLabel' | 'soundOn' | 'soundOff'>;
 /** What the header needs in the browser. */
 export type HeaderCopy = Pick<SiteCopy, 'skip' | 'menu' | 'close' | 'home' | 'languages' | 'nav' | 'quote'> & { quoteShort: string };
 /** `quote` as one word, for the button on a phone. */
@@ -41,6 +44,7 @@ const fr: SiteCopy = {
   seoDescription: 'Sculptures géantes, installations pour boutiques et objets animés pour marques et agences. Du modèle 3D à la pose. Studio près d’Anvers, tout le Benelux.',
   heroTitle: 'The future of marketing.', heroText: 'Vous avez le concept. Nous le construisons en grand.', heroAlt: 'Rendu 3D d’un mur d’yeux géants de différentes couleurs, tous tournés vers un seul visiteur',
   insideTitle: 'Dehors, l’art. Dedans, la technique.', insideAlt: 'Rendu 3D d’une tête géante dont le visage s’ouvre sur des vérins et de la lumière',
+  armTitle: 'Touchez-la. Elle répond.', armLine: 'Nous la construisons. Et nous la programmons.', armLabel: 'Bras avec lampes et haut-parleurs. Jouez avec les flèches du clavier.', soundOn: 'Son activé', soundOff: 'Son coupé', armAlt: 'Rendu 3D d’un bras de pieuvre blanc géant qui s’enroule au-dessus d’un petit visiteur ; ses ventouses sont des lampes orange autour de haut-parleurs',
   more: 'En savoir plus', start: 'Démarrer votre projet',
   viewerStages: { points: 'Scan', mesh: 'Maillage', cad: 'Ingénierie', final: 'Terminé' },
   viewerLabel: 'Modèle 3D d’une tête. Utilisez les flèches du clavier pour la tourner.', viewerStage: 'Étape', viewerFail: 'Votre navigateur ne peut pas afficher ce modèle 3D.',
@@ -65,6 +69,7 @@ const en: SiteCopy = {
   seoDescription: 'Giant sculptures, retail installations and moving objects for brands and agencies. From 3D model to build and installation. Near Antwerp, for the Benelux.',
   heroTitle: 'The future of marketing.', heroText: 'You have the concept. We build it big.', heroAlt: '3D render of a wall of giant eyes in different colours, all looking at one visitor',
   insideTitle: 'Art outside. Engineering inside.', insideAlt: '3D render of a giant head whose face slides open to show actuators and light inside',
+  armTitle: 'Touch it. It answers.', armLine: 'We build it. And we program it.', armLabel: 'Arm with lamps and loudspeakers. Use the arrow keys to play it.', soundOn: 'Sound on', soundOff: 'Sound off', armAlt: '3D render of a giant white octopus arm curling over one small visitor; its suckers are orange lamps around loudspeakers',
   more: 'Learn more', start: 'Start your project',
   viewerStages: { points: 'Scan', mesh: 'Mesh', cad: 'Engineering', final: 'Finished' },
   viewerLabel: '3D model of a head. Use the arrow keys to turn it.', viewerStage: 'Stage', viewerFail: 'Your browser cannot show this 3D model.',

@@ -20,6 +20,12 @@
     "heroAlt": "Render 3D dinding berisi mata raksasa beraneka warna, semuanya menatap satu pengunjung",
     "insideTitle": "Seni di luar. Teknik di dalam.",
     "insideAlt": "Render 3D kepala raksasa yang wajahnya bergeser terbuka dan memperlihatkan aktuator serta cahaya di dalamnya",
+    "armTitle": "Sentuhlah. Ia menjawab.",
+    "armLine": "Kami membuatnya. Dan memprogramnya.",
+    "armLabel": "Lengan dengan lampu dan pengeras suara. Mainkan dengan tombol panah.",
+    "soundOn": "Suara nyala",
+    "soundOff": "Suara mati",
+    "armAlt": "Render 3D lengan gurita putih raksasa yang melingkar di atas seorang pengunjung kecil; pengisapnya adalah lampu oranye di sekeliling pengeras suara",
     "more": "Selengkapnya",
     "start": "Mulai proyek Anda",
     "viewerStages": {
@@ -300,7 +306,7 @@
       "seo": "Instalasi cahaya dan suara interaktif",
       "title": "Mendekatlah. Ia menjawab.",
       "intro": "Cahaya yang bernapas. Suara yang mulai saat seseorang mendekat. Kami memprogram elektronik kecil di baliknya: sensor, mikrokontroler, motor, cahaya, dan suara. Untuk agensi pemasaran, merek, desainer ritel, festival, dan museum di Belgia, Belanda, dan Luksemburg.",
-      "alt": "Render 3D objek raksasa yang merespons seorang pengunjung dengan cahaya dan suara"
+      "alt": "Render 3D lengan gurita raksasa yang setengah jadi: di bawah cincin lampu oranye menyala, di atas rusuk baja, kabel, dan papan LED masih terlihat, di samping seorang pengunjung kecil"
     }
   },
   "sectors": {

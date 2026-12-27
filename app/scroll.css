@@ -17,7 +17,7 @@
 .retail-window .stage { transform: scale(calc(1.28 - var(--grow) * .22 - var(--p) * .06)); }
 
 /* Black rooms open out of the row of cards and close into one */
-.making, .technical { --side: 2vw; clip-path: inset(0 calc((1 - var(--in)) * var(--side) + var(--out) * 2vw) round calc(min(1, (1 - var(--in)) * 4) * var(--round)) calc(min(1, (1 - var(--in)) * 4) * var(--round)) calc(min(1, var(--out) * 4) * var(--round)) calc(min(1, var(--out) * 4) * var(--round))); }
+.making, .technical, .arm { --side: 2vw; clip-path: inset(0 calc((1 - var(--in)) * var(--side) + var(--out) * 2vw) round calc(min(1, (1 - var(--in)) * 4) * var(--round)) calc(min(1, (1 - var(--in)) * 4) * var(--round)) calc(min(1, var(--out) * 4) * var(--round)) calc(min(1, var(--out) * 4) * var(--round))); }
 .making { --side: 11vw; height: 380vh; }
 .rotor .stage { transform-origin: 43% 70%; transform: scale(1.16); }
 
@@ -30,6 +30,7 @@
 
 @media (max-width: 760px) {
   .making { height: 330vh; }
+  .arm { height: 220vh; }
   .face-frames { transform-origin: 90% 100%; }
   .contact { --ball: calc(22svh + var(--swell) * 700vmax); }
 }
@@ -64,14 +65,14 @@
 /* Without motion or scripts every scene is one still screen */
 @media (prefers-reduced-motion: reduce) {
   .face, .retail { margin-top: 0; }
-  .scene.face, .scene.retail, .scene.making { height: auto; }
+  .scene.face, .scene.retail, .scene.arm, .scene.making { height: auto; }
 }
 @media (scripting: none) {
   .scene.scene { height: auto; margin-top: 0; --p: 1; }
   .scene.hero { --p: 0; }
   .pin { position: relative; }
   .face-outside { opacity: 0; }
-  .viewer-stage, .viewer-stages { display: none; }
+  .viewer-stage, .viewer-stages, .arm-touch, .arm-sound { display: none; }
   .making-words { align-content: center; }
   .making-words span { --big: 1; grid-area: auto; opacity: 1; transform: none; font-size: min(12vw, 19svh); }
 }

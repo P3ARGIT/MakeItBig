@@ -20,6 +20,12 @@
     "heroAlt": "3D-rendering av en vägg med jättelika ögon i olika färger som alla tittar på en enda besökare",
     "insideTitle": "Konst utanpå. Ingenjörskonst inuti.",
     "insideAlt": "3D-rendering av ett jättelikt huvud vars ansikte glider upp och visar ställdon och ljus på insidan",
+    "armTitle": "Rör vid det. Det svarar.",
+    "armLine": "Vi bygger det. Och vi programmerar det.",
+    "armLabel": "Arm med lampor och högtalare. Spela på den med piltangenterna.",
+    "soundOn": "Ljud på",
+    "soundOff": "Ljud av",
+    "armAlt": "3D-rendering av en jättelik vit bläckfiskarm som böjer sig över en liten besökare; sugkopparna är orange lampor runt högtalare",
     "more": "Läs mer",
     "start": "Starta ditt projekt",
     "viewerStages": {
@@ -300,7 +306,7 @@
       "seo": "Interaktiva ljus- och ljudinstallationer",
       "title": "Kom närmare. Det svarar.",
       "intro": "Ljus som andas. Ljud som börjar när någon kommer närmare. Vi programmerar den lilla elektroniken bakom: sensorer, mikrokontroller, motorer, ljus och ljud. För reklambyråer, varumärken, butiksdesigner, festivaler och museer i Belgien, Nederländerna och Luxemburg.",
-      "alt": "3D-rendering av ett jättelikt objekt som svarar en besökare med ljus och ljud"
+      "alt": "3D-rendering av en jättelik, halvfärdig bläckfiskarm: nedtill lyser orange lampringar, upptill syns ännu stålspant, kablar och LED-kretskort, bredvid en liten besökare"
     }
   },
   "sectors": {

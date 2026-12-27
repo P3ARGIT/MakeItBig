@@ -45,6 +45,7 @@ Open `/owner`, enter the local owner key and select a project to read transcript
 | `app/type.css`, `lib/type-motion.ts`, `components/headline.tsx` | Headlines that grow from the narrowest to the widest cut of the font; `--big` is the amount |
 | `scripts/visuals/` | Blender source of every render: `giants.py` for the sculptures, `render.py` for the technical objects, `publish.py` for the web images |
 | `lib/eye-wall.ts`, `lib/form-scene.ts` | Live WebGL scenes on the homepage: the eyes and the 3D head |
+| `components/arm.tsx`, `lib/arm-play.ts` | The arm on the homepage: `arm-wave.ts` keeps one number per lamp, `arm-light.ts` draws them (WebGL), `arm-sound.ts` plays them (Web Audio, only after a tap). `lib/arm.json` holds the place of every lamp |
 | `lib/content.ts` | Service list for the optional AI assistant |
 | `components/project-chat.tsx` | Composer, streaming, uploads, summary and handoff |
 | `lib/server/knowledge.ts` | Editable company knowledge and server-only AI instructions |

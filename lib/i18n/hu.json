@@ -20,6 +20,12 @@
     "heroAlt": "3D látványterv: egy fal tele különböző színű óriásszemekkel, amelyek mind egyetlen látogatót néznek",
     "insideTitle": "Kívül művészet. Belül mérnöki munka.",
     "insideAlt": "3D látványterv: egy óriásfej arca szétnyílik, és láthatóvá válnak belül a működtetők és a fény",
+    "armTitle": "Érintse meg. Válaszol.",
+    "armLine": "Mi építjük. És mi programozzuk.",
+    "armLabel": "Kar lámpákkal és hangszórókkal. Játsszon rajta a nyílbillentyűkkel.",
+    "soundOn": "Hang be",
+    "soundOff": "Hang ki",
+    "armAlt": "3D látványterv: óriási fehér polipkar kunkorodik egy apró látogató fölé; tapadókorongjai narancssárga lámpák hangszórók körül",
     "more": "További információ",
     "start": "Indítsa el projektjét",
     "viewerStages": {
@@ -300,7 +306,7 @@
       "seo": "Interaktív fény- és hanginstallációk",
       "title": "Lépjen közelebb. Válaszol.",
       "intro": "Fény, amely lélegzik. Hang, amely akkor szólal meg, ha valaki közelebb lép. Mi programozzuk a mögötte lévő apró elektronikát: érzékelőket, mikrovezérlőket, motorokat, fényt és hangot. Marketingügynökségeknek, márkáknak, üzlettervezőknek, fesztiváloknak és múzeumoknak Belgiumban, Hollandiában és Luxemburgban.",
-      "alt": "3D látványterv: óriási tárgy, amely fénnyel és hanggal válaszol egy látogatónak"
+      "alt": "3D látványterv: félkész óriási polipkar, alul világító narancssárga lámpagyűrűkkel, felül még látható acélbordákkal, kábelekkel és LED-panelekkel, mellette egy apró látogató"
     }
   },
   "sectors": {

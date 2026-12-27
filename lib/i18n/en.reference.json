@@ -20,6 +20,12 @@
     "heroAlt": "3D render of a wall of giant eyes in different colours, all looking at one visitor",
     "insideTitle": "Art outside. Engineering inside.",
     "insideAlt": "3D render of a giant head whose face slides open to show actuators and light inside",
+    "armTitle": "Touch it. It answers.",
+    "armLine": "We build it. And we program it.",
+    "armLabel": "Arm with lamps and loudspeakers. Use the arrow keys to play it.",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "armAlt": "3D render of a giant white octopus arm curling over one small visitor; its suckers are orange lamps around loudspeakers",
     "more": "Learn more",
     "start": "Start your project",
     "viewerStages": {
@@ -300,7 +306,7 @@
       "seo": "Interactive light and sound installations",
       "title": "Step closer. It answers.",
       "intro": "Light that breathes. Sound that starts when someone comes closer. We program the small electronics behind it: sensors, microcontrollers, motors, light and sound. For marketing agencies, brands, retail designers, festivals and museums in Belgium, the Netherlands and Luxembourg.",
-      "alt": "3D render of a giant object that responds to a visitor with light and sound"
+      "alt": "3D render of a giant octopus arm, half finished: orange lamp rings lit below, steel ribs, cables and LED boards still open above, beside one small visitor"
     }
   },
   "sectors": {

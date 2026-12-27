@@ -20,6 +20,12 @@
     "heroAlt": "3D-kuva seinästä, joka on täynnä erivärisiä jättiläissilmiä. Kaikki katsovat yhtä kävijää",
     "insideTitle": "Päältä taidetta. Sisältä tekniikkaa.",
     "insideAlt": "3D-kuva jättiläispäästä, jonka kasvot liukuvat auki ja paljastavat toimilaitteet ja valon",
+    "armTitle": "Kosketa sitä. Se vastaa.",
+    "armLine": "Me rakennamme sen. Ja ohjelmoimme sen.",
+    "armLabel": "Lonkero, jossa on lamppuja ja kaiuttimia. Soita sitä nuolinäppäimillä.",
+    "soundOn": "Ääni päällä",
+    "soundOff": "Ääni pois",
+    "armAlt": "3D-kuva valtavasta valkoisesta mustekalan lonkerosta, joka kaartuu yhden pienen kävijän ylle; imukupit ovat oransseja lamppuja kaiuttimien ympärillä",
     "more": "Lue lisää",
     "start": "Aloita projektisi",
     "viewerStages": {
@@ -300,7 +306,7 @@
       "seo": "Interaktiiviset valo- ja ääni-installaatiot",
       "title": "Tule lähemmäs. Se vastaa.",
       "intro": "Valo, joka hengittää. Ääni, joka alkaa, kun joku tulee lähemmäs. Ohjelmoimme pienen elektroniikan sen takana: anturit, mikro-ohjaimet, moottorit, valon ja äänen. Markkinointitoimistoille, brändeille, myymäläsuunnittelijoille, festivaaleille ja museoille Belgiassa, Alankomaissa ja Luxemburgissa.",
-      "alt": "3D-kuva valtavasta esineestä, joka vastaa kävijälle valolla ja äänellä"
+      "alt": "3D-kuva valtavasta, puolivalmiista mustekalan lonkerosta: alhaalla palavat oranssit lamppurenkaat, ylhäällä näkyvät yhä teräskaaret, kaapelit ja LED-piirilevyt, vieressä yksi pieni kävijä"
     }
   },
   "sectors": {

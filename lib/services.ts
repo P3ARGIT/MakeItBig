@@ -401,10 +401,9 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Can the installation connect to our system?', 'We look at that per project. Tell us which system you use and what it must exchange.'], ['What if something breaks?', 'Where possible we choose replaceable components. Maintenance and support are agreed in the quote.'], ['Is it possible for an event of a few days?', 'Yes. A temporary set-up calls for other choices than a permanent work. Include the dates so we can check feasibility.'], benelux.en],
     },
   },
-  // The alt texts are neutral until the image `light` exists: then say what it shows, here and in lib/i18n.
   'light-sound-electronics': {
     image: 'light', related: ['interactive-sculptures', 'retail-installations', 'prototyping'],
-    alt: { nl: '3D-render van een reusachtig object dat met licht en geluid op een bezoeker reageert', fr: 'Rendu 3D d’un objet géant qui répond à un visiteur par la lumière et le son', en: '3D render of a giant object that responds to a visitor with light and sound' },
+    alt: { nl: '3D-render van een reusachtige, half afgewerkte octopusarm: onderaan brandende oranje lampringen, bovenaan open met stalen ribben, kabels en ledprinten, met één kleine bezoeker ernaast', fr: 'Rendu 3D d’un bras de pieuvre géant à moitié terminé : en bas, des anneaux lumineux orange allumés ; en haut, nervures en acier, câbles et cartes LED encore visibles, à côté d’un petit visiteur', en: '3D render of a giant octopus arm, half finished: orange lamp rings lit below, steel ribs, cables and LED boards still open above, beside one small visitor' },
     nl: {
       name: 'Licht, geluid en elektronica', line: 'Geprogrammeerd om te verrassen.', seo: 'Interactieve lichtinstallatie laten maken',
       description: 'Sensoren, LED-licht en geluid, geprogrammeerd voor één object. Interactieve installaties voor winkels, merken, musea en festivals in de Benelux.',

@@ -1,5 +1,6 @@
 /* oxlint-disable next/no-img-element */
 import { ChevronRight } from 'lucide-react';
+import Arm from './arm';
 import EyeWall from './eye-wall';
 import FormViewer from './form-viewer';
 import GuidedAssistant from './guided-assistant';
@@ -14,7 +15,7 @@ import Stage from './stage';
 import TypeStart from './type-start';
 import Card, { ServiceCard } from './card';
 import { copyOf, headerCopy, serviceNames, viewerCopy } from '@/lib/copy';
-import { sentences } from '@/lib/headline';
+import { sentences, widest } from '@/lib/headline';
 import type { Locale } from '@/lib/languages';
 import { homeData } from '@/lib/seo';
 import { homePaths, sectorPath, sectors, sectorSlugs, servicePath, technicalSlugs, whatsapp } from '@/lib/services';
@@ -22,7 +23,7 @@ import { aboutStudio, siteCopy } from '@/lib/site-copy';
 
 export default function HomePage({ locale }: { locale: Locale }) {
   const copy = copyOf(locale), t = copy.site, retail = copy.services['retail-installations'];
-  const [outside, ...inside] = sentences(t.insideTitle);
+  const [outside, ...inside] = sentences(t.insideTitle), touch = sentences(t.armTitle);
   return <>
     <SiteHeader locale={locale} paths={homePaths} t={headerCopy(locale)} />
     <main id="content">
@@ -39,6 +40,11 @@ export default function HomePage({ locale }: { locale: Locale }) {
             <img src="/visuals/retail-wide-2400.webp" srcSet="/visuals/retail-wide-1200.webp 1200w, /visuals/retail-wide-2400.webp 2400w" sizes="max(100vw, 178vh)" width={2400} height={1350} alt={retail.alt} loading="lazy" decoding="async" /></picture></Stage>
           <div className="retail-copy"><h2>{retail.name}</h2><p><Headline text={retail.line} /></p><a className="more" href={servicePath(locale, 'retail-installations')} aria-label={`${t.more}: ${retail.name}`}>{t.more}<ChevronRight aria-hidden="true" /></a></div>
         </div></div></Scene>
+
+        <Scene className="arm" theme="dark" rest={.8}><div className="pin">
+          <Arm alt={t.armAlt} t={{ armLabel: t.armLabel, soundOn: t.soundOn, soundOff: t.soundOff }} />
+          <div className="arm-copy" style={{ '--letters': widest(touch) } as React.CSSProperties}><h2 className="arm-title">{touch.map((x) => <Headline key={x} text={x} />)}</h2><p>{t.armLine}</p><a className="more" href={servicePath(locale, 'light-sound-electronics')}>{copy.services['light-sound-electronics'].name}<ChevronRight aria-hidden="true" /></a></div>
+        </div></Scene>
       </div>
 
       <section id="sectors" className="sectors" data-theme="light" aria-label={t.nav.sectors}>

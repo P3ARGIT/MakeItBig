@@ -20,6 +20,12 @@
     "heroAlt": "3D-gjengivelse av en vegg med enorme øyne i ulike farger som alle ser på én besøkende",
     "insideTitle": "Kunst utenpå. Ingeniørkunst inni.",
     "insideAlt": "3D-gjengivelse av et enormt hode der ansiktet glir opp og viser aktuatorer og lys på innsiden",
+    "armTitle": "Ta på det. Det svarer.",
+    "armLine": "Vi bygger det. Og vi programmerer det.",
+    "armLabel": "Arm med lamper og høyttalere. Spill på den med piltastene.",
+    "soundOn": "Lyd på",
+    "soundOff": "Lyd av",
+    "armAlt": "3D-gjengivelse av en enorm hvit blekksprutarm som krummer seg over én liten besøkende; sugekoppene er oransje lamper rundt høyttalere",
     "more": "Les mer",
     "start": "Start prosjektet ditt",
     "viewerStages": {
@@ -300,7 +306,7 @@
       "seo": "Interaktive lys- og lydinstallasjoner",
       "title": "Kom nærmere. Det svarer.",
       "intro": "Lys som puster. Lyd som begynner når noen kommer nærmere. Vi programmerer den lille elektronikken bak: sensorer, mikrokontrollere, motorer, lys og lyd. For reklamebyråer, merkevarer, butikkdesignere, festivaler og museer i Belgia, Nederland og Luxembourg.",
-      "alt": "3D-gjengivelse av et enormt objekt som svarer en besøkende med lys og lyd"
+      "alt": "3D-gjengivelse av en enorm, halvferdig blekksprutarm: nederst lyser oransje lamperinger, øverst er stålribber, kabler og LED-kretskort fortsatt synlige, ved siden av én liten besøkende"
     }
   },
   "sectors": {
