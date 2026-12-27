@@ -262,6 +262,8 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
   .hero { height: 230vh; }
   .hero-copy { inset-block-start: calc(var(--header) + 4svh); }
   .hero h1 { font-size: min(15.6vw, 9.6svh); }
+  /* The wall is a little lighter behind the words, so that the line under the title never crosses an eyelid. */
+  .hero-copy::before { content: ''; position: absolute; z-index: -1; opacity: calc(1 - var(--out) * 5); inset: -8svh calc(-1 * var(--gutter)) -5svh; background: linear-gradient(#f3ede6 78%, #f3ede600); }
   .face { height: 270vh; }
   .retail { height: 160vh; }
   .making { height: 340vh; }
