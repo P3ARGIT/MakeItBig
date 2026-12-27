@@ -1,8 +1,9 @@
 """Turns the finished renders into the web images: python publish.py <folder with PNG renders>
-Or only a part of them:                        python publish.py --stills|--face|--moves <folder> [names]
+Or only a part of them:                        python publish.py --stills|--face|--arm|--moves <folder> [names]
 
 Expects one PNG per line of framings.txt, named after its first word. The line `face` stands for 32 frames of the scene `opening`:
 op-01.png, op-03.png ... op-63.png.
+`--arm` expects the layers of the finished arm (see framings.txt) and writes public/visuals/arm and lib/arm.json.
 `--moves` expects the frames of the films in lib/moves.json as <scene>-<kk>.png, kk from 00, in one folder.
 Writes to public/visuals and public/og. Needs Pillow and numpy.
 """
@@ -121,8 +122,57 @@ def stills(source, wanted):
         if not line.strip() or line.startswith('#'):
             continue
         name, _, size = line.split()[:3]
-        if name != 'face' and (not wanted or name in wanted):
+        if name != 'face' and not name.startswith('arm-') and (not wanted or name in wanted):
             still(source, name, tuple(map(int, size.split('x'))))
+
+
+def lit(off, layers, lamps, value):
+    """The arm with every lamp at its own brightness: the same sum as the shader on the homepage makes.
+
+    `off` is an sRGB picture; `layers` hold the square root of linear light, one lamp group per channel, full power is .35.
+    The glow follows the mean of a group, the opal of a lamp its own value. Returns sRGB, 0 to 1.
+    """
+    high, wide = off.shape[:2]
+    group = np.array([lamp[4] for lamp in lamps])
+    mean = np.array([value[group == k].mean() for k in range(12)])
+    light = np.concatenate([layer ** 2 for layer in layers], -1) / .35
+    glow, opal = (light * mean).sum(-1), np.zeros((high, wide))
+    Y, X = np.mgrid[:high, :wide]
+    for (x, y, r, _, k, minor, angle), v in zip(lamps, value):
+        dx, dy, c, s = X + .5 - x * wide, Y + .5 - y * high, np.cos(angle), np.sin(angle)
+        inside = np.clip((.835 - np.hypot((dx * c + dy * s) / minor, dy * c - dx * s) / (r * wide)) * r * wide + .5, 0, 1)
+        glow += inside * (v - mean[k]) * light[..., k]
+        opal = np.maximum(opal, inside)
+    # The opal is #ff5210. Its glow is a little more yellow, because pure #ff5210 turns pink on a white skin.
+    opal = opal[..., None]
+    out = np.where(off <= .04045, off / 12.92, ((off + .055) / 1.055) ** 2.4)
+    out = out + ((1, .13, 0) * (1 - opal) + (1, .0844, .0052) * opal) * np.maximum(glow, 0)[..., None]
+    low = out.min(-1, keepdims=True)
+    out = out - np.where(low < .08, low - 6.25 * low * low, .04)
+    peak = out.max(-1, keepdims=True)
+    out = np.where(peak > .76, out * (1 - .0576 / np.maximum(peak - .52, .24)) / np.maximum(peak, 1e-6), out)
+    return np.where(out <= .0031308, out * 12.92, 1.055 * np.maximum(out, 1e-9) ** (1 / 2.4) - .055)
+
+
+def arm(source):
+    """The layers for the homepage, and a poster of the moment the light has just passed the top of the arch."""
+    (VISUALS / 'arm').mkdir(exist_ok=True)
+    data = {}
+    for kind, full, lamp_widths, off_widths in (('wide', 2400, (960, 1920), (1200, 2400)), ('tall', 1080, (1080,), (1080,))):
+        data[kind] = json.loads((source / f'arm-{kind}.json').read_text())
+        off = Image.open(source / f'arm-{kind}-off.png').convert('RGB')
+        lamps = [Image.open(source / f'arm-{kind}-lamps{k}.png').convert('RGB') for k in range(4)]
+        # No grading here: the shader adds the layers up, and a dark gradient needs the quality.
+        save(off, f'arm/{kind}-off', off_widths, 92)
+        for k, layer in enumerate(lamps):
+            save(layer, f'arm/{kind}-lamps{k}', lamp_widths, 90)
+        place, at = np.array([lamp[3] for lamp in data[kind]['lamps']]), .62
+        value = np.where(place < at, .12 + .95 * np.exp(-((place - at) / .3) ** 2), .95 * np.exp(-((place - at) / .05) ** 2))
+        numbers = [np.asarray(i.resize(off.size, Image.LANCZOS)) / 255 for i in (off, *lamps)]
+        poster = lit(numbers[0], numbers[1:], data[kind]['lamps'], value)
+        save(Image.fromarray((poster * 255).round().clip(0, 255).astype(np.uint8)), f'arm/{kind}-poster', off_widths, 88)
+    rows = ',\n'.join(f'  "{kind}": {{ "shape": {d["shape"]}, "lamps": [\n' + ',\n'.join('    ' + json.dumps(lamp) for lamp in d['lamps']) + '\n  ] }' for kind, d in data.items())
+    (HERE.parents[1] / 'lib' / 'arm.json').write_text('{\n' + rows + '\n}\n')
 
 
 if __name__ == '__main__':
@@ -132,5 +182,7 @@ if __name__ == '__main__':
         stills(folder, names)
     if part in ('', '--face'):
         opening(folder)
+    if part in ('', '--arm'):
+        arm(folder)
     if part == '--moves':
         moves(folder, names)

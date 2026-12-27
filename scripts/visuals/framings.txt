@@ -39,3 +39,10 @@ cad-tall cad 1080x1920 .57 .2 0 #0e0e10
 reverse-tall reverse 1080x1920 .64 .2 0 #e4dccf
 prototyping-tall prototyping 1080x1920 .55 .19 .03 #e4dccf
 printing-tall printing 1080x1920 .64 .2 0
+light-page arm 1920x1080 1.15 .1 -.17
+light-tall arm 1080x1920 1.15 .195 .037
+light-card arm 1200x1500 1.45 .172 .067
+# Two lines that each stand for five pictures of the finished arm, rendered with LAYER=off and LAYER=lamps0..3 and saved as
+# arm-wide-off.png, arm-wide-lamps0.png ... (the lamps may be smaller: 1920x1080), and one with JSON=arm-wide.json. See publish.py --arm.
+arm-wide arm 2400x1350 1.1 .11 0
+arm-tall arm 1080x1920 .94 .2 0

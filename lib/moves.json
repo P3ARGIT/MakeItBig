@@ -437,5 +437,42 @@
     "height": 82.67
    }
   }
+ },
+ "arm": {
+  "image": "light",
+  "frames": 28,
+  "loop": false,
+  "size": [
+   960,
+   888
+  ],
+  "small": [
+   528,
+   488
+  ],
+  "render": "--size 960x888 --zoom 1.8555 --rise 0.1278 --pan=0.0832",
+  "minutes": 0,
+  "kb": 0,
+  "kbSmall": 0,
+  "crops": {
+   "page": {
+    "left": 41.17,
+    "top": 2.74,
+    "width": 61.98,
+    "height": 101.92
+   },
+   "tall": {
+    "left": -2.5,
+    "top": 32.91,
+    "width": 110.18,
+    "height": 57.33
+   },
+   "card": {
+    "left": 0.91,
+    "top": 21.07,
+    "width": 97.68,
+    "height": 72.29
+   }
+  }
  }
 }

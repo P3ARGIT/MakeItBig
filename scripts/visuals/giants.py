@@ -15,7 +15,7 @@ def room(wall, floor=None, back=8., gloss=.16, env=.4, wall_rough=.6, ev=0.):
     """Floor and back wall in one colour; the HDRI only fills the shadows and gives lacquer something to reflect."""
     S.view_settings.exposure = ev
     box(0, 0, -.2, 200, 200, .2, mat('pool', floor or wall, rough=gloss, coat=.5), 0)
-    if back is not None: box(0, back + .2, 0, 200, .4, 90, mat('wall', wall, rough=wall_rough), 0)
+    if back is not None: box(0, back + .2, 0, 200, .4, 90, mat('wall', wall, rough=wall_rough), 0).name = 'wall'
     v = bpy.data.worlds.new('w'); S.world = v; v.use_nodes = True
     bg = next(x for x in v.node_tree.nodes if x.type == 'BACKGROUND'); bg.inputs['Strength'].default_value = env
     if a.hdri:
@@ -338,6 +338,173 @@ def rotor():
     for o in parts[1:]: o.rotation_euler.z = -TAU / 9 * T
     strip((-4.5, 1, 7), (1, 0, 1), 9, 3.2, 1500, roll=.5); strip((-7, -7, 1.5), (1, 0, 1), 1.2, 8, 420); strip((7.5, 1.5, 3), (1, 0, 1), 1, 7, 260, (1, .78, .62))
     camera((-.6, -8.6, 2.5), (.9, 0, 1.5), 50, (2400, 1350), shift=(0, .06))
+
+
+# --- light, sound and electronics ----------------------------------------------------------------
+# One giant octopus arm. Every sucker is a ring of 24 LEDs behind opal glass around a loudspeaker; large and low at the foot,
+# small and high at the tip. As a service image it is half finished: the steel, the loom and the boards are still open, and T
+# closes the arm from the arch to the tip. The homepage plays the lamps live and needs the finished arm in layers:
+#   LAYER=off        the arm without its own light, ordinary colours
+#   LAYER=lamps0..3  only the lamps on neutral grey, three groups in R, G and B, stored as the square root of linear light.
+#                    A lamp at full power is .35 in linear light, so that nothing clips.
+#   JSON=file        writes [x, y, radius, place along the arm, group, minor / major axis, angle of the minor axis] per lamp
+
+def fuse(name, objs):
+    """Many small parts become one mesh with all its materials, so that ninety copies cost nothing."""
+    bpy.context.view_layer.update(); bpy.ops.object.select_all(action='DESELECT')
+    for o in objs: o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]; bpy.ops.object.convert(target='MESH'); bpy.ops.object.join()
+    o = bpy.context.view_layer.objects.active; o.name = name; o.select_set(False); return o
+
+
+def arm():
+    layer = os.environ.get('LAYER', ''); atlas = layer.startswith('lamps'); tall = TALL and bool(layer)
+    tint = lambda c: c if not atlas else '#' + c[1:3] * 3  # the layers carry the red of every material: that is what orange light meets
+    room(tint('#3b3430'), tint('#322e2c'), back=9, env=0 if atlas else .07, gloss=.2)
+    worn(bpy.data.materials['pool'], .22, .38, .5); S.world.cycles_visibility.glossy = False
+    if atlas: S.view_settings.view_transform = 'Raw'; S.view_settings.gamma = 2
+    elif layer: S.view_settings.view_transform = 'Standard'
+    skin = worn(mat('gelcoat', tint('#f0e8dd'), rough=.42, coat=.2), .34, .52, .9, .16, 16, .01)
+    steel = mat('primer', '#d3d1cc', rough=.5, coat=.1); rail = mat('zinc', '#c3c6c8', metal=.85, rough=.42)
+    rubber = mat('rubber', tint('#141415'), rough=.55); grey = mat('jacket', '#8b8d8f', rough=.5); orange = mat('data', BLAZE, rough=.45); tie = mat('tie', '#e9e6df', rough=.5)
+    pulp = mat('pulp', tint('#a39d95'), rough=.9, noise=60); lens = mat('opal', tint('#756c63'), rough=.4, coat=.2)
+
+    # Centre line: a heading that turns slowly and then ever faster, like a real arm that curls up.
+    n, L = 900, 14.5; u = np.linspace(0, 1, n); s = u * L; h = np.radians(72 + 175 * u ** 1.15 + 400 * u ** 4.5); mid = (h[1:] + h[:-1]) / 2
+    X = np.stack([(1.55 if tall else 2.75) + np.r_[0, np.cumsum(np.cos(mid) * L / (n - 1))], 1.1 - 1.1 * ease(u * 1.5) - .55 * np.clip(u - .62, 0, 1) / .38, -.6 + np.r_[0, np.cumsum(np.sin(mid) * L / (n - 1))]], -1)
+    r = 1.05 - u ** .82; t = np.gradient(X, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]
+    inner = np.stack([-t[:, 2], 0 * h, t[:, 0]], -1); phi = np.radians(14 + 34 * ease(u * 1.6))[:, None]
+    q = np.cos(phi) * np.array([0, -1, 0]) + np.sin(phi) * inner; q -= (q * t).sum(1)[:, None] * t; q /= np.linalg.norm(q, axis=1)[:, None]; side = np.cross(q, t)
+    on = lambda A, at: np.array([np.interp(at, s, A[:, i]) for i in range(3)])  # any of these at a length along the arm
+    spot = lambda at, a_, b_: on(X, at) + np.interp(at, s, r) * (a_ * on(q, at) + b_ * on(side, at))  # a: towards the suckers, b: sideways, in radii
+    edge = L if layer else L * (.42 + .6 * T)  # so far reaches the skin
+
+    # Skin: round at the back, flat where the suckers sit. Every 1.45 m a joint, because it travels in ten pieces.
+    k = 128; a_ = np.linspace(0, TAU, k, endpoint=False); c, d = np.cos(a_), np.sin(a_); flat = np.where(c > 0, .74, 1.)
+    joint = np.ones(n)
+    for j in range(1, 10): joint[np.abs(s - 1.45 * j - .5).argmin()] = .982
+    P = X[:, None] + (r * joint)[:, None, None] * ((c * flat)[None, :, None] * q[:, None] + d[None, :, None] * side[:, None])
+    if edge < L: j = int((s < edge).sum()); f = (edge - s[j - 1]) / (s[j] - s[j - 1]); P = np.r_[P[:j], (P[j - 1] * (1 - f) + P[j] * f)[None]]
+    o = grid('arm', P, skin, wrap_v=True)
+    if edge < L: mod(o, 'SOLIDIFY', thickness=.05, offset=-1)
+    else: ball(*X[-1], r[-1], skin, 24)
+
+    # --- one sucker of radius 1 that looks along +z
+    m, l, b = nodes_of(lens); info, led, mul, ray, power, hue = (m.new('ShaderNode' + w) for w in ('ObjectInfo', 'Attribute', 'VectorMath', 'LightPath', 'Math', 'Mix'))
+    led.attribute_name = 'led'; mul.operation = 'SCALE'; l.new(info.outputs['Color'], mul.inputs[0]); l.new(led.outputs['Fac'], mul.inputs['Scale'])
+    # The opal itself stays the orange of the brand. What it throws is stronger, and a little more yellow: on a white skin in white light pure #ff5210 turns pink.
+    hue.data_type = 'RGBA'; hue.blend_type = 'ADD'; l.new(ray.outputs['Is Camera Ray'], hue.inputs[0]); hue.inputs[6].default_value = (1, 1, 1, 1) if atlas else (1, 1.55, 0, 1); hue.inputs[7].default_value = (0, 0, 0, 0) if atlas else (0, -.55, 1, 0)
+    pair = m.new('ShaderNodeVectorMath'); pair.operation = 'MULTIPLY'; l.new(mul.outputs[0], pair.inputs[0]); l.new(hue.outputs[2], pair.inputs[1]); l.new(pair.outputs[0], b.inputs['Emission Color'])
+    power.operation = 'MULTIPLY_ADD'; throw = 26 if atlas else 12; power.inputs[1].default_value = 1 - throw; power.inputs[2].default_value = throw; l.new(ray.outputs['Is Camera Ray'], power.inputs[0]); l.new(power.outputs[0], b.inputs['Emission Strength'])
+    if not layer:  # A lamp that burns does not show the white of its own glass; the homepage does the same in its shader.
+        dim = m.new('ShaderNodeMix'); dim.data_type = 'RGBA'; dim.inputs[6].default_value = b.inputs['Base Color'].default_value; dim.inputs[7].default_value = (0, 0, 0, 1)
+        l.new(info.outputs['Alpha'], dim.inputs[0]); l.new(dim.outputs[2], b.inputs['Base Color'])
+    lip = revolve('lip', [(.86, -.9), (.93, -.35), (1.02, .0), (1.05, .12), (1.02, .22), (.94, .27), (.86, .24), (.81, .14), (.8, .02)], skin, 144)
+    bowl = revolve('bowl', [(.5 + .31 * v, -.1 + .13 * v ** 1.6) for v in np.linspace(0, 1, 26)], lens, 24 * 8)
+    # A faint bright spot over each LED. That is what tells it from a neon tube.
+    co = np.array([v.co[:] for v in bowl.data.vertices]); an, rr = np.arctan2(co[:, 1], co[:, 0]), np.hypot(co[:, 0], co[:, 1])
+    bowl.data.attributes.new('led', 'FLOAT', 'POINT').data.foreach_set('value', (.5 + .5 * np.exp(-((rr - .66) / .09) ** 2) * (.55 + .45 * np.cos(24 * an))).astype(np.float32))
+    cover = fuse('cover', [lip, bowl])
+    # The loudspeaker: rubber roll, matt pulp cone with a wide cap, and behind it the pressed basket and the magnet.
+    driver = [revolve('roll', [(.5, -.1), (.49, -.05), (.455, -.02), (.42, -.05), (.405, -.09)], rubber, 96),
+              revolve('cone', [(.405 - .165 * v, -.09 - .1 * v + .005 * math.sin(v * 25)) for v in np.linspace(0, 1, 30)] + [(.24 * math.cos(v) + 1e-4, -.19 + .1 * math.sin(v)) for v in np.linspace(0, math.pi / 2, 14)], pulp, 96)]
+    if not layer:
+        board = mat('soldermask', '#0f1413', rough=.35, coat=.4); tin = mat('tin', '#d8d8d6', metal=1, rough=.3); pack = mat('package', '#f3efe6', rough=.5); chip = mat('chip', '#0a0a0b', rough=.5); nylon = mat('nylon', '#ece6d8', rough=.5)
+        driver += [prism('board', circle(.8, 96), -.14, -.11, board, circle(.51, 96), w=.002), prism('carrier', circle(.84, 96), -.2, -.145, rail, circle(.5, 96), w=.006)]
+        def put(turn, *parts):
+            for o in parts: o.data.transform(Matrix.Rotation(turn, 4, 'Z')); driver.append(o)
+        for i in range(24):
+            # A 5050 package on four pads with its capacitor beside it, 15 degrees apart.
+            put(TAU * i / 24, box(.68, 0, -.11, .062, .062, .018, pack, .003), prism('die', circle(.02, 12), -.092, -.09, nylon, w=0), box(.68, -.042, -.11, .056, .014, .004, tin, 0), box(.68, .042, -.11, .056, .014, .004, tin, 0), box(.68, .083, -.11, .016, .028, .012, nylon, 0)); driver[-4].location.x = 0
+            driver[-4].data.transform(Matrix.Rotation(TAU * i / 24, 4, 'Z') @ Matrix.Translation((.68, 0, 0)) @ Matrix.Rotation(-TAU * i / 24, 4, 'Z'))
+        put(1.24, box(.575, 0, -.11, .07, .1, .022, chip, .003)); put(5.6, box(.575, 0, -.11, .06, .06, .014, chip, .002)); put(1.44, box(.575, 0, -.11, .04, .03, .02, tin, .003))
+        for w in (4.0, 4.32): put(w, box(.575, 0, -.11, .075, .15, .07, nylon, .005))  # data in and data out
+        for i in range(4): put(TAU * (i + .5) / 4 + .13, revolve('screw', [(.75, -.09), (.751, -.09)], tin, 3), place(prism('screw', circle(.024, 6), -.11, -.075, tin, w=.004))); driver[-1].data.transform(Matrix.Translation((.76 * math.cos(TAU * (i + .5) / 4 + .13), .76 * math.sin(TAU * (i + .5) / 4 + .13), 0)))
+        for i in range(6): put(TAU * i / 6, prism('leg', [(.24, -.035), (.46, -.05), (.46, .05), (.24, .035)], -.5, -.46, rail, w=.006), prism('leg', [(.44, -.05), (.47, -.05), (.47, .05), (.44, .05)], -.5, -.15, rail, w=.004))
+        driver += [revolve('pot', [(.001, -.72), (.3, -.72), (.32, -.7), (.32, -.52), (.3, -.5), (.001, -.5)], chip, 64), revolve('ring', [(.27, -.5), (.27, -.46), (.1, -.46)], rail, 64)]
+    driver = fuse('driver', driver)
+
+    # --- two staggered rows, every one as large as the arm allows
+    lamps, at, row = [], .98, 1
+    while np.interp(at, s, r) >= .055 and at <= L * .992:
+        R = np.interp(at, s, r); size = .455 * R; off = row * .47; n_ = on(q, at) * .93 + on(side, at) * row * .3
+        lamps.append((at, spot(at, .74 * math.sqrt(1 - off ** 2) + .091, off), n_ / np.linalg.norm(n_), size, on(t, at), row)); at += .505 * R; row = -row
+    group_of = np.linspace(0, 12, 13).searchsorted([12 * (e[0] - lamps[0][0]) / (lamps[-1][0] - lamps[0][0] + 1e-6) for e in lamps], 'right') - 1; full = np.array(lin(BLAZE)[:3])
+    for j, (at, p, n_, size, along, row) in enumerate(lamps):
+        z = Vector(n_); y = Vector(along); y = (y - z * y.dot(z)).normalized(); M = Matrix.Translation(Vector(p)) @ Matrix((y.cross(z), y, z)).transposed().to_4x4() @ Matrix.Scale(size, 4)
+        done = 1. if layer else float(np.clip((edge - at) / 1.1 - .12, 0, 1))  # the ring goes on right behind the edge of the skin, then it lights
+        o = driver.copy(); S.collection.objects.link(o); o.matrix_world = M
+        if not done: continue
+        o = cover.copy(); S.collection.objects.link(o); o.matrix_world = M @ Matrix.Translation((0, 0, .8 * (1 - ease(done / .6)))) @ Matrix.Scale(.7 + .3 * ease(done / .35), 4)
+        v = at / L; w = 0. if layer == 'off' else .74 * float(ease((done - .55) / .45)) if not layer else 0
+        o.color = (*(np.eye(3)[group_of[j] % 3] * .35 * (group_of[j] // 3 == int(layer[-1])) if atlas else full * w), min(w * 1.35, 1))
+    for o in (cover, driver): bpy.data.objects.remove(o)
+    if edge < L: skeleton(L, edge, s, r, spot, on, X, q, side, t, lamps, steel, rail, rubber, grey, orange, tie)
+
+    # Mains, audio and data leave the foot in one bundle, as on any real job.
+    g = np.linspace(0, 1, 40)
+    for i, w in enumerate((0, .07, .14)): tubes('cable', [np.c_[(2.4 if tall else 3.6) + 9 * g, .1 + w - 1.1 * ease(g * 1.4) + .05 * np.sin(7 * g + i), np.full(40, .035)]], .032, rubber)
+
+    # The curl looks down at the visitor: its last lamp is a real spot.
+    man = -2. if tall else -1.2; warm = (1, .9, .78)
+    def beam(watts, color, loc, target, angle, blur):
+        e = bpy.data.lights.new('spot', 'SPOT'); e.energy = watts; e.spot_size = math.radians(angle); e.spot_blend = blur; e.shadow_soft_size = .1; e.color = color
+        o = bpy.data.objects.new('spot', e); S.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); o.visible_glossy = False
+    if not atlas:
+        # Two soft lamps to read a white sculpture in a dark hall, a warm dusk on the wall behind it and a pool of light round the visitor.
+        strip((-7, -2, 8.5), (1.5, 0, 2.4), 3, 6, 460, (1, .95, .9)); strip((8, 3, 6), (2, 0, 2.5), 2, 6, 420, (1, .95, .9)); S.collection.objects[-1].visible_glossy = False; strip((-3, -11, 8), (1.6, 0, 2.2), 6, 3, 230 if layer else 480, (1, .96, .92))
+        light((man + 1.8, 3.4, 2.2), 4, 330, warm, target=(man + 1.8, 9, 1.9)); dusk = S.collection.objects[-1]; dusk.visible_glossy = False
+        dusk.light_linking.receiver_collection = bpy.data.collections.new('wall'); dusk.light_linking.receiver_collection.objects.link(bpy.data.objects['wall'])
+        beam(3600, warm, (man - 1.2, 2.4, 6.5), (man + .1, -1.3, 0), 30, .5)
+    if atlas and layer[-1] == '3' or not layer and T > .84:
+        beam(700 if atlas else 1900 * float(ease((T - .84) / .16)), (0, 0, 1) if atlas else tuple(full * (1, 1.6, 0)), (man + .4, -.3, 2.75), (man, -.9, 0), 58, .35)
+    person(man, -1.5, 1.2, mat('dusk', '#101012', rough=.6), 1.95)
+    if tall: camera((-.3, -17, 1.6), (-.3, 0, 1.6), 58, (1080, 1920), shift=(0, .2))
+    else: camera((0, -17, 1.6), (0, 0, 1.6), 40, (2400, 1350), shift=(0, .11))
+    if os.environ.get('JSON'):
+        from bpy_extras.object_utils import world_to_camera_view as see
+        bpy.context.view_layer.update(); W, H = S.render.resolution_x, S.render.resolution_y; eye = S.camera.location; out = []
+        for j, (at, p, n_, size, along, row) in enumerate(lamps):
+            p, z = Vector(p), Vector(n_); a0, a1, a2 = see(S, S.camera, p), see(S, S.camera, p + Vector((size, 0, 0))), see(S, S.camera, p + z * size)
+            out.append([round(a0.x, 5), round(1 - a0.y, 5), round(a1.x - a0.x, 5), round(at / L, 4), int(group_of[j]), round(abs(z.dot((eye - p).normalized())), 3), round(math.atan2(-(a2.y - a0.y) * H, (a2.x - a0.x) * W), 3)])
+        json.dump({'shape': round(H / W, 5), 'lamps': out}, open(os.environ['JSON'], 'w'))
+
+
+def skeleton(L, edge, s, r, spot, on, X, q, side, t, lamps, steel, rail, rubber, grey, orange, tie):
+    """What the skin of the arm hides: a welded spine with ribs, four stringers, a bracket for every loudspeaker and the loom."""
+    run = np.arange(max(0, edge - 1.2), L * .995, .04); size = lambda at: float(np.interp(at, s, r))
+    def tapered(name, a_, b_, thick, material):
+        c = tubes(name, [[spot(at, a_, b_) for at in run]], .01, material)
+        for z, at in zip(c.data.splines[0].points, run): z.radius = max(thick * size(at), .006) / .01
+        return c
+    tapered('spine', -.18, 0, .13, steel)
+    for a_, b_ in ((.42, .74), (.42, -.74), (-.62, .62), (-.62, -.62)): tapered('stringer', a_, b_, .032, rail)
+    def ring(at, w, ratio, depth, material):
+        """A laser-cut rib with the outline of the arm."""
+        k = 72; o = TAU * np.arange(k) / k; f = np.where(np.cos(o) > 0, .74, 1.); R = size(at); c, tan = on(X, at), on(t, at); V = []
+        for z in (-depth / 2, depth / 2):
+            for e in (w, w * ratio): V += [c + tan * z + R * e * (math.cos(i) * g * on(q, at) + math.sin(i) * on(side, at)) for i, g in zip(o, f)]
+        F = [((a0 * k + i), a0 * k + (i + 1) % k, a1 * k + (i + 1) % k, a1 * k + i) for a0, a1 in ((0, 2), (3, 1), (1, 0), (2, 3)) for i in range(k)]
+        bevel(sharp(mesh('rib', V, F, material)), .004, 2)
+    ribs_ = [2.0]
+    while ribs_[-1] < L * .985: ribs_.append(ribs_[-1] + max(.95 * size(ribs_[-1]), .07))
+    for at in ribs_:
+        if at < edge - .3: continue
+        R = size(at); ring(at, .94, .8, max(.045 * R, .01), steel)
+        for a_, b_ in ((.62, .5), (.62, -.5), (-.76, .0), (-.1, .78), (-.1, -.78)): tubes('spoke', [[spot(at, -.18, 0), spot(at, a_, b_)]], max(.03 * R, .005), steel)
+        # The welded collar on the spine.
+        w = [spot(at, -.18 + .17 * math.cos(i), .17 * math.sin(i)) for i in np.linspace(0, TAU, 25)]; tubes('weld', [w], max(.022 * R, .004), steel)
+    # The loom: six cables beside the spine, a tie at every rib and one between, and a branch to every board.
+    for i, m in enumerate((rubber, grey, rubber, orange, rubber, grey)):
+        e = TAU * i / 6; tapered('loom', -.34 + .056 * math.cos(e), -.45 + .056 * math.sin(e), .031, m)
+    for at in ribs_ + [(i + j) / 2 for i, j in zip(ribs_, ribs_[1:])]:
+        if at > edge - .3 and at < L * .985: tubes('tie', [[spot(at, -.34 + .1 * math.cos(i), -.45 + .1 * math.sin(i)) for i in np.linspace(0, TAU, 17)]], max(.017 * size(at), .003), tie)
+    for j, (at, p, n_, z, along, row) in enumerate(lamps):
+        if at < edge - .5: continue
+        back = p - n_ * z * .72; tubes('bracket', [[back, spot(at, -.12, 0)]], .085 * z, rail)
+        for k, m in enumerate((rubber, orange) if j % 2 else (rubber, grey)):
+            a0, a3 = spot(max(at - .35 * size(at), edge - .5), -.28, -.42), p - n_ * z * .16 + on(side, at) * z * (.5 + .08 * k) * (-1 if row > 0 else 1); a1, a2 = a0 + on(q, at) * z * .6, a3 - n_ * z * .9
+            tubes('branch', [[(1 - v) ** 3 * a0 + 3 * v * (1 - v) ** 2 * a1 + 3 * v * v * (1 - v) * a2 + v ** 3 * a3 for v in np.linspace(0, 1, 16)]], max(.03 * z, .003), m)
 
 
 def split(o, y0, inside):
