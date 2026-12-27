@@ -256,7 +256,7 @@
  },
  "printing": {
   "image": "printing",
-  "frames": 24,
+  "frames": 32,
   "loop": false,
   "size": [
    848,
