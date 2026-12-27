@@ -207,7 +207,6 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
 
 .quote-page { background: var(--studio); padding-bottom: var(--band); }
 .quote-intro { padding: clamp(48px, 7vw, 100px) var(--gutter) 36px; text-align: center; }
-.quote-intro .lead { max-width: 36em; margin: 14px auto 0; text-wrap: balance; font-size: clamp(19px, 1.6vw, 24px); color: var(--soft); }
 .quote-form { box-sizing: border-box; width: min(760px, calc(100% - 24px)); margin: 0 auto; background: #fff; border-radius: var(--round); padding: clamp(24px, 4.4vw, 60px); display: grid; gap: 24px; }
 .quote-form label { display: block; font-weight: 540; }
 .quote-form em { font-style: normal; font-weight: 400; color: var(--soft); }
@@ -237,7 +236,7 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
 
 /* Small letters need more air than body text, a long line a little less */
 .header-menu, .header-quote, .crumbs, .site-footer, .language-hint, .viewer-stages button { letter-spacing: 0; }
-.quote-intro .lead, .card p { letter-spacing: -.012em; }
+.card p { letter-spacing: -.012em; }
 /* Continuous corners, where the browser can draw them. They look tighter than a circle, so the radius grows. */
 @supports (corner-shape: superellipse(1.5)) { .card-image, .quote-form { corner-shape: superellipse(1.5); border-radius: calc(var(--round) * 1.15); } }
 

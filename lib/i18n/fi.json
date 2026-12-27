@@ -74,8 +74,7 @@
     "quotePage": {
       "seo": "Tarjous veistoksesta tai installaatiosta | MAKE IT BIG",
       "description": "Pyydä sitoumukseton tarjous veistoksesta, myymäläinstallaatiosta, 3D-suunnittelusta, prototyypistä tai CNC-työstä. Jaa toimeksiantosi ja tiedostosi.",
-      "title": "Kerro ideasi.",
-      "text": "Dries keskustelee kanssasi toteutustavasta ja hinnasta. Tarjouksessa kerrotaan, mitä saat, missä muodossa ja kuinka monella korjauskierroksella."
+      "title": "Kerro ideasi."
     },
     "notFound": [
       "Tätä sivua ei ole.",
