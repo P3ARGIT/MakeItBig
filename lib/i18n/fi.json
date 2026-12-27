@@ -293,6 +293,14 @@
       "title": "Veistoksia, jotka liikkuvat.",
       "intro": "Yksi hidas liike riittää herättämään esineen eloon. Suunnittelemme muodon, mekaniikan ja ohjauksen yhdessä, ja lisäämme valoa tai antureita, jos teoksen on reagoitava kävijöihin. Myymälöihin, museoihin, festivaaleille ja julkisiin paikkoihin.",
       "alt": "3D-kuva jättiläispäästä, jonka kasvot liukuvat eteenpäin teräksisten toimilaitteiden varassa"
+    },
+    "light-sound-electronics": {
+      "name": "Valo, ääni ja elektroniikka",
+      "line": "Ohjelmoitu yllättämään.",
+      "seo": "Interaktiiviset valo- ja ääni-installaatiot",
+      "title": "Tule lähemmäs. Se vastaa.",
+      "intro": "Valo, joka hengittää. Ääni, joka alkaa, kun joku tulee lähemmäs. Ohjelmoimme pienen elektroniikan sen takana: anturit, mikro-ohjaimet, moottorit, valon ja äänen. Markkinointitoimistoille, brändeille, myymäläsuunnittelijoille, festivaaleille ja museoille Belgiassa, Alankomaissa ja Luxemburgissa.",
+      "alt": "3D-kuva valtavasta esineestä, joka vastaa kävijälle valolla ja äänellä"
     }
   },
   "sectors": {

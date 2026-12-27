@@ -293,6 +293,14 @@
       "title": "Skulpturer som rör sig.",
       "intro": "En enda långsam rörelse räcker för att ge ett objekt liv. Vi formger form, mekanik och styrning tillsammans, med ljus eller sensorer om verket ska reagera på besökare. För butiker, museer, festivaler och offentliga platser.",
       "alt": "3D-rendering av ett jättelikt huvud vars ansikte glider framåt på ställdon av stål"
+    },
+    "light-sound-electronics": {
+      "name": "Ljus, ljud och elektronik",
+      "line": "Programmerat för att överraska.",
+      "seo": "Interaktiva ljus- och ljudinstallationer",
+      "title": "Kom närmare. Det svarar.",
+      "intro": "Ljus som andas. Ljud som börjar när någon kommer närmare. Vi programmerar den lilla elektroniken bakom: sensorer, mikrokontroller, motorer, ljus och ljud. För reklambyråer, varumärken, butiksdesigner, festivaler och museer i Belgien, Nederländerna och Luxemburg.",
+      "alt": "3D-rendering av ett jättelikt objekt som svarar en besökare med ljus och ljud"
     }
   },
   "sectors": {

@@ -293,6 +293,14 @@
       "title": "Sculture che si muovono.",
       "intro": "Basta un solo movimento lento per dare vita a un oggetto. Progettiamo insieme forma, meccanica e controllo, con luce o sensori se l’opera deve reagire ai visitatori. Per negozi, musei, festival e luoghi pubblici.",
       "alt": "Render 3D di una testa gigante il cui volto scorre in avanti su attuatori in acciaio"
+    },
+    "light-sound-electronics": {
+      "name": "Luce, suono ed elettronica",
+      "line": "Programmato per sorprendere.",
+      "seo": "Installazioni interattive di luce e suono",
+      "title": "Avvicinati. Ti risponde.",
+      "intro": "Luce che respira. Suono che parte quando qualcuno si avvicina. Programmiamo la piccola elettronica che c’è dietro: sensori, microcontrollori, motori, luce e suono. Per agenzie di comunicazione, brand, retail designer, festival e musei in Belgio, Paesi Bassi e Lussemburgo.",
+      "alt": "Render 3D di un oggetto gigante che risponde a un visitatore con luce e suono"
     }
   },
   "sectors": {

@@ -293,6 +293,14 @@
       "title": "Esculturas que se movem.",
       "intro": "Um único movimento lento basta para dar vida a um objeto. Concebemos em conjunto a forma, a mecânica e o controlo, com luz ou sensores se a obra tiver de reagir aos visitantes. Para lojas, museus, festivais e espaços públicos.",
       "alt": "Render 3D de uma cabeça gigante cujo rosto desliza para a frente sobre atuadores de aço"
+    },
+    "light-sound-electronics": {
+      "name": "Luz, som e eletrónica",
+      "line": "Programado para surpreender.",
+      "seo": "Instalações interativas de luz e som",
+      "title": "Aproxime-se. Ele responde.",
+      "intro": "Luz que respira. Som que começa quando alguém se aproxima. Programamos a pequena eletrónica por trás de tudo: sensores, microcontroladores, motores, luz e som. Para agências de marketing, marcas, designers de retalho, festivais e museus na Bélgica, nos Países Baixos e no Luxemburgo.",
+      "alt": "Render 3D de um objeto gigante que responde a um visitante com luz e som"
     }
   },
   "sectors": {

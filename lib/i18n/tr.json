@@ -293,6 +293,14 @@
       "title": "Hareket eden heykeller.",
       "intro": "Bir objeyi canlandırmak için tek bir yavaş hareket yeter. Formu, mekaniği ve kontrolü birlikte tasarlarız; eserin ziyaretçilere tepki vermesi gerekiyorsa ışık veya sensörler ekleriz. Mağazalar, müzeler, festivaller ve kamusal alanlar için.",
       "alt": "Yüzü çelik aktüatörler üzerinde öne kayan dev bir başın 3D görseli"
+    },
+    "light-sound-electronics": {
+      "name": "Işık, Ses ve Elektronik",
+      "line": "Şaşırtmak için programlandı.",
+      "seo": "Etkileşimli ışık ve ses enstalasyonları",
+      "title": "Yaklaşın. Size yanıt verir.",
+      "intro": "Nefes alan ışık. Biri yaklaştığında başlayan ses. Arkasındaki küçük elektroniği biz programlarız: sensörler, mikrodenetleyiciler, motorlar, ışık ve ses. Belçika, Hollanda ve Lüksemburg’daki reklam ajansları, markalar, mağaza tasarımcıları, festivaller ve müzeler için.",
+      "alt": "Bir ziyaretçiye ışık ve sesle yanıt veren dev bir objenin 3D görseli"
     }
   },
   "sectors": {

@@ -6,7 +6,7 @@ export const phone = '+32472276809';
 export const whatsapp = 'https://wa.me/32472276809';
 
 /** Order here is the order on the site. */
-export const sculptureSlugs = ['retail-installations', 'interactive-sculptures', 'cnc-sculptures', '3d-modeling', '3d-visualisation'] as const;
+export const sculptureSlugs = ['retail-installations', 'interactive-sculptures', 'light-sound-electronics', 'cnc-sculptures', '3d-modeling', '3d-visualisation'] as const;
 export const technicalSlugs = ['cad-engineering', 'reverse-engineering', 'prototyping', '3d-printing', 'scale-models'] as const;
 export const serviceSlugs = [...sculptureSlugs, ...technicalSlugs] as const;
 export type ServiceSlug = (typeof serviceSlugs)[number];

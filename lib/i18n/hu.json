@@ -293,6 +293,14 @@
       "title": "Szobrok, amelyek mozognak.",
       "intro": "Egyetlen lassú mozdulat elég ahhoz, hogy egy tárgy életre keljen. A formát, a mechanikát és a vezérlést együtt tervezzük, fénnyel vagy érzékelőkkel, ha a műnek reagálnia kell a látogatókra. Üzleteknek, múzeumoknak, fesztiváloknak és köztereknek.",
       "alt": "3D látványterv: egy óriásfej arca acél működtetőkön előrecsúszik"
+    },
+    "light-sound-electronics": {
+      "name": "Fény, hang és elektronika",
+      "line": "Meglepetésre programozva.",
+      "seo": "Interaktív fény- és hanginstallációk",
+      "title": "Lépjen közelebb. Válaszol.",
+      "intro": "Fény, amely lélegzik. Hang, amely akkor szólal meg, ha valaki közelebb lép. Mi programozzuk a mögötte lévő apró elektronikát: érzékelőket, mikrovezérlőket, motorokat, fényt és hangot. Marketingügynökségeknek, márkáknak, üzlettervezőknek, fesztiváloknak és múzeumoknak Belgiumban, Hollandiában és Luxemburgban.",
+      "alt": "3D látványterv: óriási tárgy, amely fénnyel és hanggal válaszol egy látogatónak"
     }
   },
   "sectors": {

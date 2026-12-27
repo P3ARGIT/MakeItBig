@@ -1,6 +1,6 @@
 # MAKE IT BIG
 
-Website of a production partner for monumental sculptures, retail installations and technical 3D work in the Benelux, in Dutch, French and English, and machine-assisted translations in 27 more languages. Built with React, TypeScript and Vinext (Next.js-compatible routing), Cloudflare D1 and private R2 storage. It has ten service pages, three sector pages (marketing agencies first), a rotatable 3D model (three.js), a guided project assistant, private reference uploads, website-managed meeting bookings and a direct WhatsApp draft. The optional legacy Twilio relay is not configured.
+Website of a production partner for monumental sculptures, retail installations and technical 3D work in the Benelux, in Dutch, French and English, and machine-assisted translations in 27 more languages. Built with React, TypeScript and Vinext (Next.js-compatible routing), Cloudflare D1 and private R2 storage. It has eleven service pages, three sector pages (marketing agencies first), a rotatable 3D model (three.js), a guided project assistant, private reference uploads, website-managed meeting bookings and a direct WhatsApp draft. The optional legacy Twilio relay is not configured.
 
 ## Local development
 

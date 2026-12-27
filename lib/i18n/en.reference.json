@@ -293,6 +293,14 @@
       "title": "Sculptures that move.",
       "intro": "One slow movement is enough to bring an object to life. We design form, mechanics and control together, with light or sensors if the work should respond to visitors. For stores, museums, festivals and public places.",
       "alt": "3D render of a giant head whose face slides forward on steel actuators"
+    },
+    "light-sound-electronics": {
+      "name": "Light, Sound & Electronics",
+      "line": "Programmed to perform.",
+      "seo": "Interactive light and sound installations",
+      "title": "Step closer. It answers.",
+      "intro": "Light that breathes. Sound that starts when someone comes closer. We program the small electronics behind it: sensors, microcontrollers, motors, light and sound. For marketing agencies, brands, retail designers, festivals and museums in Belgium, the Netherlands and Luxembourg.",
+      "alt": "3D render of a giant object that responds to a visitor with light and sound"
     }
   },
   "sectors": {

@@ -293,6 +293,14 @@
       "title": "Rzeźby, które się poruszają.",
       "intro": "Jeden powolny ruch wystarczy, by ożywić obiekt. Formę, mechanikę i sterowanie projektujemy razem, ze światłem lub czujnikami, jeśli praca ma reagować na odwiedzających. Dla sklepów, muzeów, festiwali i miejsc publicznych.",
       "alt": "Render 3D olbrzymiej głowy, której twarz wysuwa się do przodu na stalowych siłownikach"
+    },
+    "light-sound-electronics": {
+      "name": "Światło, dźwięk i elektronika",
+      "line": "Zaprogramowane, by zaskakiwać.",
+      "seo": "Interaktywne instalacje świetlne i dźwiękowe",
+      "title": "Podejdź bliżej. Odpowie.",
+      "intro": "Światło, które oddycha. Dźwięk, który zaczyna się, gdy ktoś podchodzi bliżej. Programujemy małą elektronikę, która za tym stoi: czujniki, mikrokontrolery, silniki, światło i dźwięk. Dla agencji marketingowych, marek, projektantów wnętrz handlowych, festiwali i muzeów w Belgii, Holandii i Luksemburgu.",
+      "alt": "Render 3D olbrzymiego obiektu, który odpowiada odwiedzającemu światłem i dźwiękiem"
     }
   },
   "sectors": {

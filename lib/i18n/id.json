@@ -293,6 +293,14 @@
       "title": "Patung yang bergerak.",
       "intro": "Satu gerakan lambat sudah cukup untuk menghidupkan sebuah objek. Kami merancang bentuk, mekanik, dan kendali secara bersamaan, dengan cahaya atau sensor jika karya harus merespons pengunjung. Untuk toko, museum, festival, dan tempat umum.",
       "alt": "Render 3D kepala raksasa yang wajahnya bergeser maju di atas aktuator baja"
+    },
+    "light-sound-electronics": {
+      "name": "Cahaya, Suara & Elektronik",
+      "line": "Diprogram untuk memukau.",
+      "seo": "Instalasi cahaya dan suara interaktif",
+      "title": "Mendekatlah. Ia menjawab.",
+      "intro": "Cahaya yang bernapas. Suara yang mulai saat seseorang mendekat. Kami memprogram elektronik kecil di baliknya: sensor, mikrokontroler, motor, cahaya, dan suara. Untuk agensi pemasaran, merek, desainer ritel, festival, dan museum di Belgia, Belanda, dan Luksemburg.",
+      "alt": "Render 3D objek raksasa yang merespons seorang pengunjung dengan cahaya dan suara"
     }
   },
   "sectors": {

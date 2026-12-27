@@ -2,7 +2,7 @@
 
 ## Implemented
 
-- Nine service pages and two sector pages in Dutch, French and English, linked from the homepage. Each has its own title, description, share image, canonical address and language alternates.
+- Eleven service pages and three sector pages in Dutch, French and English, linked from the homepage. Each has its own title, description, share image, canonical address and language alternates.
 - Service area set to Belgium, the Netherlands and Luxembourg.
 - Quote requests with required name, service, description and email or phone; optional deadline and private reference files.
 - Private D1 enquiry storage and the owner dashboard pipeline: new, qualified, quoted, won, lost. Counts show current stages, not cumulative historical conversions.

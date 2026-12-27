@@ -32,7 +32,7 @@ const benelux: Record<SourceLocale, [string, string]> = {
 
 export const services: Record<ServiceSlug, Service> = {
   'retail-installations': {
-    image: 'retail', related: ['interactive-sculptures', 'cnc-sculptures', '3d-visualisation'],
+    image: 'retail', related: ['interactive-sculptures', 'light-sound-electronics', 'cnc-sculptures'],
     alt: { nl: '3D-render van een reusachtige witte olifant die uit een oranje winkel stapt, met een voorbijganger ernaast', fr: 'Rendu 3D d’un éléphant blanc géant qui sort d’une boutique orange, à côté d’un passant', en: '3D render of a giant white elephant stepping out of an orange store, beside a passer-by' },
     nl: {
       name: 'Winkelinstallaties', line: 'Groter dan de etalage.', seo: 'Winkelinstallatie, etalage en pop-up op maat',
@@ -365,7 +365,7 @@ export const services: Record<ServiceSlug, Service> = {
     },
   },
   'interactive-sculptures': {
-    image: 'interactive', related: ['retail-installations', 'cnc-sculptures', '3d-modeling'],
+    image: 'interactive', related: ['light-sound-electronics', 'retail-installations', 'cnc-sculptures'],
     alt: { nl: '3D-render van een reuzenhoofd waarvan het gezicht op stalen cilinders naar voren schuift', fr: 'Rendu 3D d’une tête géante dont le visage avance sur des vérins en acier', en: '3D render of a giant head whose face slides forward on steel actuators' },
     nl: {
       name: 'Kinetische sculpturen', line: 'Ze kijken terug.', seo: 'Bewegende etalages en kinetische sculpturen',
@@ -401,6 +401,44 @@ export const services: Record<ServiceSlug, Service> = {
       faq: [['Can the installation connect to our system?', 'We look at that per project. Tell us which system you use and what it must exchange.'], ['What if something breaks?', 'Where possible we choose replaceable components. Maintenance and support are agreed in the quote.'], ['Is it possible for an event of a few days?', 'Yes. A temporary set-up calls for other choices than a permanent work. Include the dates so we can check feasibility.'], benelux.en],
     },
   },
+  // The alt texts are neutral until the image `light` exists: then say what it shows, here and in lib/i18n.
+  'light-sound-electronics': {
+    image: 'light', related: ['interactive-sculptures', 'retail-installations', 'prototyping'],
+    alt: { nl: '3D-render van een reusachtig object dat met licht en geluid op een bezoeker reageert', fr: 'Rendu 3D d’un objet géant qui répond à un visiteur par la lumière et le son', en: '3D render of a giant object that responds to a visitor with light and sound' },
+    nl: {
+      name: 'Licht, geluid en elektronica', line: 'Geprogrammeerd om te verrassen.', seo: 'Interactieve lichtinstallatie laten maken',
+      description: 'Sensoren, LED-licht en geluid, geprogrammeerd voor één object. Interactieve installaties voor winkels, merken, musea en festivals in de Benelux.',
+      title: 'Kom dichterbij. Het antwoordt.',
+      intro: 'Licht dat ademt. Geluid dat begint als iemand dichterbij komt. Wij programmeren de kleine elektronica erachter: sensoren, microcontrollers, motoren, licht en geluid. Voor marketingbureaus, merken, retaildesigners, festivals en musea in België, Nederland en Luxemburg.',
+      uses: ['Objecten die met licht of geluid op bezoekers reageren', 'Lichtanimatie met LED in etalages, letters en sculpturen', 'Geluid op maat voor een museum of tentoonstelling', 'Merkactivaties en festivalinstallaties', 'Kleine motoren en sensoren in een display of model'],
+      gets: ['Een draaiboek: wat er gebeurt, wanneer en hoe', 'Een werkende proefopstelling met licht en geluid', 'De elektronica, bedraad en geprogrammeerd voor het object', 'Lichtscènes en geluiden, afgestemd op de ruimte', 'Een aansluitschema met uitleg voor gebruik en onderhoud'],
+      bring: 'Wat moet er gebeuren als iemand dichterbij komt, het aanraakt of weer weggaat? Eén zin is genoeg. Vermeld ook de ruimte, stroom, daglicht, omgevingsgeluid, openingsuren en de licht- of geluidssturing die er al is.',
+      choices: 'Elektrische veiligheid komt eerst: lage spanning waar het kan, beschermde kabels en genoeg koeling. Voedingen en sturing zitten achter een luik, bereikbaar voor onderhoud. En wat niets te zeggen heeft, hoort stil te zijn. We letten op stille voedingen, rustig dimmen en een volume dat past bij de ruimte en bij wie er de hele dag werkt.',
+      faq: [['Wat is het verschil met een kinetische sculptuur?', 'Daar beweegt de vorm. Hier doen licht en geluid het werk, vaak in een object dat stilstaat. Eén werk kan beide combineren.'], ['Kan het aansluiten op onze licht- of geluidsinstallatie?', 'Dat bekijken we per project. Voor licht is DMX gebruikelijk. Geef door welk systeem er staat en wat het moet uitwisselen.'], ['Maken jullie ook het geluid?', 'Ja, voor het object en voor het moment waarop een bezoeker het in gang zet. Wil je bestaande muziek gebruiken, dan moeten de rechten eerst geregeld zijn.'], ['Kan het ook met videomapping?', 'Dat bespreken we graag. Vorm, afstand en omgevingslicht bepalen of projectie op het object werkt.'], ['Is er een elektrische keuring nodig?', 'Een gebouw of festival kan een keuring of documenten vragen. Zeg het vooraf, dan nemen we dat mee in de aanpak.'], benelux.nl],
+    },
+    fr: {
+      name: 'Lumière, son et électronique', line: 'Programmé pour surprendre.', seo: 'Installation lumineuse et sonore interactive',
+      description: 'Capteurs, lumière LED et son, programmés pour un seul objet. Installations interactives pour boutiques, marques, musées et festivals au Benelux.',
+      title: 'Approchez. L’objet répond.',
+      intro: 'Une lumière qui respire. Un son qui commence quand quelqu’un s’approche. Nous programmons la petite électronique qui se cache derrière : capteurs, microcontrôleurs, moteurs, lumière et son. Pour les agences de communication, les marques, les designers retail, les festivals et les musées en Belgique, au Luxembourg et aux Pays-Bas.',
+      uses: ['Objets qui répondent aux visiteurs par la lumière ou le son', 'Animation lumineuse LED pour vitrines, lettres et sculptures', 'Son sur mesure pour un musée ou une exposition', 'Activations de marque et installations de festival', 'Petits moteurs et capteurs dans un présentoir ou une maquette'],
+      gets: ['Un scénario : ce qui se passe, quand et comment', 'Un montage d’essai fonctionnel, avec lumière et son', 'L’électronique, câblée et programmée pour l’objet', 'Des scènes lumineuses et des sons adaptés au lieu', 'Un schéma de câblage avec des consignes d’usage et d’entretien'],
+      bring: 'Que doit-il se passer quand quelqu’un s’approche, touche l’objet ou repart ? Une phrase suffit. Indiquez aussi l’espace, l’alimentation électrique, la lumière du jour, le bruit ambiant, les heures d’ouverture et le système d’éclairage ou de son déjà en place.',
+      choices: 'La sécurité électrique passe avant tout : basse tension si possible, câbles protégés et refroidissement suffisant. Alimentations et commandes se trouvent derrière une trappe, accessibles pour l’entretien. Et quand l’objet n’a rien à dire, il doit se taire. Nous veillons à des alimentations silencieuses, à des variations de lumière douces et à un volume adapté au lieu et à ceux qui y travaillent.',
+      faq: [['Quelle est la différence avec une sculpture cinétique ?', 'Là, c’est la forme qui bouge. Ici, la lumière et le son font le travail, souvent dans un objet immobile. Une même œuvre peut combiner les deux.'], ['L’installation peut-elle se connecter à notre éclairage ou à notre sonorisation ?', 'Nous l’étudions projet par projet. Pour l’éclairage, le DMX est courant. Indiquez le système en place et les données à échanger.'], ['Créez-vous aussi le son ?', 'Oui, pour l’objet et pour le moment où un visiteur le déclenche. Pour une musique existante, les droits doivent être réglés d’abord.'], ['Le vidéo-mapping est-il possible ?', 'Parlons-en. La forme, la distance et la lumière ambiante déterminent si une projection sur l’objet fonctionne.'], ['Faut-il un contrôle électrique ?', 'Un bâtiment ou un festival peut exiger un contrôle ou des documents. Signalez-le dès le départ pour l’intégrer à la démarche.'], benelux.fr],
+    },
+    en: {
+      name: 'Light, Sound & Electronics', line: 'Programmed to perform.', seo: 'Interactive light and sound installations',
+      description: 'Sensors, LED light and sound, programmed for one object. Interactive installations for stores, brands, museums and festivals across the Benelux.',
+      title: 'Step closer. It answers.',
+      intro: 'Light that breathes. Sound that starts when someone comes closer. We program the small electronics behind it: sensors, microcontrollers, motors, light and sound. For marketing agencies, brands, retail designers, festivals and museums in Belgium, the Netherlands and Luxembourg.',
+      uses: ['Objects that respond to visitors with light or sound', 'LED light animation in shop windows, letters and sculptures', 'Custom sound for a museum or exhibition', 'Brand activations and festival installations', 'Small motors and sensors in a display or model'],
+      gets: ['A script: what happens, when and how', 'A working test set-up with light and sound', 'The electronics, wired and programmed for the object', 'Light scenes and sounds, tuned to the space', 'A wiring diagram with guidance for use and maintenance'],
+      bring: 'What should happen when someone comes closer, touches it or walks away? One sentence is enough. Include the space, power, daylight, background noise, opening hours and any light or sound control already in place.',
+      choices: 'Electrical safety comes first: low voltage where possible, protected cables and enough cooling. Power supplies and controllers sit behind a hatch, within reach for maintenance. And when the object has nothing to say, it should be silent. We look for quiet power supplies, calm dimming and a volume that suits the space and the people who work there all day.',
+      faq: [['What is the difference from a kinetic sculpture?', 'There, the form moves. Here, light and sound do the work, often in an object that stands still. One work can combine both.'], ['Can it connect to our lighting or sound system?', 'We look at that per project. For lighting, DMX is common. Tell us which system is in place and what it must exchange.'], ['Do you make the sound too?', 'Yes, for the object and for the moment a visitor sets it off. If you want to use existing music, the rights must be arranged first.'], ['Is video mapping possible?', 'We are happy to discuss it. Form, distance and ambient light decide whether projection on the object works.'], ['Is an electrical inspection needed?', 'A building or festival can ask for an inspection or documents. Tell us up front so it becomes part of the approach.'], benelux.en],
+    },
+  },
 };
 
 export type SectorCopy = Pick<ServiceCopy, 'name' | 'line' | 'seo' | 'description' | 'title' | 'intro'> & { who: [string, string][]; needs: [string, string][]; faq?: [string, string][] };
@@ -410,7 +448,7 @@ export const sectors: Record<SectorSlug, Sector> = {
   'marketing-agencies': {
     image: 'visualisation',
     alt: { nl: '3D-render van een reusachtige oranje kat op een stadsplein, met één voorbijganger ernaast', fr: 'Rendu 3D d’un chat orange géant sur une place, à côté d’un seul passant', en: '3D render of a giant orange cat on a city square, beside a single passer-by' },
-    services: ['retail-installations', 'interactive-sculptures', 'cnc-sculptures', '3d-visualisation', 'scale-models'],
+    services: ['retail-installations', 'interactive-sculptures', 'cnc-sculptures', 'light-sound-electronics', '3d-visualisation', 'scale-models'],
     nl: {
       name: 'Marketingbureaus', line: 'Jullie pitchen. Wij bouwen.', seo: 'Productiepartner voor marketingbureaus',
       description: 'Jouw bureau heeft het concept, wij maken het echt: reuzenobjecten, pop-ups en bewegende sculpturen. Van haalbaarheid en render tot bouw en plaatsing.',
@@ -442,7 +480,7 @@ export const sectors: Record<SectorSlug, Sector> = {
   creative: {
     image: 'big',
     alt: { nl: '3D-render van een reusachtig, glanzend oranje hoofd dat op de grond ligt, met één persoon ernaast', fr: 'Rendu 3D d’une tête géante, orange et brillante, couchée au sol, à côté d’une seule personne', en: '3D render of a giant glossy orange head lying on the ground, beside a single person' },
-    services: ['retail-installations', 'interactive-sculptures', 'cnc-sculptures', '3d-modeling', '3d-visualisation'],
+    services: ['retail-installations', 'interactive-sculptures', 'cnc-sculptures', 'light-sound-electronics', '3d-modeling', '3d-visualisation'],
     nl: {
       name: 'Creatieve sector', line: 'Merken, retail, kunst en festivals', seo: 'Sculpturen voor retail, musea en festivals',
       description: 'Voor merken, retaildesigners, kunstenaars, festivals en musea. De studio denkt mee vanaf de schets en bouwt jouw ontwerp, niet het onze.',

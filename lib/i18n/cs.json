@@ -293,6 +293,14 @@
       "title": "Sochy, které se hýbou.",
       "intro": "K oživení objektu stačí jeden pomalý pohyb. Tvar, mechaniku i řízení navrhujeme společně, se světlem nebo senzory, pokud má dílo reagovat na návštěvníky. Pro obchody, muzea, festivaly a veřejná místa.",
       "alt": "3D render obří hlavy, jejíž tvář se vysouvá dopředu na ocelových aktuátorech"
+    },
+    "light-sound-electronics": {
+      "name": "Světlo, zvuk a elektronika",
+      "line": "Naprogramováno, aby překvapilo.",
+      "seo": "Interaktivní světelné a zvukové instalace",
+      "title": "Pojďte blíž. Odpoví vám.",
+      "intro": "Světlo, které dýchá. Zvuk, který začne, když se někdo přiblíží. Programujeme drobnou elektroniku, která za tím stojí: senzory, mikrokontroléry, motory, světlo a zvuk. Pro marketingové agentury, značky, designéry prodejen, festivaly a muzea v Belgii, Nizozemsku a Lucembursku.",
+      "alt": "3D render obřího objektu, který návštěvníkovi odpovídá světlem a zvukem"
     }
   },
   "sectors": {

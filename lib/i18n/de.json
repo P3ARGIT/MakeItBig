@@ -293,6 +293,14 @@
       "title": "Skulpturen, die sich bewegen.",
       "intro": "Eine langsame Bewegung genügt, um ein Objekt zum Leben zu erwecken. Wir entwerfen Form, Mechanik und Steuerung zusammen, mit Licht oder Sensoren, wenn das Werk auf Besucher reagieren soll. Für Geschäfte, Museen, Festivals und öffentliche Orte.",
       "alt": "3D-Rendering eines riesigen Kopfes, dessen Gesicht auf stählernen Aktuatoren nach vorn gleitet"
+    },
+    "light-sound-electronics": {
+      "name": "Licht, Klang und Elektronik",
+      "line": "Programmiert, um zu überraschen.",
+      "seo": "Interaktive Licht- und Klanginstallationen",
+      "title": "Kommen Sie näher. Es antwortet.",
+      "intro": "Licht, das atmet. Klang, der einsetzt, wenn jemand näher kommt. Wir programmieren die kleine Elektronik dahinter: Sensoren, Mikrocontroller, Motoren, Licht und Klang. Für Marketingagenturen, Marken, Retaildesigner, Festivals und Museen in Belgien, den Niederlanden und Luxemburg.",
+      "alt": "3D-Rendering eines riesigen Objekts, das mit Licht und Klang auf eine Person reagiert"
     }
   },
   "sectors": {
