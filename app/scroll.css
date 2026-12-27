@@ -73,5 +73,5 @@
   .face-outside { opacity: 0; }
   .viewer-stage, .viewer-stages { display: none; }
   .making-words { align-content: center; }
-  .making-words span { grid-area: auto; opacity: 1; transform: none; font-size: min(12vw, 19svh); }
+  .making-words span { --big: 1; grid-area: auto; opacity: 1; transform: none; font-size: min(12vw, 19svh); }
 }
