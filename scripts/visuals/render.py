@@ -12,6 +12,7 @@ from Poly Haven (CC0). The images illustrate services; they are not client work.
 import argparse
 import glob
 import math
+import os
 import random
 import bpy
 import numpy as np
@@ -25,6 +26,7 @@ p.add_argument('--models', default='models')
 # Reframing for the website tiles: another format, a wider lens and space above for a headline.
 p.add_argument('--size', default=''); p.add_argument('--zoom', type=float, default=1); p.add_argument('--rise', type=float, default=0); p.add_argument('--pan', type=float, default=0)
 p.add_argument('--tone', default='', help='background colour of the technical scenes')
+p.add_argument('--region', default='', help='render only this part, as left,top,right,bottom from 0 to 1: the moving part of a scroll frame, laid over the still')
 a = p.parse_args()
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -35,7 +37,12 @@ S.cycles.max_bounces = 6; S.cycles.adaptive_threshold = .02
 S.view_settings.view_transform = 'Standard' if a.wire else 'Khronos PBR Neutral'
 S.render.resolution_percentage = int(a.scale * 100)
 S.render.filepath = a.out
+if a.region:
+    x0, y0, x1, y1 = map(float, a.region.split(',')); R = S.render; R.use_border = R.use_crop_to_border = True
+    R.border_min_x, R.border_max_x, R.border_min_y, R.border_max_y = x0, x1, 1 - y1, 1 - y0
 TAU = math.tau
+# How far the visitor has scrolled through the scene, 0 to 1. At 0 every scene is its own still.
+T = min(1., max(0., float(os.environ.get('T') or 0)))
 
 
 def lin(h):
@@ -173,6 +180,7 @@ def camera(loc, target, lens=60, size=(1600, 1200), shift=(0, 0), fstop=0):
     c = bpy.data.cameras.new('c'); c.lens = lens; c.shift_x, c.shift_y = shift
     o = bpy.data.objects.new('c', c); S.collection.objects.link(o); o.location = loc
     o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); S.camera = o
+    fstop = float(os.environ.get('FSTOP') or fstop)  # another zoom needs another stop for the same blur
     if fstop:
         c.dof.use_dof = True; c.dof.aperture_fstop = fstop; c.dof.focus_distance = (Vector(target) - Vector(loc)).length
 
@@ -317,23 +325,29 @@ SKIN = mat('skin', '#e64607', rough=.62)
 
 
 def cad():
+    """Planetary reduction, 4 : 1. The ring (54 teeth) is bolted down, the sun (18) drives, the planets (18) walk round.
+
+    Over the whole scroll the sun makes a quarter turn. With carrier angle c the sun turns c * (18 + 54) / 18 = 4c
+    and every planet c * (1 - 54 / 18) = -2c, so teeth keep meeting gaps at all six contacts.
+    """
+    c = TAU / 16 * T
     ink = worn(mat('gunmetal', '#6a6d72', metal=1, rough=.4), .32, .5, 3, .08, 60, .003); steel = worn(mat('ground', '#c4c6c8', metal=1, rough=.32, aniso=.6), .24, .42, 5, .06, 90, .002); dark = worn(mat('oxide', '#4a4c50', metal=1, rough=.4), .32, .5, 5)
     worn(ORANGE, .34, .48, 4, .06, 50, .003)
     m = .06; gear(54, m, 0, .36, ink, 0, internal=True, rim=.34)
     for i in range(12):
         t = TAU * (i + .5) / 12; r = 1.83
         prism('bolt', circle(.055, 6), 0, .43, steel, w=.006).location = (r * math.cos(t), r * math.sin(t), 0)
-    gear(18, m, 0, .42, ORANGE, .2)
-    revolve('shaft', [(.001, 1.0), (.17, 1.0), (.19, .97), (.19, -.2), (.001, -.2)][::-1], steel)
+    place(gear(18, m, 0, .42, ORANGE, .2), rot=(0, 0, 4 * c))
+    place(revolve('shaft', [(.001, 1.0), (.17, 1.0), (.19, .97), (.19, -.2), (.001, -.2)][::-1], steel), rot=(0, 0, 4 * c))
     for i in range(3):
         f = TAU * i / 3 + math.pi / 2
         # The sun has a tooth every 20 degrees; quarter turns fall on a gap, so shift by phase.
         ph = (f * 18 / TAU) % 1
         rot = f + math.pi + TAU * (.5 - ph) / 18
-        g = gear(18, m, .02, .38, steel, .16, rot); g.location = (1.08 * math.cos(f), 1.08 * math.sin(f), 0)
-        for z in (.38,):
-            place(revolve('pin', [(.001, .16), (.12, .16), (.14, .14), (.14, -.3), (.001, -.3)][::-1], dark), (1.08 * math.cos(f), 1.08 * math.sin(f), z))
-            c = place(revolve('hub', [(.141, .0), (.27, 0), (.27, .035), (.141, .035), (.141, 0)], dark), (1.08 * math.cos(f), 1.08 * math.sin(f), z))
+        x, y = 1.08 * math.cos(f + c), 1.08 * math.sin(f + c)
+        place(gear(18, m, .02, .38, steel, .16, rot), (x, y, 0), (0, 0, -2 * c))
+        place(revolve('pin', [(.001, .16), (.12, .16), (.14, .14), (.14, -.3), (.001, -.3)][::-1], dark), (x, y, .38), (0, 0, c))
+        place(revolve('hub', [(.141, .0), (.27, 0), (.27, .035), (.141, .035), (.141, 0)], dark), (x, y, .38), (0, 0, c))
     prism('plate', circle(2.25, 160), -.22, -.01, worn(mat('base', '#3a3c40', metal=.9, rough=.45), .36, .6, 2), w=.02)
     studio('#c4c5c4', 0, 0, .5, 9); S.world.cycles_visibility.glossy = False
     strip((-1.5, 5.5, 5.5), (0, 0, .3), 9, 2.4, 650); strip((-6.5, -1, 2.6), (0, 0, .2), 5, 1, 260, (1, .86, .74))
@@ -353,19 +367,36 @@ def housing(material):
     return parts
 
 
+def scanline(m, x, power):
+    """Laser light on a surface: a sharp edge at world position x with a short tail behind it. Only the camera sees it."""
+    n, l = m.node_tree.nodes, m.node_tree.links; out = next(q for q in n if q.type == 'OUTPUT_MATERIAL'); base = out.inputs[0].links[0].from_socket
+    g = n.new('ShaderNodeNewGeometry'); s = n.new('ShaderNodeSeparateXYZ'); l.new(g.outputs['Position'], s.inputs[0])
+    r = n.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHERSTEP'; r.inputs['From Min'].default_value = x - .06; r.inputs['From Max'].default_value = x - .02; r.inputs['To Max'].default_value = power; l.new(s.outputs[0], r.inputs['Value'])
+    k = n.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; l.new(r.outputs[0], k.inputs[0]); l.new(n.new('ShaderNodeLightPath').outputs['Is Camera Ray'], k.inputs[1])
+    e = n.new('ShaderNodeEmission'); e.inputs[0].default_value = lin('#ff5210'); e.inputs[1].default_value = 1.5
+    q = n.new('ShaderNodeMixShader'); l.new(k.outputs[0], q.inputs[0]); l.new(base, q.inputs[1]); l.new(e.outputs[0], q.inputs[2]); l.new(q.outputs[0], out.inputs[0])
+
+
 def reverse():
+    """A scan plane crosses the part from left to right: loose measuring points in front of it, a clean solid behind it."""
+    start = .12; cut = start + 1.3 * T
     solid = mat('cast', '#b9bbbb', metal=1, rough=.38)
+    if T: scanline(solid, cut, min(1, T / .08))
     objs = housing(solid); dg = bpy.context.evaluated_depsgraph_get(); rng = np.random.default_rng(4); pts = []
     for o in objs:
         e = o.evaluated_get(dg); me = e.to_mesh(); me.calc_loop_triangles(); M = np.array(o.matrix_world)
         co = np.array([v.co[:] for v in me.vertices]) @ M[:3, :3].T + np.array(o.location)
-        T = np.array([t.vertices[:] for t in me.loop_triangles]); A, B, C = co[T[:, 0]], co[T[:, 1]], co[T[:, 2]]
+        F = np.array([t.vertices[:] for t in me.loop_triangles]); A, B, C = co[F[:, 0]], co[F[:, 1]], co[F[:, 2]]
         area = np.linalg.norm(np.cross(B - A, C - A), axis=1); k = int(area.sum() / 2 * 1500)
-        i = rng.choice(len(T), k, p=area / area.sum()); r = np.sqrt(rng.random(k))[:, None]; q = rng.random(k)[:, None]
+        i = rng.choice(len(F), k, p=area / area.sum()); r = np.sqrt(rng.random(k))[:, None]; q = rng.random(k)[:, None]
         pts.append(A[i] * (1 - r) + B[i] * r * (1 - q) + C[i] * r * q)
-    Q = np.concatenate(pts); cut = .12
-    fade = (Q[:, 0] - cut) / 1.4; Q = Q[(Q[:, 0] > cut) & (rng.random(len(Q)) > fade * .55)]
-    Q += rng.normal(0, .004, Q.shape) + np.clip(rng.normal(0, 1, Q.shape), -2, 2) * .03 * np.clip((Q[:, :1] - .6), 0, 1)
+    Q = np.concatenate(pts); luck = rng.random(len(Q))
+    def ahead(x): return (Q[:, 0] > x) & (luck > (Q[:, 0] - x) / 1.4 * .55)
+    # Every point keeps its own measuring error in all frames. The error shrinks as the plane comes closer.
+    first = ahead(start); near, far = np.zeros(Q.shape), np.zeros(Q.shape)
+    for e in (near, far): e[first] = rng.normal(0, 1, (first.sum(), 3))
+    for e in (near, far): e[~first] = rng.normal(0, 1, ((~first).sum(), 3))
+    keep = ahead(cut); Q += near * .004 + np.clip(far, -2, 2) * .03 * np.clip(Q[:, :1] - .6 - (cut - start), 0, 1); Q = Q[keep]
     cloud = mesh('cloud', Q, [], None, False)
     dot = ball(0, 0, 0, .0105, mat('pt', '#f05a18', rough=.5, emit=.25), 8); dot.parent = cloud; cloud.instance_type = 'VERTS'
     dot.modifiers.clear()
@@ -376,7 +407,8 @@ def reverse():
     camera((-1.0, -6.2, 3.7), (.08, 0, .66), 62)
 
 
-def knob(kind, x, y):
+def knob(kind, x, y, turn=0.):
+    """`turn` is clockwise, seen from above."""
     n = 240; H = .82; o = []
     m = [mat('fdm', '#e9e8e4', rough=.6, layers=26), mat('grey', '#8d9092', rough=.55, layers=60), mat('alu', '#cfd1d2', metal=1, rough=.26), ORANGE][kind]
     fl = [0, 12, 40, 40][kind]; amp = [0, .045, .014, .014][kind]
@@ -385,25 +417,49 @@ def knob(kind, x, y):
     if kind == 0: prof = [(.001, 0), (.62, 0), (.62, H), (.001, H)]
     P = np.array([[(r * math.cos(t) * (1 - (amp * (.5 + .5 * math.cos(fl * t)) / .55 if .17 < z < H - .02 and r > .45 else 0)),
                     r * math.sin(t) * (1 - (amp * (.5 + .5 * math.cos(fl * t)) / .55 if .17 < z < H - .02 and r > .45 else 0)), z) for r, z in prof] for t in th])
-    o = sharp(bevel(grid('knob', P, m, wrap_u=True), .006 if kind else .003, 2), 40); place(o, (x, y, 0), (0, 0, .5))
-    if kind: box(0, .3, H - .03, .035, .2, .022, WHITE if kind == 3 else ORANGE, .004).matrix_world = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(.5, 4, 'Z')
+    o = sharp(bevel(grid('knob', P, m, wrap_u=True), .006 if kind else .003, 2), 40); place(o, (x, y, 0), (0, 0, .5 - turn))
+    if kind: box(0, .3, H - .03, .035, .2, .022, WHITE if kind == 3 else ORANGE, .004).matrix_world = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(.5 - turn, 4, 'Z')
 
 
 def prototyping():
-    for i in range(4): knob(i, -2.55 + i * 1.72, .75 - i * .5)
+    # Every version turns further than the one before: 0, 23, 46 and 69 degrees. Over 24 frames the last one moves
+    # 3 degrees a frame, a third of its flute pitch, so the flutes never seem to run backwards.
+    for i in range(4): knob(i, -2.55 + i * 1.72, .75 - i * .5, math.radians(23 * i) * T)
+    if T:
+        # Only the last one works: a ring of light under its edge comes up with the turn.
+        glow = mat('glow', '#ff5210', emit=1)
+        # The ring itself stays orange instead of burning out; what it throws on the table is stronger.
+        q, l = glow.node_tree.nodes, glow.node_tree.links; e = q.new('ShaderNodeLightPath'); c = q.new('ShaderNodeMath'); c.operation = 'MULTIPLY_ADD'
+        c.inputs[1].default_value = 11 * T ** 1.4; c.inputs[2].default_value = 1.35 * T ** .6; l.new(e.outputs['Is Diffuse Ray'], c.inputs[0])
+        l.new(c.outputs[0], next(b for b in q if b.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'])
+        place(revolve('ring', [(.7, .001), (.775, .001), (.775, .03), (.7, .03), (.7, .001)], glow), (2.61, -.75, 0))
     studio('#dcdcd9', 900, 260, .5, 8)
     camera((.9, -8.6, 3.7), (.3, 0, .36), 50, fstop=2.8)
 
 
 def printing():
     from skimage.measure import marching_cubes
-    n = 150; L = 1.18; g = np.linspace(-L, L, n); x, y, z = np.meshgrid(g, g, g, indexing='ij'); k = 5.6
+    # The walls are an endless lattice that a sphere trims to a ball. While T runs, the same walls are printed on outwards,
+    # layer by layer from the plate up, until the ball is one size bigger.
+    more = 18 if T else 0; h = 2.36 / 149; n = 150 + 2 * more; L = 1.18 + more * h
+    g = np.linspace(-L, L, n); x, y, z = np.meshgrid(g, g, g, indexing='ij'); k = 5.6; level = -.98 + 2.36 * T
     f = np.sin(k * x) * np.cos(k * y) + np.sin(k * y) * np.cos(k * z) + np.sin(k * z) * np.cos(k * x)
-    wall = (np.abs(f) - .34) / k; r = np.sqrt(x ** 2 + y ** 2 + z ** 2); d = np.maximum(wall, r - 1.08)
-    d = np.maximum(d, -(z + .98))
+    wall = (np.abs(f) - .34) / k; r = np.sqrt(x ** 2 + y ** 2 + z ** 2); trim = r - 1.08
+    if T: trim = np.minimum(trim, np.maximum(np.sqrt((x - .05) ** 2 + (y + .03) ** 2 + (z - .1) ** 2) - 1.27, z - level))
+    d = np.maximum(np.maximum(wall, trim), -(z + .98))
     v, fc, _, _ = marching_cubes(d, 0, spacing=(g[1] - g[0],) * 3); v = v - L
     m = mat('pla', '#f1f0ed', rough=.48, layers=17)
     o = mesh('gyroid', v, [tuple(map(int, t)) for t in fc], m); mod(o, 'SMOOTH', iterations=2, factor=.4); o.location.z = 1.07; o.rotation_euler.z = .4
+    if 0 < T < 1:
+        # The layers that were just laid down are still hot.
+        hot = np.clip(1 - (level - v[:, 2]) / .13, 0, 1) * (v[:, 2] < level + .02) * np.clip((np.linalg.norm(v, axis=1) - 1.08) / .02, 0, 1)
+        o.data.attributes.new('hot', 'FLOAT', 'POINT').data.foreach_set('value', hot.astype(np.float32))
+        q, l = m.node_tree.nodes, m.node_tree.links; b = next(e for e in q if e.type == 'BSDF_PRINCIPLED')
+        t = q.new('ShaderNodeAttribute'); t.attribute_name = 'hot'; c = q.new('ShaderNodeMix'); c.data_type = 'RGBA'
+        c.inputs['A'].default_value = lin('#f1f0ed'); c.inputs['B'].default_value = lin('#ff5210')
+        l.new(t.outputs['Fac'], c.inputs['Factor']); l.new(c.outputs['Result'], b.inputs['Base Color'])
+        b.inputs['Emission Color'].default_value = lin('#ff5210'); w = q.new('ShaderNodeMath'); w.operation = 'MULTIPLY'; w.inputs[1].default_value = .45
+        l.new(t.outputs['Fac'], w.inputs[0]); l.new(w.outputs[0], b.inputs['Emission Strength'])
     box(0, 0, -.02, 3.1, 3.1, .09, mat('plate', '#1d1e20', rough=.5, noise=60), .05).rotation_euler.z = .35
     studio('#e8480a', 850, 200, .4, 9, ev=-.35)
     camera((-.9, -7.2, 3.6), (0, 0, .92), 66)

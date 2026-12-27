@@ -8,6 +8,7 @@ import os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 TALL = bool(a.size) and int(a.size.split('x')[0]) < int(a.size.split('x')[1])
 BLAZE, BONE, NIGHT = '#ff5210', '#efe9e1', '#0e0e10'
+ease = lambda x: (lambda q: q * q * (3 - 2 * q))(np.clip(x, 0, 1))
 
 
 def room(wall, floor=None, back=8., gloss=.16, env=.4, wall_rough=.6, ev=0.):
@@ -145,59 +146,154 @@ def eyes_full(): eyes('full')
 
 # --- services ------------------------------------------------------------------------------------
 
+def step_out(o, length):
+    """One calm stride for the elephant scan, which has no rig: T moves the body, every foot stands still until its turn.
+
+    The scan looks along -x. A leg is a line from the sole to the height of the elbow; its pull fades out towards the hip.
+    The body lowers a little at the start, so that the back clears the top of the shop window.
+    """
+    if not T: return
+    legs = (((3.15, .08), (2.89, 0), 0), ((.44, .06), (.21, 0), .24), ((-1.77, .54), (-1.39, .63), .48), ((1.72, 1.13), (1.57, 1.13), .72))
+    V = np.array([v.co[:] for v in o.data.vertices]); z = V[:, 2]; h = np.clip((z - .3) / 1.2, 0, 1.6)[:, None]
+    near = np.stack([np.linalg.norm(V[:, :2] - (np.array(p) * (1 - h) + np.array(q) * h), axis=1) for p, q, _ in legs])
+    near = np.exp((near.min(0) - near) / .06); near /= near.sum(0); hold = 1 - ease((z - .35) / 2.35); move = np.zeros_like(V)
+    for w, (_, _, start) in zip(near, legs):
+        u = np.clip((T - start) / .28, 0, 1); up = math.sin(math.pi * u)
+        move[:, 0] += w * (hold * (T - ease(u)) * length - .22 * up * np.sin(np.clip(z / 2.4, 0, 1) * math.pi)); move[:, 2] += w * hold * .3 * up
+    move[:, 2] -= .34 * ease(T / .4) * (1 - hold)
+    o.data.vertices.foreach_set('co', (V + move).ravel()); o.data.update(); o.location += o.rotation_euler.to_matrix() @ Vector((-length * T, 0, 0))
+
+
 def elephant():
-    """RETAIL. An elephant far too big for its shop: the trunk is already outside."""
+    """RETAIL. An elephant far too big for its shop: the trunk is already outside. T: it takes one step into the street."""
     room(BONE, '#dcd2c4', back=None, env=.12, gloss=.14); wall = mat('facade', BONE, rough=.6); shop = mat('shop', BLAZE, rough=.7); W, H, D = 8.4, 5.2, 6.4
     for x in (-1, 1): box(x * (W / 2 + 30), .25, 0, 60, .5, 40, wall, 0); box(x * (W / 2 + .4), D / 2 + .5, 0, .8, D, H + .3, shop, 0)
     box(0, .25, H, W, .5, 40, wall, 0); box(0, D + .4, 0, W + .4, .2, H + .4, shop, 0); box(0, D / 2 + .5, H + .1, W + 1, D, .2, shop, 0); box(0, D / 2 + .5, 0, W, D, .02, shop, 0)
     o = figure('carved_wooden_elephant', seams(worn(mat('gelcoat', '#f1ebe1', rough=.36, coat=.3), .28, .46, .8, .1, 22, .008), (2.1, 0, 1.9), .014, .012), 6.1); mod(o, 'SMOOTH', factor=.5, iterations=5); mod(o, 'SUBSURF', levels=2, render_levels=2)
-    place(o, (.1, 1.35, -.1), (0, 0, 2.12))
+    place(o, (.1, 1.35, -.1), (0, 0, 2.12)); step_out(o, 1.3)
     S.world.cycles_visibility.glossy = False; worn(bpy.data.materials['pool'], .3, .55, .5); seams(bpy.data.materials['pool'], (3, 3, 0), .012, .01); worn(wall, .6, .8, 1, .25, 6, .02)
     for x in (-2.4, 0, 2.4): strip((x, 3.4, H - .06), (x, 3.4, 0), .12, 5.2, 14, (1, .93, .84), soft=.06)
     d = bpy.data.lights.new('sun', 'SUN'); d.energy = 4.2; d.angle = math.radians(1.6); d.color = (1, .95, .88); q = bpy.data.objects.new('sun', d); S.collection.objects.link(q); q.rotation_euler = Vector((.78, .34, -.5)).to_track_quat('-Z', 'Y').to_euler()
-    person(-5.6, -2.4, 1.2, INK, 2.2)
+    # The visitor walks up to it. On the tall crop he starts outside the frame and comes in.
+    way, steps = 2.16, 7; far = min(T / .85, 1); swing = 1 - 2 * abs((far * steps + 1) % 2 - 1)
+    person(-5.6 + way * far * math.sin(2.2), -2.4 - way * far * math.cos(2.2), 1.2, INK, 2.2, swing * (.09 + (way / steps / 2.4 - .09) * ease(far * 6)))
     camera((-3.2, -17, 1.6), (-.2, 0, 1.6), 36, (2400, 1350), shift=(0, .11))
 
 
 def sleeper():
-    """CREATIVE. A face rises from the floor like a mountain range."""
+    """CREATIVE. A face lies in the floor like a mountain range. T lifts it, as if it hears someone."""
     room(BLAZE, '#ff4a08', back=16, env=.16, gloss=.12)
     h, sink, roll = 23., .128, 18
     S.world.cycles_visibility.glossy = False; pool = worn(bpy.data.materials['pool'], .34, .44, .6); pool.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value = 0; pool.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0
     skin = seams(worn(mat('satin', '#ff4c08', rough=.4, coat=.12), .36, .52, .5, .12, 9, .02), (0, 3.4, 2.6), .03, .03)
     o = figure('marble_bust_01', skin, h * .57, .43, .35, refine=True); mod(o, 'SMOOTH', factor=.5, iterations=3)
     R = Matrix.Rotation(math.radians(roll), 4, 'X') @ Matrix.Rotation(math.radians(90), 4, 'Z') @ Matrix.Rotation(math.radians(-90), 4, 'X')
-    top = max((R @ v.co).z for v in o.data.vertices); o.matrix_world = Matrix.Translation((1.4 + h * .32, 0, (.258 - sink) * h - top)) @ R
+    top = max((R @ v.co).z for v in o.data.vertices); lie = Matrix.Translation((1.4 + h * .32, 0, (.258 - sink) * h - top)) @ R
+    # The neck stays under the floor and is the hinge. The light stays where it is, so it travels along the profile as the head comes up.
+    neck = Matrix.Translation((6.8, 0, 0)); o.matrix_world = neck @ Matrix.Rotation(math.radians(14) * T, 4, 'Y') @ neck.inverted() @ lie
     strip((1, 8.5, 14), (1, -4, 0), 26, 2.2, 4800, (1, .95, .88)); light((-13, -1, 9), 2.5, 1350, target=(-3, 16, 3)); wash = S.collection.objects[-1]; wash.visible_glossy = False; wash.data.spread = math.radians(110); strip((-15, -9, 5), (1, 0, 1), 3, 9, 500, (1, .95, .88))
     person(-4.6, -3.4, .85, INK, 1.3)
     camera((0, -21, 1.6), (0, 0, 1.6), 40, (2400, 1350), shift=(0, .1))
 
 
 def lion():
-    """CNC. Half a lion, still caught in the terraces of its roughing pass."""
+    """CNC. Half a lion, still caught in the terraces of its roughing pass. T: the finishing pass comes down, layer by layer."""
     import trimesh, bmesh
     foam = mat('foam', '#ece5da', rough=.7); o = figure('lion_head', foam, 3.0, 0, .6, whole=True); t = solid(o); step, x0, layers = .05, .1, []
+    front = round(3.0 * (1 - T) / step) * step
     for z in np.arange(step / 2, 3.0, step):
+        if z > front: break
         s = t.section(plane_origin=(0, 0, z), plane_normal=(0, 0, 1))
         if not s: continue
-        f, T = s.to_2D()
+        f, M = s.to_2D()
         for q in [q.buffer(.035).simplify(.003) for q in f.polygons_full]:
             for part in getattr(q, 'geoms', [q]):
-                e = trimesh.creation.extrude_polygon(part, step); e.apply_transform(T); e.apply_translation((0, 0, z - step / 2 - e.bounds[0, 2])); layers.append(e)
-    m = trimesh.util.concatenate(layers); r = mesh('rough', m.vertices, [tuple(map(int, q)) for q in m.faces], foam, False)
-    for q, side in ((o, 1), (r, -1)):
-        bm = bmesh.new(); bm.from_mesh(q.data); bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(x0 + side * .02, 0, 0), plane_no=(side, 0, 0), clear_outer=True); bm.to_mesh(q.data)
+                e = trimesh.creation.extrude_polygon(part, step); e.apply_transform(M); e.apply_translation((0, 0, z - step / 2 - e.bounds[0, 2])); layers.append(e)
+    both = [(o, 1)]
+    if layers: m = trimesh.util.concatenate(layers); both.append((mesh('rough', m.vertices, [tuple(map(int, q)) for q in m.faces], foam, False), -1))
+    for q, side in both:
+        bm = bmesh.new(); bm.from_mesh(q.data); cut = lambda co, no, **k: bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, **k)
+        cut((x0 + side * .02, 0, 0), (side, 0, 0), clear_outer=not (T and side > 0))
+        if T and side > 0:
+            cut((0, 0, front), (0, 0, 1)); gone = [k for k in bm.faces if (c := k.calc_center_median()).x > x0 + .02 and c.z < front]
+            bmesh.ops.delete(bm, geom=gone, context='FACES')
+        bm.to_mesh(q.data)
+    if T: cutter(t, front, x0, 2.6 * (1 - ease(T / .07) + ease((T - .9) / .1)))
     room('#ddd4c7', back=3.4, env=.14); light((6.5, -1.6, 4.2), .8, 900, (1, .96, .9), target=(0, 0, 1.6)); light((-6, -7, 3), 4, 170, target=(0, 0, 1.6))
     camera((-1.0, -9.4, 1.9), (.2, 0, 1.62), 98, (1200, 1500))
+
+
+def cutter(t, front, x0, away):
+    """A ball-nose cutter in an orange spindle. Its tip follows the outline of mesh t at height `front`, on the side that faces the tool.
+
+    It leans towards the key light, so that its shadow stays small and does not sweep over the face."""
+    a_ = Vector((.74, -.64, .2)).normalized(); out = np.array([a_.x, a_.y]) / math.hypot(a_.x, a_.y); side = np.array([-out[1], out[0]]); rows = []
+    for z in np.arange(.1, 2.95, .05):
+        s = t.section(plane_origin=(0, 0, z), plane_normal=(0, 0, 1)); p = np.concatenate([even(q[:, :2]) for q in s.discrete]); p = p[(p[:, 0] > x0 + .1) & (p[:, 0] < .8)]
+        if len(p): rows.append((z, p, (p @ side)[(p @ out).argmax()]))
+    zs = np.array([r[0] for r in rows]); w = np.exp(-((zs - front) / .3) ** 2 / 2); u = (w * [r[2] for r in rows]).sum() / w.sum()
+    p = rows[abs(zs - front).argmin()][1]; d = abs(p @ side - u); tip = (p[d < d.min() + .04] @ out).max() + .03; q = out * tip + side * u
+    steel, black = mat('tool', '#c9cbcc', metal=1, rough=.22), mat('collet', '#17181a', rough=.35, coat=.3); r = .042
+    parts = [revolve('mill', [(r * math.sin(k) + 1e-4, r - r * math.cos(k)) for k in np.linspace(0, math.pi / 2, 12)] + [(r, .3), (.001, .3)], steel, 48),
+             revolve('collet', [(.001, .2), (.07, .2), (.08, .21), (.11, .36), (.11, .42), (.001, .42)], black, 64),
+             revolve('spindle', [(.001, .4), (.12, .4), (.142, .422), (.142, 2.6), (.001, 2.6)], mat('spindle', BLAZE, rough=.35, coat=.4), 96)]
+    group(parts, Matrix.Translation(Vector((*q, max(front, .06))) + a_ * away) @ a_.to_track_quat('Z', 'Y').to_matrix().to_4x4())
+
+
+def even(q, pitch=.01):
+    """Points at a regular pitch along a polyline."""
+    at = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; k = np.arange(0, at[-1], pitch); return np.c_[np.interp(k, at, q[:, 0]), np.interp(k, at, q[:, 1])]
 
 
 def contour():
     """MODELLING. A horse that only exists as glowing contour lines."""
     room(NIGHT, '#0b0b0d', back=7, env=.05, gloss=.12)
     o = figure('horse_statue_01', mat('solid', BLAZE, rough=.3, coat=.6), 4.2, 0, 0); t = solid(o); bpy.data.objects.remove(o)
-    tubes('lines', ribs(t, 2, .052, least=.06, spacing=.012), .0085, mat('neon', '#ff4a08', emit=1.05))
+    lines = ribs(t, 2, .052, least=.06, spacing=.012)
+    if T:
+        # The horse turns towards the visitor, slice by slice: the head leads, the plinth follows last.
+        lo, hi = t.bounds[:, 2]; base = np.concatenate([q for q in lines if q[0, 2] < lo + .3]); c = (base.min(0) + base.max(0))[:2] / 2; lag = .45
+        for q in lines:
+            u = min(1., max(0., T * (1 + lag) - lag * (hi - q[0, 2]) / (hi - lo))); w = math.radians(42) * u * u * (3 - 2 * u)
+            x, y = (q[:, :2] - c).T; q[:, 0] = c[0] + x * math.cos(w) - y * math.sin(w); q[:, 1] = c[1] + x * math.sin(w) + y * math.cos(w)
+    tubes('lines', lines, .0085, mat('neon', '#ff4a08', emit=1.05))
     light((-5, -5, 7), 2, 120, target=(0, 0, 2)); person(-2.35, -.7, 1.0, mat('dusk', '#55555c', rough=.4), 1.0)
     camera((-.3, -12, 1.4), (-.15, 0, 1.4), 58, (1200, 1500), shift=(0, .11))
+
+
+def peel(o, wire):
+    """The glaze disappears from the ears down and leaves the wire model, with the real square behind it.
+
+    T is the share that is gone. LAYER=height renders the height of the glazed surface as a linear grey
+    (black is not the cat, white is the ear tips), so that the page can move the cut itself between T=0 and T=1.
+    With Z = the height layer through a 5 pixel maximum filter, 0..1, the share of the T=1 picture in a pixel is
+    Z > .01 ? clamp((Z - (1 - T) * 1.02) / .012 + 1, 0, 1) : T, and 0 everywhere at T=0. Save the height layer lossless.
+    """
+    def cut(m, below):
+        """Hides a material above or below the cut; returns its nodes."""
+        n, l = m.node_tree.nodes, m.node_tree.links; out = next(x for x in n if x.type == 'OUTPUT_MATERIAL'); old = out.inputs[0].links[0].from_socket
+        g = n.new('ShaderNodeNewGeometry'); x = n.new('ShaderNodeSeparateXYZ'); l.new(g.outputs['Position'], x.inputs[0])
+        q = n.new('ShaderNodeMath'); q.operation = 'LESS_THAN' if below else 'GREATER_THAN'; q.inputs[1].default_value = top * (1 - T); l.new(x.outputs[2], q.inputs[0])
+        k = n.new('ShaderNodeMixShader'); l.new(q.outputs[0], k.inputs[0]); l.new(n.new('ShaderNodeBsdfTransparent').outputs[0], k.inputs[1]); l.new(old, k.inputs[2]); l.new(k.outputs[0], out.inputs[0]); return n, l, g, x
+    top = max(v.co.z for v in o.data.vertices)
+    if os.environ.get('LAYER') == 'height':
+        S.view_settings.view_transform = 'Raw'; S.cycles.use_denoising = False; S.render.image_settings.color_mode = 'BW'; S.world.node_tree.nodes['Background'].inputs[1].default_value = 0
+        m = o.data.materials[0]; n, l = m.node_tree.nodes, m.node_tree.links; g = n.new('ShaderNodeNewGeometry'); x = n.new('ShaderNodeSeparateXYZ'); r = n.new('ShaderNodeMapRange'); e = n.new('ShaderNodeEmission')
+        r.inputs['From Max'].default_value = top; r.inputs['To Min'].default_value = .02; l.new(g.outputs['Position'], x.inputs[0]); l.new(x.outputs[2], r.inputs['Value']); l.new(r.outputs[0], e.inputs[1]); l.new(e.outputs[0], next(x for x in n if x.type == 'OUTPUT_MATERIAL').inputs[0]); o.visible_diffuse = o.visible_glossy = False; return
+    cut(o.data.materials[0], True); S.cycles.transparent_max_bounces = 24
+    # An even mesh of quads, drawn as a modeller sees it: only the lines on the near side, with hidden lines removed.
+    from mathutils.bvhtree import BVHTree
+    wire.data = o.data.copy(); wire.modifiers.clear(); S.collection.objects.link(wire); mod(wire, 'REMESH', mode='VOXEL', voxel_size=.06); bpy.context.view_layer.update()
+    wire.data = bpy.data.meshes.new_from_object(wire.evaluated_get(bpy.context.evaluated_depsgraph_get())); wire.modifiers.clear()
+    bpy.context.view_layer.objects.active = wire; wire.select_set(True); bpy.ops.object.quadriflow_remesh(target_faces=3400, seed=1); wire.select_set(False)
+    mod(wire, 'SHRINKWRAP', target=o); wire.matrix_basis = o.matrix_basis; bpy.context.view_layer.update(); wire.data = bpy.data.meshes.new_from_object(wire.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    P = o.matrix_basis; m = wire.data; V = [P @ v.co for v in m.vertices]; F = [tuple(f.vertices) for f in m.polygons]; tree = BVHTree.FromPolygons(V, F); eye = Vector((0, 0, 1.6)); lines = []
+    N = [P.to_3x3() @ v.normal for v in m.vertices]
+    for e in m.edges:
+        p, q = e.vertices; c = (V[p] + V[q]) / 2; k = (N[p] + N[q]).normalized(); d = (eye - c).normalized()
+        if k.dot(d) > -.05 and tree.ray_cast(c + k * .06 + d * .06, d, 40)[0] is None: lines.append([V[p], V[q]])
+    bpy.data.objects.remove(wire); m = mat('wire', BLAZE); n, l = m.node_tree.nodes, m.node_tree.links; e = n.new('ShaderNodeEmission'); e.inputs[0].default_value = lin(BLAZE); l.new(e.outputs[0], next(x for x in n if x.type == 'OUTPUT_MATERIAL').inputs[0])
+    cut(m, False); tubes('wire', lines, .015, m).visible_shadow = False
 
 
 def square():
@@ -206,7 +302,8 @@ def square():
     v = bpy.data.worlds.new('w'); S.world = v; v.use_nodes = True; n, l = v.node_tree.nodes, v.node_tree.links; bg = next(x for x in n if x.type == 'BACKGROUND')
     t = n.new('ShaderNodeTexEnvironment'); t.image = bpy.data.images.load(a.hdri); q = n.new('ShaderNodeMapping'); k = n.new('ShaderNodeTexCoord'); q.inputs['Rotation'].default_value[2] = math.radians(float(os.environ.get('TURN', 176)))
     l.new(k.outputs['Generated'], q.inputs[0]); l.new(q.outputs[0], t.inputs[0]); l.new(t.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = float(os.environ.get('SKY', .62))
-    o = figure('concrete_cat_statue', mat('glaze', '#e04206', rough=.42, coat=.15), 11); mod(o, 'SUBSURF', levels=1, render_levels=1); place(o, (0, 18.5, 0), (0, 0, -.35))
+    o = figure('concrete_cat_statue', mat('glaze', '#e04206', rough=.42, coat=.15), 11); wire = o.copy(); mod(o, 'SUBSURF', levels=1, render_levels=1); place(o, (0, 18.5, 0), (0, 0, -.35))
+    if T or os.environ.get('LAYER'): peel(o, wire)
     g = box(0, 20, -.1, 120, 120, .1, WHITE, 0); g.is_shadow_catcher = True; person(-3.6, 12, 1.75, INK, 1.2)
     camera((0, 0, 1.6), (0, 20, 1.6), 26, (1200, 1500), shift=(0, .12))
 
@@ -219,16 +316,26 @@ def city():
             if i == 0: continue
             x = i * 2.6 + (.5 if i > 0 else -.5); y = j * 3.1; h = rng.choice((1.6, 2.4, 3.2, 4.4)) * (1 + .04 * j); w, d = rng.uniform(1.7, 2.2), rng.uniform(1.8, 2.5)
             tower = (i, j) == (1, 2); m = mat('tower', BLAZE, rough=.35, coat=.4) if tower else white; h = 16 if tower else h; k = int(h / .4)
-            for f in range(k): box(x, y, f * .4, w, d, .3, m, .01); box(x, y, f * .4 + .3, w - .16, d - .16, .1, m, 0)
+            for f in range(k):
+                floor = box(x, y, f * .4, w, d, .3, m, .01), box(x, y, f * .4 + .3, w - .16, d - .16, .1, m, 0)
+                # The tower is a stack of loose floors: every floor turns a little further than the one below.
+                if tower and T:
+                    for q in floor: q.matrix_world = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(3) * f * T, 4, 'Z') @ Matrix.Translation((-x, -y, 0))
     for j in range(8): ball(-.95 + (j % 2) * 1.9, j * 2.7 - 1.5, .42, .3, white); box(-.95 + (j % 2) * 1.9, j * 2.7 - 1.5, 0, .05, .05, .3, white, 0)
     light((-26, -8, 13), 3, 10500, (1, .9, .78), target=(0, 8, 1)); person(-.15, -.6, .62, INK, .4)
     camera((-.25, -7.2, .75), (.25, 8, .75), 30, (1200, 1300), shift=(0, .2), fstop=0)
 
 
 def rotor():
-    """TECHNICAL. The impeller so close that the blades become architecture."""
+    """TECHNICAL. The impeller so close that the blades become architecture. T turns it by one blade: 1 is the same picture as 0, so leave 1 out of a loop."""
     room(NIGHT, back=12, env=.55); S.world.cycles_visibility.glossy = False; blade = worn(mat('blade', '#c9cbce', metal=1, rough=.3, layers=9), .24, .4, 3); next(x for x in blade.node_tree.nodes if x.type == 'BUMP').inputs['Strength'].default_value = .14; parts = impeller(blade); cap = worn(mat('cone', '#f03a00', rough=.4, layers=30), .3, .42, 4); next(x for x in cap.node_tree.nodes if x.type == 'BUMP').inputs['Strength'].default_value = .07; cone = revolve('cone', [(.3 * math.sin(t) ** .8 + .001, 1.4 + .62 * math.cos(t)) for t in np.linspace(0, math.pi / 2, 90)] + [(.3, 1.27), (.001, 1.27)], cap, 128)
     group(parts + [cone], Matrix.Translation((.9, 0, .2)) @ Matrix.Rotation(-.35, 4, 'Y') @ Matrix.Rotation(.75, 4, 'X') @ Matrix.Scale(1.9, 4))
+    # Hub and cone are round, so only the blades turn. The hand finish hangs in space instead of on the metal; that closes the loop.
+    rest = parts[0].parent
+    for m in (blade, cap):
+        for x in m.node_tree.nodes:
+            if x.type == 'TEX_COORD': x.object = rest
+    for o in parts[1:]: o.rotation_euler.z = -TAU / 9 * T
     strip((-4.5, 1, 7), (1, 0, 1), 9, 3.2, 1500, roll=.5); strip((-7, -7, 1.5), (1, 0, 1), 1.2, 8, 420); strip((7.5, 1.5, 3), (1, 0, 1), 1, 7, 260, (1, .78, .62))
     camera((-.6, -8.6, 2.5), (.9, 0, 1.5), 50, (2400, 1350), shift=(0, .06))
 
