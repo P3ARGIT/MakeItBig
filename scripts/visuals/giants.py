@@ -377,7 +377,7 @@ def arm():
     q = np.cos(phi) * np.array([0, -1, 0]) + np.sin(phi) * inner; q -= (q * t).sum(1)[:, None] * t; q /= np.linalg.norm(q, axis=1)[:, None]; side = np.cross(q, t)
     on = lambda A, at: np.array([np.interp(at, s, A[:, i]) for i in range(3)])  # any of these at a length along the arm
     spot = lambda at, a_, b_: on(X, at) + np.interp(at, s, r) * (a_ * on(q, at) + b_ * on(side, at))  # a: towards the suckers, b: sideways, in radii
-    edge = L if layer else L * (.42 + .6 * T)  # so far reaches the skin
+    edge = L if layer else L * (.42 + .665 * T)  # so far reaches the skin
 
     # Skin: round at the back, flat where the suckers sit. Every 1.45 m a joint, because it travels in ten pieces.
     k = 128; a_ = np.linspace(0, TAU, k, endpoint=False); c, d = np.cos(a_), np.sin(a_); flat = np.where(c > 0, .74, 1.)
@@ -408,6 +408,9 @@ def arm():
     # The loudspeaker: rubber roll, matt pulp cone with a wide cap, and behind it the pressed basket and the magnet.
     driver = [revolve('roll', [(.5, -.1), (.49, -.05), (.455, -.02), (.42, -.05), (.405, -.09)], rubber, 96),
               revolve('cone', [(.405 - .165 * v, -.09 - .1 * v + .005 * math.sin(v * 25)) for v in np.linspace(0, 1, 30)] + [(.24 * math.cos(v) + 1e-4, -.19 + .1 * math.sin(v)) for v in np.linspace(0, math.pi / 2, 14)], pulp, 96)]
+    shut = [o.copy() for o in driver]
+    for o in shut: S.collection.objects.link(o); o.data = o.data.copy()
+    shut = fuse('shut', shut)  # behind a closed opal nobody sees the board, and its connectors would stick through the glass
     if not layer:
         board = mat('soldermask', '#0f1413', rough=.35, coat=.4); tin = mat('tin', '#d8d8d6', metal=1, rough=.3); pack = mat('package', '#f3efe6', rough=.5); chip = mat('chip', '#0a0a0b', rough=.5); nylon = mat('nylon', '#ece6d8', rough=.5)
         driver += [prism('board', circle(.8, 96), -.14, -.11, board, circle(.51, 96), w=.002), prism('carrier', circle(.84, 96), -.2, -.145, rail, circle(.5, 96), w=.006)]
@@ -433,12 +436,12 @@ def arm():
     for j, (at, p, n_, size, along, row) in enumerate(lamps):
         z = Vector(n_); y = Vector(along); y = (y - z * y.dot(z)).normalized(); M = Matrix.Translation(Vector(p)) @ Matrix((y.cross(z), y, z)).transposed().to_4x4() @ Matrix.Scale(size, 4)
         done = 1. if layer else float(np.clip((edge - at) / 1.1 - .12, 0, 1))  # the ring goes on right behind the edge of the skin, then it lights
-        o = driver.copy(); S.collection.objects.link(o); o.matrix_world = M
+        o = (shut if done >= .6 else driver).copy(); S.collection.objects.link(o); o.matrix_world = M
         if not done: continue
         o = cover.copy(); S.collection.objects.link(o); o.matrix_world = M @ Matrix.Translation((0, 0, .8 * (1 - ease(done / .6)))) @ Matrix.Scale(.7 + .3 * ease(done / .35), 4)
         v = at / L; w = 0. if layer == 'off' else .74 * float(ease((done - .55) / .45)) if not layer else 0
         o.color = (*(np.eye(3)[group_of[j] % 3] * .35 * (group_of[j] // 3 == int(layer[-1])) if atlas else full * w), min(w * 1.35, 1))
-    for o in (cover, driver): bpy.data.objects.remove(o)
+    for o in (cover, driver, shut): bpy.data.objects.remove(o)
     if edge < L: skeleton(L, edge, s, r, spot, on, X, q, side, t, lamps, steel, rail, rubber, grey, orange, tie)
 
     # Mains, audio and data leave the foot in one bundle, as on any real job.
