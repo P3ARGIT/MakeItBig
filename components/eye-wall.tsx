@@ -22,7 +22,7 @@ export default function EyeWall({ alt, children }: { alt: string; children: Reac
       progress = p; el.style.setProperty('--p', p.toFixed(4)); el.dataset.theme = p > .66 ? 'dark' : 'light';
       wall?.dive(span(p, .04, .98));
     });
-    const look = (e: PointerEvent) => wall?.look(e.clientX, e.clientY);
+    const look = (e: PointerEvent) => wall?.look(e.clientX, e.clientY, e.type === 'pointerdown');
     const seen = new IntersectionObserver(([entry]) => wall?.setActive(entry.isIntersecting)); seen.observe(el);
     window.addEventListener('pointermove', look, { passive: true }); window.addEventListener('pointerdown', look, { passive: true });
     return () => { gone = true; stop(); surface.removeEventListener('webglcontextlost', lost); seen.disconnect(); wall?.dispose(); window.removeEventListener('pointermove', look); window.removeEventListener('pointerdown', look); };
