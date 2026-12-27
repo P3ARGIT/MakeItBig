@@ -8,6 +8,8 @@ export type Move = {
   loop?: boolean;
   /** The picture shows the last frame, so the film runs backwards. */
   reverse?: boolean;
+  /** The film takes the object apart. A card plays that backwards, so that it ends on the finished one. */
+  undoes?: boolean;
 };
 type Options = { near: Element; margin?: number; after?: Promise<unknown>; /** How many of the frames to use; they stay spread from the first to the last. */ use?: number; small?: boolean; onFirst?: () => void; onAll?: () => void };
 
@@ -84,7 +86,7 @@ function turn(canvas: HTMLCanvasElement, move: Move) {
  */
 function card(canvas: HTMLCanvasElement, move: Move) {
   const el = canvas.closest<HTMLElement>('.card')!, film = openFilm(canvas, move, { near: el, margin: .4, small: true, use: Math.ceil(move.count / 2) });
-  const goal = () => { const { top, height } = canvas.parentElement!.parentElement!.getBoundingClientRect(), q = unit((innerHeight - top - height * .25) / (innerHeight * .8)); return move.reverse ? 1 - q : q; };
+  const goal = () => { const { top, height } = canvas.parentElement!.parentElement!.getBoundingClientRect(), q = unit((innerHeight - top - height * .25) / (innerHeight * .8)); return move.reverse || move.undoes ? 1 - q : q; };
   let shown = goal(), raf = 0, last = 0;
   const run = (now: number) => {
     const to = goal(), far = Math.abs(to - shown) > .9;

@@ -219,6 +219,7 @@
  "square": {
   "image": "visualisation",
   "frames": 24,
+  "undoes": true,
   "loop": false,
   "size": [
    496,
