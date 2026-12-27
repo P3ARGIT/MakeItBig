@@ -1,4 +1,4 @@
-import type { SourceLocale } from './languages';
+import type { Locale, SourceLocale } from './languages';
 
 const nl = {
   lang: 'Nederlands', skip: 'Naar de inhoud', menu: 'Menu', close: 'Sluiten', home: 'Make It Big, home', languages: 'Taal',
@@ -25,7 +25,13 @@ const nl = {
 };
 export type SiteCopy = typeof nl;
 /** What the header needs in the browser. */
-export type HeaderCopy = Pick<SiteCopy, 'skip' | 'menu' | 'close' | 'home' | 'languages' | 'nav' | 'quote'>;
+export type HeaderCopy = Pick<SiteCopy, 'skip' | 'menu' | 'close' | 'home' | 'languages' | 'nav' | 'quote'> & { quoteShort: string };
+/** `quote` as one word, for the button on a phone. */
+export const quoteShort: Record<Locale, string> = {
+  nl: 'Offerte', fr: 'Devis', en: 'Quote', de: 'Angebot', es: 'Presupuesto', pt: 'Orçamento', it: 'Preventivo', ro: 'Ofertă', sv: 'Offert', da: 'Tilbud', nb: 'Tilbud', fi: 'Tarjous',
+  pl: 'Wycena', cs: 'Nabídka', hu: 'Ajánlat', el: 'Προσφορά', tr: 'Teklif', ru: 'Смета', uk: 'Ціна', he: 'הצעת מחיר', ar: 'عرض سعر', hi: 'कोटेशन',
+  id: 'Penawaran', ms: 'Sebut harga', vi: 'Báo giá', th: 'ใบเสนอราคา', ja: '見積もり', ko: '견적', 'zh-Hans': '报价', 'zh-Hant': '報價',
+};
 export type ViewerCopy = Pick<SiteCopy, 'processTitle' | 'viewerStages' | 'viewerLabel' | 'viewerStage' | 'viewerFail'>;
 
 const fr: SiteCopy = {

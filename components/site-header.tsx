@@ -49,7 +49,7 @@ export default function SiteHeader({ locale, paths, t, quote }: { locale: Locale
       <nav aria-label={t.menu}>{(['services', 'sectors', 'process', 'contact'] as const).map((key) => <a key={key} href={`${home}#${key}`} onClick={(e) => go(e, key)}>{t.nav[key]}</a>)}</nav>
       <nav className="languages" aria-label={t.languages}>{sourceLocales.map((l) => <a key={l} href={pathIn(paths, l)} hrefLang={l} lang={l} aria-label={language(l).name} aria-current={l === locale ? 'true' : undefined}>{l.toUpperCase()}</a>)}</nav>
     </div>
-    <a className="button header-quote" href={quote || quotePath(locale)}>{t.quote}</a>
+    <a className="button header-quote" href={quote || quotePath(locale)}><span className="long">{t.quote}</span><span className="short">{t.quoteShort}</span></a>
     <button type="button" className="menu-toggle" aria-label={open ? t.close : t.menu} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>{open ? <X size={24} /> : <Menu size={24} />}</button>
   </header>;
 }
