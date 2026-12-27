@@ -1,4 +1,4 @@
-import type { Locale } from './services';
+import type { SourceLocale } from './languages';
 
 const en = {
   ask: 'What do you want to make?', start: 'Start your project', hint: 'A few short questions. No perfect brief needed.',
@@ -19,7 +19,7 @@ const en = {
   restart: 'Start again', saving: 'Saving your project…', dries: 'Talk to Dries directly', driesHint: 'Opens WhatsApp with your brief. You press Send there.', privateSession: 'Private project session', privacy: 'Privacy',
   failed: 'That did not work. Please try again, or message Dries on WhatsApp.', hello: 'Hi Dries,', extra: 'Additional details',
 };
-type AssistantCopy = typeof en;
+export type AssistantCopy = typeof en;
 const nl: AssistantCopy = {
   ask: 'Wat wil je laten maken?', start: 'Start je project', hint: 'Een paar korte vragen. Een perfecte briefing hoeft niet.',
   examples: ['Een slapende reus voor onze winkel…', 'Een sculptuur die in de vide hangt…', 'Een etalage die beweegt…'],
@@ -58,4 +58,4 @@ const fr: AssistantCopy = {
   restart: 'Recommencer', saving: 'Enregistrement de votre projet…', dries: 'Parler directement à Dries', driesHint: 'Ouvre WhatsApp avec votre projet. Vous l’envoyez vous-même.', privateSession: 'Session de projet privée', privacy: 'Confidentialité',
   failed: 'Cela n’a pas fonctionné. Réessayez ou écrivez à Dries sur WhatsApp.', hello: 'Bonjour Dries,', extra: 'Informations supplémentaires',
 };
-export const assistantCopy: Record<Locale, AssistantCopy> = { nl, fr, en };
+export const assistantCopy: Record<SourceLocale, AssistantCopy> = { nl, fr, en };

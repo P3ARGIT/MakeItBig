@@ -1,26 +1,30 @@
 'use client';
-import { useEffect, useState, type FormEvent } from 'react';
-import { homePath, isService, services, serviceSlugs, whatsapp, type Locale } from '@/lib/services';
-import { quoteCopy } from '@/lib/quote-copy';
-import { assistantCopy } from '@/lib/assistant-copy';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import type { ServiceName } from '@/lib/copy';
+import { isSource, type Locale } from '@/lib/languages';
+import { homePath, isService, whatsapp } from '@/lib/paths';
+import type { QuoteCopy } from '@/lib/quote-copy';
 
 class Known extends Error {}
 
-export default function QuoteForm({ locale }: { locale: Locale }) {
-  const t = quoteCopy[locale];
+type Props = { locale: Locale; t: QuoteCopy; finishes: Record<string, string>; services: ServiceName[]; /** In a language that Dries reads. */ labels: Pick<QuoteCopy, 'organisation' | 'location' | 'finish'> };
+
+export default function QuoteForm({ locale, t, finishes, services, labels }: Props) {
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [saved, setSaved] = useState('');
   const [files, setFiles] = useState<File[]>([]), [uploaded, setUploaded] = useState<string[]>([]), [draft, setDraft] = useState(''), [existingFiles,setExistingFiles] = useState<string[]>([]);
   const [initialService,setInitialService] = useState(''), [description,setDescription] = useState('');
+  // The finish is filled in for the visitor in their language; Dries receives that line in English.
+  const finishLine = useRef<[shown: string, stored: string]>(['', '']);
   useEffect(() => {
     const selected = new URLSearchParams(window.location.search).get('service') || '';
     if (isService(selected)) setInitialService(selected);
     fetch('/api/workflow').then(async response => {
       if (!response.ok) return;
       const flow = await response.json() as {brief?:{description:string;service:string;finish:string}};
-      const brief=flow.brief; if (brief) { setDescription(current => current || [brief.description,brief.finish ? t.finish+': '+(assistantCopy[locale].finishes[brief.finish] || brief.finish) : ''].filter(Boolean).join('\n\n')); if (!isService(selected)) setInitialService(serviceSlugs.find(slug => services[slug].en.name === brief.service) || ''); }
+      const brief=flow.brief; if (brief) { const shown=brief.finish ? t.finish+': '+(finishes[brief.finish] || brief.finish) : ''; finishLine.current=[shown,isSource(locale) ? shown : labels.finish+': '+brief.finish]; setDescription(current => current || [brief.description,shown].filter(Boolean).join('\n\n')); if (!isService(selected)) setInitialService(services.find(s => s.stored === brief.service)?.slug || ''); }
     }).catch(() => {});
   fetch('/api/conversation').then(async response=>{if(response.ok){const result=await response.json() as {files:{name:string}[]};setExistingFiles(result.files.map(file=>file.name));}}).catch(()=>{});
-  }, [locale, t]);
+  }, [locale, t, finishes, services, labels.finish]);
   async function api(path: string, body: unknown) {
     const response = await fetch('/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const result = await response.json() as {error?:string;code:string}; if (!response.ok) throw new Error(result.error || 'Unable to save. Please try again.'); return result;
@@ -45,17 +49,17 @@ export default function QuoteForm({ locale }: { locale: Locale }) {
       const query = new URLSearchParams(window.location.search);
       let attribution: {source?:string;campaign?:string} = {}; try { attribution = JSON.parse(sessionStorage.getItem('mib_campaign') || '{}'); } catch { /* Optional attribution. */ }
       // Organisation and location travel inside the description, so the stored enquiry keeps one shape.
-      const extra = [['organisation', t.organisation], ['location', t.location]].flatMap(([key, label]) => { const value = String(data.get(key) || '').trim(); return value ? [`${label}: ${value}`] : []; });
-      const details = [String(data.get('description')).trim(), ...extra].join('\n');
+      const extra = [['organisation', labels.organisation], ['location', labels.location]].flatMap(([key, label]) => { const value = String(data.get(key) || '').trim(); return value ? [`${label}: ${value}`] : []; });
+      const details = [String(data.get('description')).replace(...finishLine.current).trim(), ...extra].join('\n');
       const payload = { service: data.get('service'), name: data.get('name'), email: data.get('email'), phone: data.get('phone'), description: details, deadline: data.get('deadline'), consent: data.get('consent') === 'on', source: query.get('utm_source')?.slice(0, 160) || attribution.source || 'website', campaign: query.get('utm_campaign')?.slice(0, 160) || attribution.campaign || '' };
       const result = await api('quote', payload);
-      setDraft([`${t.hello} ${result.code}.`, isService(String(payload.service)) ? services[payload.service as keyof typeof services][locale].name : '', payload.description, payload.deadline ? `${t.deadline}: ${payload.deadline}` : '', payload.name, payload.email || payload.phone].filter(Boolean).join('\n'));
+      setDraft([`${t.hello} ${result.code}.`, services.find(s => s.slug === payload.service)?.name, payload.description, payload.deadline ? `${t.deadline}: ${payload.deadline}` : '', payload.name, payload.email || payload.phone].filter(Boolean).join('\n'));
       setSaved(result.code);
     } catch (e) { setError(e instanceof Known || locale === 'en' ? (e as Error).message : t.failed); } finally { setBusy(false); }
   }
   if (saved) return <section className="quote-form quote-success" role="status" tabIndex={-1} ref={el => { el?.focus({ preventScroll: true }); el?.scrollIntoView({ block: 'start' }); }}><h2>{t.savedTitle}</h2><p>{t.savedText}</p><p className="quote-code">{t.reference}: <strong>{saved}</strong></p><a className="button" target="_blank" rel="noopener noreferrer" href={whatsapp + '?text=' + encodeURIComponent(draft)}>{t.whatsapp}</a><p><a href={homePath(locale)}>{t.home}</a></p></section>;
   return <form className="quote-form" onSubmit={submit}>
-    <label>{t.service}<select name="service" required value={initialService} onChange={e => setInitialService(e.target.value)}><option value="">{t.choose}</option>{serviceSlugs.map(slug => <option key={slug} value={slug}>{services[slug][locale].name}</option>)}</select></label>
+    <label>{t.service}<select name="service" required value={initialService} onChange={e => setInitialService(e.target.value)}><option value="">{t.choose}</option>{services.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}</select></label>
     <label>{t.describe}<textarea value={description} onChange={e => setDescription(e.target.value)} name="description" rows={6} required maxLength={3700} placeholder={t.example} /></label>
     <div className="quote-fields">
       <label>{t.name}<input name="name" autoComplete="name" maxLength={120} required /></label>

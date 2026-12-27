@@ -1,7 +1,8 @@
 /* oxlint-disable next/no-img-element */
 import Headline from './headline';
 import TypeStart from './type-start';
-import { homePath, type Locale } from '@/lib/services';
+import type { Locale } from '@/lib/languages';
+import { homePath } from '@/lib/paths';
 
 // Images on which white text reads best.
 const dark = ['interactive', 'modelling', 'cad', 'printing', 'big'];

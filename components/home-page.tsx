@@ -12,48 +12,49 @@ import SiteFooter from './site-footer';
 import SiteHeader from './site-header';
 import TypeStart from './type-start';
 import Card, { ServiceCard } from './card';
+import { copyOf, headerCopy, serviceNames, viewerCopy } from '@/lib/copy';
+import { sentences } from '@/lib/headline';
+import type { Locale } from '@/lib/languages';
 import { businessData } from '@/lib/seo';
-import { homePath, sectorPath, sectors, sectorSlugs, servicePath, services, technicalSlugs, whatsapp, type Locale } from '@/lib/services';
+import { homePaths, sectorPath, sectors, sectorSlugs, servicePath, technicalSlugs, whatsapp } from '@/lib/services';
 import { siteCopy } from '@/lib/site-copy';
 
-export const homePaths = { nl: homePath('nl'), fr: homePath('fr'), en: homePath('en') };
-
 export default function HomePage({ locale }: { locale: Locale }) {
-  const t = siteCopy[locale], retail = services['retail-installations'], kinetic = services['interactive-sculptures'];
-  const [outside, inside] = t.insideTitle.split(/(?<=\.) /);
+  const copy = copyOf(locale), t = copy.site, retail = copy.services['retail-installations'];
+  const [outside, ...inside] = sentences(t.insideTitle);
   return <>
-    <SiteHeader locale={locale} paths={homePaths} />
+    <SiteHeader locale={locale} paths={homePaths} t={headerCopy(locale)} />
     <main id="content">
-      <EyeWall alt={t.heroAlt}><div className="hero-copy"><h1><Headline text={t.heroTitle} lang="en" /> <small>{t.heroText}</small></h1></div><TypeStart /></EyeWall>
+      <EyeWall alt={t.heroAlt}><div className="hero-copy"><h1><Headline text={t.heroTitle} lang={t.heroTitle === siteCopy.en.heroTitle ? 'en' : undefined} /> <small>{t.heroText}</small></h1></div><TypeStart /></EyeWall>
 
       <div id="services">
         <OpeningFace alt={t.insideAlt}>
           <p className="face-line face-outside"><Headline text={outside} /></p>
-          <div className="face-line face-inside"><p><Headline text={inside} /></p><h2><a className="more" href={servicePath(locale, 'interactive-sculptures')}>{kinetic[locale].name}<ChevronRight aria-hidden="true" /></a></h2></div>
+          <div className="face-line face-inside"><p><Headline text={inside.join(' ')} /></p><h2><a className="more" href={servicePath(locale, 'interactive-sculptures')}>{copy.services['interactive-sculptures'].name}<ChevronRight aria-hidden="true" /></a></h2></div>
         </OpeningFace>
 
         <Scene className="retail" theme="light" darkUntil={.18}><div className="pin"><div className="retail-window">
           <picture><source media="(max-aspect-ratio: 4/5)" srcSet="/visuals/retail-tall-1080.webp" width={1080} height={1920} />
-            <img src="/visuals/retail-wide-2400.webp" srcSet="/visuals/retail-wide-1200.webp 1200w, /visuals/retail-wide-2400.webp 2400w" sizes="max(100vw, 178vh)" width={2400} height={1350} alt={retail.alt[locale]} loading="lazy" decoding="async" /></picture>
-          <div className="retail-copy"><h2>{retail[locale].name}</h2><p><Headline text={retail[locale].line} /></p><a className="more" href={servicePath(locale, 'retail-installations')} aria-label={`${t.more}: ${retail[locale].name}`}>{t.more}<ChevronRight aria-hidden="true" /></a></div>
+            <img src="/visuals/retail-wide-2400.webp" srcSet="/visuals/retail-wide-1200.webp 1200w, /visuals/retail-wide-2400.webp 2400w" sizes="max(100vw, 178vh)" width={2400} height={1350} alt={retail.alt} loading="lazy" decoding="async" /></picture>
+          <div className="retail-copy"><h2>{retail.name}</h2><p><Headline text={retail.line} /></p><a className="more" href={servicePath(locale, 'retail-installations')} aria-label={`${t.more}: ${retail.name}`}>{t.more}<ChevronRight aria-hidden="true" /></a></div>
         </div></div></Scene>
 
         <section className="gallery" data-theme="light">{(['cnc-sculptures', '3d-modeling', '3d-visualisation'] as const).map((slug) => <ServiceCard key={slug} slug={slug} locale={locale} />)}</section>
       </div>
 
-      <FormViewer locale={locale} />
+      <FormViewer t={viewerCopy(locale)} />
 
       <section id="sectors" className="sectors" data-theme="light" aria-label={t.nav.sectors}>
-        {sectorSlugs.map((slug) => <Card key={slug} href={sectorPath(locale, slug)} name={sectors[slug][locale].name} line={sectors[slug][locale].line} image={sectors[slug].image} alt="" />)}
+        {sectorSlugs.map((slug) => <Card key={slug} href={sectorPath(locale, slug)} name={copy.sectors[slug].name} line={copy.sectors[slug].line} image={sectors[slug].image} alt="" />)}
       </section>
 
       <Scene className="technical" theme="dark">
-        <div><h2><Headline text={t.technicalTitle} seen /></h2><ul>{technicalSlugs.map((slug) => <li key={slug}><a href={servicePath(locale, slug)}>{services[slug][locale].name}<ChevronRight aria-hidden="true" /></a></li>)}</ul></div>
+        <div><h2><Headline text={t.technicalTitle} seen /></h2><ul>{technicalSlugs.map((slug) => <li key={slug}><a href={servicePath(locale, slug)}>{copy.services[slug].name}<ChevronRight aria-hidden="true" /></a></li>)}</ul></div>
         <div className="rotor"><img src="/visuals/rotor-wide-2400.webp" srcSet="/visuals/rotor-wide-1200.webp 1200w, /visuals/rotor-wide-2400.webp 2400w" sizes="(max-width: 900px) 180vw, 110vw" width={2400} height={1350} alt={t.technicalAlt} loading="lazy" decoding="async" /></div>
       </Scene>
 
       <section className="faq" data-theme="light"><h2>{t.faqTitle}</h2>{t.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
-      <Scene id="contact" className="contact" theme="orange"><h2><Headline text={t.contactTitle} seen big /></h2><GuidedAssistant locale={locale} /><p>{t.contactText} <a href={whatsapp}>{t.whatsapp}</a></p></Scene>
+      <Scene id="contact" className="contact" theme="orange"><h2><Headline text={t.contactTitle} seen big /></h2><GuidedAssistant locale={locale} t={copy.assistant} services={serviceNames(locale)} /><p>{t.contactText} <a href={whatsapp}>{t.whatsapp}</a></p></Scene>
     </main>
     <SiteFooter locale={locale} paths={homePaths} />
     <LanguageHint locale={locale} />

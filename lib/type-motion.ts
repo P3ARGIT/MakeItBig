@@ -19,8 +19,8 @@ export const gather = (el: HTMLElement) => {
 /** Runs inline, right after the title in the page, so that its first paint is already the narrow one. */
 export const growOnLoad = (el: HTMLElement | null | undefined, measure: (el: HTMLElement) => void) => {
   if (!el) return;
-  const font = '640 1em ' + getComputedStyle(el).fontFamily.split(',')[0], asked = performance.now(), go = () => { measure(el); el.classList.add('load'); };
-  if (document.fonts.check(font, 'M')) go();
+  const font = '640 1em ' + getComputedStyle(el).fontFamily.split(',')[0], text = el.textContent || 'M', asked = performance.now(), go = () => { measure(el); el.classList.add('load'); };
+  if (document.fonts.check(font, text)) go();
   // The fallback font has no widths. If Archivo is slow, the title stays as it is.
-  else document.fonts.load(font, 'M').then(() => { if (performance.now() - asked < 1500) go(); }, () => {});
+  else document.fonts.load(font, text).then(() => { if (performance.now() - asked < 1500) go(); }, () => {});
 };

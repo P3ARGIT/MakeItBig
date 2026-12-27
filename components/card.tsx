@@ -1,5 +1,7 @@
 /* oxlint-disable next/no-img-element */
-import { servicePath, services, type Locale, type ServiceSlug } from '@/lib/services';
+import { copyOf } from '@/lib/copy';
+import type { Locale } from '@/lib/languages';
+import { servicePath, services, type ServiceSlug } from '@/lib/services';
 
 /** Image with its name below; the whole card is the link. */
 export default function Card({ href, name, line, image, alt, as: Heading = 'h2' }: { href: string; name: string; line: string; image: string; alt: string; as?: 'h2' | 'h3' }) {
@@ -9,6 +11,6 @@ export default function Card({ href, name, line, image, alt, as: Heading = 'h2' 
   </article>;
 }
 export function ServiceCard({ slug, locale, as }: { slug: ServiceSlug; locale: Locale; as?: 'h2' | 'h3' }) {
-  const s = services[slug];
-  return <Card href={servicePath(locale, slug)} name={s[locale].name} line={s[locale].line} image={s.image} alt={s.alt[locale]} as={as} />;
+  const s = copyOf(locale).services[slug];
+  return <Card href={servicePath(locale, slug)} name={s.name} line={s.line} image={services[slug].image} alt={s.alt} as={as} />;
 }

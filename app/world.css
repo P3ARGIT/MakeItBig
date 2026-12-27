@@ -1,0 +1,64 @@
+/*
+ * The languages beside nl, fr and en. Archivo only has Latin letters, so other scripts use the best font of the device;
+ * Latin words in between (3D, CNC, the wordmark) stay in Archivo. --script is also used for a name in its own script.
+ */
+[lang=ru], [lang=uk], [lang=el] { --script: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial; }
+[lang=ar] { --script: 'SF Arabic', system-ui, 'Segoe UI', 'Geeza Pro', 'Noto Sans Arabic', 'Noto Kufi Arabic', Tahoma; }
+[lang=he] { --script: 'SF Hebrew', system-ui, 'Segoe UI', 'Arial Hebrew', 'Noto Sans Hebrew', Arial; }
+[lang=hi] { --script: 'Kohinoor Devanagari', 'Nirmala UI', 'Noto Sans Devanagari', Mangal; }
+[lang=th] { --script: 'Sukhumvit Set', Thonburi, 'Leelawadee UI', 'Noto Sans Thai', Tahoma; }
+[lang=ja] { --script: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans CJK JP', Meiryo; }
+[lang=ko] { --script: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR'; }
+[lang=zh-Hans] { --script: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC'; }
+[lang=zh-Hant] { --script: 'PingFang HK', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans HK', 'Noto Sans TC', 'Noto Sans CJK HK', 'Noto Sans CJK TC'; }
+html:is([lang=ru], [lang=uk], [lang=el], [lang=ar], [lang=he], [lang=hi], [lang=th], [lang=ja], [lang=ko], [lang^=zh]) body { font-family: 'Archivo', var(--script), sans-serif; }
+/* Names of languages on every page: system letters, so that no page fetches a part of Archivo it does not need */
+.tongue { font-family: var(--script, system-ui), system-ui, sans-serif; letter-spacing: 0; }
+
+/* Tight tracking breaks joined letters and crowds square ones. Latin headlines keep it. The #w only lifts this above every other rule. */
+html:is([lang=ar], [lang=he], [lang=hi], [lang=th], [lang=ja], [lang=ko], [lang^=zh]) body:not(#w) :not(.wordmark, .grow, .grow *) { letter-spacing: 0; }
+html:is([lang=ar], [lang=he], [lang=hi], [lang=th], [lang=ja], [lang=ko], [lang^=zh]) .grow { letter-spacing: -.055em; }
+.grow { direction: ltr; }
+.still { display: block; }
+:is(.grow, .still) { font-size: min(1em, (100vw - 2 * var(--gutter)) / var(--longest, 1) / .63); }
+
+/* Letters with marks above and below need more room between lines */
+html:lang(vi) { --lines: 1.1; }
+html:is([lang=ja], [lang=ko], [lang^=zh], [lang=he], [lang=ru], [lang=uk], [lang=el]) { --lines: 1.14; }
+html:is([lang=ar], [lang=hi], [lang=th]) { --lines: 1.32; }
+html:is([lang=vi], [lang=ja], [lang=ko], [lang^=zh], [lang=he], [lang=ru], [lang=uk], [lang=el], [lang=ar], [lang=hi], [lang=th]) body :is(h1:not(:has([lang=en])), h2, h3, .hero h1:not(:has([lang=en])), .face-line, .face-line h2, .retail-copy p, .contact h2, .gets ul) { line-height: var(--lines); }
+
+
+/* Where a line may break in scripts that write words together. Korean has spaces, but may break anywhere without this. */
+html:is([lang=ja], [lang^=zh]) { line-break: strict; }
+html[lang=ja] .still { word-break: auto-phrase; }
+html[lang=ko] { word-break: keep-all; }
+.still { text-wrap: balance; overflow-wrap: anywhere; }
+
+/* Square letters take twice the room, and there is no narrow cut to begin with */
+html:is([lang=ja], [lang=ko], [lang^=zh]) .contact h2 { font-size: clamp(34px, 8vw, 150px); max-width: 9em; }
+@media (min-aspect-ratio: 1/1) {
+  html:is([lang=ko], [lang^=zh], [lang=ru], [lang=uk], [lang=el]) .face-line { font-size: clamp(40px, 6.4vw, 122px); max-width: 6em; }
+  html[lang=ja] .face-line { font-size: clamp(32px, 4.4vw, 84px); max-width: 9em; }
+}
+@media (max-aspect-ratio: 1/1) { html[lang=ja] .face-line { font-size: min(9.4vw, 9svh); } }
+
+/* Still headlines: one weight from the start, in the viewer too */
+.making-words .still-word { font-weight: 700; transition: opacity .3s .1s; }
+
+/* The short service and sector pages: the introduction takes the place of the lists */
+.gets > p { max-width: 24em; margin: 22px 0 0; font-size: clamp(24px, 2.7vw, 44px); font-weight: 520; letter-spacing: -.03em; line-height: 1.24; text-wrap: pretty; }
+.gets:has(> p) { padding-bottom: var(--band); }
+
+/* From right to left. The images do not turn, so words stay on the empty side of a picture, even when that is the left. */
+[dir=rtl] { --flow: -1; }
+[dir=rtl] :is(.more, .technical li, .button, .text-action) svg { scale: -1 1; }
+[dir=rtl] address { unicode-bidi: plaintext; text-align: right; }
+@media (min-aspect-ratio: 1/1) {
+  [dir=rtl] .face-line { max-width: 4.5em; }
+  [dir=rtl] :is(.crumbs, .page-copy) { width: min(38vw, 860px); }
+  [dir=rtl] .page-hero:has([src*='/big-page'], [src*='/prototyping-page']) .crumbs { width: min(74vw, 1200px); }
+}
+[dir=rtl] input:is([type=email], [type=tel]) { direction: ltr; text-align: right; }
+@media (min-width: 901px) { [dir=rtl] .technical > div:first-child { justify-self: left; width: min(100%, 520px); } }
+@media (max-aspect-ratio: 1/1) { [dir=rtl] .crumbs { width: auto; left: auto; right: var(--gutter); } }

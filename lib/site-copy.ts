@@ -1,4 +1,4 @@
-import type { Locale } from './services';
+import type { SourceLocale } from './languages';
 
 const nl = {
   lang: 'Nederlands', skip: 'Naar de inhoud', menu: 'Menu', close: 'Sluiten', home: 'Make It Big, home', languages: 'Taal',
@@ -24,6 +24,9 @@ const nl = {
   privacy: 'Je briefing en bestanden worden privé bewaard zodat Dries ze kan bekijken. In deze browser blijven ze 7 dagen beschikbaar. Offerteaanvragen en de bijbehorende bestanden bewaren we voor de opvolging tot je vraagt om ze te verwijderen. Geboekte projecten worden bewaard tot 7 dagen na de afspraak en daarna opgeruimd. Een noodzakelijke sessiecookie zorgt dat je na het herladen verder kunt. De projectassistent stuurt je tekst niet naar een AI-dienst. Een boeking reserveert 30 minuten in Belgische tijd en deelt je naam, e-mailadres en briefing met Dries. Er wordt geen automatische uitnodiging verstuurd. De WhatsApp-link opent je briefing als concept dat je zelf verstuurt. Wil je je gegevens laten verwijderen, contacteer Dries via WhatsApp en vermeld je projectcode.',
 };
 export type SiteCopy = typeof nl;
+/** What the header needs in the browser. */
+export type HeaderCopy = Pick<SiteCopy, 'skip' | 'menu' | 'close' | 'home' | 'languages' | 'nav' | 'quote'>;
+export type ViewerCopy = Pick<SiteCopy, 'processTitle' | 'viewerStages' | 'viewerLabel' | 'viewerStage' | 'viewerFail'>;
 
 const fr: SiteCopy = {
   lang: 'Français', skip: 'Aller au contenu', menu: 'Menu', close: 'Fermer', home: 'Make It Big, accueil', languages: 'Langue',
@@ -72,4 +75,4 @@ const en: SiteCopy = {
   privacyTitle: 'Privacy and your project data',
   privacy: 'Your brief and files are stored privately so Dries can review them. They stay available in this browser for 7 days. Quote requests and their files are kept for follow-up until you ask for deletion. Booked projects are kept until 7 days after the appointment and then removed. An essential session cookie lets you continue after a reload. The project assistant does not send your text to an AI service. A booking reserves 30 minutes in Belgian time and shares your name, email and brief with Dries. No automatic invitation is sent. The WhatsApp link opens your brief as a draft that you send yourself. To have your data removed, contact Dries on WhatsApp and mention your project code.',
 };
-export const siteCopy: Record<Locale, SiteCopy> = { nl, fr, en };
+export const siteCopy: Record<SourceLocale, SiteCopy> = { nl, fr, en };

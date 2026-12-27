@@ -1,6 +1,4 @@
-import { services, serviceSlugs } from './services';
 /** Stored in English, whatever language the visitor uses. */
-export const serviceOptions:readonly string[]=serviceSlugs.map(slug=>services[slug].en.name);
 export const finishOptions=['Fully coated and painted','Smooth and ready to paint','Raw / unfinished','Help me choose','Digital model only'] as const;
 export const questions=[
  'What do you need help with? Choose a service to get started.',

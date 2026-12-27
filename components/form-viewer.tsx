@@ -2,14 +2,14 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormScene, Stage } from '@/lib/form-scene';
 import { isStill, setScene, watchScene } from '@/lib/scene';
-import type { Locale } from '@/lib/services';
-import { siteCopy } from '@/lib/site-copy';
+import { isLatin, sentences, widest } from '@/lib/headline';
+import type { ViewerCopy } from '@/lib/site-copy';
 
 const stages: Stage[] = ['points', 'mesh', 'cad', 'final'], rests = [.04, .33, .59, .9], borders = [0, .2, .46, .72];
 
 /** One model, from scan to finished sculpture. Scrolling moves the cut; the buttons scroll to a stage. */
-export default function FormViewer({ locale }: { locale: Locale }) {
-  const t = siteCopy[locale], words = t.processTitle.split(' ');
+export default function FormViewer({ t }: { t: ViewerCopy }) {
+  const words = sentences(t.processTitle);
   const track = useRef<HTMLElement>(null), box = useRef<HTMLDivElement>(null), scene = useRef<FormScene | null>(null), quiet = useRef(false);
   const [stage, setStage] = useState(0), [failed, setFailed] = useState(false);
 
@@ -44,7 +44,7 @@ export default function FormViewer({ locale }: { locale: Locale }) {
   };
   return <section className="scene making" id="process" ref={track} data-theme="dark" aria-labelledby="making-title"><div className="pin">
     <h2 id="making-title" className="sr-only">{t.processTitle}</h2>
-    <div className="making-words" aria-hidden="true" style={{ '--letters': Math.max(...words.map((w) => w.length)) } as React.CSSProperties}>{words.map((w, i) => <span key={w} className={i === stage ? 'on' : i < stage ? 'past' : ''}>{w}</span>)}</div>
+    <div className="making-words" aria-hidden="true" style={{ '--letters': widest(words) } as React.CSSProperties}>{words.map((w, i) => <span key={w} className={(isLatin(w) ? '' : 'still-word ') + (i === stage ? 'on' : i < stage ? 'past' : '')}>{w}</span>)}</div>
     <div className="viewer-stage" ref={box} role="img" tabIndex={0} aria-label={t.viewerLabel} onKeyDown={(e) => {
       const d = ({ ArrowLeft: [-.25, 0], ArrowRight: [.25, 0] } as Record<string, [number, number]>)[e.key];
       if (d) { e.preventDefault(); scene.current?.turn(...d); }

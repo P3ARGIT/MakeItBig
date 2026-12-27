@@ -1,15 +1,16 @@
-import { homePath, locales, phone, sectorPath, sectors, sectorSlugs, servicePath, services, serviceSlugs, whatsapp, type Locale } from '@/lib/services';
-import { siteCopy } from '@/lib/site-copy';
+import { copyOf, worldLocales } from '@/lib/copy';
+import { language, sourceLocales, type Locale } from '@/lib/languages';
+import { homePath, pathIn, phone, sectorPath, sectorSlugs, servicePath, serviceSlugs, whatsapp, type Paths } from '@/lib/paths';
 
-export default function SiteFooter({ locale, paths }: { locale: Locale; paths: Record<Locale, string> }) {
-  const t = siteCopy[locale];
+export default function SiteFooter({ locale, paths }: { locale: Locale; paths: Paths }) {
+  const { site: t, services, sectors } = copyOf(locale);
   return <footer className="site-footer">
     <div className="footer-columns">
-      <div><a className="wordmark" href={homePath(locale)}>MAKE IT BIG</a><address>{t.address}<br /><a href={'tel:' + phone}>+32 472 27 68 09</a><br /><a href={whatsapp}>WhatsApp</a></address></div>
-      <nav aria-labelledby="footer-services"><h2 id="footer-services">{t.nav.services}</h2><ul>{serviceSlugs.map((slug) => <li key={slug}><a href={servicePath(locale, slug)}>{services[slug][locale].name}</a></li>)}</ul></nav>
-      <nav aria-labelledby="footer-sectors"><h2 id="footer-sectors">{t.nav.sectors}</h2><ul>{sectorSlugs.map((slug) => <li key={slug}><a href={sectorPath(locale, slug)}>{sectors[slug][locale].name}</a></li>)}</ul></nav>
-      <nav aria-labelledby="footer-languages"><h2 id="footer-languages">{t.languages}</h2><ul>{locales.map((l) => <li key={l}><a href={paths[l]} hrefLang={l} lang={l}>{siteCopy[l].lang}</a></li>)}</ul></nav>
+      <div><a className="wordmark" href={homePath(locale)}>MAKE IT BIG</a><address>{t.address}<br /><a href={'tel:' + phone} dir="ltr">+32 472 27 68 09</a><br /><a href={whatsapp}>WhatsApp</a></address></div>
+      <nav aria-labelledby="footer-services"><h2 id="footer-services">{t.nav.services}</h2><ul>{serviceSlugs.map((slug) => <li key={slug}><a href={servicePath(locale, slug)}>{services[slug].name}</a></li>)}</ul></nav>
+      <nav aria-labelledby="footer-sectors"><h2 id="footer-sectors">{t.nav.sectors}</h2><ul>{sectorSlugs.map((slug) => <li key={slug}><a href={sectorPath(locale, slug)}>{sectors[slug].name}</a></li>)}</ul></nav>
     </div>
+    <nav className="footer-languages" aria-label={t.languages}><ul>{[...sourceLocales, ...worldLocales].map((l) => <li key={l}><a className="tongue" href={pathIn(paths, l)} hrefLang={l} lang={l} dir={language(l).dir} aria-current={l === locale ? 'true' : undefined}>{language(l).name}</a></li>)}</ul></nav>
     <details id="privacy"><summary>{t.privacyTitle}</summary><p>{t.privacy}</p></details>
     <p className="footer-note">© {new Date().getFullYear()} MAKE IT BIG. {t.visualsNote}</p>
   </footer>;

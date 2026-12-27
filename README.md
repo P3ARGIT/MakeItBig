@@ -24,8 +24,12 @@ Open `/owner`, enter the local owner key and select a project to read transcript
 
 | Location | Purpose |
 | --- | --- |
-| `lib/services.ts` | Services, sectors, addresses and page URLs in three languages |
-| `lib/site-copy.ts` | Homepage, navigation, privacy and shared copy in three languages |
+| `lib/languages.ts` | The 30 languages: name, flag, direction, and `reviewed`, which lets search engines list a language |
+| `lib/paths.ts` | Slugs and the address of every page in every language |
+| `lib/copy.ts` | All text in one language, for server components |
+| `lib/services.ts` | Services and sectors in Dutch, French and English |
+| `lib/site-copy.ts` | Homepage, navigation, privacy and shared copy in Dutch, French and English |
+| `lib/i18n/<code>.json` | The same text in the 27 translated languages; `node tests/languages.mjs` finds missing and extra keys |
 | `lib/assistant-copy.ts`, `lib/quote-copy.ts` | Copy of the project assistant and quote form |
 | `lib/seo.ts` | Titles, language alternates, share images and structured data |
 | `components/home-page.tsx`, `service-page.tsx`, `sector-page.tsx` | Page layouts |

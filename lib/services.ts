@@ -1,16 +1,10 @@
-export const locales = ['nl', 'fr', 'en'] as const;
-export type Locale = (typeof locales)[number];
-export const siteOrigin = 'https://make-it-big-studio.pearkiddo.chatgpt.site';
+import type { SourceLocale } from './languages';
+import type { SectorSlug, ServiceSlug } from './paths';
+export * from './paths';
+
 export const address = 'Ter Stratenweg 29, 2520 Ranst';
-export const phone = '+32472276809';
-export const whatsapp = 'https://wa.me/32472276809';
 
-/** Order here is the order on the site. English names double as the stored value in project briefs. */
-export const sculptureSlugs = ['retail-installations', 'interactive-sculptures', 'cnc-sculptures', '3d-modeling', '3d-visualisation'] as const;
-export const technicalSlugs = ['cad-engineering', 'reverse-engineering', 'prototyping', '3d-printing', 'scale-models'] as const;
-export const serviceSlugs = [...sculptureSlugs, ...technicalSlugs] as const;
-export type ServiceSlug = (typeof serviceSlugs)[number];
-
+/** English names double as the stored value in project briefs. */
 export type ServiceCopy = {
   name: string;
   /** A few words under the service name on the homepage. */
@@ -25,7 +19,7 @@ export type ServiceCopy = {
   choices: string;
   faq: [string, string][];
 };
-type Service = { image: string; alt: Record<Locale, string>; related: ServiceSlug[] } & Record<Locale, ServiceCopy>;
+type Service = { image: string; alt: Record<SourceLocale, string>; related: ServiceSlug[] } & Record<SourceLocale, ServiceCopy>;
 
 export const services: Record<ServiceSlug, Service> = {
   'retail-installations': {
@@ -370,10 +364,8 @@ export const services: Record<ServiceSlug, Service> = {
   },
 };
 
-export const sectorSlugs = ['creative', 'industry-public'] as const;
-export type SectorSlug = (typeof sectorSlugs)[number];
-type SectorCopy = { name: string; line: string; seo: string; title: string; intro: string; who: [string, string][]; needs: [string, string][] };
-export const sectors: Record<SectorSlug, { image: string; services: ServiceSlug[] } & Record<Locale, SectorCopy>> = {
+export type SectorCopy = { name: string; line: string; seo: string; title: string; intro: string; who: [string, string][]; needs: [string, string][] };
+export const sectors: Record<SectorSlug, { image: string; services: ServiceSlug[] } & Record<SourceLocale, SectorCopy>> = {
   creative: {
     image: 'big', services: ['retail-installations', 'interactive-sculptures', 'cnc-sculptures', '3d-modeling', '3d-visualisation'],
     nl: {
@@ -423,10 +415,3 @@ export const sectors: Record<SectorSlug, { image: string; services: ServiceSlug[
     },
   },
 };
-
-export const homePath = (l: Locale) => (l === 'en' ? '/' : '/' + l);
-export const servicePath = (l: Locale, slug: string) => ({ en: '/services/', nl: '/nl/diensten/', fr: '/fr/services/' })[l] + slug;
-export const sectorPath = (l: Locale, slug: string) => ({ en: '/sectors/', nl: '/nl/sectoren/', fr: '/fr/secteurs/' })[l] + slug;
-export const quotePath = (l: Locale, slug = '') => ({ en: '/quote', nl: '/nl/offerte', fr: '/fr/devis' })[l] + (slug ? '?service=' + slug : '');
-export const isService = (s: string): s is ServiceSlug => (serviceSlugs as readonly string[]).includes(s);
-export const isSector = (s: string): s is SectorSlug => (sectorSlugs as readonly string[]).includes(s);

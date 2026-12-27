@@ -1,6 +1,8 @@
 import { sql,db,now,uid,type Conversation } from './store';
 import {ensure,textField} from './security';
-import {serviceOptions,finishOptions,questions,briefText,type Brief,type Meeting} from '../workflow';
+import {finishOptions,questions,briefText,type Brief,type Meeting} from '../workflow';
+import {services,serviceSlugs} from '../services';
+const serviceOptions:readonly string[]=serviceSlugs.map(slug=>services[slug].en.name);
 export async function getWorkflow(c:Conversation){const brief=await sql('SELECT * FROM project_briefs WHERE conversation_id=?',c.id).first<Brief>();const meeting=await sql('SELECT * FROM meetings WHERE conversation_id=?',c.id).first<Meeting>();return {brief,meeting};}
 export async function advanceWorkflow(c:Conversation,data:Record<string,unknown>){ensure(c.state!=='CLOSED',409,'This project is closed.');let b=(await getWorkflow(c)).brief;
  if(data.action==='start'){const description=typeof data.description==='string'?textField(data.description,4000,true):'';await db().batch([sql('INSERT OR IGNORE INTO project_briefs(conversation_id,description,updated_at) VALUES(?,?,?)',c.id,description,now()),sql("INSERT OR IGNORE INTO messages(id,conversation_id,role,body,created_at) VALUES(?,?,'guide',?,?)",'guide:start:'+c.id,c.id,questions[0],now())]);return getWorkflow(c);}
