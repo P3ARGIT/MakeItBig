@@ -3,7 +3,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import type { ServiceName } from '@/lib/copy';
 import { isSource, type Locale } from '@/lib/languages';
-import { homePath, isService, whatsapp } from '@/lib/paths';
+import { homePath, isService, pathIn, whatsapp } from '@/lib/paths';
+import { privacyPaths } from '@/lib/privacy';
 import type { QuoteCopy } from '@/lib/quote-copy';
 
 class Known extends Error {}
@@ -87,7 +88,7 @@ export default function QuoteForm({ locale, t, finishes, services, labels }: Pro
     </div>
     {existingFiles.length > 0 && <p className="quote-note">{t.attached}: {existingFiles.join(', ')}</p>}
     <label>{t.files} <em>{t.optional}</em><input type="file" accept=".jpg,.jpeg,.png,.pdf,.stl,.obj" multiple disabled={busy} onChange={e => { setFiles(Array.from(e.target.files || [])); setError(''); }} /><small>{t.fileNote}</small></label>
-    <label className="consent"><input name="consent" type="checkbox" required /><span>{t.consent} <a href="#privacy">{t.privacy}</a></span></label>
+    <label className="consent"><input name="consent" type="checkbox" required /><span>{t.consent} <a href={pathIn(privacyPaths, locale)} target="_blank">{t.privacy}</a></span></label>
     {error && <p className="chat-error" role="alert">{error}</p>}
     <button className="button" type="submit" disabled={busy}>{busy ? t.sending : t.send}</button>
     <p className="quote-note">{t.noObligation}</p>
