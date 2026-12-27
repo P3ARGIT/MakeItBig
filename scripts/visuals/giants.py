@@ -130,7 +130,7 @@ def eyes(mode='open'):
         for turn in (-up, math.pi + low):
             o = revolve('lid', arc(0, math.pi / 2, r * 1.05), lid, 128); mod(o, 'SOLIDIFY', thickness=.05 * r, offset=1); mod(o, 'BEVEL', width=.018 * r, segments=3, limit_method='ANGLE')
             o.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(turn, 4, 'X')
-    # The one light in the eyes is the doorway that lib/eye-wall.ts draws live. No lamp shows in these reflections.
+    # The one light in the eyes is the round lamp that lib/eye-wall.ts draws live. No lamp shows in these reflections.
     light((-11, -7, 12), 2.2, 2300, target=(0, 0, 2.5)); light((9, -10, 4), 5, 240, target=(0, 0, 3)); S.world.cycles_visibility.glossy = False
     for lamp in S.collection.objects:
         if lamp.type == 'LIGHT': lamp.visible_glossy = False

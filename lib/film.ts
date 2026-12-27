@@ -78,32 +78,23 @@ function turn(canvas: HTMLCanvasElement, move: Move) {
   return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', queue); film.dispose(); };
 }
 
-/** A card moves under the mouse and returns when it leaves. On a touch screen the card in the middle plays once. Nothing is fetched before that. */
+/**
+ * A card moves with the scroll position, from the moment it comes in at the bottom until it stands a little above the middle.
+ * It ends on the picture itself: a film that runs backwards on a page runs forwards here.
+ */
 function card(canvas: HTMLCanvasElement, move: Move) {
-  const el = canvas.closest<HTMLElement>('.card')!, events = new AbortController();
-  let film: ReturnType<typeof openFilm> | undefined, ready = false, at = 0, to = 0, raf = 0, last = 0, timer = 0;
+  const el = canvas.closest<HTMLElement>('.card')!, film = openFilm(canvas, move, { near: el, margin: .4, small: true, use: Math.ceil(move.count / 2) });
+  const goal = () => { const { top, height } = canvas.parentElement!.parentElement!.getBoundingClientRect(), q = unit((innerHeight - top - height * .25) / (innerHeight * .8)); return move.reverse ? 1 - q : q; };
+  let shown = goal(), raf = 0, last = 0;
   const run = (now: number) => {
-    const past = now - last; last = now;
-    at = to > at ? Math.min(to, at + past / 800) : Math.max(to, at - past / 500);
-    film!.show(slowing(at));
-    raf = at === to ? 0 : requestAnimationFrame(run);
-    if (at === 1 && once) timer = window.setTimeout(go, 500, 0);
+    const to = goal(), far = Math.abs(to - shown) > .9;
+    shown = far ? to : shown + (to - shown) * (1 - Math.exp(-Math.min(64, now - last) / 120)); last = now;
+    if (Math.abs(to - shown) < .002) shown = to;
+    film.show(shown); raf = shown === to ? 0 : requestAnimationFrame(run);
   };
-  const go = (end: number) => {
-    to = end;
-    film ??= openFilm(canvas, move, { near: el, small: true, use: Math.ceil(move.count / 2), onFirst: () => { ready = true; go(to); } });
-    if (ready && !raf && at !== to) { last = performance.now(); raf = requestAnimationFrame(run); }
-  };
-  const once = matchMedia('(hover: none)').matches;
-  let middle: IntersectionObserver | undefined;
-  if (once) {
-    middle = new IntersectionObserver(([entry]) => { clearTimeout(timer); if (entry.isIntersecting) timer = window.setTimeout(() => { middle!.disconnect(); go(1); }, 300); }, { rootMargin: '-40% -45%' });
-    middle.observe(el);
-  } else {
-    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') go(1); }, { signal: events.signal });
-    el.addEventListener('pointerleave', () => { if (film) go(0); }, { signal: events.signal });
-  }
-  return () => { middle?.disconnect(); events.abort(); clearTimeout(timer); cancelAnimationFrame(raf); film?.dispose(); };
+  const queue = () => { if (!raf) { last = performance.now() - 16; raf = requestAnimationFrame(run); } };
+  film.show(shown); window.addEventListener('scroll', queue, { passive: true }); window.addEventListener('resize', queue);
+  return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); film.dispose(); };
 }
 
 export const plays = { hero, step, turn, card };

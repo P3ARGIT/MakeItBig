@@ -40,6 +40,7 @@
   @supports (animation-timeline: view()) {
     .card { view-timeline: --card block; }
     .card-image .stage { transform-origin: 50% 100%; scale: 1.08; animation: drift linear both; animation-timeline: --card; }
+    .card-image .stage:has([src*='/retail-card']) { transform-origin: 0 100%; } /* the visitor stands at the edge */
     .page-hero { view-timeline: --room block; }
     .page-hero .stage { animation: settle 1.8s var(--swift) both, sink linear both; animation-timeline: auto, --room; animation-range: normal, exit; }
     @media (min-width: 761px) {

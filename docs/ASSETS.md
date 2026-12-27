@@ -34,7 +34,7 @@ Each service and sector image has three crops: `-card` (640 and 1200 wide, 4:5),
 
 `scripts/visuals/publish.py` turns the renders into the web images and moves every strong red to the brand orange, so that all scenes share one colour.
 
-No picture shows a square studio lamp. In the eyes the only light is an arched doorway with a small person in it, drawn live by `lib/eye-wall.ts`; the lamps of that render are hidden from reflections. Glossy objects elsewhere are lit by long, thin strips (`strip()` in `giants.py`) that follow their form.
+No picture shows a square studio lamp. In the eyes the only light is one round lamp, drawn live by `lib/eye-wall.ts`; the lamps of that render are hidden from reflections. Glossy objects elsewhere are lit by long, thin strips (`strip()` in `giants.py`) that follow their form.
 
 The head (`opening` in `giants.py`) opens the way it would be built: a glass fibre shell with a foam core, birch plywood ribs, a galvanised steel frame and telescopic slides that carry the face on an orange frame.
 

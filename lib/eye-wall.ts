@@ -6,7 +6,7 @@ import { createGaze } from './gaze';
  * leaves only the reflections) and closed lids. The shader finds the eyeball behind every pixel, paints the
  * iris there and puts the reflections back on top. That keeps the studio light while the eyes look around.
  * Every eye has its own colour, its own fibres and its own pupil. Pupils open when the pointer comes close, and a
- * click is a flash that runs over the wall. The light in the eyes is a doorway with one small person in it.
+ * click is a flash that runs over the wall. The light in the eyes is one round studio light.
  * Camera and eye positions match scripts/visuals/giants.py.
  */
 export type EyeWall = { look(x: number, y: number, flash?: boolean): void; leave(hold?: number): void; dive(p: number): void; setActive(on: boolean): void; dispose(): void };
@@ -27,7 +27,7 @@ const people: Record<Layout, Colour[]> = {
 
 const fragment = (n: number) => `precision highp float;
 uniform sampler2D white, black, shut; uniform vec2 screen, image; uniform vec4 view; uniform vec4 eye[${n}]; uniform vec4 gaze[${n}]; uniform vec4 outer[${n}]; uniform vec4 inner[${n}];
-uniform float fade, night, glow, walk; uniform vec3 lamp;
+uniform float fade, night, glow; uniform vec3 lamp;
 const vec3 cam = vec3(${camera.map((v) => v.toFixed(2)).join(',')});
 vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
 float hash(float x) { x = fract(floor(x + .5) * .1031); x *= x + 33.33; return fract(x * (x + x)); }
@@ -53,14 +53,9 @@ vec3 paint(float turn, float t, float px, float wide, vec3 far, vec3 near, float
   c *= mix(.42, 1., smoothstep(0., .24, t)) * mix(1., .1, smoothstep(.66, 1.03, t + .05 * (broad - .5)));
   return mix(vec3(.012, .005, .003), c, smoothstep(0., .045, t));
 }
-// The light: an arched doorway. p is measured in door heights from its middle, soft is one pixel in that unit.
-float door(vec2 p, float soft) { return smoothstep(soft, -soft, p.y > .22 ? length(p - vec2(0., .22)) - .28 : max(abs(p.x) - .28, -p.y - .5)); }
-// The visitor in the doorway: head, shoulders, two legs. In a door of few pixels only the light remains.
-float visitor(vec2 p, float soft) {
-  vec2 m = vec2(abs(p.x - walk), p.y + .5); float head = length(m - vec2(0., .362)) - .043;
-  float body = max(max(m.x - mix(.05, .084, smoothstep(.02, .27, m.y)), m.y - .302), max(m.x + m.y - .352, min(.006 - m.x, .15 - m.y)));
-  return smoothstep(soft, -soft, min(head, body)) * smoothstep(.06, .035, soft);
-}
+// The light: a round lamp with a soft rim, a little brighter in the middle, and the faint bloom that a wet eye has around it.
+// d is measured in lamp widths from its middle, soft is one pixel in that unit.
+float lampOf(float d, float soft) { return smoothstep(.5 + soft, .43 - soft, d) * mix(.88, 1., smoothstep(.5, .1, d)) + .09 * exp(-d * d * 2.6); }
 void main() {
   vec2 px = gl_FragCoord.xy, at = view.xy + (px - screen * .5) / (view.z * view.w);
   vec2 uv = at / image; float big = max(image.x, image.y), f = VIEWLENS;
@@ -92,13 +87,12 @@ void main() {
     // Light that the eyeball throws on its lids stays white.
     float bare = max(smoothstep(.1, .24, ball), smoothstep(up - .02, up - .1, lift) * smoothstep(-low + .02, -low + .1, lift));
     bare *= 1. - shutter; vec3 shade = mix(vec3(.58, .53, .5), vec3(1.), smoothstep(.02, .32, up - lift));
-    // The doorway hangs still while the eye turns under it, but like on a real cornea it follows the gaze halfway and never leaves the iris.
-    vec3 mid = normalize(normalize(lamp - c) + normalize(o)); float off = acos(clamp(dot(mid, look), -1., 1.)), tall = .34 * pow(1.5 / r, .18);
-    vec3 n0 = normalize(mix(look, mid, min(.55, (rim - .17) / max(off, .001))));
+    // The lamp hangs still while the eye turns under it, but like on a real cornea it follows the gaze halfway and never leaves the iris.
+    vec3 mid = normalize(normalize(lamp - c) + normalize(o)); float off = acos(clamp(dot(mid, look), -1., 1.)), wide = .2 * pow(1.5 / r, .18);
+    vec3 n0 = normalize(mix(look, mid, min(.55, (rim - .15) / max(off, .001))));
     if (glow > 0. && dot(k, n0) > .9) {
-      vec3 ex = normalize(cross(vec3(0., 0., 1.), n0)); vec2 spot = vec2(dot(k, ex), dot(k, cross(n0, ex))) / tall;
-      float light = door(spot, soft / tall) * bare * glow, you = light * visitor(spot, soft / tall);
-      B = mix(B, vec3(1., .985, .96) * mix(.4, 1., smoothstep(0., .06, up - lift)), light - you); skin = mix(skin, vec3(.004), max(you, light)); B *= 1. - you;
+      float light = min(1., lampOf(acos(clamp(dot(k, n0), -1., 1.)) / wide, soft / wide)) * bare * glow;
+      B = mix(B, vec3(1., .985, .96) * mix(.4, 1., smoothstep(0., .06, up - lift)), light); skin = mix(skin, vec3(.004), light);
     }
     color = B + max(W - B, 0.) * mix(vec3(1.), skin * shade, bare);
   }
@@ -133,7 +127,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
   });
   const [iw, ih] = v.size, big = Math.max(iw, ih); gl.uniform2f(at('image'), iw, ih);
   gl.uniform4fv(at('eye'), list.flatMap(([x, z, r, up, low]) => [x, z, r, Math.round(up * 1000) + low]));
-  const uScreen = at('screen'), uView = at('view'), uGaze = at('gaze'), uFade = at('fade'), uOuter = at('outer'), uInner = at('inner'), uNight = at('night'), uGlow = at('glow'), uWalk = at('walk'), uLamp = at('lamp');
+  const uScreen = at('screen'), uView = at('view'), uGaze = at('gaze'), uFade = at('fade'), uOuter = at('outer'), uInner = at('inner'), uNight = at('night'), uGlow = at('glow'), uLamp = at('lamp');
 
   const chance = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5; return x - Math.floor(x); };
   const linear = (hex: string, i: number) => [1, 3, 5].map((k) => (parseInt(hex.slice(k, k + 2), 16) / 255) ** 2.2 * 1.35 * (.86 + .28 * chance(i, 1)) * (.97 + .06 * chance(i, k + 1)));
@@ -142,8 +136,8 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
   // Pupil sizes are fractions of the iris: how wide each one rests, how late it reacts, and its own restless rhythm.
   const pupil = list.map((_, i) => ({ rim: inner[i * 4 + 3], size: .2, near: 0, rest: .32 + .12 * chance(i, 2), late: .03 + .07 * chance(i, 4), beat: .5 + .9 * chance(i, 5), flash: -9 }));
   const lamp = [0, 0], reach = { here: 0, until: -1, width: 1 };
-  // The visitor holds the light: the doorway drifts with the pointer and the small person in it walks along.
-  const door = { rest: [-6, -13.5, 7.5], at: [0, 0], to: [0, 0], side: 1, walk: .1 };
+  // The round light drifts a little with the pointer.
+  const light = { rest: [-6, -13.5, 7.5], at: [0, 0], to: [0, 0] };
 
   // Where every eye looks and when it blinks. Left alone, the eyes look around by themselves.
   const wanted: [number, number, number] = [.2, -6.5, 1.2], crowd = createGaze({ eyes: list, wallY, camera, start: wanted, figure: [layout === 'wide' ? -2.4 : .2, -4.2, 1.05], seed: Math.floor(Math.random() * 1e6) }), gaze = crowd.eyes;
@@ -163,9 +157,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
     const near = Math.min(1, Math.max(0, p * 3.2 - .1)); crowd.step(dt, near);
     // For two seconds the wall only looks; then it starts to answer the pointer.
     const here = clock < 2 ? 0 : clock < reach.until ? 1 : 0; reach.here += (here - reach.here) * (1 - Math.exp(-dt / (here ? .25 : .7)));
-    for (const k of [0, 1]) door.at[k] += (door.to[k] * reach.here - door.at[k]) * (1 - Math.exp(-dt / .3));
-    if (Math.abs(door.at[0]) > .05) door.side = Math.sign(door.at[0]);
-    door.walk += (door.side * Math.max(.08, .15 * Math.abs(door.at[0])) - door.walk) * (1 - Math.exp(-dt / .35));
+    for (const k of [0, 1]) light.at[k] += (light.to[k] * reach.here - light.at[k]) * (1 - Math.exp(-dt / .3));
     list.forEach(([x, z], i) => {
       const y = pupil[i], shut = gaze[i * 4 + 3];
       // Pupils: wide where the pointer is, small far from it. Far eyes hear of it later, so that every change runs over the wall as a wave.
@@ -182,7 +174,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
     const rest = [middle(w, h), h / cover / 2];
     gl.uniform2f(uScreen, w, h); gl.uniform4f(uView, rest[0] + (ex - rest[0]) * pull, rest[1] + (ey - rest[1]) * pull, cover, zoom);
     gl.uniform4fv(uGaze, gaze); gl.uniform4fv(uOuter, outer); gl.uniform1f(uFade, Math.min(1, Math.max(0, p * 2 - .35))); gl.uniform1f(uNight, ramp(p, .92, .975));
-    gl.uniform1f(uGlow, 1 - ramp(p, .4, .6)); gl.uniform1f(uWalk, door.walk); gl.uniform3f(uLamp, door.rest[0] + door.at[0] * 3.5, door.rest[1], door.rest[2] + door.at[1] * 1.5);
+    gl.uniform1f(uGlow, 1 - ramp(p, .4, .6)); gl.uniform3f(uLamp, light.rest[0] + light.at[0] * 3.5, light.rest[1], light.rest[2] + light.at[1] * 1.5);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (p < 1) request();
   };
@@ -194,7 +186,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
       wanted[0] = camera[0] + (px - iw / 2) / big / v.lens * depth; wanted[2] = camera[2] + ((py - ih / 2) / big + v.rise) / v.lens * depth; touched = clock; crowd.look(wanted);
       // The same point, but on the wall itself.
       const wall = wallY - camera[1]; lamp[0] = camera[0] + (px - iw / 2) / big / v.lens * wall; lamp[1] = camera[2] + ((py - ih / 2) / big + v.rise) / v.lens * wall;
-      reach.width = .28 * Math.max(w, h * .9) / cover / big / v.lens * wall; reach.until = Infinity; door.to = [x / w * 2 - 1, 1 - y / h * 2];
+      reach.width = .28 * Math.max(w, h * .9) / cover / big / v.lens * wall; reach.until = Infinity; light.to = [x / w * 2 - 1, 1 - y / h * 2];
       if (flash && clock > 2) list.forEach(([ex, ez], i) => { pupil[i].flash = clock + Math.hypot(ex - lamp[0], ez - lamp[1]) * .035; });
     },
     leave(hold = 0) { reach.until = clock + hold; if (!hold) crowd.leave(); },
