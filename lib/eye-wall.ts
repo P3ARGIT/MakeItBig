@@ -1,4 +1,5 @@
 import eyes from './eyes.json';
+import { createGaze } from './gaze';
 
 /**
  * Draws the eye wall. The render supplies three layers of one view: white eyeballs, black eyeballs (which
@@ -11,7 +12,7 @@ import eyes from './eyes.json';
 export type EyeWall = { look(x: number, y: number, flash?: boolean): void; leave(hold?: number): void; dive(p: number): void; setActive(on: boolean): void; dispose(): void };
 type Layout = 'wide' | 'tall';
 const views = { wide: { file: 'eyes', size: [3000, 1250], lens: 32 / 36, rise: .108 }, tall: { file: 'eyes-tall', size: [1080, 1920], lens: 32 * 1.6 / 36, rise: .3 } };
-const camera = [.2, -19, 1.7], wallY = .3;
+const camera = [.2, -19, 1.7] as const, wallY = .3;
 
 /** Natural eye colours: the outer part of the iris and the zone around the pupil. */
 const colours = {
@@ -139,14 +140,13 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
   const outer = new Float32Array(list.flatMap((_, i) => [...linear(colours[people[layout][i]][0], i), .25])), inner = new Float32Array(list.flatMap((_, i) => [...linear(colours[people[layout][i]][1], i + 50), .53 + .05 * chance(i, 9)]));
   gl.uniform4fv(uInner, inner);
   // Pupil sizes are fractions of the iris: how wide each one rests, how late it reacts, and its own restless rhythm.
-  const pupil = list.map((_, i) => ({ rim: inner[i * 4 + 3], size: .2, near: 0, rest: .32 + .12 * chance(i, 2), late: .03 + .07 * chance(i, 4), beat: .5 + .9 * chance(i, 5), dart: [0, 0], next: chance(i, 6) * 2, flash: -9 }));
+  const pupil = list.map((_, i) => ({ rim: inner[i * 4 + 3], size: .2, near: 0, rest: .32 + .12 * chance(i, 2), late: .03 + .07 * chance(i, 4), beat: .5 + .9 * chance(i, 5), flash: -9 }));
   const lamp = [0, 0], reach = { here: 0, until: -1, width: 1 };
   // The visitor holds the light: the doorway drifts with the pointer and the small person in it walks along.
   const door = { rest: [-6, -13.5, 7.5], at: [0, 0], to: [0, 0], side: 1, walk: .1 };
 
-  // Every eye has its own reaction time and its own moment to blink.
-  const gaze = new Float32Array(n * 4), pace = list.map((_, i) => 5 + (i * 7 % 11) * .7), blink = list.map((_, i) => ({ at: 1.2 + (i * 5.3 % 9), size: 1 }));
-  const target = [.2, -6.5, 1.2], wanted = [...target];
+  // Where every eye looks and when it blinks. Left alone, the eyes look around by themselves.
+  const wanted: [number, number, number] = [.2, -6.5, 1.2], crowd = createGaze({ eyes: list, wallY, camera, start: wanted, figure: [layout === 'wide' ? -2.4 : .2, -4.2, 1.05], seed: Math.floor(Math.random() * 1e6) }), gaze = crowd.eyes;
   let active = true, gone = false, raf = 0, last = 0, clock = 0, p = 0, touched = -9, ratio = Math.min(devicePixelRatio, layout === 'wide' ? 1.5 : 2), slow = 0;
   // On a narrow screen the view shifts left, so that the visitor stays in the picture next to the main eye.
   const middle = (w: number, h: number) => layout === 'wide' && w / h < 1 ? Math.max(w / Math.max(w / iw, h / ih) / 2, iw * .44) : iw / 2;
@@ -159,24 +159,15 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
     slow = gap > 26 && gap < 400 ? slow + 1 : Math.max(0, slow - 1); if (slow > 24 && ratio > .75) { ratio *= .75; slow = 0; }
     const w = Math.round(canvas.clientWidth * ratio), h = Math.round(canvas.clientHeight * ratio);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
-    // Left alone, the wall keeps watching someone walk past.
-    const idle = clock - touched > 4;
-    if (idle) { wanted[0] = Math.sin(clock * .45) * (layout === 'wide' ? 6.5 : 2.6); wanted[2] = 1.6 + Math.sin(clock * .31) * 1.5; }
-    const near = Math.min(1, Math.max(0, p * 3.2 - .1));
+    // During the dive the main eye looks straight at the camera.
+    const near = Math.min(1, Math.max(0, p * 3.2 - .1)); crowd.step(dt, near);
     // For two seconds the wall only looks; then it starts to answer the pointer.
     const here = clock < 2 ? 0 : clock < reach.until ? 1 : 0; reach.here += (here - reach.here) * (1 - Math.exp(-dt / (here ? .25 : .7)));
     for (const k of [0, 1]) door.at[k] += (door.to[k] * reach.here - door.at[k]) * (1 - Math.exp(-dt / .3));
     if (Math.abs(door.at[0]) > .05) door.side = Math.sign(door.at[0]);
     door.walk += (door.side * Math.max(.08, .15 * Math.abs(door.at[0])) - door.walk) * (1 - Math.exp(-dt / .35));
     list.forEach(([x, z], i) => {
-      const e = 1 - Math.exp(-dt * pace[i]), own = i ? 0 : near, to = [0, 1, 2].map((k) => (target[k] = wanted[k], target[k] * (1 - own) + camera[k] * own - [x, wallY, z][k])), size = Math.hypot(...to), y = pupil[i];
-      // Eyes never hold still: now and then each one makes a tiny jump of its own.
-      if (clock > y.next) { y.next = clock + .5 + Math.random() * 2.2; y.dart = [Math.random() - .5, Math.random() - .5].map((d) => d * .05 * (1 - own)); }
-      to[0] += y.dart[0] * size; to[2] += y.dart[1] * size;
-      for (let k = 0; k < 3; k++) gaze[i * 4 + k] += (to[k] / size - gaze[i * 4 + k]) * (gaze[i * 4 + 1] ? e : 1);
-      const b = blink[i], s = clock - b.at; let shut = 0;
-      if (s > 0 && !(i === 0 && p > .02)) { shut = s < .09 ? s / .09 : s < .14 ? 1 : Math.max(0, 1 - (s - .14) / .2); if (s > .34) b.at = clock + 2.5 + Math.random() * 9; }
-      gaze[i * 4 + 3] = shut * shut * (3 - 2 * shut);
+      const y = pupil[i], shut = gaze[i * 4 + 3];
       // Pupils: wide where the pointer is, small far from it. Far eyes hear of it later, so that every change runs over the wall as a wave.
       const far = Math.hypot(x - lamp[0], z - lamp[1]), close = Math.exp(-((far / reach.width) ** 2)), after = clock - y.flash;
       y.near += (close - y.near) * (1 - Math.exp(-dt / (y.late + .016 * far)));
@@ -200,14 +191,13 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
   return {
     look(x, y, flash = false) {
       const w = canvas.clientWidth, h = canvas.clientHeight, cover = Math.max(w / iw, h / ih), px = middle(w, h) + (x - w / 2) / cover, py = (h - y) / cover, depth = 12.5;
-      wanted[0] = camera[0] + (px - iw / 2) / big / v.lens * depth; wanted[2] = camera[2] + ((py - ih / 2) / big + v.rise) / v.lens * depth; touched = clock;
+      wanted[0] = camera[0] + (px - iw / 2) / big / v.lens * depth; wanted[2] = camera[2] + ((py - ih / 2) / big + v.rise) / v.lens * depth; touched = clock; crowd.look(wanted);
       // The same point, but on the wall itself.
       const wall = wallY - camera[1]; lamp[0] = camera[0] + (px - iw / 2) / big / v.lens * wall; lamp[1] = camera[2] + ((py - ih / 2) / big + v.rise) / v.lens * wall;
       reach.width = .28 * Math.max(w, h * .9) / cover / big / v.lens * wall; reach.until = Infinity; door.to = [x / w * 2 - 1, 1 - y / h * 2];
       if (flash && clock > 2) list.forEach(([ex, ez], i) => { pupil[i].flash = clock + Math.hypot(ex - lamp[0], ez - lamp[1]) * .035; });
     },
-    leave(hold = 0) { reach.until = clock + hold;
-    },
+    leave(hold = 0) { reach.until = clock + hold; if (!hold) crowd.leave(); },
     dive(value) { p = value; request(); },
     setActive(on) { active = on; if (on) { last = performance.now(); request(); } },
     dispose() { gone = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); },
