@@ -1,55 +1,66 @@
 /* oxlint-disable next/no-img-element */
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import type { EyeWall as Wall } from '@/lib/eye-wall';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
+import type { EyePlay } from '@/lib/eye-play';
+import type { Spot } from '@/lib/eye-wall';
 import { framesAfter, isSaving } from '@/lib/frames';
 import { isStill, isTouch, span, watchScene } from '@/lib/scene';
+import { isOn, listen, toggleSound } from '@/lib/sound';
+import type { ArmCopy } from '@/lib/site-copy';
 
-/** Opening scene: the eyes follow the visitor, and scrolling dives through one pupil into the dark. */
-export default function EyeWall({ alt, children }: { alt: string; children: React.ReactNode }) {
-  const track = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null), [round, setRound] = useState(0);
+type Props = { alt: string; t: Pick<ArmCopy, 'soundOn' | 'soundOff'>; children: React.ReactNode };
+/** Opening scene: the eyes follow the visitor and answer a touch, and scrolling dives through one pupil into the dark. */
+export default function EyeWall({ alt, t, children }: Props) {
+  const track = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null), play = useRef<EyePlay | null>(null), [round, setRound] = useState(0);
+  const on = useSyncExternalStore(listen, isOn, () => false), [live, setLive] = useState(false), [spot, setSpot] = useState<Spot>();
   useEffect(() => {
     const el = track.current, surface = canvas.current;
     if (!el || !surface || isStill()) return;
     if (isSaving()) { el.classList.add('flat'); return watchScene(el, (p) => { el.style.setProperty('--p', p.toFixed(4)); el.dataset.theme = p > .66 ? 'dark' : 'light'; }); }
-    let wall: Wall | null = null, gone = false, away = false, progress = 0;
+    const pin = surface.parentElement!; let early: PointerEvent | undefined, gone = false, away = false, progress = 0;
     const layout = innerWidth / innerHeight < .62 ? 'tall' : 'wide';
     // The layers of lib/eye-wall.ts are fetched meanwhile, before the frames of the next scene.
     const layers = ['white', 'black', 'shut'].map((k) => { const i = new Image(); i.src = `/visuals/${layout === 'tall' ? 'eyes-tall' : 'eyes'}-${k}-${layout === 'tall' ? 1080 : 3000}.webp`; return i.decode(); });
     framesAfter(Promise.allSettled(layers));
     // The title grows first: setting up the drawing would make it stutter.
     const title = Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished));
-    void Promise.all([import('@/lib/eye-wall'), title]).then(([{ createEyeWall }]) => createEyeWall(surface, layout)).then((made) => {
+    void Promise.all([import('@/lib/eye-play'), title]).then(([{ playEyes }]) => playEyes(pin, surface, layout)).then((made) => {
       if (gone || away) { made.dispose(); return; }
-      wall = made; el.classList.remove('flat'); wall.dive(span(progress, .03, 1)); requestAnimationFrame(() => el.classList.add('live'));
+      play.current = made; el.classList.remove('flat'); dive(progress); requestAnimationFrame(() => el.classList.add('live')); setLive(true);
+      if (early) made.tap(early);
     }).catch(() => el.classList.add('flat'));
-    const lost = () => { if (!gone) { el.classList.remove('live'); el.classList.add('flat'); } };
+    // The last tap that comes too early is answered as soon as the wall is there.
+    const soon = (e: Event) => { early = e as PointerEvent; }; pin.addEventListener('click', soon);
+    const dive = (p: number) => play.current?.dive(p, span(p, .03, 1));
+    const lost = () => { if (!gone) { el.classList.remove('live'); el.classList.add('flat'); setLive(false); } };
     surface.addEventListener('webglcontextlost', lost);
     const stop = watchScene(el, (p) => {
       progress = p; el.style.setProperty('--p', p.toFixed(4)); el.dataset.theme = p > .66 ? 'dark' : 'light';
-      wall?.dive(span(p, .03, 1));
+      el.toggleAttribute('data-gone', p > .1); dive(p);
     });
-    const look = (e: PointerEvent) => wall?.look(e.clientX, e.clientY);
-    // A click or a tap, but not the start of a scroll and not a link.
-    const poke = (e: MouseEvent) => { if (!(e.target as Element).closest?.('a, button, input, dialog')) wall?.poke(e.clientX, e.clientY); };
-    // A finger that lets go counts as near for a moment longer, so that a tap is answered too.
-    const leave = (e: PointerEvent) => { if (e.type === 'pointerleave' || e.pointerType !== 'mouse') wall?.leave(e.pointerType === 'mouse' ? 0 : .9); };
-    const page = document.documentElement, ends = ['pointerup', 'pointercancel'] as const; ends.forEach((type) => window.addEventListener(type, leave, { passive: true })); page.addEventListener('pointerleave', leave);
-    const seen = new IntersectionObserver(([entry]) => wall?.setActive(entry.isIntersecting)); seen.observe(el);
+    const seen = new IntersectionObserver(([entry]) => play.current?.setActive(entry.isIntersecting)); seen.observe(el);
     // The still picture dives along while the drawing is away.
     const far = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { if (away) setRound((n) => n + 1); return; }
-      away = true; wall?.dispose(); wall = null; lost();
+      away = true; play.current?.dispose(); play.current = null; lost();
     }, { rootMargin: '200% 0px' }); if (isTouch()) far.observe(el);
-    window.addEventListener('pointermove', look, { passive: true }); window.addEventListener('pointerdown', look, { passive: true }); window.addEventListener('click', poke);
-    return () => { gone = true; stop(); surface.removeEventListener('webglcontextlost', lost); seen.disconnect(); far.disconnect(); wall?.dispose(); window.removeEventListener('pointermove', look); window.removeEventListener('pointerdown', look); window.removeEventListener('click', poke); ends.forEach((type) => window.removeEventListener(type, leave)); page.removeEventListener('pointerleave', leave); };
+    // The button of the keyboard stays on its eye.
+    const place = () => { if (play.current) setSpot(play.current.walk(0)); }; window.addEventListener('resize', place);
+    return () => { gone = true; stop(); surface.removeEventListener('webglcontextlost', lost); pin.removeEventListener('click', soon); window.removeEventListener('resize', place); seen.disconnect(); far.disconnect(); play.current?.dispose(); play.current = null; setLive(false); };
   }, [round]);
+  const keys = (e: React.KeyboardEvent) => {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (by && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); setSpot(play.current?.walk(by)); }
+    if (e.key === 'Enter' && e.repeat) e.preventDefault();
+  };
   return <section className="scene hero" ref={track} data-theme="light"><div className="pin">
     <picture>
       <source media="(max-aspect-ratio: 31/50)" srcSet="/visuals/eyes-tall-1080.webp" width={1080} height={1920} />
-      <img src="/visuals/eyes-2400.webp" srcSet="/visuals/eyes-1600.webp 1600w, /visuals/eyes-2400.webp 2400w" sizes="max(100vw, 240vh)" width={2400} height={1000} alt={alt} fetchPriority="high" />
+      <img src="/visuals/eyes-2400.webp" srcSet="/visuals/eyes-1600.webp 1600w, /visuals/eyes-2400.webp 2400w" sizes="max(100vw, 240vh)" width={2400} height={1000} alt={live ? '' : alt} fetchPriority="high" />
     </picture>
     <canvas key={round} ref={canvas} aria-hidden="true" />
+    {live && <button type="button" className="eye-key" aria-label={alt} style={spot && { left: spot.x, top: spot.y, width: spot.r * 2 }} onFocus={() => setSpot(play.current?.walk(0))} onKeyDown={keys} onClick={() => play.current?.press()} />}
     {children}
+    {live && <button type="button" className="eyes-sound" data-on={on} onClick={() => { if (toggleSound(.2)) void play.current?.greet(); }}>{on ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}<span className="sr-only">{on ? t.soundOn : t.soundOff}</span></button>}
   </div></section>;
 }

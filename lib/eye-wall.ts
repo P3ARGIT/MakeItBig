@@ -1,5 +1,5 @@
 import eyes from './eyes.json';
-import { createGaze, type Role } from './gaze';
+import { createGaze, type Gaze, type Role } from './gaze';
 
 /**
  * Draws the eye wall. The render supplies three layers of one view: white eyeballs, black eyeballs (which
@@ -10,8 +10,14 @@ import { createGaze, type Role } from './gaze';
  * The lids are drawn here too, as two halves of a thick shell that turn around the corners of the eye.
  * Camera and eye positions match scripts/visuals/giants.py.
  */
-export type EyeWall = { look(x: number, y: number): void; /** The visitor touches this point. Returns the eye that answers, or -1. */ poke(x: number, y: number): number; leave(hold?: number): void; dive(p: number): void; setActive(on: boolean): void; dispose(): void };
-type Layout = 'wide' | 'tall';
+export type EyeWall = Pick<Gaze, 'poke' | 'press' | 'stroke' | 'hover'> & {
+  look(x: number, y: number): void; leave(hold?: number): void;
+  /** Where the eyes are on the screen, in pixels. */ spots(): Spot[];
+  /** The eye at this point, or -1. No eye counts as smaller than `reach`. */ find(x: number, y: number, reach?: number): number;
+  dive(p: number): void; setActive(on: boolean): void; dispose(): void;
+};
+export type Spot = { x: number; y: number; r: number };
+export type Layout = 'wide' | 'tall';
 const views = { wide: { file: 'eyes', size: [3000, 1250], lens: 32 / 36, rise: .108 }, tall: { file: 'eyes-tall', size: [1080, 1920], lens: 32 * 1.6 / 36, rise: .3 } };
 const camera = [.2, -19, 1.7] as const, wallY = .3;
 
@@ -27,7 +33,7 @@ const people: Record<Layout, Colour[]> = {
 };
 
 /** Who is who on the wall. The large eyes, first in the list, show every role; neighbours never have the same one. */
-const cast: Record<Layout, Role[]> = {
+export const cast: Record<Layout, Role[]> = {
   wide: ['curious', 'tired', 'happy', 'happy', 'silly', 'happy', 'curious', 'tired', 'happy', 'normal', 'happy', 'bored', 'silly', 'happy', 'tired', 'curious', 'happy', 'happy', 'tired', 'normal', 'curious', 'happy', 'tired', 'silly', 'happy', 'curious', 'bored', 'happy', 'silly', 'normal', 'tired', 'curious', 'happy', 'tired', 'silly', 'happy'],
   tall: ['curious', 'tired', 'happy', 'happy', 'silly', 'normal', 'happy', 'tired', 'curious', 'bored', 'silly', 'happy', 'tired', 'happy', 'curious', 'normal', 'happy', 'silly', 'tired', 'happy'],
 };
@@ -219,13 +225,20 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
       const deep = wallY - camera[1]; lamp[0] = camera[0] + (px - iw / 2) / big / v.lens * deep; lamp[1] = camera[2] + ((py - ih / 2) / big + v.rise) / v.lens * deep;
       reach.width = .28 * Math.max(w, h * .9) / cover / big / v.lens * deep; reach.until = Infinity; light.to = [x / w * 2 - 1, 1 - y / h * 2];
     },
-    poke(x, y) {
-      if (clock < 2 || p > .1) return -1; wall.look(x, y);
-      const far = list.map(([ex, ez, r]) => Math.hypot(ex - lamp[0], ez - lamp[1]) / r), i = far.indexOf(Math.min(...far)); if (far[i] > 1.08) return -1;
-      pupil[i].flash = clock; crowd.poke(i); return i;
+    spots() {
+      const w = canvas.clientWidth, h = canvas.clientHeight, cover = Math.max(w / iw, h / ih), size = v.lens * big / (wallY - camera[1]) * cover;
+      return list.map(([ex, ez, r]) => { const [px, py] = project(ex, wallY, ez); return { x: w / 2 + (px - middle(w, h)) * cover, y: h - py * cover, r: r * size }; });
     },
+    find(x, y, reach = 0) {
+      const far = wall.spots().map((s) => Math.hypot(x - s.x, y - s.y) / Math.max(s.r * 1.08, reach)), i = far.indexOf(Math.min(...far)); return far[i] < 1 ? i : -1;
+    },
+    // Once the dive has begun, a hand has no hold on the wall any more.
+    poke(i, how) { const act = p > 0 ? null : crowd.poke(i, how); if (act) pupil[i].flash = clock; return act; },
+    press(i, deep) { if (!p) crowd.press(i, deep); },
+    stroke(i) { if (!p) crowd.stroke(i); },
+    hover(i) { if (!p) crowd.hover(i); },
     leave(hold = 0) { reach.until = clock + hold; if (!hold) crowd.leave(); },
-    dive(value) { p = value; request(); },
+    dive(value) { if (value > 0 && !p) crowd.calm(); p = value; request(); },
     setActive(on) { active = on; if (on) { last = performance.now(); request(); } },
     dispose() { gone = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); },
   };

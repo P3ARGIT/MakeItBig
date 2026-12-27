@@ -18,7 +18,8 @@
  *
  * Every eye also plays a role (`cast`): one is bored, one smiles, one can hardly stay awake. None of them is angry. The role shapes the lids at rest, and now
  * and then an eye that nobody disturbs gives a short act: it rolls, nods off, bounces or spins. An eye that is touched
- * blinks hard and answers with its own act, whoever is watching.
+ * blinks hard and answers with its own act, whoever is watching. Touched again soon it knows you, and the third time it
+ * laughs, each role in its own way. Touch five eyes in a row and the whole wall plays peekaboo.
  */
 export type Point = readonly [x: number, y: number, z: number];
 export type Gaze = {
@@ -36,10 +37,25 @@ export type Gaze = {
   look(point: Point): void;
   /** The pointer has left: attention fades sooner. */
   leave(): void;
-  /** The visitor touches eye i: it blinks hard and gives its own answer. A few neighbours look up. */
-  poke(i: number): void;
+  /** The visitor touches eye i: it blinks hard and gives its own answer. A few neighbours look up. `held`: it was let go after a long press. `hint`: it only shows that it can. Null when it is busy with something bigger. */
+  poke(i: number, how?: 'tap' | 'held' | 'hint'): Act | null;
+  /** A hand on the lid of eye i pushes it down: 0 is off, 1 is shut. */
+  press(i: number, deep: number): void;
+  /** A hand passes over eye i: half a blink. */
+  stroke(i: number): void;
+  /** The pointer rests on eye i, or on none (-1): its lid lifts a little. */
+  hover(i: number): void;
+  /** Everything that the hand has started ends now. */
+  calm(): void;
   /** One frame. `hold` turns the first eye to the camera, from 0 (free) to 1 (straight into the lens). */
   step(dt: number, hold?: number): void;
+};
+/** What a touched eye is going to do, for the sound. Times in seconds from now. */
+export type Act = {
+  /** The role that it plays: its own, except after a long press. */ as: Role; /** First, second or third touch in a row. */ nth: number;
+  /** Until it begins, and its length. */ wait: number; long: number; /** Two draws. */ kind: number; way: number;
+  /** The neighbours that look up, and when. */ seen: { k: number; wait: number }[];
+  /** This touch starts peekaboo: when every lid shuts, and when all open. */ boo?: { shut: number[]; open: number };
 };
 type Scene = { eyes: number[][]; wallY: number; camera: Point; figure: Point; start: Point; cast?: Role[]; seed?: number };
 
@@ -65,6 +81,10 @@ export const tuning = {
   mood: 14, squint: [1.1, 3], few: .14,
   /** A full squint: how far the edges stay above and below the middle of the pupil, and the highest the lower lid can go. */
   slit: [.19, .21], raise: .46,
+  /** Seconds in which an eye remembers a touch, how many different eyes make the wall play, and the quiet before it plays again. */
+  memory: 4, crowd: 5, rested: 30,
+  /** How fast the lid goes down under a hand and up again, per second. */
+  push: 50, free: 26,
   /** How fast lids move, per second: lifting, sinking, tightening, letting go, and against a flash. */
   lift: 15, sink: 3.6, tighten: 10, loosen: 5.5, guard: 30,
 };
@@ -80,7 +100,7 @@ const tempers = {
 /** What a role does to a face without a face. `lid` and `floor`: how far the upper lid stays above and the lower lid below the middle of the pupil. `slant` lowers the upper
  *  lid on the side of the main eye, `arch` lifts its middle, `smile` lifts the middle of the lower lid. `wide`: how far the lid is pulled open. `lens`: how often it stares at the visitor. */
 type Part = { temper: Temper; lid: number; floor: number; slant: number; arch: number; smile: number; wide: number; pupil: number; away: [number, number]; lens: number; act: number; long: [number, number] };
-const plain: Part = { temper: { pause: 1, range: 1, blinks: 1, social: .5, slow: 1, drop: .1, squint: .4, doze: 0, jolt: .7 }, lid: 9, floor: 9, slant: 0, arch: 0, smile: 0, wide: 0, pupil: 1, away: [0, 0], lens: .34, act: 0, long: [0, 0] };
+const plain: Part = { temper: { pause: 1, range: 1, blinks: 1, social: .5, slow: 1, drop: .1, squint: .4, doze: 0, jolt: .7 }, lid: 9, floor: 9, slant: 0, arch: 0, smile: 0, wide: 0, pupil: 1, away: [0, 0], lens: .34, act: 0, long: [1.2, 1.5] };
 export const roles = {
   normal: plain,
   bored: { ...plain, temper: { pause: 1.9, range: .7, blinks: 1.1, social: .08, slow: 1.4, drop: .2, squint: 0, doze: .1, jolt: .35 }, lid: .16, floor: .5, slant: -.12, arch: -.03, pupil: .85, away: [.3, .05], lens: .1, act: 9, long: [1.9, 2.5] },
@@ -91,6 +111,8 @@ export const roles = {
 } satisfies Record<string, Part>;
 export type Role = keyof typeof roles;
 type Temper = { pause: number; range: number; blinks: number; social: number; slow: number; drop: number; squint: number; doze: number; jolt: number };
+/** The laugh of every role at the third touch: the height of its bounces in degrees, and how far the cheek closes the eye. */
+const laughs: Record<Role, [size: number, grin: number]> = { normal: [2, .6], bored: [4, .65], tired: [1.5, 1], curious: [6, .6], happy: [8, 1], silly: [5, .85] };
 /** Acts at the same time, as a share of the wall, and how strong a role shows: at rest, during an act and towards the visitor. */
 const stage = { few: .16, rest: .85, act: 1.3, visitor: .7 };
 const order = ['calm', 'curious', 'sleepy', 'nervous', 'calm', 'lazy', 'curious'] as const;
@@ -121,7 +143,7 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, cast = []
       slow: t.heft * sqrt(r) * temper.slow, pace: 5 + (i * 7 % 11) * .7, lens: aim(i, camera),
       // Between rest and visitor: an idle eye keeps coming back to about here.
       home: aim(i, camera).map((v, k) => v * .5 + part.away[k] * (k || i % 2 ? 1 : -1)) as [number, number],
-      role, part, turn: list[0][0] >= list[i][0] ? 1 : -1, mien: { x: stage.rest, v: 0 }, grin: { x: 0, v: 0 }, lean: { x: list[0][0] >= list[i][0] ? 1 : -1, v: 0 }, shown: at, act: null as null | { from: number; until: number; way: number; kind: number; asked?: boolean }, next2: 1.2 + whim() * part.act,
+      role, part, turn: list[0][0] >= list[i][0] ? 1 : -1, mien: { x: stage.rest, v: 0 }, grin: { x: 0, v: 0 }, lean: { x: list[0][0] >= list[i][0] ? 1 : -1, v: 0 }, shown: at, act: null as null | { from: number; until: number; way: number; kind: number; as: Role; /** Which touch it answers, 0 for none. */ nth: number }, touch: { at: -99, nth: 0, way: 1 }, hand: { x: 0, v: 0 }, deep: 0, raised: { x: 0, v: 0 }, shut: 0, next2: 1.2 + whim() * part.act,
       at, from: at, goal: at, slip: [0, 0], begin: 0, end: 0, moving: false, chase: false, fix: null as null | [number, number],
       next: .8 + 3.4 * rnd() * temper.pause, looks: 1 + Math.floor(rnd() * 3), cue: null as null | { at: number; to: [number, number]; hold: number; mood?: Mood['kind'] },
       watching: false, heard: Infinity, patience: 0,
@@ -132,15 +154,17 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, cast = []
     };
   });
   type Eye = (typeof crowd)[number];
+  const playing = () => !!boo && clock < boo.end;
   /** The nearest eyes first, for every eye. */
   const near = list.map(([x, z], i) => list.map((e, k) => ({ k, far: hypot(e[0] - x, e[1] - z) })).filter((e) => e.k !== i).sort((a, b) => a.far - b.far));
 
+  let hovered = -1, touched = -99, row: number[] = [], rested = true, boo: null | { shut: number[]; open: number; end: number } = null;
   let clock = 0, moved = -Infinity, hold = 0, pointer: Point = [...start];
   const due = { notice: between(3, 6), figure: between(6, 10), pair: between(4, 9) };
 
   const blink = (e: Eye, deep = 1, twice = false) => {
     const k = (.85 + .4 * sqrt(e.r)) * (.6 + .4 * e.temper.slow) * (.9 + .25 * e.whim()), w = e.wink;
-    w.from = clock; w.base = w.shut; w.close = .095 * k; w.stay = (deep < 1 ? .015 : .045) * k; w.open = .4 * k; w.deep = deep; w.twice = twice;
+    w.from = clock; w.base = max(w.shut, e.shut); w.close = .095 * k; w.stay = (deep < 1 ? .015 : .045) * k; w.open = .4 * k; w.deep = deep; w.twice = twice;
     w.at = clock + max(1.4, t.blink * e.temper.blinks * (.25 + 1.5 * e.whim() ** 1.3));
   };
   const jump = (e: Eye, i: number, to: [number, number], stay: number, chase = false) => {
@@ -192,12 +216,15 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, cast = []
   };
 
   const step = (dt: number, held = 0) => {
-    clock += dt; direct(); let moods = 0, acts = 0; for (const e of crowd) { if (e.mood) moods++; if (e.act) acts++; } hold += (held - hold) * (1 - exp(-dt * 9)); const quiet = clock - moved;
+    clock += dt; if (boo && clock > boo.end + 4.5) boo = null; direct(); let moods = 0, acts = 0; for (const e of crowd) { if (e.mood) moods++; if (e.act) acts++; } hold += (held - hold) * (1 - exp(-dt * 9)); const quiet = clock - moved;
     for (let i = 0; i < n; i++) {
       const e = crowd[i], { rnd, temper, wink } = e;
+      // Behind its closed lid an eye forgets what it was doing and turns to the visitor.
+      const hidden = boo && clock > boo.shut[i] + .15 && clock < boo.end;
+      if (hidden) { e.act = e.mood = e.cue = e.fix = null; e.moving = e.watching = false; e.heard = Infinity; e.at = [...e.lens]; e.slip = [0, 0]; e.next = boo!.end + (i ? .1 + e.pace * .15 : 3); e.next2 = max(e.next2, boo!.end + 2); if (clock > boo!.open) arousal[i] = .9; }
       if (!e.watching && clock >= e.heard) {
         e.heard = Infinity; e.watching = true; e.cue = null; e.patience = t.patience + min(3.2, -Math.log(1 - rnd() * .99)) * t.linger * (.6 + .4 * temper.pause); arousal[i] = 1;
-        if (e.act && !e.act.asked) { e.at = [...e.shown]; e.act = null; } // From where the act has brought it.
+        if (e.act && !e.act.nth) { e.at = [...e.shown]; e.act = null; } // From where the act has brought it.
         jump(e, i, aim(i, pointer), 0, true);
       } else if (e.watching && quiet > e.patience) { e.watching = false; e.looks = rnd() < .5 ? 0 : 1; e.next = clock; }
 
@@ -224,35 +251,53 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, cast = []
 
       // The role, and its acts. An act needs an eye at rest and gives way as soon as the visitor is there.
       const { part, mien, whim: luck } = e;
-      if (e.act && (clock > e.act.until || (arousal[i] > .7 && !e.act.asked))) { e.act = null; e.next = min(e.next, clock + .3 + .5 * luck()); }
+      if (e.act && (clock > e.act.until || (arousal[i] > .7 && !e.act.nth))) { e.act = null; e.next = min(e.next, clock + .3 + .5 * luck()); }
       if (part.act && !e.act && clock > e.next2) {
         if (e.watching || e.moving || e.cue || e.mood || acts >= max(2, n * stage.few) || (!i && held > 0)) e.next2 = clock + .5 + luck();
-        else { const long = (part.long[0] + (part.long[1] - part.long[0]) * luck()) * (.75 + .25 * sqrt(e.r)); acts++; e.act = { from: clock, until: clock + long, way: luck() < .5 ? -1 : 1, kind: luck() }; e.next2 = clock + long + part.act * (.5 + luck()); }
+        else { const long = (part.long[0] + (part.long[1] - part.long[0]) * luck()) * (.75 + .25 * sqrt(e.r)); acts++; e.act = { from: clock, until: clock + long, way: luck() < .5 ? -1 : 1, kind: luck(), as: e.role, nth: 0 }; e.next2 = clock + long + part.act * (.5 + luck()); }
       }
       let show = e.watching ? stage.visitor : stage.rest + .1 * sin(a * .31), lean = e.turn, swell = 1, nod = 0, laugh = 0, doze = 0;
       if (e.act && clock > e.act.from) {
-        const { from, until, way, kind, asked } = e.act, long = until - from, u = unit((clock - from) / long), hush = smooth(unit(min(u, 1 - u) * 5)); show = stage.rest + (stage.act - stage.rest) * hush;
+        const { from, until, way, kind, as, nth } = e.act, long = until - from, u = unit((clock - from) / long), hush = smooth(unit(min(u, 1 - u) * 5)); show = stage.rest + (stage.act - stage.rest) * hush;
         const go = (x: number, y: number, k: number) => { side += (x - side) * k; up += (y - up) * k; };
-        if (e.role === 'bored') { // The eye rolls over the top, the lid follows late, then it sinks with a sigh.
-          const w = smooth(unit(u / .62)), k = smooth(unit(u * 7)) * (1 - smooth(unit((u - .6) / .3))); go(e.home[0] * .3 - way * cos(w * Math.PI) * 34 * deg, (-4 + 21 * sin(w * Math.PI)) * deg, k); nod = -.5 * k; show += .35 * smooth(unit((u - .6) / .2)) * hush;
-        } else if (e.role === 'tired') { // It nods off in steps, sinks away, starts up wide awake and is heavy again at once.
-          const w = asked ? unit(u * 1.25 - .25) : u, fall = smooth(unit(w / .22)) * .45 + smooth(unit((w - .27) / .2)) * .35 + smooth(unit((w - .52) / .1)) * .2, wake = smooth(unit((w - .72) * 26)); doze = fall * (1 - wake); go(side * .4, -12 * deg * fall, doze); show *= 1 - (asked ? max(wake * (1 - smooth(unit((w - .86) * 8))), 1 - smooth(unit(w * 6))) : wake * (1 - smooth(unit((w - .86) * 8))));
-        } else if (e.role === 'curious') { // A double take: a glance aside, straight back, lids wide, head to the other side.
+        /** Small bounces that die down, and a cheek that pushes the eye into an arc. */
+        const ha = (size: number, grin: number) => { const v = (clock - from) * 2.6; up += Math.abs(sin(v * Math.PI)) * size * deg * (1 - u) * smooth(unit(u * 12)); laugh = hush * grin * (.8 + .2 * Math.abs(cos(v * Math.PI))) * unit((.8 - u) * 5); };
+        if (nth > 2) { // It gives in and laughs.
+          ha(...laughs[as]);
+          if (as === 'normal') go(side + way * 15 * deg, -9 * deg, hush * .8); // It tries to hide it.
+          else if (as === 'bored') go(e.home[0] - way * 30 * deg, 5 * deg, smooth(unit((u - .5) * 6)) * hush); // Once, and it looks away.
+          else if (as === 'tired') doze = .5 * hush;
+          else if (as === 'curious') swell = 1 + .35 * hush;
+          else if (as === 'happy') { doze = .7 * hush * smooth(unit((.62 - u) * 8)); swell = 1 + .4 * smooth(unit((u - .55) * 5)) * hush; } // Laughs itself shut, then beams.
+          else if (as === 'silly') { const k = smooth(unit((.4 - u) * 8)); laugh *= 1 - k; swell = 1 + .5 * sin(u * 34) * hush; go(sin(u * 30) * 8 * deg, cos(u * 30) * 5 * deg, k * hush); } // Still dizzy.
+        } else if (as === 'bored') { // The eye rolls over the top, the lid follows late, then it sinks with a sigh. The second time it gives up halfway.
+          const w = nth > 1 ? .5 * sin(u * Math.PI) : smooth(unit(u / .62)), k = smooth(unit(u * 7)) * (1 - smooth(unit((u - .6) / .3))); go(e.home[0] * .3 - way * cos(w * Math.PI) * 34 * deg, (-4 + 21 * sin(w * Math.PI)) * deg, k); nod = -.5 * k; show += .35 * smooth(unit((u - .6) / .2)) * hush;
+        } else if (as === 'tired' && nth > 1) { doze = .55 * hush; go(side * .5, -5 * deg, hush); // Halfway is far enough.
+        } else if (as === 'tired') { // It nods off in steps, sinks away, starts up wide awake and is heavy again at once.
+          const w = nth ? unit(u * 1.25 - .25) : u, fall = smooth(unit(w / .22)) * .45 + smooth(unit((w - .27) / .2)) * .35 + smooth(unit((w - .52) / .1)) * .2, wake = smooth(unit((w - .72) * 26)); doze = fall * (1 - wake); go(side * .4, -12 * deg * fall, doze); const up2 = wake * (1 - smooth(unit((w - .86) * 8))); show *= 1 - (nth ? max(up2, 1 - smooth(unit(w * 6))) : up2);
+        } else if (as === 'curious' && nth > 1) { // From the pointer to you.
+          const k = smooth(unit((u - .3) * 14)) * (1 - smooth(unit((u - .85) * 7))); go(...e.lens, k); lean *= 1 - 2 * k; swell = 1 + .35 * hush;
+        } else if (as === 'curious') { // A double take: a glance aside, straight back, lids wide, head to the other side.
           const k = u < .22 ? smooth(unit(u * 14)) : 1 - smooth(unit((u - .3) * 16)); go(e.at[0] + way * 17 * deg, e.at[1] + 3 * deg, k); lean *= 1 - 2 * smooth(unit((u - .3) * 9)) * (1 - smooth(unit((u - .85) * 7))); swell = 1 + .3 * hush;
-        } else if (e.role === 'happy' || e.role === 'normal') { // It laughs: small bounces that die down, and a cheek that pushes the eye into an arc.
-          const v = (clock - from) * 2.6; up += Math.abs(sin(v * Math.PI)) * 5.5 * deg * (1 - u) * smooth(unit(u * 12)); laugh = hush * (.8 + .2 * Math.abs(cos(v * Math.PI))) * unit((.8 - u) * 5);
-        } else if (e.role === 'silly') {
-          if (kind < .62) { const w = u * u * (3 - 2 * u) * (kind < .3 ? 3 : 2) * 2 * Math.PI * way; go(sin(w) * 25 * deg, (3 + cos(w) * 13) * deg, hush); swell = 1 + .5 * sin(u * 21) * hush; } // Round and round.
-          else { go(e.turn * 38 * deg, -8 * deg, hush); swell = 1 + (way > 0 ? .5 : -.45) * hush; lean = e.turn * (1 + sin(clock * 9) * .5 * hush); } // Squinting at its own nose.
-        }
+        } else if (as === 'happy') ha(nth > 1 ? 9 : 5.5, 1);
+        else if (as === 'normal') { ha(1.2, .4); if (nth > 1) doze = smooth(unit(u * 5)) * (1 - smooth(unit((u - .5) * 3))); // A small smile, and then a slow wink.
+        } else if (kind < .62) { // Round and round, and at the second touch once back.
+          const w = u * u * (3 - 2 * u) * (nth > 1 ? 1 : kind < .3 ? 3 : 2) * 2 * Math.PI * way; go(sin(w) * 25 * deg, (3 + cos(w) * 13) * deg, hush); swell = 1 + .5 * sin(u * 21) * hush;
+        } else { go(e.turn * 38 * deg, -8 * deg, hush); swell = 1 + (way > 0 ? .5 : -.45) * hush; lean = e.turn * (1 + sin(clock * 9) * .5 * hush); } // Squinting at its own nose.
       } else if (e.role === 'silly') swell = 1 + .32 * sin(a * .9) + .1 * sin(a * 3.1);
+      if (boo && clock > boo.open + .45 && clock < boo.end) { const u = (clock - boo.open - .45) / (boo.end - boo.open - .45), v = (clock - boo.open) * 2.6 + e.phase * .003; up += Math.abs(sin(v * Math.PI)) * 6 * deg * (1 - u) * smooth(unit(u * 8)); laugh = .95 * smooth(unit(min(u, 1 - u) * 5)); }
+      // Afterwards the main eye keeps looking and its pupil slowly opens: come in.
+      if (boo && !i) swell += .7 * smooth(unit((clock - boo.end) / 1.5)) * smooth(unit((boo.end + 4.5 - clock) / 1.5));
+      // Under a hand that stays, the lid shuts; a bored eye keeps a slit, a curious one peeks and a happy one purrs.
+      const kept = e.deep > .9, purr = kept && e.role === 'happy', down = boo && clock > boo.shut[i] && clock < boo.open ? 1 : !kept ? e.deep : e.role === 'bored' ? .86 : e.role === 'curious' ? .8 : purr ? .45 : 1;
+      pull(e.hand, down, down > e.hand.x ? t.push : t.free, dt); pull(e.raised, i === hovered ? 1 : 0, i === hovered ? 40 : 19, dt); if (purr) laugh = .92 + .08 * sin(clock * 38);
       e.shown = [side, up]; pull(e.lean, lean, 16, dt); lean = e.lean.x;
-      pull(mien, show * (1 - (e.act?.asked ? 0 : .75) * unit(arousal[i] * 1.3 - .3)), show > mien.x ? 9 : 6, dt);
+      pull(mien, show * (1 - (e.act?.nth ? 0 : .75) * unit(arousal[i] * 1.3 - .3)), show > mien.x ? 9 : 6, dt);
 
       // Moods. They fill the rests that the gaze takes anyway, and only a few eyes have one at the same time.
       const { whim, squint, drop } = e, pace = 1 / e.ease;
       if (e.mood && (clock > e.mood.until || (e.moving && e.mood.kind === 'squint' && !e.watching && clock > e.mood.from + .3) || (e.mood.kind === 'doze' && arousal[i] > .3))) { const was = e.mood; e.mood = null; if (was.kind === 'doze') { feel(e, 'wide', 0, .3 + .5 * whim(), .6 + .4 * whim()); if (whim() < .5) wink.at = min(wink.at, clock + .4 + .3 * whim()); } }
-      if (!e.mood && !e.act && clock > e.feel && settled[i] > .3 && arousal[i] < .75) {
+      if (!e.mood && !e.act && !playing() && clock > e.feel && settled[i] > .3 && arousal[i] < .75) {
         const rest = e.watching ? 9 : e.next - clock, kind = whim();
         if (moods >= max(2, n * t.few) || rest < 1) e.feel = clock + .4 + whim();
         else if (kind < temper.doze && !e.watching) { moods++; feel(e, 'doze', 0, 5 + 5 * whim()); }
@@ -268,7 +313,7 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, cast = []
       // Dozing: the lid slips down in steps.
       if (mood?.kind === 'doze' && clock > mood.next) { mood.next = clock + .5 + 1.3 * whim(); mood.deep = mood.next > mood.until ? mood.deep : min(1.5, mood.deep + .06 + .14 * whim()); }
 
-      const awake = max(min(1, arousal[i] * 1.25) * (e.act?.asked && e.role === 'tired' ? 1 - doze : 1), mood?.kind === 'wide' ? mood.deep : 0, part.wide * unit(mien.x)), hang = (temper.drop + (mood?.kind === 'doze' ? mood.deep - 1 : 0) + e.set + .014 * sin(a * .57) + .008 * sin(a * 1.7)) * (1 - awake);
+      const awake = max(min(1, arousal[i] * 1.25) * (e.act?.nth && e.role === 'tired' ? 1 - doze : 1), mood?.kind === 'wide' ? mood.deep : 0, part.wide * unit(mien.x)), hang = (temper.drop + (mood?.kind === 'doze' ? mood.deep - 1 : 0) + e.set + .014 * sin(a * .57) + .008 * sin(a * 1.7)) * (1 - awake);
       pull(drop, hang, (hang < drop.x ? t.lift : t.sink) * pace, dt);
       // Light in the eyes: narrow at once, then slowly trusting it again.
       const hit = clock - e.flash.at, guard = hit > 0 && hit < 3 ? e.flash.hard * exp(-max(0, hit - .22) / .35) : 0;
@@ -283,14 +328,14 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, cast = []
       const much = unit(mien.x), extra = max(0, mien.x - 1); let slant = part.slant * mien.x * lean, arch = part.arch * mien.x, smile = part.smile * mien.x; const grin = e.grin; pull(grin, laugh, 11, dt);
       over += (min(over, max(ride, -low + .2) + part.lid * (1 - .55 * extra) + (part.lid > 1 ? 0 : nod * -.35)) - over) * much * (1 - tight); under += (max(under, min(-low + t.raise + .06, ride - part.floor * (1 - .35 * extra))) - under) * much * (1 - tight);
       if (grin.x > .001) { const mid = ride + .02; over += (mid + .1 - over) * grin.x; under += (mid - .1 - under) * grin.x; arch += (.2 - arch) * grin.x; smile += (.27 - smile) * grin.x; }
-      over = top - above(top - over); under = -low + above(under + low); over = max(over, under + .07);
+      over += .1 * span * e.raised.x; over = top - above(top - over); under = -low + above(under + low); over = max(over, under + .07);
 
       // The blink, on top of any posture. A lid lands hard and leaves slowly.
       const still = i || (hold < .01 && !held); if (clock >= wink.at && still) { const kind = whim(); blink(e, kind < .22 ? .4 + .3 * whim() : 1, kind > .92); if (mood?.kind === 'doze' || (temper.doze > .4 && whim() < .4)) { wink.close *= 1.9; wink.stay *= 3; wink.open *= 1.7; } }
       const s = clock - wink.from, u = s < wink.close ? 0 : unit((s - wink.close - wink.stay) / wink.open); let shut = 0;
       if (s < wink.close) shut = wink.base + (wink.deep - wink.base) * (1 - (1 - (s / wink.close) ** 1.8) ** 1.5); else shut = wink.deep * (1 - opened(u));
       wink.shut = shut; if (wink.twice && u > .3) blink(e);
-      shut = max(shut, doze); under += .068 * shut; over += (under - over) * shut; up -= .06 * shut;
+      shut = e.shut = max(shut, doze, unit(e.hand.x)); under += .068 * shut; over += (under - over) * shut; up -= .06 * shut;
       if (!i && hold > .001) { side += (e.lens[0] - side) * hold; up += (e.lens[1] - up) * hold; over += (top - over) * hold; under -= (under + low) * hold; }
       const calm = (1 - shut) * (i ? 1 : 1 - hold); slant *= calm; arch *= calm; smile *= calm;
       shape[i * 4] = slant; shape[i * 4 + 1] = arch; shape[i * 4 + 2] = smile; shape[i * 4 + 3] = 1 + (part.pupil * swell - 1) * unit(mien.x + .1);
@@ -301,17 +346,42 @@ export function createGaze({ eyes: list, wallY, camera, figure, start, cast = []
   step(0);
   return {
     eyes, lids, shape, arousal, settled, step,
-    poke(i) {
-      const e = crowd[i], long = e.part.long[1] || roles.happy.long[1], wait = .3 * sqrt(e.r); if (!i && hold > .01) return;
-      e.cue = e.mood = null; e.flash = { at: clock, hard: .5 * e.temper.jolt }; arousal[i] = 1; blink(e); e.wink.close *= .7;
-      e.act = { from: clock + wait, until: clock + wait + long * (.75 + .25 * sqrt(e.r)), way: e.whim() < .5 ? -1 : 1, kind: e.whim(), asked: true }; e.next2 = e.act.until + e.part.act;
+    poke(i, how = 'tap') {
+      if ((!i && hold > .01) || playing()) return null;
+      const e = crowd[i], { role, touch } = e, held = how === 'held', tap = how === 'tap', wait = held ? .05 : .3 * sqrt(e.r); let nth = 1;
+      if (tap) {
+        nth = touch.nth = clock - touch.at < t.memory ? min(3, touch.nth + 1) : 1; touch.at = clock;
+        if (clock - touched > t.rested) rested = true;
+        if (clock - touched > t.memory) row = [];
+        touched = clock; if (!row.includes(i)) row.push(i);
+      }
+      // After a long press it opens wide and looks twice. A tired eye stays half asleep, and a silly one was wound up.
+      const as = !held || role === 'silly' ? role : role === 'tired' ? 'tired' : 'curious', way = nth === 2 ? -touch.way : e.whim() < .5 ? -1 : 1, kind = held || nth > 1 ? .1 : e.whim(); if (held && as === 'tired') nth = 2;
+      let long = roles[as].long[1] * [1, .7, .85][nth - 1] * (.75 + .25 * sqrt(e.r)); if (as === 'tired') long = min(long, 2.5 - wait); touch.way = way;
+      // An act that is cut short goes on from where it has brought the eye.
+      if (e.act) { e.watching = true; e.patience = t.patience; jump(e, i, aim(i, pointer), 0, true); e.from = e.at = [...e.shown]; }
+      e.cue = e.mood = null; e.deep = 0; arousal[i] = 1; if (!held) { e.flash = { at: clock, hard: .5 * e.temper.jolt }; blink(e); e.wink.close *= .7; }
+      e.act = { from: clock + wait, until: clock + wait + long, way, kind, as, nth }; e.next2 = e.act.until + e.part.act;
       // The neighbours are only curious: one after the other they look at the eye that was touched.
-      const [x, z, r] = list[i]; let left = 4;
-      for (const { k, far } of near[i]) { if (!left || far > 6) break; left--; if (k && !crowd[k].act) { if (free(k)) tell(k, .25 + .1 * far, [x, wallY - r * 1.5, z], 1.6); feel(crowd[k], 'wide', .25 + .1 * far, 1.1, .7); } }
+      const [x, z, r] = list[i], seen: Act['seen'] = []; let left = 4;
+      for (const { k, far } of near[i]) { if (!left || far > 6) break; left--; if (k && !crowd[k].act) { const wait = .25 + .1 * far; seen.push({ k, wait }); if (free(k)) tell(k, wait, [x, wallY - r * 1.5, z], 1.6); feel(crowd[k], 'wide', wait, 1.1, .7); } }
+      const act: Act = { as, nth, wait, long, kind, way, seen };
+      if (tap && rested && row.length === t.crowd) {
+        // Peekaboo: the lids shut in a wave from here, half a second of nothing but white, and then all of them at once.
+        const shut = list.map(([ex, ez]) => .55 + .025 * hypot(ex - x, ez - z)), open = max(...shut) + .65;
+        act.boo = { shut, open }; boo = { shut: shut.map((s) => clock + s), open: clock + open, end: clock + open + 1.6 }; rested = false; row = [];
+      }
+      return act;
     },
+    press(i, deep) { crowd[i].deep = deep; },
+    stroke(i) { const e = crowd[i]; if (!playing()) { arousal[i] = max(arousal[i], .6); blink(e, .55); } },
+    hover(i) { hovered = i; },
+    calm() { hovered = -1; boo = null; crowd.forEach((e) => { e.deep = 0; }); },
     look(point) {
-      if (hypot(point[0] - pointer[0], point[2] - pointer[2]) < .01) return;
+      const far = hypot(point[0] - pointer[0], point[2] - pointer[2]); if (far < .01) return;
       pointer = [...point]; moved = clock;
+      // A finger that taps somewhere else is there at once. An eye that was on its way starts again from where it is.
+      if (far > 1) crowd.forEach((e, i) => { if (e.moving && e.chase) jump(e, i, aim(i, pointer), 0, true); });
       // Where that is on the wall, as the visitor sees it.
       const k = (wallY - camera[1]) / (point[1] - camera[1]), x = camera[0] + (point[0] - camera[0]) * k, z = camera[2] + (point[2] - camera[2]) * k;
       crowd.forEach((e, i) => { if (!e.watching && e.heard === Infinity) e.heard = clock + t.react + t.wave * hypot(list[i][0] - x, list[i][1] - z) + e.rnd() * .22 * e.temper.slow; });

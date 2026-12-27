@@ -27,7 +27,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
   return <>
     <SiteHeader locale={locale} paths={homePaths} t={headerCopy(locale)} />
     <main id="content">
-      <EyeWall alt={t.heroAlt}><div className="hero-copy"><h1><Headline text={t.heroTitle} lang={t.heroTitle === siteCopy.en.heroTitle ? 'en' : undefined} /> <small>{t.heroText}</small></h1></div><TypeStart /></EyeWall>
+      <EyeWall alt={t.heroAlt} t={{ soundOn: t.soundOn, soundOff: t.soundOff }}><div className="hero-copy"><h1><Headline text={t.heroTitle} lang={t.heroTitle === siteCopy.en.heroTitle ? 'en' : undefined} /> <small>{t.heroText}</small></h1></div><TypeStart /></EyeWall>
 
       <div id="services">
         <OpeningFace alt={t.insideAlt}>
