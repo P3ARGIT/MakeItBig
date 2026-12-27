@@ -43,7 +43,7 @@ export async function playEyes(pin: HTMLElement, canvas: HTMLCanvasElement, layo
 
   type Hand = { id: number; mouse: boolean; x: number; y: number; eye: number; timers: ReturnType<typeof setTimeout>[]; held: boolean; strokes: boolean };
   let hand: Hand | null = null, last = 0; const stroked = new Map<number, number>();
-  const words = (e: Event) => !!(e.target as Element).closest('a, button, .hero-copy');
+  const words = (e: Event) => !!(e.target as Element).closest('a, button');
   const find = (e: PointerEvent) => wall.find(e.clientX, e.clientY, e.pointerType === 'mouse' ? 0 : finger);
   const hover = (i: number) => { wall.hover(i); pin.style.cursor = i < 0 ? '' : 'pointer'; };
   /** Takes the hand off the lid. */
