@@ -1,7 +1,8 @@
 /* Project assistant panel and the private owner studio. */
 .project-start { width: min(620px, 100%); }
 .composer { display: flex; background: #fff; color: var(--ink); border-radius: 99px; padding: 6px; }
-.composer:focus-within { outline: 3px solid var(--orange); outline-offset: 2px; }
+.composer:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.composer textarea:focus-visible { box-shadow: none; }
 .input-wrap { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
 .composer textarea { width: 100%; resize: none; border: 0; outline: 0; background: none; font: inherit; font-size: 19px; line-height: 1.4; padding-block: 13px; padding-inline: 22px 10px; max-height: 120px; scrollbar-width: none; }
 .type-placeholder { position: absolute; inset-block: 0; inset-inline: 22px 8px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; font-size: 19px; color: var(--soft); pointer-events: none; }

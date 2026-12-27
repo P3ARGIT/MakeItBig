@@ -3,7 +3,7 @@ import { assistantCopy, type AssistantCopy } from './assistant-copy';
 import { languages, isSource, sourceLocales, type Locale, type SourceLocale, type WorldLocale } from './languages';
 import { quoteCopy, type QuoteCopy } from './quote-copy';
 import { sectors, sectorSlugs, services, serviceSlugs, type SectorCopy, type SectorSlug, type ServiceCopy, type ServiceSlug } from './services';
-import { siteCopy, type HeaderCopy, type SiteCopy, type ViewerCopy } from './site-copy';
+import { quoteShort, siteCopy, type HeaderCopy, type SiteCopy, type ViewerCopy } from './site-copy';
 
 /** `long` holds what only nl, fr and en have. Pages in the other languages leave those sections out. */
 type ServiceLong = Pick<ServiceCopy, 'uses' | 'gets' | 'bring' | 'choices' | 'faq'>;
@@ -29,7 +29,7 @@ export const copyOf = (l: Locale): Copy => (isSource(l) ? written[l] : files[`./
 export const worldLocales = languages.map((l) => l.code).filter((l): l is WorldLocale => !isSource(l) && Boolean(copyOf(l)));
 export const worldLocale = (path: string) => worldLocales.find((l) => l.toLowerCase() === path);
 
-export const headerCopy = (l: Locale): HeaderCopy => { const { skip, menu, close, home, languages: label, nav, quote } = copyOf(l).site; return { skip, menu, close, home, languages: label, nav, quote }; };
+export const headerCopy = (l: Locale): HeaderCopy => { const { skip, menu, close, home, languages: label, nav, quote } = copyOf(l).site; return { skip, menu, close, home, languages: label, nav, quote, quoteShort: quoteShort[l] }; };
 export const viewerCopy = (l: Locale): ViewerCopy => { const { processTitle, viewerStages, viewerLabel, viewerStage, viewerFail } = copyOf(l).site; return { processTitle, viewerStages, viewerLabel, viewerStage, viewerFail }; };
 
 /** Names to show, with the English one that is stored for Dries. */
