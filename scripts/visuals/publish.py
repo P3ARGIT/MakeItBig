@@ -1,10 +1,11 @@
 """Turns the finished renders into the web images: python publish.py <folder with PNG renders>
-Or only a part of them:                        python publish.py --stills|--face|--arm|--moves <folder> [names]
+Or only a part of them:                        python publish.py --stills|--face|--arm|--moves|--tunnel <folder> [names]
 
 Expects one PNG per line of framings.txt, named after its first word. The line `face` stands for 32 frames of the scene `opening`:
 op-01.png, op-03.png ... op-63.png.
 `--arm` expects the layers of the finished arm (see framings.txt) and writes public/visuals/arm and lib/arm.json.
 `--moves` expects the frames of the films in lib/moves.json as <scene>-<kk>.png, kk from 00, in one folder.
+`--tunnel` expects the folder of tunnel.py and writes public/visuals/passage and lib/tunnel.json.
 Writes to public/visuals and public/og. Needs Pillow and numpy.
 """
 import json
@@ -182,6 +183,23 @@ def arm(source):
     (HERE.parents[1] / 'lib' / 'arm.json').write_text('{\n' + rows + '\n}\n')
 
 
+def tunnel(source):
+    """The passage behind the pupil. Both ends stay transparent."""
+    rows = []
+    for kind, sizes in (('wide', (960, 1600)), ('tall', (540, 960))):
+        film = json.loads((source / f'{kind}.json').read_text())
+        full = Image.open(source / kind / '000.png').width
+        film['widths'] = [width for width in sizes if width <= full]
+        rows.append(f'  "{kind}": {json.dumps(film)}')
+        (VISUALS / 'passage' / kind).mkdir(parents=True, exist_ok=True)
+        for k in range(film['count']):
+            image = Image.open(source / kind / f'{k:03d}.png').convert('RGBA')
+            for width in film['widths']:
+                file = VISUALS / 'passage' / kind / f'{width}-{k + 1:02d}.webp'
+                image.resize((width, round(image.height * width / image.width)), Image.LANCZOS).save(file, quality=72, method=6)
+    (HERE.parents[1] / 'lib' / 'tunnel.json').write_text('{\n' + ',\n'.join(rows) + '\n}\n')
+
+
 if __name__ == '__main__':
     part = sys.argv.pop(1) if sys.argv[1].startswith('--') else ''
     folder, names = Path(sys.argv[1]), sys.argv[2:]
@@ -193,3 +211,5 @@ if __name__ == '__main__':
         arm(folder)
     if part == '--moves':
         moves(folder, names)
+    if part == '--tunnel':
+        tunnel(folder)
