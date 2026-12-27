@@ -1,7 +1,7 @@
 import { submitLead, leadStages } from '@/lib/server/leads';
 import { aiResponse } from '@/lib/server/ai';
 import { config,sql,db,uid,now,snapshot,conversation,type Conversation,type Message } from '@/lib/server/store';
-import { ensure,json,session,createSession,sameOrigin,rate,readJson,textField,messageId,address,owner,requireOwner,simulator,HttpError } from '@/lib/server/security';
+import { ensure,json,session,createSession,sameOrigin,rate,readBody,readJson,textField,messageId,address,owner,requireOwner,simulator,HttpError } from '@/lib/server/security';
 import { dispatch,relayReady,validateWebhook,inbound,statusCallback } from '@/lib/server/relay';
 import { upload } from '@/lib/server/uploads';
 import { notifyReady,notifyState,sendNotice } from '@/lib/server/notify';
@@ -51,5 +51,8 @@ async function route(req:Request){const url=new URL(req.url);const path=url.path
  throw new HttpError(404,'Not found.');
 }
 async function answer(req:Request){try{return await route(req)}catch(e){if(e instanceof HttpError)return json({error:e.message},e.status);console.error('Request failed',new URL(req.url).pathname,e instanceof Error?e.name+': '+e.message.slice(0,200):'unknown');return json({error:'Something went wrong and nothing was sent. Your text is still here. Please try again, or message Dries on WhatsApp: +32 472 27 68 09.'},500);}}
-async function handle(req:Request){const response=await answer(req);for(const [name,value] of Object.entries(baseHeaders))response.headers.set(name,value);return response;}
+async function handle(req:Request){const response=await answer(req);
+ // An answer that left the request unread breaks the connection, and stops `wrangler dev` altogether.
+ if(req.body&&!req.bodyUsed)await readBody(req,0,'').catch(()=>{});
+ for(const [name,value] of Object.entries(baseHeaders))response.headers.set(name,value);return response;}
 export const GET=handle;export const POST=handle;
