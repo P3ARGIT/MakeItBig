@@ -41,3 +41,11 @@ Models and light are CC0 from Poly Haven: Marble Bust 01, Lion Head, Horse Statu
 Gentle Monster stores were studied as a reference for scale and staging. No image, form or name of that brand is used on the site.
 
 The robot artwork above is no longer shown on the site. The files are kept.
+
+## Flags (`public/flags`)
+
+One SVG per country code used in `lib/languages.ts`, for the language menu (`components/language-menu.tsx`). All are 3:2, the shape in which flags hang side by side at international events, so every flag fills the same frame. Bands, crosses and emblems keep their official measurements relative to the height; a flag that is longer or shorter in law (GB, DE, HU, AE, MY, SE, NO, FI, DK, PL, IL) only gains or loses length at the free end or between its parts. Spain is the civil flag, without arms.
+
+Drawn for this site, except three details taken from flag-icons 7.10.0 (https://github.com/lipis/flag-icons, MIT, copyright 2013 Panayiotis Lipiridis): the arms of Portugal, the flower of Hong Kong, and the crescent and star of Malaysia.
+
+The page loads only its own flag. The others load when the menu opens.

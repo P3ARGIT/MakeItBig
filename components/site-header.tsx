@@ -3,14 +3,11 @@ import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useClosedRoom } from '@/lib/closed-room';
 import { isStill } from '@/lib/scene';
-import { language, sourceLocales, type Locale } from '@/lib/languages';
-import { homePath, pathIn, quotePath, type Paths } from '@/lib/paths';
+import type { Locale } from '@/lib/languages';
+import { homePath, quotePath, type Paths } from '@/lib/paths';
 import type { HeaderCopy } from '@/lib/site-copy';
+import LanguageMenu from './language-menu';
 
-/**
- * `pathIn(paths, code)` is the address of this same page in any of the 30 languages in lib/languages.ts, which also has their names,
- * flags and direction. Give a name in its own script the class `tongue`, or it loads the letters of Archivo for that language.
- */
 export default function SiteHeader({ locale, paths, t, quote }: { locale: Locale; paths: Paths; t: HeaderCopy; quote?: string }) {
   const bar = useRef<HTMLElement>(null), [open, setOpen] = useState(false), toggle = useClosedRoom(open, () => setOpen(false));
   // The bar takes the colour of the section behind it.
@@ -43,7 +40,7 @@ export default function SiteHeader({ locale, paths, t, quote }: { locale: Locale
     <button ref={toggle} type="button" className="menu-toggle" aria-label={open ? t.close : t.menu} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>{open ? <X size={24} /> : <Menu size={24} />}</button>
     <div className="header-menu" id="site-menu">
       <nav aria-label={t.menu}>{(['services', 'sectors', 'process', 'contact'] as const).map((key) => <a key={key} href={`${home}#${key}`} onClick={(e) => go(e, key)}>{t.nav[key]}</a>)}</nav>
-      <nav className="languages" aria-label={t.languages}>{sourceLocales.map((l) => <a key={l} href={pathIn(paths, l)} hrefLang={l} lang={l} aria-label={language(l).name} aria-current={l === locale ? 'true' : undefined}>{l.toUpperCase()}</a>)}</nav>
+      <LanguageMenu key={open ? 'menu' : 'bar'} locale={locale} paths={paths} label={t.languages} />
     </div>
     <a className="button header-quote" href={quote || quotePath(locale)}><span className="long">{t.quote}</span><span className="short">{t.quoteShort}</span></a>
   </header>;

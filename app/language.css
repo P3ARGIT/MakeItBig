@@ -1,0 +1,81 @@
+/* The language control: one flag in the header, a sheet with one giant flag and every language behind it */
+.language { margin-inline-end: -15px; }
+.language button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; transition: scale .3s var(--swift); }
+.language button:active { scale: .92; }
+.language button :is(span, svg) { display: none; }
+.language button img { width: 27px; height: 18px; border-radius: 3px; box-shadow: 0 0 0 1px #16151429; transition: box-shadow .35s; }
+.site-header[data-on=dark] .language button img, .site-header:not([data-on]):has(+ main > [data-theme=dark]:first-child) .language button img { box-shadow: 0 0 0 1px #ffffff47; }
+.site-header[data-on=orange] .language button img { box-shadow: 0 0 0 1.5px var(--paper); }
+
+/* `display` keeps the names from loading letters before anyone looks */
+.header-menu #languages { --flag: clamp(250px, 25.8vw, 520px); --person: clamp(30px, 3vw, 58px); position: absolute; inset: 0 0 auto; z-index: -1; display: none; grid-template-columns: minmax(calc(var(--gutter) + var(--flag) + clamp(56px, 7.6vw, 150px)), 1fr) minmax(0, 1180px); max-height: 100svh; overflow: hidden auto; overscroll-behavior: contain; background: var(--paper); color: var(--ink); border-radius: 0 0 var(--round) var(--round); box-shadow: 0 30px 80px #0003; opacity: 0; translate: 0 -10px; transition: opacity .14s ease-in, translate .14s ease-in, display .14s allow-discrete; }
+.language[data-open] #languages { display: grid; opacity: 1; translate: none; transition: opacity .18s linear, translate .36s var(--swift), display .18s allow-discrete; }
+@starting-style { .language[data-open] #languages { opacity: 0; translate: 0 -10px; } }
+
+/* The stage: the flag stands on the floor, which mirrors it */
+.flag-stage { --floor: 27%; position: relative; min-height: calc(var(--flag) * .667 + var(--header) + 190px); overflow: hidden; }
+.flag-stage::before { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent, var(--studio) calc(100% - var(--floor)), #e2dacd calc(100.2% - var(--floor)), var(--studio)); mask-image: linear-gradient(var(--fade, 90deg), #000 55%, transparent); }
+[dir=rtl] .flag-stage { --fade: -90deg; }
+.giant { position: absolute; inset-inline-start: var(--gutter); bottom: var(--floor); width: var(--flag); aspect-ratio: 3 / 2; border-radius: 4px; overflow: hidden; transform-origin: 50% 100%; box-shadow: 0 1px 2px #1615143d; }
+.giant::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #1615141f; }
+.giant img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.giant img:not(:first-child) { animation: flag-in .24s ease-out; }
+@keyframes flag-in { from { opacity: 0; } }
+.flag-stage svg { position: absolute; inset-inline-start: calc(var(--gutter) + var(--flag) + var(--person) * .42); bottom: calc(var(--floor) - var(--person) * .14); height: var(--person); fill: #0b0b0c; }
+.flag-stage > div { position: absolute; inset: calc(100% - var(--floor)) 0 0; overflow: hidden; opacity: .3; mask-image: linear-gradient(#000, #0008 28%, #0003 56%, transparent 84%); }
+.flag-stage > div .giant { inset-block: 0 auto; scale: 1 -1; transform-origin: 50% 50%; box-shadow: none; }
+.flag-stage > div svg { inset-block: calc(var(--person) * .13) auto; scale: 1 -1; }
+
+.names { padding-block: calc(var(--header) + 34px) 30px; padding-inline-end: var(--gutter); display: grid; grid-template-columns: 1fr auto; align-content: start; align-items: baseline; }
+.names ul { display: grid; grid-auto-flow: column; list-style: none; margin: 0; padding: 0; }
+.names ul:last-child { grid-column: 1 / -1; grid-template: repeat(9, auto) / repeat(3, 1fr); column-gap: 28px; border-top: 1px solid var(--line); padding-top: 14px; }
+.header-menu .names a { display: flex; align-items: center; gap: 9px; min-height: clamp(37px, 2.55vw, 46px); padding: 0; font-family: 'Archivo', var(--script, system-ui), sans-serif; font-size: clamp(17px, 1.16vw, 21px); font-weight: 460; line-height: 1.2; color: var(--soft); opacity: 1; transition: color .16s; }
+.header-menu .names a bdi { transition: translate .3s var(--swift); }
+.header-menu .names .names-first { justify-content: start; column-gap: clamp(20px, 2.36vw, 44px); padding-bottom: 18px; }
+.header-menu .names-first a { font-size: clamp(25px, 2.36vw, 44px); font-weight: 640; letter-spacing: -.04em; color: var(--ink); }
+.header-menu .names [aria-current] { color: var(--ink); }
+.names [aria-current]::after { content: ''; flex: none; width: 8px; height: 8px; margin-top: .22em; border-radius: 50%; background: var(--orange); }
+.names p { margin: 0; }
+.header-menu .names p a { gap: 3px; font-weight: 560; color: var(--link); }
+.names p svg { width: 1em; height: 1em; }
+[dir=rtl] .names p svg { scale: -1 1; }
+.header-menu .names ul a:focus-visible { color: var(--ink); }
+.names ul:last-child a:focus-visible bdi { translate: 8px; }
+[dir=rtl] .names ul:last-child a:focus-visible bdi { translate: -8px; }
+@media (hover: hover) {
+  .header-menu .names ul a:hover { color: var(--ink); }
+  .header-menu .names ul:last-child a:hover { font-weight: 640; }
+  .names ul:last-child a:hover bdi { translate: 6px; }
+  [dir=rtl] .names ul:last-child a:hover bdi { translate: -6px; }
+}
+
+@media (min-width: 901px) {
+  /* The bar lies on the sheet, so it takes the colours of paper */
+  .site-header.site-header:has([data-open]) { color: var(--ink); }
+  .site-header.site-header:has([data-open]) .header-quote { background: var(--ink); color: #fff; }
+  .site-header.site-header:has([data-open]) .language button img { box-shadow: 0 0 0 1px #16151429; }
+  body:has(.language[data-open]) .language-hint { visibility: hidden; }
+  /* Without JavaScript the sheet still opens under the mouse and the focus */
+  @media (scripting: none) { .language:is(:hover, :focus-within) #languages { display: grid; opacity: 1; translate: none; } }
+}
+@media (max-width: 900px) {
+  .open .language { align-self: stretch; margin: 0; scroll-margin-top: 0; border-top: 1px solid var(--line); }
+  .open .language button { display: flex; gap: 14px; width: 100%; height: 64px; font-size: 19px; font-weight: 540; text-align: start; }
+  .open .language button:active { scale: 1; opacity: .6; }
+  .open .language button :is(span, svg) { display: block; }
+  .open .language button img { width: 33px; height: 22px; }
+  .open .language button svg { width: 20px; height: 20px; margin-inline-start: auto; rotate: 90deg; transition: rotate .3s var(--swift); }
+  .open .language[data-open] button svg { rotate: -90deg; }
+  .open .header-menu #languages { --flag: 168px; --person: 30px; position: static; max-height: none; overflow: visible; margin-inline: calc(var(--gutter) * -1); background: none; border-radius: 0; box-shadow: none; }
+  .open .language[data-open] #languages { display: block; }
+  .open .flag-stage { min-height: 172px; }
+  .open .flag-stage::before { background: linear-gradient(transparent, var(--studio) calc(100% - var(--floor)), #e2dacd calc(100.6% - var(--floor)), transparent); }
+  .open .names { padding: 14px var(--gutter) 40px; }
+  .open .header-menu .names .names-first { grid-column: 1 / -1; justify-content: space-between; column-gap: 0; padding-bottom: 8px; }
+  .open .header-menu .names-first a { font-size: min(6.6vw, 34px); gap: 6px; }
+  .open .names p { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+  .open .names p a { justify-content: space-between; }
+  .open .names ul:last-child { grid-template: repeat(14, auto) / 1fr 1fr; padding-top: 6px; }
+  .open .header-menu .names a { min-height: 44px; color: var(--ink); }
+  .open .header-menu .names p a { color: var(--link); }
+}

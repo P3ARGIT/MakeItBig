@@ -9,6 +9,7 @@ import '@/app/site.css';
 import '@/app/scroll.css';
 import '@/app/type.css';
 import '@/app/assistant.css';
+import '@/app/language.css';
 import '@/app/world.css';
 import '@/app/feel.css';
 

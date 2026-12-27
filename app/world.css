@@ -16,7 +16,7 @@ html:is([lang=ru], [lang=uk], [lang=el], [lang=ar], [lang=he], [lang=hi], [lang=
 .tongue { font-family: var(--script, system-ui), system-ui, sans-serif; letter-spacing: 0; }
 
 /* Tight tracking breaks joined letters and crowds square ones. Latin headlines keep it. The #w only lifts this above every other rule. */
-html:is([lang=ar], [lang=he], [lang=hi], [lang=th], [lang=ja], [lang=ko], [lang^=zh]) body:not(#w) :not(.wordmark, .grow, .grow *) { letter-spacing: 0; }
+html:is([lang=ar], [lang=he], [lang=hi], [lang=th], [lang=ja], [lang=ko], [lang^=zh]) body:not(#w) :not(.wordmark, .grow, .grow *, .names-first *) { letter-spacing: 0; }
 html:is([lang=ar], [lang=he], [lang=hi], [lang=th], [lang=ja], [lang=ko], [lang^=zh]) .grow { letter-spacing: -.055em; }
 .grow { direction: ltr; }
 .still { display: block; }
