@@ -50,7 +50,7 @@ function hero(canvas: HTMLCanvasElement, move: Move) {
   };
   signs.forEach((s) => window.addEventListener(s, touched, { passive: true }));
   const film = openFilm(canvas, move, { near: room, after: loaded, onAll: () => { if (calm) timer = window.setTimeout(stir, 1400); } });
-  const stop = watchScene(room, (p) => { q = p; film.show(slowing(p)); });
+  const stop = watchScene(room, (p) => { q = p; room.style.setProperty('--p', p.toFixed(4)); film.show(slowing(p)); });
   return () => { quiet(); stop(); film.dispose(); };
 }
 

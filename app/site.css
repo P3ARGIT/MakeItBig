@@ -186,6 +186,12 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
 .crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .page-copy { position: absolute; top: var(--header); left: var(--gutter); height: calc(var(--screen) - var(--header)); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: min(43vw, 860px); padding-bottom: 7svh; }
 .page-hero:has([src*='/big-page'], [src*='/prototyping-page']) .page-copy { justify-content: flex-start; width: min(74vw, 1200px); padding-top: 9svh; }
+/* The gears reach under the words. A shade keeps those readable, and lifts as they scroll away */
+@media (min-aspect-ratio: 1/1) {
+  .page-hero:has([src*='/cad-page']) .page-copy { width: min(38vw, 760px); }
+  .page-hero:has([src*='/cad-page']) h1 { font-size: clamp(38px, min(4.6vw, 9.2svh), 92px); }
+  .room:has([src*='/cad-page'])::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, #0b0b0c 8%, #0b0b0ccc 30%, #0b0b0c80 44%, #0b0b0c00 60%); opacity: calc(1 - var(--p, 0) * 1.6); }
+}
 .page-copy h1 small { display: block; margin: 0 0 1.2svh; font-size: clamp(19px, 1.6vw, 25px); font-weight: 560; letter-spacing: -.02em; line-height: 1.5; }
 .page-copy h1 { font-size: clamp(42px, min(5.3vw, 10.5svh), 104px); }
 .page-copy .button { margin-top: 2.6svh; }
