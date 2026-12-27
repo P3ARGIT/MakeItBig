@@ -16,7 +16,7 @@
     "seoTitle": "Rzeźby i instalacje do sklepów na zamówienie | MAKE IT BIG",
     "seoDescription": "Monumentalne rzeźby, instalacje sklepowe i obiekty kinetyczne. Od koncepcji i modelu 3D po budowę i montaż. Studio pod Antwerpią, dla całego Beneluksu.",
     "heroTitle": "The future of marketing.",
-    "heroText": "Rzeźby, dla których się przychodzi.",
+    "heroText": "Państwo mają koncepcję. My budujemy ją w wielkiej skali.",
     "heroAlt": "Render 3D ściany pełnej olbrzymich oczu w różnych kolorach, wszystkie patrzą na jednego odwiedzającego",
     "insideTitle": "Na zewnątrz sztuka. W środku inżynieria.",
     "insideAlt": "Render 3D olbrzymiej głowy, której twarz rozsuwa się i odsłania siłowniki oraz światło",
@@ -54,7 +54,7 @@
       ]
     ],
     "contactTitle": "Co zrobimy wielkiego?",
-    "contactText": "Z Ranst, dla całego Beneluksu.",
+    "contactText": "Z Ranst pod Antwerpią, dla całego Beneluksu.",
     "whatsapp": "WhatsApp Dries",
     "address": "Ter Stratenweg 29\n2520 Ranst, Belgia",
     "visualsNote": "Obrazy na tej stronie to nasze własne wizualizacje 3D o charakterze ilustracyjnym, a nie projekty klientów.",
@@ -75,7 +75,7 @@
       "seo": "Wycena rzeźby lub instalacji | MAKE IT BIG",
       "description": "Niezobowiązująca wycena rzeźby, instalacji sklepowej, projektu 3D, prototypu lub prac CNC. Wystarczy przesłać opis i pliki.",
       "title": "Czekamy na Państwa pomysł.",
-      "text": "Dries zapozna się z nim i omówi sposób działania oraz cenę."
+      "text": "Dries omówi sposób działania i cenę. W ofercie będzie zapisane, co Państwo otrzymają, w jakim formacie i z iloma rundami poprawek."
     },
     "notFound": [
       "Ta strona nie istnieje.",
@@ -89,18 +89,22 @@
     "choose": "Wybierz usługę",
     "describe": "Opisz swój projekt",
     "example": "Co ma powstać? Prosimy podać wymiary, liczbę sztuk, materiał i wykończenie, jeśli są znane.",
+    "briefing": "Użyj listy do briefu",
+    "briefingList": "Pomysł:\nWysokość, szerokość, głębokość:\nLiczba sztuk:\nMiejsce i miasto:\nWewnątrz czy na zewnątrz:\nOd kiedy do kiedy:\nNajwęższe drzwi lub winda:\nRuch lub światło:\nKto zatwierdza:",
     "name": "Imię i nazwisko",
-    "organisation": "Organizacja",
+    "organisation": "Agencja lub firma",
     "email": "Adres e-mail",
     "phone": "Numer telefonu",
     "contactNote": "Prosimy podać co najmniej adres e-mail lub numer telefonu, aby Dries mógł odpowiedzieć.",
     "location": "Miejsce realizacji",
     "locationExample": "Gandawa, Rotterdam, Luksemburg…",
-    "deadline": "Termin",
+    "deadline": "Data otwarcia lub termin",
     "deadlineExample": "Data lub termin jeszcze elastyczny",
+    "budget": "Orientacyjny budżet",
+    "budgetExample": "Kwota, przedział lub jeszcze otwarte",
     "optional": "opcjonalnie",
     "files": "Pliki",
-    "fileNote": "JPG, PNG, PDF, STL lub OBJ. Do 10 plików po 10 MB.",
+    "fileNote": "JPG, PNG, PDF, STL lub OBJ. Do 10 plików po 10 MB. Większy plik lub inny format? Wystarczy wkleić link do pobrania w opisie.",
     "attached": "Już dodane do tego projektu",
     "consent": "Dries może wykorzystać moje dane, opis projektu i pliki, aby omówić ten projekt. W każdej chwili mogę poprosić o ich usunięcie.",
     "privacy": "Prywatność",
@@ -293,19 +297,29 @@
     }
   },
   "sectors": {
+    "marketing-agencies": {
+      "name": "Agencje marketingowe",
+      "line": "Państwo prezentują. My budujemy.",
+      "seo": "Partner produkcyjny dla agencji",
+      "title": "Ze slajdu prosto w miasto.",
+      "intro": "Państwo wymyślają. Make It Big to buduje: rzeźby, witryny i pop-upy do aktywacji marek. Dla agencji w Belgii, Holandii i Luksemburgu.",
+      "alt": "Render 3D olbrzymiego pomarańczowego kota na placu, obok jednej osoby"
+    },
     "creative": {
       "name": "Sektor kreatywny",
       "line": "Marki, handel, sztuka i wydarzenia",
       "seo": "Produkcja rzeźb dla handlu, sztuki i designu",
       "title": "Państwo strzegą idei. My dbamy, żeby stała.",
-      "intro": "Mocna forma szybko traci siłę, gdy inżynieria pojawia się zbyt późno. Studio myśli razem z Państwem od szkicu, dzięki czemu gotowe dzieło pozostaje Państwa dziełem."
+      "intro": "Mocna forma szybko traci siłę, gdy inżynieria pojawia się zbyt późno. Studio myśli razem z Państwem od szkicu, dzięki czemu gotowe dzieło pozostaje Państwa dziełem.",
+      "alt": "Render 3D olbrzymiej, lśniącej pomarańczowej głowy leżącej na ziemi, obok jednej osoby"
     },
     "industry-public": {
       "name": "Przemysł i sektor publiczny",
       "line": "Produkcja, budownictwo, administracja i edukacja",
       "seo": "Inżynieria 3D dla przemysłu i administracji",
       "title": "Jasne rysunki, ustalenia i pliki.",
-      "intro": "Dział techniczny, architekt czy gmina niewiele zyskają na ładnym obrazku bez treści. Otrzymują Państwo pliki, z którymi organizacja może pracować, a wcześniej jasną propozycję."
+      "intro": "Dział techniczny, architekt czy gmina niewiele zyskają na ładnym obrazku bez treści. Otrzymują Państwo pliki, z którymi organizacja może pracować, a wcześniej jasną propozycję.",
+      "alt": "Render 3D białej makiety miasta widzianej z poziomu ulicy, z jedną pomarańczową wieżą"
     }
   }
 }

@@ -16,7 +16,7 @@
     "seoTitle": "Sculpturi și instalații pentru magazine | MAKE IT BIG",
     "seoDescription": "Sculpturi monumentale, instalații pentru magazine și obiecte cinetice. De la concept și model 3D la montaj. Studio lângă Anvers, pentru tot Beneluxul.",
     "heroTitle": "The future of marketing.",
-    "heroText": "Sculpturi pe care oamenii vin să le vadă.",
+    "heroText": "Tu ai conceptul. Noi îl construim la scară mare.",
     "heroAlt": "Randare 3D a unui perete de ochi uriași, de diferite culori, care privesc toți spre un singur vizitator",
     "insideTitle": "Artă la exterior. Inginerie la interior.",
     "insideAlt": "Randare 3D a unui cap uriaș a cărui față se deschide și arată actuatoare și lumină în interior",
@@ -54,7 +54,7 @@
       ]
     ],
     "contactTitle": "Ce facem mare?",
-    "contactText": "Din Ranst, pentru tot Beneluxul.",
+    "contactText": "Din Ranst, lângă Anvers, pentru tot Beneluxul.",
     "whatsapp": "WhatsApp Dries",
     "address": "Ter Stratenweg 29\n2520 Ranst, Belgia",
     "visualsNote": "Imaginile de pe acest site sunt vizualizări 3D proprii, cu rol ilustrativ, nu proiecte ale clienților.",
@@ -75,7 +75,7 @@
       "seo": "Ofertă pentru sculptură sau instalație | MAKE IT BIG",
       "description": "Cere o ofertă fără obligații pentru o sculptură, o instalație de magazin, design 3D, un prototip sau lucrări CNC. Trimite brieful și fișierele tale.",
       "title": "Spune-ne ideea ta.",
-      "text": "Dries o analizează și discută cu tine abordarea și prețul."
+      "text": "Dries discută cu tine abordarea și prețul. Oferta precizează ce primești, în ce format și cu câte runde de corecturi."
     },
     "notFound": [
       "Această pagină nu există.",
@@ -89,18 +89,22 @@
     "choose": "Alege un serviciu",
     "describe": "Descrie proiectul tău",
     "example": "Ce vrei să realizezi? Menționează dimensiunile, cantitatea, materialul și finisajul, dacă le știi.",
+    "briefing": "Folosește lista de brief",
+    "briefingList": "Idee:\nÎnălțime, lățime, adâncime:\nCantitate:\nLoc și oraș:\nInterior sau exterior:\nDe când până când:\nCea mai îngustă ușă sau cel mai mic lift:\nMișcare sau lumină:\nAprobare de la:",
     "name": "Numele tău",
-    "organisation": "Organizație",
+    "organisation": "Agenție sau companie",
     "email": "Adresă de e-mail",
     "phone": "Număr de telefon",
     "contactNote": "Completează cel puțin o adresă de e-mail sau un număr de telefon, ca Dries să poată răspunde.",
     "location": "Locul proiectului",
     "locationExample": "Gent, Rotterdam, Luxemburg…",
-    "deadline": "Termen",
+    "deadline": "Data deschiderii sau termenul",
     "deadlineExample": "O dată sau încă flexibil",
+    "budget": "Buget orientativ",
+    "budgetExample": "O sumă, un interval sau încă deschis",
     "optional": "opțional",
     "files": "Fișiere",
-    "fileNote": "JPG, PNG, PDF, STL sau OBJ. Până la 10 fișiere de câte 10 MB.",
+    "fileNote": "JPG, PNG, PDF, STL sau OBJ. Până la 10 fișiere de câte 10 MB. Fișier mai mare sau alt format? Pune un link de descărcare în descriere.",
     "attached": "Atașate deja la acest proiect",
     "consent": "Dries poate folosi datele, brieful și fișierele mele pentru a discuta acest proiect. Pot cere oricând ștergerea lor.",
     "privacy": "Confidențialitate",
@@ -293,19 +297,29 @@
     }
   },
   "sectors": {
+    "marketing-agencies": {
+      "name": "Agenții de marketing",
+      "line": "Tu prezinți ideea. Noi o construim.",
+      "seo": "Partener de producție pentru agenții",
+      "title": "Din prezentare, direct în oraș.",
+      "intro": "Tu ai ideea. Make It Big o construiește: sculpturi, vitrine și pop-up-uri pentru activări de brand. Pentru agenții din Belgia, Țările de Jos și Luxemburg.",
+      "alt": "Randare 3D a unei pisici portocalii uriașe într-o piață, lângă o singură persoană"
+    },
     "creative": {
       "name": "Sectorul creativ",
       "line": "Branduri, retail, artă și evenimente",
       "seo": "Producție de sculpturi pentru retail și artă",
       "title": "Tu păzești ideea. Noi o facem să stea în picioare.",
-      "intro": "O formă puternică își pierde repede forța când ingineria vine prea târziu. Studioul gândește alături de tine încă de la schiță, astfel încât lucrarea finală să rămână lucrarea ta."
+      "intro": "O formă puternică își pierde repede forța când ingineria vine prea târziu. Studioul gândește alături de tine încă de la schiță, astfel încât lucrarea finală să rămână lucrarea ta.",
+      "alt": "Randare 3D a unui cap uriaș, portocaliu și lucios, culcat pe jos, lângă o singură persoană"
     },
     "industry-public": {
       "name": "Industrie și sectorul public",
       "line": "Producție, construcții, administrație și educație",
       "seo": "Inginerie 3D pentru industrie și administrație",
       "title": "Desene, acorduri și fișiere clare.",
-      "intro": "Unui departament tehnic, unui arhitect sau unei primării îi folosește prea puțin o imagine frumoasă fără conținut. Primești fișiere cu care organizația ta poate lucra și, dinainte, o propunere clară."
+      "intro": "Unui departament tehnic, unui arhitect sau unei primării îi folosește prea puțin o imagine frumoasă fără conținut. Primești fișiere cu care organizația ta poate lucra și, dinainte, o propunere clară.",
+      "alt": "Randare 3D a unei machete albe de oraș văzute de la nivelul străzii, cu un turn portocaliu"
     }
   }
 }

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { flushSync } from 'react-dom';
 import type { ServiceName } from '@/lib/copy';
 import { isSource, type Locale } from '@/lib/languages';
 import { homePath, isService, whatsapp } from '@/lib/paths';
@@ -7,12 +8,16 @@ import type { QuoteCopy } from '@/lib/quote-copy';
 
 class Known extends Error {}
 
-type Props = { locale: Locale; t: QuoteCopy; finishes: Record<string, string>; services: ServiceName[]; /** In a language that Dries reads. */ labels: Pick<QuoteCopy, 'organisation' | 'location' | 'finish'> };
+/** The server accepts 4000 characters; organisation, location and budget travel along in the same text. */
+const room = 3500;
+
+type Props = { locale: Locale; t: QuoteCopy; finishes: Record<string, string>; services: ServiceName[]; /** In a language that Dries reads. */ labels: Pick<QuoteCopy, 'organisation' | 'location' | 'budget' | 'finish' | 'briefingList'> };
 
 export default function QuoteForm({ locale, t, finishes, services, labels }: Props) {
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [saved, setSaved] = useState('');
   const [files, setFiles] = useState<File[]>([]), [uploaded, setUploaded] = useState<string[]>([]), [draft, setDraft] = useState(''), [existingFiles,setExistingFiles] = useState<string[]>([]);
   const [initialService,setInitialService] = useState(''), [description,setDescription] = useState('');
+  const box = useRef<HTMLTextAreaElement>(null);
   // The finish is filled in for the visitor in their language; Dries receives that line in English.
   const finishLine = useRef<[shown: string, stored: string]>(['', '']);
   useEffect(() => {
@@ -21,13 +26,17 @@ export default function QuoteForm({ locale, t, finishes, services, labels }: Pro
     fetch('/api/workflow').then(async response => {
       if (!response.ok) return;
       const flow = await response.json() as {brief?:{description:string;service:string;finish:string}};
-      const brief=flow.brief; if (brief) { const shown=brief.finish ? t.finish+': '+(finishes[brief.finish] || brief.finish) : ''; finishLine.current=[shown,isSource(locale) ? shown : labels.finish+': '+brief.finish]; setDescription(current => current || [brief.description,shown].filter(Boolean).join('\n\n')); if (!isService(selected)) setInitialService(services.find(s => s.stored === brief.service)?.slug || ''); }
+      const brief=flow.brief; if (brief) { const shown=brief.finish ? t.finish+': '+(finishes[brief.finish] || brief.finish) : ''; finishLine.current=[shown,isSource(locale) ? shown : labels.finish+': '+brief.finish]; setDescription(current => current || [brief.description.slice(0,room-shown.length-2),shown].filter(Boolean).join('\n\n')); if (!isService(selected)) setInitialService(services.find(s => s.stored === brief.service)?.slug || ''); }
     }).catch(() => {});
   fetch('/api/conversation').then(async response=>{if(response.ok){const result=await response.json() as {files:{name:string}[]};setExistingFiles(result.files.map(file=>file.name));}}).catch(()=>{});
   }, [locale, t, finishes, services, labels.finish]);
   async function api(path: string, body: unknown) {
     const response = await fetch('/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const result = await response.json() as {error?:string;code:string}; if (!response.ok) throw new Error(result.error || 'Unable to save. Please try again.'); return result;
+  }
+  function fillList() {
+    const list = t.briefingList.split('\n').map((question) => question + ' ').join('\n'), end = list.indexOf('\n');
+    flushSync(() => setDescription(list)); box.current!.focus(); box.current!.setSelectionRange(end, end);
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setError(''); setBusy(true);
@@ -36,6 +45,10 @@ export default function QuoteForm({ locale, t, finishes, services, labels }: Pro
       if (!String(data.get('email') || '').trim() && !String(data.get('phone') || '').trim()) throw new Known(t.needContact);
       if(files.length+existingFiles.length>10) throw new Known(t.tooMany);
       if(files.some(file=>file.size>10*1024*1024 || file.size===0)) throw new Known(t.tooLarge);
+      // The briefing list: lines left open are dropped, and Dries gets the labels in a language he reads.
+      const asked = t.briefingList.split('\n'), stored = labels.briefingList.split('\n');
+      const written = description.replace(...finishLine.current).split('\n').filter((line) => !asked.includes(line.trim())).map((line) => { const i = asked.findIndex((q) => line.startsWith(q)); return i < 0 ? line : stored[i] + line.slice(asked[i].length); }).join('\n').trim();
+      if (!written) { box.current?.focus(); throw new Known(t.describe); }
       await api('session', {});
       const completed = [...uploaded];
       for (const file of files) {
@@ -48,9 +61,9 @@ export default function QuoteForm({ locale, t, finishes, services, labels }: Pro
       }
       const query = new URLSearchParams(window.location.search);
       let attribution: {source?:string;campaign?:string} = {}; try { attribution = JSON.parse(sessionStorage.getItem('mib_campaign') || '{}'); } catch { /* Optional attribution. */ }
-      // Organisation and location travel inside the description, so the stored enquiry keeps one shape.
-      const extra = [['organisation', labels.organisation], ['location', labels.location]].flatMap(([key, label]) => { const value = String(data.get(key) || '').trim(); return value ? [`${label}: ${value}`] : []; });
-      const details = [String(data.get('description')).replace(...finishLine.current).trim(), ...extra].join('\n');
+      // Organisation, location and budget travel inside the description, so the stored enquiry keeps one shape.
+      const extra = [['organisation', labels.organisation], ['location', labels.location], ['budget', labels.budget]].flatMap(([key, label]) => { const value = String(data.get(key) || '').trim(); return value ? [`${label}: ${value}`] : []; });
+      const details = [written, ...extra].join('\n');
       const payload = { service: data.get('service'), name: data.get('name'), email: data.get('email'), phone: data.get('phone'), description: details, deadline: data.get('deadline'), consent: data.get('consent') === 'on', source: query.get('utm_source')?.slice(0, 160) || attribution.source || 'website', campaign: query.get('utm_campaign')?.slice(0, 160) || attribution.campaign || '' };
       const result = await api('quote', payload);
       setDraft([`${t.hello} ${result.code}.`, services.find(s => s.slug === payload.service)?.name, payload.description, payload.deadline ? `${t.deadline}: ${payload.deadline}` : '', payload.name, payload.email || payload.phone].filter(Boolean).join('\n'));
@@ -60,7 +73,8 @@ export default function QuoteForm({ locale, t, finishes, services, labels }: Pro
   if (saved) return <section className="quote-form quote-success" role="status" tabIndex={-1} ref={el => { el?.focus({ preventScroll: true }); el?.scrollIntoView({ block: 'start' }); }}><h2>{t.savedTitle}</h2><p>{t.savedText}</p><p className="quote-code">{t.reference}: <strong>{saved}</strong></p><a className="button" target="_blank" rel="noopener noreferrer" href={whatsapp + '?text=' + encodeURIComponent(draft)}>{t.whatsapp}</a><p><a href={homePath(locale)}>{t.home}</a></p></section>;
   return <form className="quote-form" onSubmit={submit}>
     <label>{t.service}<select name="service" required value={initialService} onChange={e => setInitialService(e.target.value)}><option value="">{t.choose}</option>{services.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}</select></label>
-    <label>{t.describe}<textarea value={description} onChange={e => setDescription(e.target.value)} name="description" rows={6} required maxLength={3700} placeholder={t.example} /></label>
+    <div><label>{t.describe}<textarea ref={box} value={description} onChange={e => setDescription(e.target.value)} name="description" rows={Math.min(12, Math.max(6, description.split('\n').length))} required maxLength={room} placeholder={t.example} /></label>
+      {!description.trim() && <button className="quote-list" type="button" onClick={fillList}>{t.briefing}</button>}</div>
     <div className="quote-fields">
       <label>{t.name}<input name="name" autoComplete="name" maxLength={120} required /></label>
       <label>{t.organisation} <em>{t.optional}</em><input name="organisation" autoComplete="organization" maxLength={120} /></label>
@@ -69,6 +83,7 @@ export default function QuoteForm({ locale, t, finishes, services, labels }: Pro
       <p className="quote-note" id="contact-note">{t.contactNote}</p>
       <label>{t.location} <em>{t.optional}</em><input name="location" maxLength={120} placeholder={t.locationExample} /></label>
       <label>{t.deadline} <em>{t.optional}</em><input name="deadline" maxLength={100} placeholder={t.deadlineExample} /></label>
+      <label className="quote-wide">{t.budget} <em>{t.optional}</em><input name="budget" maxLength={80} placeholder={t.budgetExample} /></label>
     </div>
     {existingFiles.length > 0 && <p className="quote-note">{t.attached}: {existingFiles.join(', ')}</p>}
     <label>{t.files} <em>{t.optional}</em><input type="file" accept=".jpg,.jpeg,.png,.pdf,.stl,.obj" multiple disabled={busy} onChange={e => { setFiles(Array.from(e.target.files || [])); setError(''); }} /><small>{t.fileNote}</small></label>

@@ -16,7 +16,7 @@
     "seoTitle": "Esculturas e instalaciones para tiendas | MAKE IT BIG",
     "seoDescription": "Esculturas monumentales, instalaciones para tiendas y objetos cinéticos. Del concepto y el modelo 3D al montaje. Cerca de Amberes, para todo el Benelux.",
     "heroTitle": "The future of marketing.",
-    "heroText": "Esculturas que la gente viene a ver.",
+    "heroText": "Tú tienes el concepto. Nosotros lo construimos en grande.",
     "heroAlt": "Render 3D de una pared de ojos gigantes de distintos colores que miran a un único visitante",
     "insideTitle": "Arte por fuera. Ingeniería por dentro.",
     "insideAlt": "Render 3D de una cabeza gigante cuyo rostro se abre y deja ver actuadores y luz en su interior",
@@ -54,7 +54,7 @@
       ]
     ],
     "contactTitle": "¿Qué hacemos en grande?",
-    "contactText": "Desde Ranst, para todo el Benelux.",
+    "contactText": "Desde Ranst, cerca de Amberes, para todo el Benelux.",
     "whatsapp": "WhatsApp Dries",
     "address": "Ter Stratenweg 29\n2520 Ranst, Bélgica",
     "visualsNote": "Las imágenes de esta web son visualizaciones 3D propias con fines ilustrativos, no proyectos de clientes.",
@@ -75,7 +75,7 @@
       "seo": "Presupuesto para escultura o instalación | MAKE IT BIG",
       "description": "Pide presupuesto sin compromiso para una escultura, instalación de tienda, diseño 3D, prototipo o trabajo CNC. Comparte tu briefing y tus archivos.",
       "title": "Cuéntanos tu idea.",
-      "text": "Dries la revisa y comenta contigo el enfoque y el precio."
+      "text": "Dries comenta contigo el enfoque y el precio. En el presupuesto consta qué recibes, en qué formato y con cuántas rondas de correcciones."
     },
     "notFound": [
       "Esta página no existe.",
@@ -89,18 +89,22 @@
     "choose": "Elige un servicio",
     "describe": "Describe tu proyecto",
     "example": "¿Qué quieres hacer? Indica medidas, cantidad, material y acabado si los conoces.",
+    "briefing": "Usar la lista de briefing",
+    "briefingList": "Idea:\nAlto, ancho, fondo:\nCantidad:\nLugar y ciudad:\nInterior o exterior:\nDesde cuándo y hasta cuándo:\nPuerta o ascensor más estrecho:\nMovimiento o luz:\nQuién lo aprueba:",
     "name": "Tu nombre",
-    "organisation": "Organización",
+    "organisation": "Agencia o empresa",
     "email": "Correo electrónico",
     "phone": "Teléfono",
     "contactNote": "Indica al menos un correo electrónico o un teléfono para que Dries pueda responderte.",
     "location": "Lugar del proyecto",
     "locationExample": "Gante, Róterdam, Luxemburgo…",
-    "deadline": "Fecha límite",
+    "deadline": "Fecha de apertura o fecha límite",
     "deadlineExample": "Una fecha, o todavía flexible",
+    "budget": "Presupuesto orientativo",
+    "budgetExample": "Un importe, un margen o aún por definir",
     "optional": "opcional",
     "files": "Archivos",
-    "fileNote": "JPG, PNG, PDF, STL u OBJ. Hasta 10 archivos de 10 MB cada uno.",
+    "fileNote": "JPG, PNG, PDF, STL u OBJ. Hasta 10 archivos de 10 MB cada uno. ¿Un archivo más grande u otro formato? Pon un enlace de descarga en tu descripción.",
     "attached": "Ya añadidos a este proyecto",
     "consent": "Dries puede usar mis datos, mi briefing y mis archivos para hablar de este proyecto. Puedo pedir que se eliminen en cualquier momento.",
     "privacy": "Privacidad",
@@ -293,19 +297,29 @@
     }
   },
   "sectors": {
+    "marketing-agencies": {
+      "name": "Agencias de marketing",
+      "line": "Tú presentas la idea. Nosotros la construimos.",
+      "seo": "Producción para agencias de marketing",
+      "title": "De la diapositiva a la plaza.",
+      "intro": "Tú lo imaginas. Make It Big lo hace: esculturas, escaparates y pop-ups para activaciones de marca. Para agencias en Bélgica, los Países Bajos y Luxemburgo.",
+      "alt": "Render 3D de un gato naranja gigante en una plaza, junto a una sola persona"
+    },
     "creative": {
       "name": "Sector creativo",
       "line": "Marcas, retail, arte y eventos",
       "seo": "Producción de esculturas para retail y arte",
       "title": "Tú cuidas la idea. Nosotros hacemos que se sostenga.",
-      "intro": "Una forma potente pierde fuerza enseguida cuando la ingeniería llega demasiado tarde. El estudio piensa contigo desde el boceto, para que la obra terminada siga siendo tu obra."
+      "intro": "Una forma potente pierde fuerza enseguida cuando la ingeniería llega demasiado tarde. El estudio piensa contigo desde el boceto, para que la obra terminada siga siendo tu obra.",
+      "alt": "Render 3D de una cabeza gigante, naranja y brillante, tumbada en el suelo, junto a una sola persona"
     },
     "industry-public": {
       "name": "Industria y sector público",
       "line": "Fabricación, construcción, administración y educación",
       "seo": "Ingeniería 3D para industria y sector público",
       "title": "Planos, acuerdos y archivos claros.",
-      "intro": "A un departamento técnico, un arquitecto o un ayuntamiento le sirve de poco una imagen bonita sin contenido. Recibes archivos con los que tu organización puede trabajar y, antes de empezar, una propuesta clara."
+      "intro": "A un departamento técnico, un arquitecto o un ayuntamiento le sirve de poco una imagen bonita sin contenido. Recibes archivos con los que tu organización puede trabajar y, antes de empezar, una propuesta clara.",
+      "alt": "Render 3D de una maqueta blanca de una ciudad vista desde la calle, con una torre naranja"
     }
   }
 }

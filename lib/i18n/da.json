@@ -16,7 +16,7 @@
     "seoTitle": "Skulpturer og butiksinstallationer efter mål | MAKE IT BIG",
     "seoDescription": "Vi bygger monumentale skulpturer, butiksinstallationer og kinetiske objekter. Fra koncept og 3D-model til opsætning. Ved Antwerpen, for hele Benelux.",
     "heroTitle": "The future of marketing.",
-    "heroText": "Skulpturer, folk kommer for at se.",
+    "heroText": "Du har konceptet. Vi bygger det stort.",
     "heroAlt": "3D-gengivelse af en væg af kæmpe øjne i forskellige farver, der alle ser på én besøgende",
     "insideTitle": "Kunst udenpå. Ingeniørkunst indeni.",
     "insideAlt": "3D-gengivelse af et kæmpe hoved, hvis ansigt glider op og viser aktuatorer og lys indeni",
@@ -54,7 +54,7 @@
       ]
     ],
     "contactTitle": "Hvad gør vi stort?",
-    "contactText": "Fra Ranst, for hele Benelux.",
+    "contactText": "Fra Ranst ved Antwerpen, for hele Benelux.",
     "whatsapp": "WhatsApp Dries",
     "address": "Ter Stratenweg 29\n2520 Ranst, Belgien",
     "visualsNote": "Billederne på denne hjemmeside er vores egne 3D-visualiseringer til illustration, ikke kundeprojekter.",
@@ -75,7 +75,7 @@
       "seo": "Tilbud på skulptur eller installation | MAKE IT BIG",
       "description": "Få et uforpligtende tilbud på en skulptur, butiksinstallation, 3D-design, prototype eller CNC-arbejde. Del din brief og dine filer.",
       "title": "Fortæl os din idé.",
-      "text": "Dries gennemgår den og drøfter fremgangsmåde og pris med dig."
+      "text": "Dries drøfter fremgangsmåde og pris med dig. I tilbuddet står der, hvad du får, i hvilket format og med hvor mange rettelsesrunder."
     },
     "notFound": [
       "Denne side findes ikke.",
@@ -89,18 +89,22 @@
     "choose": "Vælg en ydelse",
     "describe": "Beskriv dit projekt",
     "example": "Hvad vil du have lavet? Angiv mål, antal, materiale og finish, hvis du kender dem.",
+    "briefing": "Brug brieflisten",
+    "briefingList": "Idé:\nHøjde, bredde, dybde:\nAntal:\nSted og by:\nIndendørs eller udendørs:\nFra hvornår til hvornår:\nSmalleste dør eller elevator:\nBevægelse eller lys:\nGodkendes af:",
     "name": "Dit navn",
-    "organisation": "Organisation",
+    "organisation": "Bureau eller virksomhed",
     "email": "E-mailadresse",
     "phone": "Telefonnummer",
     "contactNote": "Udfyld mindst en e-mailadresse eller et telefonnummer, så Dries kan svare.",
     "location": "Projektets placering",
     "locationExample": "Gent, Rotterdam, Luxembourg…",
-    "deadline": "Frist",
+    "deadline": "Åbningsdato eller frist",
     "deadlineExample": "En dato, eller stadig fleksibel",
+    "budget": "Vejledende budget",
+    "budgetExample": "Et beløb, et spænd eller stadig åbent",
     "optional": "valgfrit",
     "files": "Filer",
-    "fileNote": "JPG, PNG, PDF, STL eller OBJ. Op til 10 filer på hver 10 MB.",
+    "fileNote": "JPG, PNG, PDF, STL eller OBJ. Op til 10 filer på hver 10 MB. Større fil eller andet format? Sæt et downloadlink i din beskrivelse.",
     "attached": "Allerede vedhæftet dette projekt",
     "consent": "Dries må bruge mine oplysninger, min brief og mine filer til at drøfte dette projekt. Jeg kan til enhver tid bede om at få dem fjernet.",
     "privacy": "Privatliv",
@@ -293,19 +297,29 @@
     }
   },
   "sectors": {
+    "marketing-agencies": {
+      "name": "Marketingbureauer",
+      "line": "I pitcher. Vi bygger.",
+      "seo": "Produktionspartner for marketingbureauer",
+      "title": "Fra slide til gadeplan.",
+      "intro": "I får idéen. Make It Big bygger den: skulpturer, butiksvinduer og pop-ups til brandaktiveringer. For bureauer i Belgien, Holland og Luxembourg.",
+      "alt": "3D-rendering af en kæmpestor orange kat på en plads, ved siden af en enkelt person"
+    },
     "creative": {
       "name": "Den kreative sektor",
       "line": "Brands, butikker, kunst og events",
       "seo": "Skulpturproduktion til butik, kunst og design",
       "title": "Du værner om idéen. Vi sørger for, at den står.",
-      "intro": "En stærk form mister hurtigt sin kraft, når ingeniørarbejdet kommer for sent. Studiet tænker med fra skitsen, så det færdige værk stadig er dit værk."
+      "intro": "En stærk form mister hurtigt sin kraft, når ingeniørarbejdet kommer for sent. Studiet tænker med fra skitsen, så det færdige værk stadig er dit værk.",
+      "alt": "3D-rendering af et kæmpestort, blankt orange hoved, der ligger på jorden, ved siden af en enkelt person"
     },
     "industry-public": {
       "name": "Industri og offentlig sektor",
       "line": "Produktion, byggeri, myndigheder og uddannelse",
       "seo": "3D-konstruktion til industri og det offentlige",
       "title": "Klare tegninger, aftaler og filer.",
-      "intro": "En teknisk afdeling, en arkitekt eller en kommune har ikke meget glæde af et flot billede uden indhold. Du får filer, som din organisation kan arbejde med, og et klart oplæg på forhånd."
+      "intro": "En teknisk afdeling, en arkitekt eller en kommune har ikke meget glæde af et flot billede uden indhold. Du får filer, som din organisation kan arbejde med, og et klart oplæg på forhånd.",
+      "alt": "3D-gengivelse af en hvid skalamodel af en by set fra gaden, med ét orange tårn"
     }
   }
 }

@@ -16,7 +16,7 @@
     "seoTitle": "Arca dan pemasangan kedai tempahan khas | MAKE IT BIG",
     "seoDescription": "Rakan pengeluaran arca besar, pemasangan kedai dan objek kinetik. Daripada konsep dan model 3D hingga pemasangan. Studio dekat Antwerp, untuk seluruh Benelux.",
     "heroTitle": "The future of marketing.",
-    "heroText": "Arca yang membuat orang datang.",
+    "heroText": "Anda ada konsepnya. Kami bina dengan besar.",
     "heroAlt": "Paparan 3D dinding penuh mata gergasi pelbagai warna, semuanya memandang seorang pelawat",
     "insideTitle": "Seni di luar. Kejuruteraan di dalam.",
     "insideAlt": "Paparan 3D kepala gergasi yang wajahnya meluncur terbuka dan menampakkan penggerak serta cahaya di dalamnya",
@@ -54,7 +54,7 @@
       ]
     ],
     "contactTitle": "Apa yang kita jadikan besar?",
-    "contactText": "Dari Ranst, untuk seluruh Benelux.",
+    "contactText": "Dari Ranst dekat Antwerp, untuk seluruh Benelux.",
     "whatsapp": "WhatsApp Dries",
     "address": "Ter Stratenweg 29\n2520 Ranst, Belgium",
     "visualsNote": "Imej di laman ini ialah visualisasi 3D kami sendiri sebagai ilustrasi, bukan projek pelanggan.",
@@ -75,7 +75,7 @@
       "seo": "Sebut harga untuk arca atau pemasangan | MAKE IT BIG",
       "description": "Minta sebut harga tanpa ikatan untuk arca, pemasangan kedai, reka bentuk 3D, prototaip atau kerja CNC. Kongsi taklimat dan fail anda.",
       "title": "Ceritakan idea anda.",
-      "text": "Dries menelitinya dan membincangkan pendekatan serta harga dengan anda."
+      "text": "Dries membincangkan pendekatan dan harga dengan anda. Sebut harga menyatakan apa yang anda terima, dalam format apa dan dengan berapa pusingan pembetulan."
     },
     "notFound": [
       "Halaman ini tidak wujud.",
@@ -89,18 +89,22 @@
     "choose": "Pilih perkhidmatan",
     "describe": "Terangkan projek anda",
     "example": "Apa yang anda mahu buat? Sertakan ukuran, kuantiti, bahan dan kemasan jika anda tahu.",
+    "briefing": "Guna senarai taklimat",
+    "briefingList": "Idea:\nTinggi, lebar, kedalaman:\nKuantiti:\nTempat dan bandar:\nDalaman atau luaran:\nDari bila hingga bila:\nPintu atau lif paling sempit:\nPergerakan atau cahaya:\nKelulusan oleh:",
     "name": "Nama anda",
-    "organisation": "Organisasi",
+    "organisation": "Agensi atau syarikat",
     "email": "Alamat e-mel",
     "phone": "Nombor telefon",
     "contactNote": "Isikan sekurang-kurangnya alamat e-mel atau nombor telefon supaya Dries dapat membalas.",
     "location": "Lokasi projek",
     "locationExample": "Ghent, Rotterdam, Luxembourg…",
-    "deadline": "Tarikh akhir",
+    "deadline": "Tarikh pembukaan atau tarikh akhir",
     "deadlineExample": "Satu tarikh, atau masih fleksibel",
+    "budget": "Anggaran bajet",
+    "budgetExample": "Satu jumlah, satu julat, atau belum ditetapkan",
     "optional": "pilihan",
     "files": "Fail",
-    "fileNote": "JPG, PNG, PDF, STL atau OBJ. Sehingga 10 fail, 10 MB setiap satu.",
+    "fileNote": "JPG, PNG, PDF, STL atau OBJ. Sehingga 10 fail, 10 MB setiap satu. Fail lebih besar atau format lain? Letakkan pautan muat turun dalam penerangan anda.",
     "attached": "Sudah dilampirkan pada projek ini",
     "consent": "Dries boleh menggunakan butiran, taklimat dan fail saya untuk membincangkan projek ini. Saya boleh meminta semuanya dipadamkan pada bila-bila masa.",
     "privacy": "Privasi",
@@ -293,19 +297,29 @@
     }
   },
   "sectors": {
+    "marketing-agencies": {
+      "name": "Agensi pemasaran",
+      "line": "Anda membentangkan idea. Kami membinanya.",
+      "seo": "Rakan pengeluaran untuk agensi pemasaran",
+      "title": "Dari slaid ke tengah kota.",
+      "intro": "Anda memikirkannya. Make It Big membuatnya: arca, cermin pameran kedai dan pop-up untuk pengaktifan jenama. Untuk agensi di Belgium, Belanda dan Luxembourg.",
+      "alt": "Render 3D seekor kucing jingga gergasi di dataran bandar, di sebelah seorang sahaja"
+    },
     "creative": {
       "name": "Sektor kreatif",
       "line": "Jenama, runcit, seni dan acara",
       "seo": "Penghasilan arca untuk runcit dan seni",
       "title": "Anda menjaga idea. Kami pastikan ia berdiri.",
-      "intro": "Bentuk yang kuat cepat hilang kuasanya apabila kejuruteraan datang terlalu lewat. Studio turut berfikir sejak lakaran, supaya karya yang siap tetap karya anda."
+      "intro": "Bentuk yang kuat cepat hilang kuasanya apabila kejuruteraan datang terlalu lewat. Studio turut berfikir sejak lakaran, supaya karya yang siap tetap karya anda.",
+      "alt": "Render 3D kepala gergasi jingga berkilat yang terbaring di atas tanah, di sebelah seorang sahaja"
     },
     "industry-public": {
       "name": "Industri dan sektor awam",
       "line": "Pembuatan, pembinaan, kerajaan dan pendidikan",
       "seo": "Kejuruteraan 3D untuk industri dan kerajaan",
       "title": "Lukisan, persetujuan dan fail yang jelas.",
-      "intro": "Jabatan teknikal, arkitek atau majlis perbandaran tidak banyak mendapat manfaat daripada gambar cantik tanpa isi. Anda menerima fail yang boleh digunakan oleh organisasi anda, dan cadangan yang jelas terlebih dahulu."
+      "intro": "Jabatan teknikal, arkitek atau majlis perbandaran tidak banyak mendapat manfaat daripada gambar cantik tanpa isi. Anda menerima fail yang boleh digunakan oleh organisasi anda, dan cadangan yang jelas terlebih dahulu.",
+      "alt": "Paparan 3D model skala putih sebuah bandar dilihat dari jalan, dengan satu menara jingga"
     }
   }
 }

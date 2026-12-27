@@ -13,10 +13,10 @@
       "contact": "Contact"
     },
     "quote": "Request a quote",
-    "seoTitle": "Custom sculptures and retail installations | MAKE IT BIG",
-    "seoDescription": "Production partner for monumental sculptures, retail installations and kinetic objects. From concept and 3D model to construction and installation. Studio near Antwerp, serving the Benelux.",
+    "seoTitle": "Giant custom sculptures for brands | MAKE IT BIG",
+    "seoDescription": "Giant sculptures, retail installations and moving objects for brands and agencies. From 3D model to build and installation. Near Antwerp, for the Benelux.",
     "heroTitle": "The future of marketing.",
-    "heroText": "Sculptures people come to see.",
+    "heroText": "You have the concept. We build it big.",
     "heroAlt": "3D render of a wall of giant eyes in different colours, all looking at one visitor",
     "insideTitle": "Art outside. Engineering inside.",
     "insideAlt": "3D render of a giant head whose face slides open to show actuators and light inside",
@@ -54,7 +54,7 @@
       ]
     ],
     "contactTitle": "What are we making big?",
-    "contactText": "From Ranst, for the whole Benelux.",
+    "contactText": "From Ranst near Antwerp, for the whole Benelux.",
     "whatsapp": "WhatsApp Dries",
     "address": "Ter Stratenweg 29\n2520 Ranst, Belgium",
     "visualsNote": "The images on this site are our own 3D visualisations for illustration, not client projects.",
@@ -72,10 +72,10 @@
       "services": "Services"
     },
     "quotePage": {
-      "seo": "Request a quote for a sculpture or installation | MAKE IT BIG",
-      "description": "Request a quote without obligation for a sculpture, retail installation, 3D design, prototype or CNC work. Share your brief and files.",
+      "seo": "Quote for a sculpture or installation | MAKE IT BIG",
+      "description": "A few sentences and a rough size will do. Request a quote without obligation for a sculpture, retail installation, prototype or CNC work.",
       "title": "Tell us your idea.",
-      "text": "Dries reviews it and discusses approach and price."
+      "text": "Dries discusses approach and price. The quote states what you get, in which format and with how many revision rounds."
     },
     "notFound": [
       "This page does not exist.",
@@ -89,18 +89,22 @@
     "choose": "Choose a service",
     "describe": "Describe your project",
     "example": "What do you want to make? Include dimensions, quantity, material and finish if you know them.",
+    "briefing": "Use the briefing list",
+    "briefingList": "Idea:\nHeight, width, depth:\nQuantity:\nVenue and city:\nIndoors or outdoors:\nFrom when until when:\nNarrowest door or lift:\nMovement or light:\nApproval by:",
     "name": "Your name",
-    "organisation": "Organisation",
+    "organisation": "Agency or company",
     "email": "Email address",
     "phone": "Phone number",
     "contactNote": "Fill in at least an email address or phone number so Dries can reply.",
     "location": "Project location",
     "locationExample": "Ghent, Rotterdam, Luxembourg…",
-    "deadline": "Deadline",
+    "deadline": "Opening date or deadline",
     "deadlineExample": "A date, or still flexible",
+    "budget": "Indicative budget",
+    "budgetExample": "An amount, a range, or still open",
     "optional": "optional",
     "files": "Files",
-    "fileNote": "JPG, PNG, PDF, STL or OBJ. Up to 10 files of 10 MB each.",
+    "fileNote": "JPG, PNG, PDF, STL or OBJ. Up to 10 files of 10 MB each. Larger file or another format? Put a download link in your description.",
     "attached": "Already attached to this project",
     "consent": "Dries may use my details, brief and files to discuss this project. I can ask for their removal at any time.",
     "privacy": "Privacy",
@@ -214,7 +218,7 @@
     "retail-installations": {
       "name": "Retail Installations",
       "line": "Bigger than the window.",
-      "seo": "Custom retail installations and window sculptures",
+      "seo": "Retail, window and pop-up installations",
       "title": "A store people come to see.",
       "intro": "One large, unexpected object turns a store into a destination. We develop your concept into a sculpture that fits the space, stands safely and is ready on time. For brands, retail designers and architects in Belgium, the Netherlands and Luxembourg.",
       "alt": "3D render of a giant white elephant stepping out of an orange store, beside a passer-by"
@@ -238,7 +242,7 @@
     "3d-modeling": {
       "name": "3D Modeling",
       "line": "From line to life.",
-      "seo": "3D modeling and custom 3D design",
+      "seo": "Custom 3D modeling for sculptures",
       "title": "From first sketch to a form that works.",
       "intro": "Your idea gets volume, proportion and detail before any material is involved. For designers, artists, architects and brands looking for a form that does not exist yet.",
       "alt": "3D render of a rearing horse drawn in glowing orange contour lines"
@@ -246,7 +250,7 @@
     "3d-visualisation": {
       "name": "3D Visualisation",
       "line": "See it before it exists.",
-      "seo": "3D visualisation, product renders and 3D rendering",
+      "seo": "3D renders of installations and products",
       "title": "Show it before it exists.",
       "intro": "Convincing renders of products, installations and spaces. To get a decision, strengthen a proposal or sell before production starts.",
       "alt": "3D visualisation of an orange cat, twelve metres tall, on a city square"
@@ -270,7 +274,7 @@
     "cnc-sculptures": {
       "name": "CNC Sculptures",
       "line": "One block. One showstopper.",
-      "seo": "CNC sculptures, XXL objects and custom set pieces",
+      "seo": "CNC sculptures, XXL objects and set pieces",
       "title": "A sculptural idea. At full size.",
       "intro": "Statement pieces, letters, set elements and artworks that go from 3D model to machining plan to physical form. For artists, stand builders, brands and public space.",
       "alt": "3D render of a lion’s head milled from white foam, half roughed out and half finished"
@@ -286,26 +290,36 @@
     "interactive-sculptures": {
       "name": "Kinetic Sculptures",
       "line": "They look back.",
-      "seo": "Custom kinetic and interactive sculptures",
+      "seo": "Moving window displays and kinetic sculptures",
       "title": "Sculptures that move.",
       "intro": "One slow movement is enough to bring an object to life. We design form, mechanics and control together, with light or sensors if the work should respond to visitors. For stores, museums and public places.",
       "alt": "3D render of a giant head whose face slides forward on steel actuators"
     }
   },
   "sectors": {
+    "marketing-agencies": {
+      "name": "Marketing agencies",
+      "line": "You pitch. We build.",
+      "seo": "Production partner for marketing agencies",
+      "title": "From slide to street.",
+      "intro": "You think it up. Make It Big makes it: sculptures, shop windows and pop-ups for brand activations. For agencies in Belgium, the Netherlands and Luxembourg.",
+      "alt": "3D render of a giant orange cat on a city square, beside a single passer-by"
+    },
     "creative": {
       "name": "Creative sector",
       "line": "Brands, retail, art and events",
-      "seo": "Sculpture production partner for retail, art and design",
+      "seo": "Sculptures for retail, art and museums",
       "title": "You guard the idea. We make sure it stands up.",
-      "intro": "A strong form quickly loses its power when the engineering comes too late. The studio thinks along from the sketch, so the finished work is still your work."
+      "intro": "A strong form quickly loses its power when the engineering comes too late. The studio thinks along from the sketch, so the finished work is still your work.",
+      "alt": "3D render of a giant glossy orange head lying on the ground, beside a single person"
     },
     "industry-public": {
       "name": "Industry and public sector",
       "line": "Manufacturing, construction, government and education",
       "seo": "3D engineering for industry, construction and government",
       "title": "Clear drawings, agreements and files.",
-      "intro": "A technical department, architect or municipality has little use for a pretty picture without substance. You get files your organisation can work with, and a clear proposal beforehand."
+      "intro": "A technical department, architect or municipality has little use for a pretty picture without substance. You get files your organisation can work with, and a clear proposal beforehand.",
+      "alt": "3D render of a white scale model of a city seen from the street, with one orange tower"
     }
   }
 }

@@ -16,7 +16,7 @@
     "seoTitle": "Patung dan instalasi toko sesuai pesanan | MAKE IT BIG",
     "seoDescription": "Mitra produksi patung monumental, instalasi toko, dan objek kinetik. Dari konsep dan model 3D hingga pemasangan. Studio dekat Antwerpen, untuk seluruh Benelux.",
     "heroTitle": "The future of marketing.",
-    "heroText": "Patung yang membuat orang datang.",
+    "heroText": "Anda punya konsepnya. Kami membangunnya besar.",
     "heroAlt": "Render 3D dinding berisi mata raksasa beraneka warna, semuanya menatap satu pengunjung",
     "insideTitle": "Seni di luar. Teknik di dalam.",
     "insideAlt": "Render 3D kepala raksasa yang wajahnya bergeser terbuka dan memperlihatkan aktuator serta cahaya di dalamnya",
@@ -54,7 +54,7 @@
       ]
     ],
     "contactTitle": "Apa yang kita buat besar?",
-    "contactText": "Dari Ranst, untuk seluruh Benelux.",
+    "contactText": "Dari Ranst dekat Antwerpen, untuk seluruh Benelux.",
     "whatsapp": "WhatsApp Dries",
     "address": "Ter Stratenweg 29\n2520 Ranst, Belgia",
     "visualsNote": "Gambar di situs ini adalah visualisasi 3D buatan kami sendiri sebagai ilustrasi, bukan proyek klien.",
@@ -75,7 +75,7 @@
       "seo": "Penawaran untuk patung atau instalasi | MAKE IT BIG",
       "description": "Minta penawaran tanpa ikatan untuk patung, instalasi toko, desain 3D, prototipe, atau pekerjaan CNC. Bagikan brief dan berkas Anda.",
       "title": "Ceritakan ide Anda.",
-      "text": "Dries meninjaunya lalu membahas pendekatan dan harga dengan Anda."
+      "text": "Dries membahas pendekatan dan harga dengan Anda. Penawaran memuat apa yang Anda terima, dalam format apa, dan dengan berapa putaran revisi."
     },
     "notFound": [
       "Halaman ini tidak ada.",
@@ -89,18 +89,22 @@
     "choose": "Pilih layanan",
     "describe": "Jelaskan proyek Anda",
     "example": "Apa yang ingin Anda buat? Sertakan ukuran, jumlah, bahan, dan hasil akhir jika sudah tahu.",
+    "briefing": "Gunakan daftar brief",
+    "briefingList": "Ide:\nTinggi, lebar, kedalaman:\nJumlah:\nLokasi dan kota:\nDi dalam atau di luar ruangan:\nDari kapan sampai kapan:\nPintu atau lift tersempit:\nGerakan atau cahaya:\nDisetujui oleh:",
     "name": "Nama Anda",
-    "organisation": "Organisasi",
+    "organisation": "Agensi atau perusahaan",
     "email": "Alamat email",
     "phone": "Nomor telepon",
     "contactNote": "Isi setidaknya alamat email atau nomor telepon agar Dries dapat membalas.",
     "location": "Lokasi proyek",
     "locationExample": "Gent, Rotterdam, Luksemburg…",
-    "deadline": "Tenggat",
+    "deadline": "Tanggal pembukaan atau tenggat",
     "deadlineExample": "Tanggal, atau masih fleksibel",
+    "budget": "Kisaran anggaran",
+    "budgetExample": "Jumlah, rentang, atau belum ditentukan",
     "optional": "opsional",
     "files": "Berkas",
-    "fileNote": "JPG, PNG, PDF, STL, atau OBJ. Hingga 10 berkas, masing-masing 10 MB.",
+    "fileNote": "JPG, PNG, PDF, STL, atau OBJ. Hingga 10 berkas, masing-masing 10 MB. Berkas lebih besar atau format lain? Cantumkan tautan unduhan di deskripsi Anda.",
     "attached": "Sudah dilampirkan ke proyek ini",
     "consent": "Dries boleh menggunakan data, brief, dan berkas saya untuk membahas proyek ini. Saya dapat meminta penghapusannya kapan saja.",
     "privacy": "Privasi",
@@ -293,19 +297,29 @@
     }
   },
   "sectors": {
+    "marketing-agencies": {
+      "name": "Agensi pemasaran",
+      "line": "Anda yang pitching. Kami yang membangun.",
+      "seo": "Mitra produksi untuk agensi pemasaran",
+      "title": "Dari slide ke tengah kota.",
+      "intro": "Anda yang memikirkannya. Make It Big yang membuatnya: patung, etalase, dan pop-up untuk aktivasi merek. Untuk agensi di Belgia, Belanda, dan Luksemburg.",
+      "alt": "Render 3D seekor kucing oranye raksasa di alun-alun kota, di samping satu orang"
+    },
     "creative": {
       "name": "Sektor kreatif",
       "line": "Merek, ritel, seni, dan acara",
       "seo": "Produksi patung untuk ritel, seni, dan desain",
       "title": "Anda menjaga idenya. Kami memastikannya tetap berdiri.",
-      "intro": "Bentuk yang kuat cepat kehilangan dayanya jika sisi tekniknya datang terlambat. Studio ikut berpikir sejak sketsa, sehingga karya jadinya tetap karya Anda."
+      "intro": "Bentuk yang kuat cepat kehilangan dayanya jika sisi tekniknya datang terlambat. Studio ikut berpikir sejak sketsa, sehingga karya jadinya tetap karya Anda.",
+      "alt": "Render 3D kepala raksasa oranye mengilap yang tergeletak di tanah, di samping satu orang"
     },
     "industry-public": {
       "name": "Industri dan sektor publik",
       "line": "Manufaktur, konstruksi, pemerintahan, dan pendidikan",
       "seo": "Teknik 3D untuk industri dan pemerintah",
       "title": "Gambar, kesepakatan, dan berkas yang jelas.",
-      "intro": "Departemen teknis, arsitek, atau pemerintah daerah tidak banyak terbantu oleh gambar cantik tanpa isi. Anda menerima berkas yang bisa langsung dipakai organisasi Anda, dan proposal yang jelas sebelumnya."
+      "intro": "Departemen teknis, arsitek, atau pemerintah daerah tidak banyak terbantu oleh gambar cantik tanpa isi. Anda menerima berkas yang bisa langsung dipakai organisasi Anda, dan proposal yang jelas sebelumnya.",
+      "alt": "Render 3D maket putih sebuah kota dilihat dari jalan, dengan satu menara oranye"
     }
   }
 }
