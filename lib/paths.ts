@@ -1,7 +1,8 @@
 import { isSource, type Locale, type SourceLocale } from './languages';
 
 /** Addresses and names of pages, without any copy, so that the browser can use them. */
-export const siteOrigin = 'https://make-it-big-studio.pearkiddo.chatgpt.site';
+/** Set while building (scripts/deploy) and written into the server and the browser code alike. */
+export const siteOrigin = process.env.NEXT_PUBLIC_SITE_ORIGIN || 'http://localhost:3000';
 export const phone = '+32472276809';
 export const whatsapp = 'https://wa.me/32472276809';
 

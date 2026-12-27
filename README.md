@@ -10,7 +10,7 @@ Use Node 22.13 or newer and npm.
 npm ci
 Copy-Item .env.example .dev.vars
 # Edit .dev.vars: DEV_SIMULATOR=false and a local OWNER_ACCESS_KEY of 32+ characters.
-npx wrangler d1 migrations apply DB --local --config wrangler.local.json
+npx wrangler d1 migrations apply DB --local
 npm run dev
 ```
 
@@ -57,6 +57,8 @@ Open `/owner`, enter the local owner key and select a project to read transcript
 | `db/schema.ts`, `drizzle/` | Schema and generated migrations |
 | `app/owner/page.tsx` | Protected owner console |
 | `public/assets/` | Clean image plus responsive WebP sizes |
+| `wrangler.json`, `worker.ts` | Bindings and daily clean-up; the entry of the Worker |
+| `.github/workflows`, `scripts/deploy` | Checks and deployment; see `docs/DEPLOY.md` |
 | `docs/WHATSAPP.md` | Account setup, template and routing instructions |
 | `docs/VALIDATION.md` | Test coverage and remaining live checks |
 
@@ -66,15 +68,12 @@ A translated language is hidden from search engines (`noindex`) until a native s
 
 ## Live deployment
 
-The `.openai/hosting.json` file identifies this private Sites project and declares logical D1/R2 bindings. Sites provisions the resources and applies generated migrations. The Worker entry is `dist/server/index.js`; runtime configuration is managed separately as Sites environment values.
+The site runs on Cloudflare Workers with D1 and R2, in the owner's own account. A push to `main` runs all checks and then puts the site online through GitHub Actions. `docs/DEPLOY.md` has the steps for the owner (in Dutch) and the technical part: secrets, own domain, going back a version.
 
-1. Set `PUBLIC_ORIGIN` to the exact HTTPS site origin, with no trailing slash.
-2. Set a strong random `OWNER_ACCESS_KEY` (at least 32 ASCII characters). Never use the local test key in production. It protects every owner API operation; the key is retained only in owner-page memory. A generated production key, when configured for this deliverable, is saved in ignored `.env.production.local` on this computer.
-3. Configure `OPENAI_API_KEY` as a secret and `OPENAI_MODEL` with a Responses-compatible model available to your OpenAI project. The OpenAI Developers key-setup plugin is not installed here. Install/enable it for guided setup, or set your own existing API key as a Sites secret. Do not paste credentials in chat. Set provider spend limits in your OpenAI project.
-4. Follow `docs/WHATSAPP.md` for the distinct relay sender, credentials, opt-in and approved template.
-5. Run `npx tsc --noEmit`, `npm run build`, then save and deploy the validated version through Sites. Keep the private audience until you deliberately choose public access.
-6. Twilio cannot call a site protected by an interactive owner-only sign-in gate. Before real webhook activation, the webhook URLs must be reachable by Twilio over public HTTPS, with the application signature validation left enabled. Publish the site publicly only when you are ready, or deploy this same Worker to a separately reachable production origin. Never put a sign-in bypass token in webhook URLs.
-7. Run a daily authenticated `POST /api/owner/purge` to delete expired sessions, their private files, old webhook records and rate-limit buckets. It requires the owner bearer key and an `Origin` equal to `PUBLIC_ORIGIN`. Schedule this in your infrastructure; no external scheduler has been configured here. Browser access expires after 7 days regardless of cleanup. Until scheduled, use the owner purge endpoint manually. Provider-side retention is governed by your Twilio/Meta/OpenAI settings.
+- `OWNER_ACCESS_KEY` protects every owner API operation; the page keeps it in memory only. Never use a local test key in production. Without it `/owner` stays locked and the daily clean-up of expired sessions, their files, old webhook records and rate-limit buckets fails. Browser access expires after 7 days regardless of the clean-up.
+- Without R2 the site works, but visitors cannot add files.
+- For the optional assistant, add `OPENAI_API_KEY` and `OPENAI_MODEL` as GitHub secrets and set a spend limit at OpenAI. For the WhatsApp relay, follow `docs/WHATSAPP.md`. Twilio must reach the site over public HTTPS, with signature validation left on. Never put a sign-in bypass token in webhook URLs.
+- The earlier version on OpenAI Sites is no longer built from this code. Its files (`.openai/hosting.json`, `scripts/package-site.ps1`) are in the Git history.
 
 No live AI requests or WhatsApp messages have been sent during implementation. Since the owner does not yet have Twilio, the current default is direct WhatsApp: type an idea and use the arrow to open an addressed draft to +32472276809. The visitor presses Send inside WhatsApp. The draft is retained on the website; nothing is silently forwarded. References can be attached in WhatsApp. Enabling a real assistant/relay switches the composer back to the website conversation workflow. The optional development simulator is disabled in the current local preview.
 
@@ -90,9 +89,12 @@ The notification outbox persists failures. Atomic claims prevent concurrent send
 
 ## Checks
 
+`.github/workflows/ci.yml` runs all of these except the journey test on every pull request. `ORIGIN` tells a test which server to use.
+
 ```powershell
 npx tsc --noEmit
 npm run build
+node scripts/i18n/check.mjs
 node tests/languages.mjs
 node tests/seo.mjs
 node tests/quotes.mjs

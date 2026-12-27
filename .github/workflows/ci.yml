@@ -1,0 +1,86 @@
+name: Checks
+
+# On every pull request, and through deploy.yml on every push to main.
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  WRANGLER_SEND_METRICS: 'false'
+
+jobs:
+  code:
+    name: Types and languages
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: node scripts/i18n/check.mjs
+      - run: node tests/languages.mjs
+
+  pages:
+    name: Build and pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      ORIGIN: http://localhost:8787
+      NEXT_PUBLIC_SITE_ORIGIN: http://localhost:8787
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Start the built site
+        run: |
+          npx wrangler d1 migrations apply DB --local --config dist/server/wrangler.json --persist-to .wrangler/state
+          npx wrangler dev --config dist/server/wrangler.json --persist-to .wrangler/state --port 8787 > server.log 2>&1 &
+      - run: node scripts/deploy/smoke.mjs "$ORIGIN"
+        env: { WAIT: '60' }
+      - run: node tests/seo.mjs
+      - name: Live configuration, without sending anything
+        run: |
+          node scripts/deploy/config.mjs
+          npx wrangler deploy --dry-run --config dist/server/wrangler.json
+        env:
+          D1_ID: 00000000-0000-4000-8000-000000000000
+          R2_READY: 'true'
+          DOMAIN: example.com
+      - if: failure()
+        run: tail -n 100 server.log
+
+  forms:
+    name: Forms, bookings and uploads
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      ORIGIN: http://localhost:3000
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: Start the development site with an empty database
+        run: |
+          printf 'DEV_SIMULATOR=false\nPUBLIC_ORIGIN=%s\nOWNER_ACCESS_KEY=%s\n' "$ORIGIN" "$(openssl rand -hex 24)" > .dev.vars
+          npx wrangler d1 migrations apply DB --local
+          npm run dev -- --port 3000 > server.log 2>&1 &
+          curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 2 --retry-all-errors --max-time 60 "$ORIGIN/quote"
+      - run: node tests/quotes.mjs
+      - run: node tests/workflow.mjs
+      - if: failure()
+        run: tail -n 100 server.log
