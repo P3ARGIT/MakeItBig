@@ -8,6 +8,8 @@ export default async function proxy(request: NextRequest) {
   const response = NextResponse.next(), nonce = btoa(crypto.randomUUID());
   for (const [name, value] of Object.entries(baseHeaders)) response.headers.set(name, value);
   response.headers.set('Content-Security-Policy', await pagePolicy(nonce));
+  // Always fresh, but the back button may show the page as it was.
+  response.headers.set('Cache-Control', 'private, no-cache');
   if (request.nextUrl.pathname.startsWith('/owner')) { response.headers.set('X-Robots-Tag', 'noindex, nofollow'); response.headers.set('Cache-Control', 'private, no-store'); }
   return response;
 }

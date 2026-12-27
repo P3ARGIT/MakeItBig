@@ -65,7 +65,9 @@ try {
   // Files.
   const file = (name, content) => { const raw = new FormData(); raw.append('file', new File([content], name)); return req('upload', { cookie: a.cookie, raw }); };
   assert.equal((await file('a.html', '<script>')).status, 400); assert.equal((await file('a.png', '<script>')).status, 400);
-  assert.equal((await file('big.pdf', '%PDF-' + 'x'.repeat(12 * 1024 * 1024))).status, 413);
+  // The development server passes requests on through its own proxy, which sometimes breaks off on a large one and answers 500 as a page. Our own answers are always JSON.
+  let big; for (let i = 0; i < 4; i++) { big = await file('big.pdf', '%PDF-' + 'x'.repeat(12 * 1024 * 1024)); if (big.status !== 500 || big.data?.error) break; }
+  assert.equal(big.status, 413);
   const good = await file('x'.repeat(115) + '𝒜𝒜𝒜.pdf', '%PDF-1.4'); assert.equal(good.status, 200, JSON.stringify(good.data));
   const got = await req('files/' + good.data.id, { cookie: a.cookie }); assert.equal(got.status, 200); assert.match(got.headers.get('content-security-policy'), /sandbox/); assert.match(got.headers.get('content-disposition'), /^attachment/);
   assert.equal((await req('files/' + good.data.id, { cookie: (await visitor()).cookie })).status, 404);

@@ -76,10 +76,11 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Start the development site with an empty database
         run: |
-          printf 'DEV_SIMULATOR=false\nPUBLIC_ORIGIN=%s\nOWNER_ACCESS_KEY=%s\n' "$ORIGIN" "$(openssl rand -hex 24)" > .dev.vars
+          printf 'DEV_SIMULATOR=false\nNOTIFY_WEBHOOK_URL=http://localhost:3022/secret-topic\nPUBLIC_ORIGIN=%s\nOWNER_ACCESS_KEY=%s\n' "$ORIGIN" "$(openssl rand -hex 24)" > .dev.vars
           npx wrangler d1 migrations apply DB --local
           npm run dev -- --port 3000 > server.log 2>&1 &
           curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 2 --retry-all-errors --max-time 60 "$ORIGIN/quote"
+      - run: node tests/security.mjs # First: it counts the notices that are sent.
       - run: node tests/quotes.mjs
       - run: node tests/workflow.mjs
       - if: failure()
