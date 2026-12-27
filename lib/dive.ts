@@ -1,13 +1,22 @@
+import films from './tunnel.json';
 import { span } from './scene';
 
 /**
- * The way of the camera through the main eye, shared by the drawing (lib/eye-wall.ts, lib/eye-hall.ts) and by the head
- * that waits behind it (components/opening-face.tsx). Distances are in eyeball radii along the line of sight, places on
- * the screen in half screen heights from the middle, with up as positive.
+ * The way of the camera: through the pupil of the main eye, along an orange passage of 60 metres and out of it, to the head
+ * that waits there. The eye is drawn live (lib/eye-wall.ts, lib/eye-iris.ts), the passage is a film (lib/tunnel.ts) and the
+ * head is the one of the next scene (components/opening-face.tsx); all three ask here where they are.
+ *
+ * The place on the way is counted in metres of the passage: 0 in the pupil, 60 at the end. In front of the eye it is below 0.
+ * There the eye measures in eyeball radii; `scaleOf` turns one into the other, so that the pupil fits around the passage.
  */
-export const iris = { z: -.9, r: .5 }, ring = { z: .8, r: .36 };
+export type Film = { count: number; before: number; step: number; size: number[]; widths: number[]; lens: number; head: number[][] };
+/** The pupil on the screen, in pixels from the middle; `far` is the distance to it in eyeball radii. */
+export type Hole = { x: number; y: number; r: number; far: number };
+export const iris = { r: .5, pupil: .25 };
 /** Half the height of the picture at distance 1: a vertical view of 53 degrees. */
 export const lens = .5;
+/** Radius of the round part of the passage that shows through the pupil, in metres: its floor lies just outside. */
+const mouth = 2.28;
 
 /** A smooth line through points that never overshoots them. It starts and ends flat. */
 const curve = (x: number[], y: number[]) => {
@@ -19,18 +28,27 @@ const curve = (x: number[], y: number[]) => {
   };
 };
 /** The dive starts where the wall lets go of the hand. */
-export const diveAt = (scrolled: number) => span(scrolled, .03, 1);
-/** On a screen this narrow the camera stays back longer, so that the ring fits between the sides. */
-export const isTall = (w: number, h: number) => w / h < .62;
-/** The camera's place on the line of sight. `start` is where it stands while the whole wall is in view. */
-export const travel = (start: number, tall: boolean) => curve([0, .22, .36, .5, .62, .75, .88, 1], [Math.min(start, -3.6), -3.1, -2.1, -1.45, ...(tall ? [-1.2, -.8, -.2] : [-1.1, -.5, .2]), 1]);
-const late = [travel(-6, false), travel(-6, true)], stepAside = curve([.4, .5, .62, .75, .88, 1], [0, .024, .06, .18, .09, 0]), shift = curve([.4, .5, .62, .75, .88, 1], [0, .022, .055, .125, .11, 0]);
-/** A half step to the right and down shows the sides of the ribs; the picture moves along, so the ring stays near the middle. */
-export const aside = (p: number, tall: boolean) => { const part = tall ? .5 : 1, x = stepAside(p) * part, at = shift(p) * part; return { side: [x, -.83 * x], at: [at, -.84 * at] }; };
+export const diveAt = (scrolled: number) => Math.min(1, Math.max(0, (scrolled - .03) / .97));
+/** The film for a screen, and how large it is there to fill it. */
+export const filmOf = (w: number, h: number) => {
+  const film: Film = w / h < .62 ? films.tall : films.wide, k = Math.max(w / film.size[0], h / film.size[1]);
+  return { film, wide: film.size[0] * k, high: film.size[1] * k };
+};
+/** Metres in the passage for one eyeball radius in front of the eye. */
+export const scaleOf = (w: number, h: number) => { const { film, wide, high } = filmOf(w, h); return 2 * mouth * film.lens * Math.max(wide, high) / h * lens / iris.pupil; };
+/** The place on the way at moment `p` of the dive. `start` is how far from the eye the camera is while the whole wall is in view. */
+export const pathOf = (w: number, h: number, start = 6) => {
+  const k = -scaleOf(w, h);
+  return curve([0, .2, .3, .38, .44, .48, .62, .8, .93, 1], [...[Math.max(start, 2.7), 2.2, 1.2, .55, .2].map((far) => far * k), 0, 19, 42, 56, 60]);
+};
+/** The frame of the film for a place on the way. */
+export const frameAt = (film: Film, place: number) => Math.min(film.count - 1, Math.max(0, Math.round(place / film.step) + film.before));
 
-const size = curve([.5, .62, .75, .88, 1], [.2, .25, .36, .66, 1]), light = curve([.56, .75, .88, .96], [0, .5, .85, 1]), own = [curve([.75, .88, 1], [.35, .7, 1]), curve([.75, .88, 1], [0, .5, 1])], follow = curve([.75, .88, 1], [1, .6, 0]);
-/** The head behind the ring: its size and light, how much of its own place it takes, and where the opening is that it stands in. */
-export const headAt = (p: number, tall: boolean) => {
-  const { side, at } = aside(p, tall), far = lens * Math.max(.5, ring.z - late[+tall](p)), k = follow(p);
-  return { size: size(p), light: light(p), own: own[+tall](p), at: [0, 1].map((i) => (at[i] - side[i] / far) * k) };
+/** Where the middle of the head is in the picture of it (face/*-01.webp), as a part of its width. */
+const middle = [.385, .607];
+/** The head behind the end of the passage: the middle of its picture, in pixels from the middle of the screen, its width, its light, and how much of its own place it takes. */
+export const headAt = (path: (p: number) => number, p: number, w: number, h: number) => {
+  // It moves in the steps of the film, or it would slide about in the opening.
+  const { film, wide, high } = filmOf(w, h), i = frameAt(film, path(p)), place = (i - film.before) * film.step, [x, y, size] = film.head[i], side = size * wide;
+  return { x: (x - .5) * wide + (.5 - middle[0]) * side, y: (y - .5) * high + (.5 - middle[1]) * side, side, light: place < 14 ? 0 : .8 + .2 * span(place, 36, 58), own: span(place, 47, 58) };
 };

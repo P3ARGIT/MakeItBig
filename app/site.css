@@ -65,13 +65,14 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
 
 /* 1. The wall that looks at you */
 /* --dive is how far one scrolls through the eye. The head behind it is in place from --lead on, and the wall stays one screen longer, until its last frame is drawn. */
-:root { --dive: 230vh; --lead: 60vh; }
+:root { --dive: 340vh; --lead: 60vh; }
 .hero { height: calc(var(--dive) + 200vh); }
 .hero .reach { bottom: auto; height: calc(var(--dive) + 100svh); }
 .hero .pin { background: #eee8df; }
 @media (min-aspect-ratio: 31/50) and (max-aspect-ratio: 1/1) { .hero img { object-position: 41.5% bottom; } }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
-.hero.live canvas { opacity: 1; }
+.hero.live canvas:not(.passage) { opacity: 1; }
+.hero .passage { inset: 50% auto auto 50%; transform: translate(-50%, -50%); opacity: 0; transition: none; }
 .hero.live picture { visibility: hidden; transition: visibility 0s .5s; }
 /* A hand plays the eyes sideways; up and down always scrolls */
 .hero :is(picture, canvas) { touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
@@ -83,7 +84,7 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
 .eyes-sound[data-on=true] { background: var(--orange); color: #000; }
 .eyes-sound:active { transform: scale(.95); }
 .hero[data-gone] :is(.eye-key, .eyes-sound) { visibility: hidden; }
-.hero.flat picture { opacity: calc(1 - var(--p) * 1.3); }
+.hero.flat picture { opacity: calc(1 - var(--p) * 1.9); }
 .hero.flat .pin { background: var(--night); }
 .hero.hero.open .pin { background: none; }
 .hero.done { visibility: hidden; }
@@ -316,7 +317,7 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
   .rotor { inset: 0 auto auto -40vw; width: 180vw; height: 101vw; mask-image: linear-gradient(#000 62%, transparent); }
 }
 @media (max-width: 760px) {
-  :root { --round: 22px; --dive: 190vh; --lead: 50vh; }
+  :root { --round: 22px; --dive: 290vh; --lead: 50vh; }
   .hero-copy { inset-block-start: calc(var(--header) + 4svh); }
   .hero h1 { font-size: min(15.6vw, 9.6svh); }
   /* The wall is a little lighter behind the words, so that the line under the title never crosses an eyelid. */

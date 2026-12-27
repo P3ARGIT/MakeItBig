@@ -1,6 +1,6 @@
 import eyes from './eyes.json';
-import { aside, iris, isTall, lens, travel } from './dive';
-import { createHall, type Hall } from './eye-hall';
+import { iris, lens, pathOf, scaleOf, type Hole } from './dive';
+import { createRelief, type Relief } from './eye-iris';
 import { createGaze, type Gaze, type Role } from './gaze';
 import { isTouch } from './scene';
 
@@ -17,7 +17,8 @@ export type EyeWall = Pick<Gaze, 'poke' | 'press' | 'stroke' | 'hover'> & {
   look(x: number, y: number): void; leave(hold?: number): void;
   /** Where the eyes are on the screen, in pixels. */ spots(): Spot[];
   /** The eye at this point, or -1. No eye counts as smaller than `reach`. */ find(x: number, y: number, reach?: number): number;
-  dive(p: number): void; setActive(on: boolean): void; dispose(): void;
+  dive(p: number): void; /** Tells where the pupil of the main eye is during the dive, and null once the camera is through. */ follow(tell: (hole: Hole | null) => void): void;
+  setActive(on: boolean): void; dispose(): void;
 };
 export type Spot = { x: number; y: number; r: number };
 export type Layout = 'wide' | 'tall';
@@ -68,7 +69,7 @@ vec3 paint(float turn, float t, float px, float wide, vec3 far, vec3 near, float
 `;
 const fragment = (n: number) => `precision highp float;
 uniform sampler2D white, black, shut; uniform vec2 screen, image; uniform vec4 view; uniform vec4 eye[${n}]; uniform vec4 gaze[${n}]; uniform vec4 outer[${n}]; uniform vec4 inner[${n}]; uniform vec4 shape[${n}];
-uniform float fade, glow, close; uniform vec3 lamp, core; // core: the middle and radius of the part that lib/eye-hall.ts covers.
+uniform float fade, glow, close; uniform vec3 lamp, core; // core: the middle and radius of the part that lib/eye-iris.ts covers.
 // gaze: the direction sideways and up, the edge of the upper and of the lower lid. shape: see lib/gaze.ts.
 const vec3 cam = vec3(${camera.map((v) => v.toFixed(2)).join(',')});
 vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
@@ -190,8 +191,8 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
 
   // Where every eye looks and when it blinks. Left alone, the eyes look around by themselves.
   const wanted: [number, number, number] = [.2, -6.5, 1.2], crowd = createGaze({ eyes: list, wallY, camera, start: wanted, figure: [layout === 'wide' ? -2.4 : .2, -4.2, 1.05], cast: cast[layout], seed: Math.floor(Math.random() * 1e6) }), gaze = crowd.eyes, pose = new Float32Array(n * 4);
-  const hall: Hall = createHall(gl, vertex, { noise, paint }, { far: outer, near: inner }), touch = isTouch(), full = Math.min(devicePixelRatio, layout === 'wide' ? 1.5 : 2);
-  let active = true, gone = false, raf = 0, last = 0, clock = 0, p = 0, touched = -9, ratio = full, slow = 0, drawn = '', ready = false, path = { from: 0, tall: false, at: travel(0, false) };
+  const relief: Relief = createRelief(gl, vertex, { noise, paint }, { far: outer, near: inner }), touch = isTouch(), full = Math.min(devicePixelRatio, layout === 'wide' ? 1.5 : 2);
+  let active = true, gone = false, raf = 0, last = 0, clock = 0, p = 0, touched = -9, ratio = full, slow = 0, ready = false, tell: ((hole: Hole | null) => void) | undefined, path = { from: 0, scale: 0, at: (_: number) => 0 };
   // On a narrow screen the view shifts left, so that the visitor stays in the picture next to the main eye.
   const middle = (w: number, h: number) => layout === 'wide' && w / h < 1 ? Math.max(w / Math.max(w / iw, h / ih) / 2, iw * .44) : iw / 2;
   const ramp = (x: number, from: number, to: number) => Math.min(1, Math.max(0, (x - from) / (to - from))), smooth = (t: number) => t * t * (3 - 2 * t);
@@ -216,46 +217,42 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
       const breath = 1 + .067 * Math.sin(clock * y.beat * 1.9 + i) + .048 * Math.sin(clock * y.beat * 4.3 + i * 2.1), flash = after < 0 ? 0 : Math.exp(-Math.max(0, after - .16) / .3);
       const open = Math.min(.68, Math.max(i ? .13 : .2, (y.rest + (.16 + .32 * y.near - y.rest) * reach.here) * breath * crowd.shape[i * 4 + 3] + shut * .1)), goal = open + ((i ? .16 : .2) - open) * flash;
       y.size += (goal - y.size) * (1 - Math.exp(-dt * (flash > .5 ? 14 : goal < y.size ? 5 : 8.5)));
-      outer[i * 4 + 3] = y.rim * (y.size + ((i ? .65 : .5) - y.size) * (i ? Math.min(1, p * 1.6) : smooth(ramp(p, 0, .2))));
+      outer[i * 4 + 3] = y.rim * (y.size + ((i ? .65 : .5) - y.size) * (i ? Math.min(1, p * 1.9) : smooth(ramp(p, 0, .2))));
     });
     const cover = Math.max(w / iw, h / ih), half = h / 2, [cx, cz, r] = list[0], rim = pupil[0].rim, deep = r * Math.cos(rim), sx = camera[0] - cx, sy = camera[1] - wallY, sz = camera[2] - cz, long = Math.hypot(sx, sy, sz);
     /** A point of the main eye, as a direction from its middle, on the picture of the wall. */
     const on = (d: number[], k: number) => project(cx + d[0] * k, wallY + d[1] * k, cz + d[2] * k);
     const [ex, ey] = on([sx / long, sy / long, sz / long], deep), wide = r * Math.sin(rim) * v.lens * big / (wallY - deep - camera[1]) * cover / half;
     // The zoom follows from how far the camera of lib/dive.ts is from the iris, so the wall and the landscape in the eye stay together.
-    const from = iris.z - 1 / wide, tall = isTall(w, h); if (path.from !== from || path.tall !== tall) path = { from, tall, at: travel(from, tall) };
-    const z = path.at(p), far = iris.z - z, zoom = far > 0 ? Math.max(1, 1 / wide / far) : 1, pull = 1 - (1 - smooth(ramp(p, .1, .55))) / zoom, rest = [middle(w, h), h / cover / 2];
-    // With a mouse the camera leans along a little, which sets the layers apart.
-    const lean = touch ? 0 : .03 * smooth(ramp(p, .15, .4)) * (1 - smooth(ramp(p, .88, 1))), step = aside(p, tall), side = [step.side[0] + light.at[0] * lean, step.side[1] + light.at[1] * lean];
+    const from = 1 / wide, metres = scaleOf(w, h); if (path.from !== from || path.scale !== metres) path = { from, scale: metres, at: pathOf(w, h, from) };
+    const far = Math.max(0, -path.at(p) / metres), through = far < .02, zoom = through ? 1 : Math.max(1, 1 / wide / far), pull = 1 - (1 - smooth(ramp(p, .08, .42))) / zoom, rest = [middle(w, h), h / cover / 2];
+    if (through) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); tell?.(null); return; }
     const view = [rest[0] + (ex - rest[0]) * pull, rest[1] + (ey - rest[1]) * pull], scale = cover * zoom / half;
-    if (far > 0) for (const k of [0, 1]) view[k] -= (step.at[k] - side[k] / lens / far) / scale;
-    const look = [gaze[0], -Math.sqrt(Math.max(0, 1 - gaze[0] ** 2 - gaze[2] ** 2)), gaze[2]], place = (d: number[], k: number) => on(d, k).map((n, i) => (n - view[i]) * scale), seen = place(look, deep), firm = smooth(ramp(p, .16, .3));
+    const look = [gaze[0], -Math.sqrt(Math.max(0, 1 - gaze[0] ** 2 - gaze[2] ** 2)), gaze[2]], place = (d: number[], k: number) => on(d, k).map((n, i) => (n - view[i]) * scale), seen = place(look, deep), firm = smooth(ramp(p, .13, .24));
     // Up close the slightest move of the eye would throw the picture about, so from there on it hangs from the line of sight.
-    const mid = [ex, ey].map((n, i) => seen[i] + ((n - view[i]) * scale - seen[i]) * firm);
-    const show = smooth(ramp(p, .05, .16)), white = smooth(ramp(p, .36, .47)), wallOn = white < 1;
-    // The landscape and the hall get ready while the visitor looks at the wall, a little per frame. A dive before that waits for them once.
-    if (!ready && (clock > 1 || show)) try { ready = hall.prepare(show > 0); } catch { canvas.dispatchEvent(new Event('webglcontextlost')); return; }
-    const shot = wallOn ? '' : [p, w, h, ...side.map((n) => n.toFixed(4))].join();
-    if (wallOn) {
+    const mid = [ex, ey].map((n, i) => seen[i] + ((n - view[i]) * scale - seen[i]) * firm), hole = iris.r * Math.sin(outer[3]) / Math.sin(rim);
+    const show = smooth(ramp(p, .04, .13)), white = smooth(ramp(p, .29, .37));
+    // The landscape gets ready while the visitor looks at the wall, a little per frame. A dive before that waits for it once.
+    if (!ready && (clock > 1 || show)) try { ready = relief.prepare(show > 0); } catch { canvas.dispatchEvent(new Event('webglcontextlost')); return; }
+    if (white < 1) {
       gl.useProgram(program); gl.uniform2f(uScreen, w, h); gl.uniform4f(uView, view[0], view[1], cover, zoom);
       for (let i = 0; i < n; i++) { pose[i * 4] = gaze[i * 4]; pose[i * 4 + 1] = gaze[i * 4 + 2]; pose[i * 4 + 2] = crowd.lids[i * 2]; pose[i * 4 + 3] = crowd.lids[i * 2 + 1]; }
-      gl.uniform4fv(uGaze, pose); gl.uniform4fv(uShape, crowd.shape); gl.uniform4fv(uOuter, outer); gl.uniform1f(uFade, Math.min(1, Math.max(0, p * 2 - .35))); gl.uniform1f(uClose, smooth(ramp(cover * zoom, 1.5, 3)));
+      gl.uniform4fv(uGaze, pose); gl.uniform4fv(uShape, crowd.shape); gl.uniform4fv(uOuter, outer); gl.uniform1f(uFade, Math.min(1, Math.max(0, p * 2.4 - .35))); gl.uniform1f(uClose, smooth(ramp(cover * zoom, 1.5, 3)));
       gl.uniform3f(uCore, w / 2 + mid[0] * half, h / 2 + mid[1] * half, show === 1 ? half / far * .97 : 0);
-      gl.uniform1f(uGlow, 1 - ramp(p, .4, .6)); gl.uniform3f(uLamp, light.rest[0] + light.at[0] * 3.5, light.rest[1], light.rest[2] + light.at[1] * 1.5);
+      gl.uniform1f(uGlow, 1 - ramp(p, .31, .43)); gl.uniform3f(uLamp, light.rest[0] + light.at[0] * 3.5, light.rest[1], light.rest[2] + light.at[1] * 1.5);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-    } else if (shot !== drawn) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
-    if (show && z < .75 && (wallOn || shot !== drawn)) {
+    } else { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+    if (show) {
       // The round lamp stays where the wall has it, then drifts outward over the glass.
       const unit = (d: number[]) => { const m = Math.hypot(...d); return d.map((n) => n / m); }, up = unit([sx, sy, sz]), a = unit([light.rest[0] + light.at[0] * 3.5 - cx, light.rest[1] - wallY, light.rest[2] + light.at[1] * 1.5 - cz]), lit = unit(a.map((n, i) => n + up[i]));
-      const off = Math.acos(Math.min(1, lit.reduce((t, n, i) => t + n * look[i], 0))), k = Math.min(.55, (rim - .15) / Math.max(off, .001)), spot = place(unit(look.map((n, i) => n + (lit[i] - n) * k)), r), drift = far * (1 + (tall ? -.45 : .3) * smooth(ramp(p, .2, .55)));
-      const sharp = ratio > full * .8 ? 1 : .5;
-      hall.draw({
-        w, h, mid, z, side, at: far > 0 ? mid.map((n, i) => n + side[i] / lens / far) : step.at, pupil: .5 * Math.sin(outer[3]) / Math.sin(rim), show, white, rise: smooth(ramp(p, .06, .3)),
-        hall: .07 * ramp(p, .26, .36) + .17 * smooth(ramp(p, .36, .5)) + .76 * smooth(ramp(p, .5, .74)), open: ramp(p, .5, .56),
-        lamp: [(spot[0] - seen[0]) * drift, (spot[1] - seen[1]) * drift, .2 * (1.5 / r) ** .18 * .48 / Math.sin(rim), 1 - .8 * smooth(ramp(p, .38, .5)) - .2 * ramp(p, .5, .6)], fine: (touch ? 2 : 4) * sharp, steps: (touch ? 6 : 8) * (sharp < 1 ? .5 : 1),
+      const off = Math.acos(Math.min(1, lit.reduce((t, n, i) => t + n * look[i], 0))), k = Math.min(.55, (rim - .15) / Math.max(off, .001)), spot = place(unit(look.map((n, i) => n + (lit[i] - n) * k)), r), drift = far * (1 + (layout === 'tall' ? -.45 : .3) * smooth(ramp(p, .18, .41)));
+      relief.draw({
+        w, h, mid, far, pupil: hole, show, white, rise: smooth(ramp(p, .05, .25)), open: smooth(ramp(p, .1, .24)),
+        lamp: [(spot[0] - seen[0]) * drift, (spot[1] - seen[1]) * drift, .2 * (1.5 / r) ** .18 * .48 / Math.sin(rim), 1 - .85 * smooth(ramp(p, .22, .34)) - .15 * ramp(p, .36, .44)], steps: (touch ? 6 : 8) * (ratio > full * .8 ? 1 : .5),
       });
     }
-    drawn = shot;
+    // On the page, in pixels from the middle of the screen.
+    const css = canvas.clientHeight / 2; if (p) tell?.({ x: mid[0] * css, y: -mid[1] * css, r: hole / lens / far * css, far });
     if (p < 1) request();
   };
   const request = () => { if (!raf && active && !gone) raf = requestAnimationFrame(frame); };
@@ -281,6 +278,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
     stroke(i) { if (!p) crowd.stroke(i); },
     hover(i) { if (!p) crowd.hover(i); },
     leave(hold = 0) { reach.until = clock + hold; if (!hold) crowd.leave(); },
+    follow(next) { tell = next; },
     dive(value) { if (value > 0 && !p) crowd.calm(); p = value; request(); },
     setActive(on) { active = on; if (on) { last = performance.now(); request(); } },
     dispose() { gone = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); },

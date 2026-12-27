@@ -1,6 +1,6 @@
 import type { EyeVoice, EyesSound } from './eyes-sound';
 import eyes from './eyes.json';
-import { createEyeWall, type Layout, type Spot } from './eye-wall';
+import { createEyeWall, type EyeWall, type Layout, type Spot } from './eye-wall';
 import type { Act } from './gaze';
 import { enter, instrument, isOn, listen, wake } from './sound';
 
@@ -10,7 +10,7 @@ import { enter, instrument, isOn, listen, wake } from './sound';
  * or down always scrolls, and once the page scrolls, the wall is left alone.
  */
 export type EyePlay = {
-  dive(scrolled: number, zoom: number): void; /** For a tap from before the wall was there. */ tap(e: PointerEvent): void; setActive(on: boolean): void;
+  dive(scrolled: number, zoom: number): void; follow: EyeWall['follow']; /** For a tap from before the wall was there. */ tap(e: PointerEvent): void; setActive(on: boolean): void;
   /** The main eye answers, when the sound goes on. */ greet(): Promise<void>;
   /** For the keyboard: goes some eyes to the left or right and says where that one is. */ walk(by: number): Spot;
   /** The eye of the keyboard answers. */ press(): void; dispose(): void;
@@ -89,6 +89,7 @@ export async function playEyes(pin: HTMLElement, canvas: HTMLCanvasElement, layo
   /** The eyes that the keyboard can reach, from left to right: on the screen and clear of the title. */
   const reachable = () => { const top = copy.getBoundingClientRect().bottom; return wall.spots().map((s, i) => ({ ...s, i })).filter((s) => !s.i || (s.x > 0 && s.x < canvas.clientWidth && s.y > top && s.y < Math.min(innerHeight, canvas.clientHeight))).sort((a, b) => a.x - b.x); };
   return {
+    follow: (tell) => wall.follow(tell),
     dive(scrolled, zoom) {
       wall.dive(zoom); enter(pin, scrolled < buttonsGone);
       if (scrolled > letGo === resting) return;

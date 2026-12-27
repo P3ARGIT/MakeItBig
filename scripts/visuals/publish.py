@@ -189,14 +189,14 @@ def tunnel(source):
     for kind, sizes in (('wide', (960, 1600)), ('tall', (540, 960))):
         film = json.loads((source / f'{kind}.json').read_text())
         full = Image.open(source / kind / '000.png').width
-        film['widths'] = [width for width in sizes if width <= full]
+        film['widths'] = [width for width in sizes if width <= max(full, sizes[0])]
         rows.append(f'  "{kind}": {json.dumps(film)}')
         (VISUALS / 'passage' / kind).mkdir(parents=True, exist_ok=True)
         for k in range(film['count']):
             image = Image.open(source / kind / f'{k:03d}.png').convert('RGBA')
             for width in film['widths']:
                 file = VISUALS / 'passage' / kind / f'{width}-{k + 1:02d}.webp'
-                image.resize((width, round(image.height * width / image.width)), Image.LANCZOS).save(file, quality=72, method=6)
+                image.resize((width, round(image.height * width / image.width)), Image.LANCZOS).save(file, quality=90, method=6)  # less shows as steps in the soft light
     (HERE.parents[1] / 'lib' / 'tunnel.json').write_text('{\n' + ',\n'.join(rows) + '\n}\n')
 
 

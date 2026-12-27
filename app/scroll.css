@@ -1,7 +1,7 @@
 /* Scroll: every scene is a window that takes over the one before it. --in and --out run from 0 to 1 while a section enters and leaves. */
 .scene { --out: 0; }
 
-/* Through the pupil: the face waits underneath, behind the opening at the end of the hall */
+/* Through the pupil: the face waits underneath, behind the end of the orange passage */
 .hero { z-index: 1; }
 .hero[data-theme=dark] { pointer-events: none; }
 .hero.flat picture { position: absolute; inset: 0; transform: scale(calc(1 + var(--p) * 1.6)); transform-origin: 53% 58%; }

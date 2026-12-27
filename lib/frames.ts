@@ -4,8 +4,8 @@
  * after the images that matter more (see `framesAfter`).
  */
 export type Frames = {
-  /** Shows moment `at`, from 0 to 1. A frame that is still under way is replaced by the nearest one that is there. */
-  show(at: number): void; dispose(): void;
+  /** Shows moment `at`, from 0 to 1. A frame that is still under way is replaced by the nearest one that is there. Returns the frame that is drawn, or the wanted one before there is any. */
+  show(at: number): number; dispose(): void;
 };
 type Options = {
   /** How many frames there are, and the address of frame `i`, counted from 0, in one of the `sizes`. */
@@ -47,7 +47,7 @@ export function playFrames(canvas: HTMLCanvasElement, { count, file, sizes, shap
     let best = -1;
     ready.forEach((_, i) => { if (best < 0 || away(i) < away(best)) best = i; });
     if (!pen || best < 0 || best === drawn) return;
-    pen.drawImage(ready[best]!, 0, 0, canvas.width, canvas.height);
+    pen.clearRect(0, 0, canvas.width, canvas.height); pen.drawImage(ready[best]!, 0, 0, canvas.width, canvas.height);
     const first = drawn < 0; drawn = best; if (first) onFirst?.();
   };
   // Decoding happens before a frame counts as ready, so that drawing it never holds up the scroll.
@@ -69,7 +69,7 @@ export function playFrames(canvas: HTMLCanvasElement, { count, file, sizes, shap
   const watch = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { watch.disconnect(); void start(); } }, { rootMargin: `${margin * 100}% 0px` });
   if (!isThrifty()) watch.observe(near);
   return {
-    show(at) { wanted = loop ? Math.floor((((at % 1) + 1) % 1) * count) : Math.round(Math.min(1, Math.max(0, at)) * (count - 1)); draw(); },
+    show(at) { wanted = loop ? Math.floor((((at % 1) + 1) % 1) * count) : Math.round(Math.min(1, Math.max(0, at)) * (count - 1)); draw(); return drawn < 0 ? wanted : drawn; },
     dispose() { gone = true; watch.disconnect(); ready.length = 0; },
   };
 }
