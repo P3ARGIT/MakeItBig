@@ -12,7 +12,9 @@ export default function EyeWall({ alt, children }: { alt: string; children: Reac
     if (!el || !surface || isStill()) return;
     let wall: Wall | null = null, gone = false, progress = 0;
     const layout = innerWidth / innerHeight < .62 ? 'tall' : 'wide';
-    void import('@/lib/eye-wall').then(({ createEyeWall }) => createEyeWall(surface, layout)).then((made) => {
+    // The title grows first: setting up the drawing would make it stutter.
+    const title = Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished));
+    void Promise.all([import('@/lib/eye-wall'), title]).then(([{ createEyeWall }]) => createEyeWall(surface, layout)).then((made) => {
       if (gone) { made.dispose(); return; }
       wall = made; wall.dive(span(progress, .04, .98)); requestAnimationFrame(() => el.classList.add('live'));
     }).catch(() => el.classList.add('flat'));

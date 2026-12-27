@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Headline from './headline';
 import JsonLd from './json-ld';
 import SiteFooter from './site-footer';
 import SiteHeader from './site-header';
@@ -35,5 +36,5 @@ export function Related({ locale, title, slugs }: { locale: Locale; title: strin
 }
 export function NextStep({ locale, quote }: { locale: Locale; quote: string }) {
   const t = siteCopy[locale];
-  return <section className="contact" data-theme="orange"><h2>{t.service.next}</h2><a className="button" href={quote}>{t.quote}</a><p>{t.contactText} <a href={whatsapp}>{t.whatsapp}</a></p></section>;
+  return <section className="contact" data-theme="orange"><h2><Headline text={t.service.next} seen big /></h2><a className="button" href={quote}>{t.quote}</a><p>{t.contactText} <a href={whatsapp}>{t.whatsapp}</a></p></section>;
 }

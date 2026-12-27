@@ -1,0 +1,28 @@
+'use client';
+import { useEffect, useRef } from 'react';
+import { isStill } from '@/lib/scene';
+import { gather } from '@/lib/type-motion';
+
+type Props = { text: string; lang?: string; /** Grow once when the text comes into view. Without it, the page or the scene drives --big. */ seen?: boolean; /** The last word outgrows the rest. Such a line is long and huge, so it may also break after a hyphen. */ big?: boolean };
+
+/** A headline that can grow from narrow to wide (see app/type.css). The text itself is plain text, one element per word. */
+export default function Headline({ text, lang, seen, big }: Props) {
+  const box = useRef<HTMLSpanElement>(null), words = text.replace(big ? /[ -](?![?!:;])/g : / (?![?!:;])/g, '$&\n').split('\n');
+  useEffect(() => {
+    const el = box.current;
+    if (!el || isStill()) return;
+    const size = new ResizeObserver(() => gather(el)); size.observe(el);
+    let view: IntersectionObserver | undefined;
+    // Only what is still off screen waits in its narrow form; nothing already visible jumps back.
+    if (seen && el.getBoundingClientRect().top > innerHeight) {
+      el.classList.add('wait');
+      view = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { el.classList.replace('wait', 'seen'); view?.disconnect(); } }, { rootMargin: '0px 0px -14% 0px' });
+      view.observe(el);
+    }
+    return () => { size.disconnect(); view?.disconnect(); el.classList.remove('wait'); };
+  }, [seen]);
+  return <span className="grow" ref={box} lang={lang} suppressHydrationWarning>{words.map((part, i) => {
+    const word = part.trim();
+    return [<span key={i} className={big && i === words.length - 1 ? 'w max' : 'w'} data-w={word} suppressHydrationWarning><span>{word}</span></span>, part.endsWith(' ') && ' '];
+  })}</span>;
+}

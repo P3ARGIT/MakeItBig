@@ -4,6 +4,7 @@ import CampaignAttribution from './campaign-attribution';
 import { siteOrigin, type Locale } from '@/lib/services';
 import '@/app/globals.css';
 import '@/app/site.css';
+import '@/app/type.css';
 import '@/app/assistant.css';
 
 const archivo = Archivo({ variable: '--font-archivo', subsets: ['latin'], axes: ['wdth'], display: 'swap' });

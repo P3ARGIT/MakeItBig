@@ -1,0 +1,63 @@
+/*
+ * Type motion: things grow big. A headline starts in the narrowest cut of Archivo, at its full height, and
+ * opens to its normal width. --big drives it: 0 narrow, 1 the headline as set, above 1 wider still.
+ * Without JavaScript, and with reduced motion, --big stays 1.
+ */
+@property --big { syntax: '<number>'; inherits: true; initial-value: 1; }
+:root { --heavy: cubic-bezier(.45, 0, .1, 1); }
+
+/* .w keeps the room of the final word through a hidden copy; the readable word moves inside it */
+.grow { display: block; }
+.w { display: inline-block; white-space: nowrap; --full: 1; --t: calc(var(--big) / var(--full)); }
+.w::after { content: attr(data-w); visibility: hidden; font-weight: var(--mass, 640); font-stretch: calc(62% + 38% * var(--full)); }
+.w > span { display: inline-block; width: 0; text-align: left; font-weight: calc(var(--mass, 640) - (1 - min(1, var(--t))) * 140); font-stretch: calc(62% + 38% * var(--big)); transform: translateX(calc((1 - var(--t)) * var(--dx, 0px))); }
+.w.max { --full: 1.66; --mass: 760; }
+
+/* Once, on load or when it comes into view. Lines follow each other. */
+@keyframes grow { from { --big: 0; } }
+.grow.load .w { animation: grow 1.15s var(--heavy) calc(.06s + var(--line, 0) * .09s) backwards; }
+.w.max, .seen .w { --big: var(--full); }
+.wait .w { --big: 0; }
+.seen .w { transition: --big .95s var(--heavy) calc(var(--wait, 0s) + var(--line, 0) * .09s); }
+.seen .w.max { transition-duration: 1.5s; }
+
+/* Homepage title: on scroll the camera flies past it, so it outgrows the screen */
+.hero-copy { --out: clamp(0, (var(--p) - .01) / .2, 1); --up: clamp(0, (var(--out) - .4) / .6, 1); opacity: calc((1 - var(--out)) * 40); transform: translateY(calc(var(--up) * var(--up) * -52svh)) scale(calc(1 + var(--out) * (.6 + var(--out) * 2.6))); transform-origin: 50% min(4.3vw, 7.2vh); }
+.hero .grow { --big: calc(1 + var(--out) * .66); }
+.hero h1 small { opacity: calc(1 - var(--out) * 6); }
+
+/* The face: the first line folds shut as the face starts to move, the second opens with the head */
+.face-line { transform: none; }
+.face-outside { --big: min(clamp(0, (var(--p) - .03) / .13, 1), clamp(0, (.42 - var(--p)) / .12, 1)); opacity: calc(min(var(--p) * 30, (.42 - var(--p)) * 25)); }
+.face-inside { --big: clamp(0, (var(--p) - .5) / .22, 1); opacity: calc((var(--p) - .5) * 25); transform: none; }
+.face-inside h2 { opacity: calc((var(--p) - .68) * 12); }
+
+/* The elephant: the line opens while the window reaches the edges of the screen */
+.retail-copy { opacity: calc((var(--p) - .26) * 16); transform: none; }
+.retail-copy p { --big: clamp(0, (var(--p) - .27) / .24, 1); }
+
+/* Cards, list and contact */
+.card { --mass: 640; }
+.gallery .card:nth-child(2), .sectors .card:nth-child(2) { --wait: .08s; }
+.gallery .card:nth-child(3) { --wait: .16s; }
+.technical li { --mass: 520; }
+.technical li:nth-child(1) { --wait: .1s; } .technical li:nth-child(2) { --wait: .16s; } .technical li:nth-child(3) { --wait: .22s; } .technical li:nth-child(4) { --wait: .28s; } .technical li:nth-child(5) { --wait: .34s; }
+
+/* The word in the viewer closes to its narrowest, is swapped there, and opens as the next one. It gains mass with the model. */
+.making-words span { --big: 0; --mass: 560; font-weight: calc(300 + (var(--mass) - 300) * var(--big)); font-stretch: calc(62% + 50% * var(--big)); transform: none; transition: --big .24s cubic-bezier(.6, 0, 1, .6), opacity 0s .24s; }
+.making-words span:nth-child(2) { --mass: 640; }
+.making-words span:nth-child(3) { --mass: 740; }
+.making-words span:nth-child(4) { --mass: 860; }
+.making-words .past { transform: none; }
+.making-words .on { --big: 1; transition: --big .85s cubic-bezier(.2, .8, .1, 1) .24s, opacity 0s .24s; }
+
+/* Standing still: no script, a script that failed, or reduced motion. Every line shows in its final form. */
+.scene:not([style*='--p']) :is(.face-line, .face-inside h2, .retail-copy, .retail-copy p) { --big: 1; opacity: 1; }
+.scene:not([style*='--p']) :is(.face-frames, .retail-window) { opacity: 1; clip-path: none; }
+@media (max-aspect-ratio: 1/1) { .scene:not([style*='--p']) .face-inside { top: calc(var(--header) + 5svh + 2.2em); } }
+@media (scripting: none) {
+  .grow.load .w { animation: none; }
+  .scene { height: auto; --p: 1; }
+  .pin { position: relative; }
+  .hero { --p: 0; }
+}
