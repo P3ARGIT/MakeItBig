@@ -39,6 +39,9 @@
 .header-menu .names p a { gap: 3px; font-weight: 560; color: var(--link); }
 .names p svg { width: 1em; height: 1em; }
 [dir=rtl] .names p svg { scale: -1 1; }
+.header-menu .names ul a:focus-visible { color: var(--ink); }
+.names ul:last-child a:focus-visible bdi { translate: 8px; }
+[dir=rtl] .names ul:last-child a:focus-visible bdi { translate: -8px; }
 @media (hover: hover) {
   .header-menu .names ul a:hover { color: var(--ink); }
   .header-menu .names ul:last-child a:hover { font-weight: 640; }

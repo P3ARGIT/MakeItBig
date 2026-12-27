@@ -64,16 +64,11 @@ export default function LanguageMenu({ locale, paths, label }: { locale: Locale;
     window.addEventListener('keydown', onKey, true); document.addEventListener('pointerdown', onDown); window.addEventListener('scroll', onScroll, { passive: true });
     return () => { window.removeEventListener('keydown', onKey, true); document.removeEventListener('pointerdown', onDown); window.removeEventListener('scroll', onScroll); };
   }, [open]);
-  useEffect(() => {
-    // Whoever picks a language here or in the footer is not offered another one on the next page.
-    const chosen = (e: MouseEvent) => { if ((e.target as Element).closest?.('a[hreflang]')) try { sessionStorage.setItem('mib:language', '1'); } catch { /* The suggestion simply returns. */ } };
-    document.addEventListener('click', chosen);
-    return () => { clearTimeout(timer.current); document.removeEventListener('click', chosen); };
-  }, []);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const link = (code: Locale, more?: React.ReactNode) => <a href={pathIn(paths, code)} hrefLang={code} lang={code} aria-current={code === locale ? 'true' : undefined} onPointerEnter={() => show(code)} onFocus={() => show(code)}><bdi>{language(code).name}</bdi>{more}</a>;
   const scene = <><span className="giant">{flags.map(({ n, code }) => <img key={n} src={flagOf(code)} alt="" loading="lazy" />)}</span><svg viewBox="0 0 40 120"><path d="M20 1c4.300 0 7 3.600 7 8.200 0 3.500-1.500 6.600-3.700 8v3c0 1 .7 1.600 2 1.900l4 1.100c2.900.8 4.300 2.900 4.600 6.100l1.900 26.500c.1 3.500-.2 8.200-1 10.500-.4 1.300-2.300 1.200-2.500-.2-.3-2.600.1-7-.2-9.500L29.900 41l-.4 14.500 1.100 13-1.800 24.300.3 19.700c.1 1.800 2.900 2.800 3.200 4.500.1.700-.5 1-1.200 1h-6.500c-.9 0-1.300-.5-1.300-1.300L22.600 93l-1.700-23h-1.800l-1.700 23-.7 23.700c0 .8-.4 1.300-1.300 1.300H8.900c-.7 0-1.300-.3-1.200-1 .3-1.700 3.100-2.700 3.200-4.500l.3-19.700-1.800-24.300 1.100-13-.4-14.500-2.200 15.600c-.3 2.500.1 6.900-.2 9.500-.2 1.400-2.100 1.500-2.500.2-.8-2.300-1.100-7-1-10.500L6.100 29.300c.3-3.200 1.700-5.300 4.600-6.100l4-1.100c1.300-.3 2-.9 2-1.900v-3c-2.200-1.400-3.700-4.500-3.700-8C13 4.600 15.700 1 20 1z" /></svg></>;
-  return <div ref={box} className="language" data-open={open || undefined} onPointerEnter={enter} onPointerLeave={leave} onKeyDown={keys} onBlur={(e) => { if (e.relatedTarget && isWide() && !e.currentTarget.contains(e.relatedTarget)) shut(); }}>
+  return <div ref={box} role="presentation" className="language" data-open={open || undefined} onPointerEnter={enter} onPointerLeave={leave} onKeyDown={keys} onBlur={(e) => { if (e.relatedTarget && isWide() && !e.currentTarget.contains(e.relatedTarget)) shut(); }}>
     <button ref={button} type="button" aria-label={`${label}: ${language(locale).name}`} aria-expanded={open} aria-controls="languages" onClick={press}><img src={flagOf(locale)} alt="" width="27" height="18" /><span>{language(locale).name}</span><ChevronRight aria-hidden="true" /></button>
     <nav id="languages" aria-label={label} onPointerLeave={() => show(locale)}>
       <div className="flag-stage" aria-hidden="true">{scene}<div>{scene}</div></div>
