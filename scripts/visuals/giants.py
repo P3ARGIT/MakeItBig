@@ -39,7 +39,11 @@ def eyes(mode='open'):
         for turn in (-up, math.pi + low):
             o = revolve('lid', arc(0, math.pi / 2, r * 1.05), lid, 128); mod(o, 'SOLIDIFY', thickness=.05 * r, offset=1); mod(o, 'BEVEL', width=.018 * r, segments=3, limit_method='ANGLE')
             o.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(turn, 4, 'X')
-    light((-11, -7, 12), 2.2, 2300, target=(0, 0, 2.5)); light((9, -10, 4), 5, 240, target=(0, 0, 3))
+    # Real eyes show one clean window of light. The lamps that model the wall stay out of the reflections.
+    light((-11, -7, 12), 2.2, 2300, target=(0, 0, 2.5)); light((9, -10, 4), 5, 240, target=(0, 0, 3)); S.world.cycles_visibility.glossy = False
+    for lamp in S.collection.objects:
+        if lamp.type == 'LIGHT': lamp.visible_glossy = False
+    light((-6, -13.5, 7.5), 3.8, 1900, target=(0, 0, 3)); window = S.collection.objects[-1]; window.visible_diffuse = False
     person(.2 if TALL else -2.4, -4.2, 1.15, INK, 2.9)
     camera((.2, -19, 1.7), (.2, 0, 1.7), 32, (3000, 1250), shift=(0, .108))
 
@@ -58,7 +62,7 @@ def elephant():
     for x in (-1, 1): box(x * (W / 2 + 30), .25, 0, 60, .5, 40, wall, 0); box(x * (W / 2 + .4), D / 2 + .5, 0, .8, D, H + .3, shop, 0)
     box(0, .25, H, W, .5, 40, wall, 0); box(0, D + .4, 0, W + .4, .2, H + .4, shop, 0); box(0, D / 2 + .5, H + .1, W + 1, D, .2, shop, 0); box(0, D / 2 + .5, 0, W, D, .02, shop, 0)
     o = figure('carved_wooden_elephant', mat('porcelain', '#f4efe7', rough=.2, coat=.7), 6.1); mod(o, 'SMOOTH', factor=.5, iterations=5); mod(o, 'SUBSURF', levels=2, render_levels=2)
-    place(o, (.1, 1.35, 0), (0, 0, 2.12))
+    place(o, (.1, 1.35, -.1), (0, 0, 2.12))
     light((0, 3.2, H - .1), 3, 170, target=(0, 4, 0)); light((-10, -9, 9), 2.2, 2000, target=(0, 0, 2)); light((9, -9, 4), 5, 160, target=(0, 0, 2))
     person(-5.6, -2.4, 1.2, INK, 2.2)
     camera((-3.2, -17, 1.6), (-.2, 0, 1.6), 36, (2400, 1350), shift=(0, .11))
@@ -98,7 +102,7 @@ def contour():
     """MODELLING. A horse that only exists as glowing contour lines."""
     room(NIGHT, '#0b0b0d', back=7, env=.05, gloss=.12)
     o = figure('horse_statue_01', mat('solid', BLAZE, rough=.3, coat=.6), 4.2, 0, 0); t = solid(o); bpy.data.objects.remove(o)
-    tubes('lines', ribs(t, 2, .052, least=.06, spacing=.012), .0085, mat('neon', '#ff4a08', emit=1.7))
+    tubes('lines', ribs(t, 2, .052, least=.06, spacing=.012), .0085, mat('neon', '#ff4a08', emit=1.05))
     light((-5, -5, 7), 2, 120, target=(0, 0, 2)); person(-2.35, -.7, 1.0, mat('dusk', '#55555c', rough=.4), 1.0)
     camera((-.3, -12, 1.4), (-.15, 0, 1.4), 58, (1200, 1500), shift=(0, .11))
 
@@ -130,7 +134,7 @@ def city():
 
 def rotor():
     """TECHNICAL. The impeller so close that the blades become architecture."""
-    room(NIGHT, back=12, env=.55); parts = impeller(mat('blade', '#d8dadd', metal=1, rough=.16)); cone = revolve('cone', [(.001, 2.02), (.1, 1.98), (.2, 1.86), (.27, 1.66), (.3, 1.4), (.3, 1.27), (.001, 1.27)], mat('cone', '#f03a00', rough=.22, coat=1), 128)
+    room(NIGHT, back=12, env=.55); parts = impeller(mat('blade', '#d8dadd', metal=1, rough=.16)); cone = revolve('cone', [(.3 * math.sin(t) ** .8 + .001, 1.4 + .62 * math.cos(t)) for t in np.linspace(0, math.pi / 2, 90)] + [(.3, 1.27), (.001, 1.27)], mat('cone', '#f03a00', rough=.22, coat=1), 128)
     group(parts + [cone], Matrix.Translation((.9, 0, .2)) @ Matrix.Rotation(-.35, 4, 'Y') @ Matrix.Rotation(.75, 4, 'X') @ Matrix.Scale(1.9, 4))
     light((-6, -3, 6), 1.6, 1500, target=(1, 0, 1)); light((7, -2, 3), .8, 420, (1, .75, .6), target=(1, 0, 1)); light((0, -8, 7), 4, 260, target=(1, 0, 1))
     camera((-.6, -8.6, 2.5), (.9, 0, 1.5), 50, (2400, 1350), shift=(0, .06))
@@ -155,7 +159,7 @@ def opening():
     frame(.93, y0 + .04); front = frame(.8, y0 - .04)
     for q in ribs(t, 1, .16, .05, 1.5): 
         if q[0, 1] > y0 + .1: tubes('rib', [q], .018, bar)
-    ball(m[0], y0 + .75, 1.75, .34, mat('lamp', '#ff5a14', emit=9)); light((-5.5, -7, 6), 1.6, 620, target=(0, 0, 1.8)); light((-6, 5, 4), 1.6, 760, (1, .86, .76), target=(0, 0, 1.8)); light((6, -3, 2), 3, 60, target=(0, 0, 1.8))
+    ball(m[0], y0 + .75, 1.75, .34, mat('lamp', '#ff5a14', emit=9)); S.collection.objects[-1].visible_camera = False; light((-5.5, -7, 6), 1.6, 620, target=(0, 0, 1.8)); light((-6, 5, 4), 1.6, 760, (1, .86, .76), target=(0, 0, 1.8)); light((6, -3, 2), 3, 60, target=(0, 0, 1.8))
     camera((-7.6, -5.8, 2.1), (.0, -.62, 2.2), 69, (1100, 1100), shift=(-.035, 0))
     first, step, last = map(int, os.environ.get('FRAMES', '63,1,63').split(',')); pins = ((c[0] - .5, 1.1), (c[0] + .5, 1.1), (c[0] - .5, 2.4), (c[0] + .5, 2.4), (c[0], 1.75))
     for k in range(first, last + 1, step):

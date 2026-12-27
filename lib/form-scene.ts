@@ -60,7 +60,7 @@ export async function createFormScene(host: HTMLElement, still: boolean, base = 
     points: only(new THREE.Points(scatter(geometry, 15000), new THREE.PointsMaterial({ color: 0xff6a2c, size: .015 }))),
     mesh: only(new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: INK, toneMapped: false, ...offset })), new THREE.LineSegments(grid, new THREE.LineBasicMaterial({ color: ORANGE, toneMapped: false }))),
     cad: only(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0x74777a, roughness: .9, ...offset })), new THREE.LineSegments(sections, new THREE.LineBasicMaterial({ color: 0xffffff }))),
-    final: only(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0xc43200, roughness: .36, envMapIntensity: .7, side: THREE.DoubleSide }))),
+    final: only(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0xca4600, roughness: .36, envMapIntensity: .7, side: THREE.DoubleSide }))),
   };
   pivot.add(...Object.values(stages));
 

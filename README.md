@@ -31,7 +31,9 @@ Open `/owner`, enter the local owner key and select a project to read transcript
 | `components/home-page.tsx`, `service-page.tsx`, `sector-page.tsx` | Page layouts |
 | `components/form-viewer.tsx`, `lib/form-scene.ts` | Rotatable 3D model |
 | `app/site.css`, `app/assistant.css` | Styles of the public site, and of the assistant and owner studio |
-| `scripts/visuals/` | Blender source of every render: `giants.py` for the sculptures, `render.py` for the technical objects |
+| `app/scroll.css`, `lib/scene.ts` | Scroll scenes: `--p` (pinned), `--in` and `--out` drive the styles, one animation frame for all |
+| `app/type.css`, `lib/type-motion.ts`, `components/headline.tsx` | Headlines that grow from the narrowest to the widest cut of the font; `--big` is the amount |
+| `scripts/visuals/` | Blender source of every render: `giants.py` for the sculptures, `render.py` for the technical objects, `publish.py` for the web images |
 | `lib/eye-wall.ts`, `lib/form-scene.ts` | Live WebGL scenes on the homepage: the eyes and the 3D head |
 | `lib/content.ts` | Service list for the optional AI assistant |
 | `components/project-chat.tsx` | Composer, streaming, uploads, summary and handoff |

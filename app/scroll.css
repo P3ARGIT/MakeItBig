@@ -22,7 +22,7 @@
 .rotor img { width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: center bottom; transform-origin: 43% 70%; transform: rotate(calc((var(--in) + var(--out) - 1) * 7deg)) scale(calc(1.2 - (var(--in) + var(--out)) * .04)); }
 
 /* One orange: a ball that rises over the questions until there is nothing else */
-.contact { --swell: calc(var(--in) * var(--in) * var(--in) * var(--in) * var(--in)); --ball: calc(32vw + var(--swell) * 1400vmax); clip-path: circle(var(--ball) at 50% calc(var(--ball) - var(--swell) * 16px)); }
+.contact { min-height: 112svh; --swell: calc(var(--in) * var(--in) * var(--in) * var(--in) * var(--in)); --ball: calc(32vw + var(--swell) * 1400vmax); clip-path: circle(var(--ball) at 50% calc(var(--ball) - var(--swell) * 16px)); }
 
 /* Anchors land on a picture, not on the space above it */
 #sectors { scroll-margin-top: calc(var(--header) + 14px - var(--band)); }

@@ -48,7 +48,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       <Scene className="technical" theme="dark">
-        <div><h2><Headline text={t.technicalTitle} seen /></h2><ul>{technicalSlugs.map((slug) => <li key={slug}><a href={servicePath(locale, slug)}><Headline text={services[slug][locale].name} seen /><ChevronRight aria-hidden="true" /></a></li>)}</ul></div>
+        <div><h2><Headline text={t.technicalTitle} seen /></h2><ul>{technicalSlugs.map((slug) => <li key={slug}><a href={servicePath(locale, slug)}>{services[slug][locale].name}<ChevronRight aria-hidden="true" /></a></li>)}</ul></div>
         <div className="rotor"><img src="/visuals/rotor-wide-2400.webp" srcSet="/visuals/rotor-wide-1200.webp 1200w, /visuals/rotor-wide-2400.webp 2400w" sizes="(max-width: 900px) 180vw, 110vw" width={2400} height={1350} alt={t.technicalAlt} loading="lazy" decoding="async" /></div>
       </Scene>
 

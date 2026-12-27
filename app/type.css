@@ -36,12 +36,8 @@
 .retail-copy { opacity: calc((var(--p) - .26) * 16); transform: none; }
 .retail-copy p { --big: clamp(0, (var(--p) - .27) / .24, 1); }
 
-/* Cards, list and contact */
-.card { --mass: 640; }
-.gallery .card:nth-child(2), .sectors .card:nth-child(2) { --wait: .08s; }
-.gallery .card:nth-child(3) { --wait: .16s; }
-.technical li { --mass: 520; }
-.technical li:nth-child(1) { --wait: .1s; } .technical li:nth-child(2) { --wait: .16s; } .technical li:nth-child(3) { --wait: .22s; } .technical li:nth-child(4) { --wait: .28s; } .technical li:nth-child(5) { --wait: .34s; }
+@media (min-aspect-ratio: 1/1) { .face-inside { font-size: clamp(50px, 7.4vw, 140px); } }
+@media (max-aspect-ratio: 1/1) and (min-width: 761px) { .retail-copy p { font-size: min(10vw, 7svh); } }
 
 /* The word in the viewer closes to its narrowest, is swapped there, and opens as the next one. It gains mass with the model. */
 .making-words span { --big: 0; --mass: 560; font-weight: calc(300 + (var(--mass) - 300) * var(--big)); font-stretch: calc(62% + 50% * var(--big)); transform: none; transition: --big .24s cubic-bezier(.6, 0, 1, .6), opacity 0s .24s; }
@@ -50,6 +46,10 @@
 .making-words span:nth-child(4) { --mass: 860; }
 .making-words .past { transform: none; }
 .making-words .on { --big: 1; transition: --big .85s cubic-bezier(.2, .8, .1, 1) .24s, opacity 0s .24s; }
+
+/* The first word grows while its room opens, and the contact question while the orange rises */
+.making[style*='--in'] .making-words span:first-child.on { --big: clamp(0, (var(--in) - .35) / .55, 1); }
+.contact[style*='--in'] .grow .w { --big: calc(var(--full) * clamp(0, (var(--in) - .45) / .5, 1)); transition: none; }
 
 /* Standing still: no script, a script that failed, or reduced motion. Every line shows in its final form. */
 .scene:not([style*='--p']) :is(.face-line, .face-inside h2, .retail-copy, .retail-copy p) { --big: 1; opacity: 1; }

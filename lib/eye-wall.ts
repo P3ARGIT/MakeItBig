@@ -15,13 +15,13 @@ const camera = [.2, -19, 1.7], wallY = .3;
 
 /** Natural eye colours: the outer part of the iris and the zone around the pupil. */
 const colours = {
-  amber: ['#a8662a', '#d9a04a'], brown: ['#6b4327', '#9a6436'], dark: ['#442b1b', '#6b4527'], hazel: ['#7a7148', '#a4703a'], green: ['#6f8362', '#a8935a'],
+  brand: ['#dd5210', '#ff9c3e'], amber: ['#a8662a', '#d9a04a'], brown: ['#5a3c2a', '#855b39'], dark: ['#442b1b', '#6b4527'], hazel: ['#7a7148', '#a4703a'], green: ['#6f8362', '#a8935a'],
   blue: ['#6590b4', '#b9cfd9'], deep: ['#44698f', '#8fb0c6'], ice: ['#9db6c4', '#dde4e2'], grey: ['#808d93', '#b9b7a6'], mixed: ['#6f8f9f', '#b08650'],
 };
 type Colour = keyof typeof colours;
 const people: Record<Layout, Colour[]> = {
-  wide: ['amber', 'blue', 'brown', 'green', 'blue', 'hazel', 'dark', 'green', 'brown', 'grey', 'ice', 'deep', 'brown', 'mixed', 'hazel', 'dark', 'ice', 'deep', 'amber', 'dark', 'grey', 'green', 'ice', 'amber', 'blue', 'brown', 'deep', 'hazel', 'brown', 'green', 'ice', 'hazel', 'amber', 'blue', 'deep', 'green'],
-  tall: ['amber', 'blue', 'green', 'brown', 'ice', 'hazel', 'dark', 'deep', 'mixed', 'brown', 'grey', 'green', 'blue', 'hazel', 'dark', 'ice', 'amber', 'deep', 'brown', 'green'],
+  wide: ['brand', 'blue', 'brown', 'green', 'blue', 'hazel', 'dark', 'green', 'brown', 'grey', 'ice', 'deep', 'brown', 'mixed', 'hazel', 'dark', 'ice', 'deep', 'amber', 'dark', 'grey', 'green', 'ice', 'amber', 'blue', 'brown', 'deep', 'hazel', 'brown', 'green', 'ice', 'hazel', 'amber', 'blue', 'deep', 'green'],
+  tall: ['brand', 'blue', 'green', 'brown', 'ice', 'hazel', 'dark', 'deep', 'mixed', 'brown', 'grey', 'green', 'blue', 'hazel', 'dark', 'ice', 'amber', 'deep', 'brown', 'green'],
 };
 
 const fragment = (n: number) => `precision highp float;
@@ -37,7 +37,7 @@ float noise(vec2 p, float cells, float seed) {
 }
 // An iris unrolled: turn runs around it and t from the pupil to the white. px is the size of a pixel along the circle.
 vec3 paint(float turn, float t, float px, float wide, vec3 far, vec3 near, float seed) {
-  float bend = turn + ((noise(vec2(turn * 23., t * 2.4), 23., seed) - .5) * .016 + (noise(vec2(turn * 71., t * 5.), 71., seed + 5.) - .5) * .004) * wide;
+  float sway = wide * wide, bend = turn + ((noise(vec2(turn * 23., t * 2.4), 23., seed) - .5) * .016 + (noise(vec2(turn * 71., t * 5.), 71., seed + 5.) - .5) * .004) * sway;
   float sharp = smoothstep(.006, .0018, px), hair = smoothstep(.003, .0009, px);
   // Bright threads over a darker ground, in three sizes.
   float broad = noise(vec2(bend * 47., t * 1.1), 47., seed + 3.), a = noise(vec2(bend * 118., t * 1.9), 118., seed + 7.), b = noise(vec2(bend * 263., t * 2.7), 263., seed + 11.);
@@ -47,7 +47,7 @@ vec3 paint(float turn, float t, float px, float wide, vec3 far, vec3 near, float
   vec3 c = mix(far * .55, near * .6, zone) * (.35 + .75 * broad) + mix(far, mix(far, near, .55), .35 + .65 * zone) * thread * (.95 - .35 * t);
   float ridge = (t - ruff) / .075; c += near * thread * exp(-ridge * ridge) * .38;
   // Small gaps between the threads, and faint folds around the outside.
-  float pit = smoothstep(.6, .78, noise(vec2(bend * 33., t * 3.4 + .4), 33., seed + 19.)) * smoothstep(ruff - .06, ruff + .05, t) * smoothstep(.82, .5, t); c *= 1. - .5 * pit;
+  float pit = smoothstep(.6, .78, noise(vec2(bend * 61., t * 1.6 + .4), 61., seed + 19.)) * smoothstep(ruff - .06, ruff + .05, t) * smoothstep(.82, .5, t); c *= 1. - .3 * pit;
   c *= 1. - .13 * smoothstep(.2, 1., sin(t * 34. + broad * 4.)) * smoothstep(.45, .7, t);
   c *= mix(.42, 1., smoothstep(0., .24, t)) * mix(1., .1, smoothstep(.66, 1.03, t + .05 * (broad - .5)));
   return mix(vec3(.012, .005, .003), c, smoothstep(0., .045, t));
@@ -60,13 +60,13 @@ void main() {
   for (int i = 0; i < ${n}; i++) {
     vec4 e = eye[i], g = gaze[i]; vec3 c = vec3(e.x, ${wallY}, e.y), o = cam - c; float r = e.z, b = dot(o, d), q = dot(o, o) - b * b;
     if (q > r * r * 1.103) continue;
-    vec3 h = o + d * (-b - sqrt(max(0., r * r * 1.1025 - q))); float lift = atan(h.z, -h.y), up = floor(e.w) / 1000., low = fract(e.w);
+    vec3 h = o + d * (-b - sqrt(max(0., r * r * 1.1025 - q))); float lift = atan(h.z, -h.y), up = floor(e.w) / 1000., low = fract(e.w), shutter = 0.;
     if (g.w > .002) {
-      float edge = mix(up, -low, g.w);
-      if (lift > edge) { color = lin(texture2D(shut, uv).rgb); continue; }
-      B *= smoothstep(edge, edge - .12, lift);
+      float edge = mix(up, -low - .05, g.w), fine = fwidthish(q, r * 1.05) * .8; vec3 lid = lin(texture2D(shut, uv).rgb) * mix(.62, 1., smoothstep(0., .05, lift - edge));
+      shutter = smoothstep(-fine, fine, lift - edge); if (shutter > .999) { color = lid; continue; }
+      W = mix(W * mix(.45, 1., smoothstep(0., .22, edge - lift)), lid, shutter); B = mix(B * smoothstep(edge, edge - .12, lift), lid, shutter);
     }
-    if (q > r * r) continue;
+    if (q > r * r) { color = W; continue; }
     vec3 k = (o + d * (-b - sqrt(r * r - q))) / r, look = normalize(g.xyz); float a = acos(clamp(dot(k, look), -1., 1.)), soft = fwidthish(q, r);
     vec3 side = normalize(cross(look, vec3(0., 0., 1.))), top = cross(side, look); float turn = atan(dot(k, side), dot(k, top)) / 6.28318 + .5;
     float hole = outer[i].w, rim = inner[i].w, t = clamp((a - hole) / (rim - hole), 0., 1.); vec3 skin = vec3(.004);
@@ -82,17 +82,20 @@ void main() {
     B *= 1. - fade * .85 * open;
     // Light that the eyeball throws on its lids stays white.
     float bare = max(smoothstep(.1, .24, dot(W - B, vec3(.333))), smoothstep(up - .02, up - .1, lift) * smoothstep(-low + .02, -low + .1, lift));
-    color = B + max(W - B, 0.) * mix(vec3(1.), skin, bare);
+    bare *= 1. - shutter; vec3 shade = mix(vec3(.58, .53, .5), vec3(1.), smoothstep(.02, .32, up - lift));
+    color = B + max(W - B, 0.) * mix(vec3(1.), skin * shade, bare);
   }
-  gl_FragColor = vec4(pow(color * (1. - night), vec3(1. / 2.2)), 1.);
+  // A trace of grain hides the steps in the soft gradients.
+  float grain = fract(52.9829189 * fract(dot(px, vec2(.06711056, .00583715)))) - .5;
+  gl_FragColor = vec4(pow(color * (1. - night), vec3(1. / 2.2)) + grain * .012 * (1. - night), 1.);
 }`;
 const vertex = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }';
 
 const load = (src: string) => new Promise<HTMLImageElement>((done, fail) => { const i = new Image(); i.onload = () => done(i); i.onerror = fail; i.src = src; });
 
 export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, base = '/'): Promise<EyeWall> {
-  const v = views[layout], list = eyes[layout] as number[][], n = list.length, small = layout === 'wide' && canvas.clientWidth * devicePixelRatio < 1700;
-  const layers = await Promise.all(['white', 'black', 'shut'].map((k) => load(`${base}visuals/${v.file}-${k}-${layout === 'tall' ? 1080 : small ? 2000 : 3000}.webp`)));
+  const v = views[layout], list = eyes[layout] as number[][], n = list.length;
+  const layers = await Promise.all(['white', 'black', 'shut'].map((k) => load(`${base}visuals/${v.file}-${k}-${layout === 'tall' ? 1080 : 3000}.webp`)));
   const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
   if (!gl) throw new Error('WebGL not available');
   const make = (type: number, source: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, source); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s) || 'Shader'); return s; };
@@ -116,7 +119,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
   const uScreen = at('screen'), uView = at('view'), uGaze = at('gaze'), uFade = at('fade'), uOuter = at('outer'), uInner = at('inner'), uNight = at('night');
 
   const chance = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5; return x - Math.floor(x); };
-  const linear = (hex: string, i: number) => [1, 3, 5].map((k) => (parseInt(hex.slice(k, k + 2), 16) / 255) ** 2.2 * 1.35 * (.85 + .3 * chance(i, k)));
+  const linear = (hex: string, i: number) => [1, 3, 5].map((k) => (parseInt(hex.slice(k, k + 2), 16) / 255) ** 2.2 * 1.35 * (.86 + .28 * chance(i, 1)) * (.97 + .06 * chance(i, k + 1)));
   const outer = new Float32Array(list.flatMap((_, i) => [...linear(colours[people[layout][i]][0], i), .25])), inner = new Float32Array(list.flatMap((_, i) => [...linear(colours[people[layout][i]][1], i + 50), .53 + .05 * chance(i, 9)]));
   gl.uniform4fv(uInner, inner);
   // How wide each pupil rests, how strongly it answers light, and its own restless rhythm.
@@ -128,7 +131,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
   const target = [.2, -6.5, 1.2], wanted = [...target];
   let active = true, gone = false, raf = 0, last = 0, clock = 0, p = 0, touched = -9, ratio = Math.min(devicePixelRatio, layout === 'wide' ? 1.5 : 2), slow = 0;
   // On a narrow screen the view shifts left, so that the visitor stays in the picture next to the main eye.
-  const middle = (w: number, h: number) => layout === 'wide' && w / h < 1 ? Math.max(w / Math.max(w / iw, h / ih) / 2, iw * .41) : iw / 2;
+  const middle = (w: number, h: number) => layout === 'wide' && w / h < 1 ? Math.max(w / Math.max(w / iw, h / ih) / 2, iw * .44) : iw / 2;
   const project = (x: number, y: number, z: number) => { const k = v.lens * big / (y - camera[1]); return [iw / 2 + (x - camera[0]) * k, ih / 2 + (z - camera[2]) * k - v.rise * big]; };
   const frame = (now: number) => {
     raf = 0; if (gone || !active) return;
@@ -154,7 +157,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
       const light = idle ? 0 : lamp[2] * Math.exp(-((x - lamp[0]) ** 2 + (z - lamp[1]) ** 2) / 7), since = clock - y.flash, flash = since > 0 ? Math.exp(-since / 1.1) : 0;
       const restless = .014 * Math.sin(clock * y.beat * 1.9 + i) + .01 * Math.sin(clock * y.beat * 4.3 + i * 2.1), goal = Math.min(.39, Math.max(.115, y.rest + restless + (idle ? .035 : 0) + shut * .06 - y.nerve * (.13 * light + .17 * flash)));
       y.size += (goal - y.size) * (1 - Math.exp(-dt * (goal < y.size ? 6.5 : 1.5) * (.7 + y.nerve * .5)));
-      outer[i * 4 + 3] = y.size + ((i ? .36 : .43) - y.size) * Math.min(1, p * 1.5);
+      outer[i * 4 + 3] = y.size + ((i ? .36 : .39) - y.size) * Math.min(1, p * 1.5);
     });
     const cover = Math.max(w / iw, h / ih), zoom = Math.exp(p * p * (3 - 2 * p) * Math.log(15)), [ex, ey] = project(list[0][0], wallY - list[0][2], list[0][1] - .02), pull = 1 - 1 / zoom;
     const rest = [middle(w, h), h / cover / 2];
