@@ -1,4 +1,6 @@
 /* oxlint-disable next/no-img-element */
+import Headline from './headline';
+import TypeStart from './type-start';
 import { homePath, type Locale } from '@/lib/services';
 
 // Images on which white text reads best.
@@ -11,6 +13,6 @@ export default function PageHero({ locale, parent, name, title, image, alt, cta,
     <picture><source media="(max-aspect-ratio: 1/1)" srcSet={`/visuals/${image}-tall-1080.webp`} width={1080} height={1920} />
       <img src={`/visuals/${image}-page-1920.webp`} srcSet={`/visuals/${image}-page-1200.webp 1200w, /visuals/${image}-page-1920.webp 1920w`} sizes="max(100vw, 178vh)" width={1920} height={1080} alt={alt} fetchPriority="high" /></picture>
     <nav className="crumbs" aria-label="Breadcrumb"><a href={homePath(locale)}>Make It Big</a><a href={homePath(locale) + parent[1]}>{parent[0]}</a></nav>
-    <div className="page-copy"><p>{name}</p><h1>{title}</h1><a className="button" href={href}>{cta}</a></div>
+    <div className="page-copy"><p>{name}</p><h1><Headline text={title} /></h1><TypeStart /><a className="button" href={href}>{cta}</a></div>
   </section>;
 }
