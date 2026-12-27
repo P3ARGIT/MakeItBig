@@ -1,0 +1,311 @@
+{
+  "site": {
+    "lang": "Italiano",
+    "skip": "Vai al contenuto",
+    "menu": "Menu",
+    "close": "Chiudi",
+    "home": "Make It Big, home",
+    "languages": "Lingua",
+    "nav": {
+      "services": "Servizi",
+      "sectors": "Settori",
+      "process": "Processo",
+      "contact": "Contatti"
+    },
+    "quote": "Richiedi un preventivo",
+    "seoTitle": "Sculture e installazioni per negozi | MAKE IT BIG",
+    "seoDescription": "Sculture monumentali, installazioni per negozi e oggetti cinetici. Dal concept e dal modello 3D al montaggio. Studio vicino ad Anversa, per tutto il Benelux.",
+    "heroTitle": "The future of marketing.",
+    "heroText": "Sculture che la gente viene a vedere.",
+    "heroAlt": "Render 3D di una parete di occhi giganti di vari colori, tutti rivolti verso un unico visitatore",
+    "insideTitle": "Arte fuori. Ingegneria dentro.",
+    "insideAlt": "Render 3D di una testa gigante il cui volto si apre e mostra attuatori e luce all’interno",
+    "more": "Scopri di più",
+    "start": "Inizia il tuo progetto",
+    "viewerStages": {
+      "points": "Scansione",
+      "mesh": "Mesh",
+      "cad": "Ingegneria",
+      "final": "Finito"
+    },
+    "viewerLabel": "Modello 3D di una testa. Usa i tasti freccia per ruotarlo.",
+    "viewerStage": "Fase",
+    "viewerFail": "Il tuo browser non può mostrare questo modello 3D.",
+    "processTitle": "Schizzo. Modello. Officina. Apertura.",
+    "technicalTitle": "Anche tecnica.",
+    "technicalAlt": "Render 3D di un lucente rotore di turbina visto da vicino, con l’ogiva arancione",
+    "faqTitle": "Domande",
+    "faq": [
+      [
+        "Quanto costa?",
+        "Dipende da dimensioni, forma, materiale e finitura. Raccontaci la tua idea e ricevi un prezzo per il tuo progetto. Una richiesta non ti impegna a nulla."
+      ],
+      [
+        "Quando conviene coinvolgervi?",
+        "Il prima possibile, meglio se la pianta del negozio può ancora cambiare. Indicaci la data di apertura e verifichiamo se è realistica."
+      ],
+      [
+        "Ho solo un’idea. Basta?",
+        "Sì. Bastano poche frasi e una misura approssimativa."
+      ],
+      [
+        "La mia idea resta riservata?",
+        "I file che carichi qui non sono pubblici e servono solo a esaminare la tua richiesta. Se vuoi prima un accordo di riservatezza, chiedilo prima di condividere qualsiasi cosa."
+      ]
+    ],
+    "contactTitle": "Cosa facciamo in grande?",
+    "contactText": "Da Ranst, per tutto il Benelux.",
+    "whatsapp": "WhatsApp Dries",
+    "address": "Ter Stratenweg 29\n2520 Ranst, Belgio",
+    "visualsNote": "Le immagini di questo sito sono nostre visualizzazioni 3D a scopo illustrativo, non progetti di clienti.",
+    "service": {
+      "uses": "A cosa serve",
+      "gets": "Cosa ricevi",
+      "about": "Su questo servizio",
+      "bring": "Cosa mi serve per iniziare?",
+      "choices": "Materiali e opzioni",
+      "related": "Si abbina bene a",
+      "cta": "Parliamo del tuo progetto",
+      "next": "Cosa facciamo in grande?"
+    },
+    "sector": {
+      "services": "Servizi"
+    },
+    "quotePage": {
+      "seo": "Preventivo per scultura o installazione | MAKE IT BIG",
+      "description": "Chiedi un preventivo senza impegno per una scultura, un’installazione per negozio, un design 3D, un prototipo o un lavoro CNC. Condividi brief e file.",
+      "title": "Raccontaci la tua idea.",
+      "text": "Dries la esamina e discute con te approccio e prezzo."
+    },
+    "notFound": [
+      "Questa pagina non esiste.",
+      "Torna alla home"
+    ],
+    "privacyTitle": "Privacy e dati del tuo progetto",
+    "privacy": "Il tuo brief e i tuoi file vengono conservati in forma privata affinché Dries possa esaminarli. Restano disponibili in questo browser per 7 giorni. Le richieste di preventivo e i relativi file vengono conservati per darvi seguito finché non ne chiedi la cancellazione. I progetti con appuntamento prenotato vengono conservati fino a 7 giorni dopo l’appuntamento e poi eliminati. Un cookie di sessione essenziale ti permette di continuare dopo aver ricaricato la pagina. L’assistente di progetto non invia il tuo testo a un servizio di IA. Una prenotazione riserva 30 minuti, ora belga, e condivide con Dries il tuo nome, la tua e-mail e il tuo brief. Non viene inviato alcun invito automatico. Il link WhatsApp apre il tuo brief come bozza, che invii tu. Per far cancellare i tuoi dati, contatta Dries su WhatsApp e indica il codice del tuo progetto."
+  },
+  "quote": {
+    "service": "Di cosa si tratta?",
+    "choose": "Scegli un servizio",
+    "describe": "Descrivi il tuo progetto",
+    "example": "Cosa vuoi realizzare? Indica dimensioni, quantità, materiale e finitura, se li conosci.",
+    "name": "Il tuo nome",
+    "organisation": "Organizzazione",
+    "email": "Indirizzo e-mail",
+    "phone": "Numero di telefono",
+    "contactNote": "Inserisci almeno un indirizzo e-mail o un numero di telefono, così Dries può risponderti.",
+    "location": "Luogo del progetto",
+    "locationExample": "Gand, Rotterdam, Lussemburgo…",
+    "deadline": "Scadenza",
+    "deadlineExample": "Una data, o ancora flessibile",
+    "optional": "facoltativo",
+    "files": "File",
+    "fileNote": "JPG, PNG, PDF, STL o OBJ. Fino a 10 file da 10 MB ciascuno.",
+    "attached": "Già allegati a questo progetto",
+    "consent": "Dries può usare i miei dati, il mio brief e i miei file per discutere questo progetto. Posso chiederne la cancellazione in qualsiasi momento.",
+    "privacy": "Privacy",
+    "send": "Invia richiesta",
+    "sending": "Invio in corso…",
+    "noObligation": "Una richiesta non ti impegna a nulla.",
+    "needContact": "Inserisci la tua e-mail o il tuo numero di telefono.",
+    "tooMany": "Puoi aggiungere fino a 10 file per progetto.",
+    "tooLarge": "Ogni file deve pesare tra 1 byte e 10 MB.",
+    "failed": "Non è stato possibile inviare la richiesta. Riprova o scrivi a Dries su WhatsApp.",
+    "savedTitle": "La tua richiesta è arrivata.",
+    "savedText": "Dries può esaminare la tua richiesta e i tuoi file. Per una risposta più rapida, apri WhatsApp e invia il messaggio già pronto. Questo non è ancora un prezzo né una conferma di produzione.",
+    "reference": "Il tuo riferimento",
+    "whatsapp": "Invia anche su WhatsApp",
+    "home": "Torna al sito",
+    "hello": "Ciao Dries, il riferimento del mio progetto è",
+    "finish": "Finitura"
+  },
+  "assistant": {
+    "ask": "Cosa vuoi realizzare?",
+    "start": "Inizia il tuo progetto",
+    "hint": "Poche domande brevi. Non serve un brief perfetto.",
+    "examples": [
+      "Un gigante addormentato per il nostro flagship store…",
+      "Una scultura sospesa nell’atrio…",
+      "Una vetrina che si muove…"
+    ],
+    "yours": "Il tuo progetto",
+    "heading": "Diamo forma al tuo progetto.",
+    "assistant": "Assistente di progetto",
+    "startPoint": "Il tuo punto di partenza",
+    "minimize": "Riduci a icona",
+    "step": "Passo",
+    "of": "di",
+    "steps": [
+      "Servizio",
+      "Progetto",
+      "Finitura",
+      "File",
+      "Avanti"
+    ],
+    "questions": [
+      "Per cosa ti serve aiuto?",
+      "Cosa realizziamo, quanto sarà grande più o meno e a cosa servirà?",
+      "Che finitura hai in mente?",
+      "Hai schizzi, foto, un brief in PDF o un file 3D? Puoi continuare anche senza file.",
+      "Il tuo brief è pronto. Vuoi un preventivo, un incontro o parlare direttamente con Dries?"
+    ],
+    "finishes": {
+      "Fully coated and painted": "Completamente rivestito e verniciato",
+      "Smooth and ready to paint": "Liscio e pronto da verniciare",
+      "Raw / unfinished": "Grezzo, non finito",
+      "Help me choose": "Aiutatemi a scegliere",
+      "Digital model only": "Solo il modello digitale"
+    },
+    "service": "Servizio",
+    "project": "Il tuo progetto",
+    "finish": "Finitura",
+    "files": "File",
+    "next": "Continua",
+    "back": "Domanda precedente",
+    "describe": "Descrivi il tuo progetto",
+    "describeExample": "Per esempio: una testa di 3 metri per il nostro negozio a Gand, arancione opaco, apertura a maggio.",
+    "describeHint": "Utile sapere: misure con unità, quantità, interno o esterno ed eventuale scadenza.",
+    "finishHint": "È una preferenza. Dries conferma la finitura giusta e la fattibilità.",
+    "addFiles": "Aggiungi file",
+    "fileTypes": "PNG, JPG, PDF, STL o OBJ, fino a 10 MB ciascuno",
+    "uploading": "Caricamento",
+    "filesPrivate": "I file vengono salvati in forma privata perché Dries li esamini.",
+    "withFiles": "Continua con questi file",
+    "withoutFiles": "Continua senza file",
+    "tooLarge": "Scegli un file fino a 10 MB.",
+    "uploadFailed": "Caricamento non riuscito. Riprova.",
+    "saved": "Il tuo brief è salvato. Puoi ritrovarlo in questo browser per 7 giorni.",
+    "quote": "Richiedi un preventivo",
+    "quoteHint": "Aggiungi i tuoi contatti, così Dries può risponderti. Descrizione e file vengono ripresi.",
+    "meet": "Fissa un incontro",
+    "meetHint": "30 minuti, a ogni ora in punto",
+    "orWhatsapp": "Oppure invia il tuo brief a Dries su WhatsApp qui sotto.",
+    "findTime": "Quando ci parliamo?",
+    "timeHint": "Ogni giorno, all’ora in punto, dalle 08:00 alle 23:00, ora belga.",
+    "date": "Scegli una data",
+    "checking": "Verifica degli orari liberi…",
+    "times": "Orari liberi",
+    "noTimes": "Nessun orario libero in questa data. Scegli un altro giorno.",
+    "name": "Il tuo nome",
+    "email": "La tua e-mail",
+    "consent": "Condividi con Dries il mio brief e i dati dell’incontro.",
+    "bookHint": "Il tuo orario viene riservato su questo sito. Non riceverai alcun invito via e-mail.",
+    "book": "Prenota questo orario",
+    "later": "Magari più tardi",
+    "meeting": {
+      "confirmed": "Il tuo incontro è prenotato.",
+      "declined": "Scegli un altro orario.",
+      "requested": "Il tuo incontro è stato richiesto."
+    },
+    "minutes": "minuti, ora belga",
+    "calendar": "Aggiungi al mio calendario",
+    "bookedHint": "Salvato presso lo studio. Non è stato inviato alcun invito via e-mail.",
+    "restart": "Ricomincia",
+    "saving": "Salvataggio del progetto…",
+    "dries": "Parla direttamente con Dries",
+    "driesHint": "Apre WhatsApp con il tuo brief. Lì premi tu Invia.",
+    "privateSession": "Sessione di progetto privata",
+    "privacy": "Privacy",
+    "failed": "Non ha funzionato. Riprova o scrivi a Dries su WhatsApp.",
+    "hello": "Ciao Dries,",
+    "extra": "Altri dettagli"
+  },
+  "services": {
+    "retail-installations": {
+      "name": "Installazioni per negozi",
+      "line": "Più grande della vetrina.",
+      "seo": "Installazioni per negozi e sculture da vetrina",
+      "title": "Un negozio che la gente viene a vedere.",
+      "intro": "Un oggetto grande e inaspettato trasforma un negozio in una destinazione. Sviluppiamo il tuo concept in una scultura che sta nello spazio, regge in sicurezza ed è pronta in tempo. Per brand, retail designer e architetti in Belgio, Paesi Bassi e Lussemburgo.",
+      "alt": "Render 3D di un gigantesco elefante bianco che esce da un negozio arancione, accanto a un passante"
+    },
+    "cad-engineering": {
+      "name": "Ingegneria CAD",
+      "line": "Esatto fino al disegno.",
+      "seo": "Ingegneria CAD e disegni tecnici 3D",
+      "title": "Modelli 3D tecnici che tornano anche sul disegno.",
+      "intro": "Da un’idea ancora vaga o da un vecchio disegno d’officina a un modello CAD quotato, con distinta base e disegni di produzione. Per aziende manifatturiere, uffici tecnici e designer in Belgio, Paesi Bassi e Lussemburgo.",
+      "alt": "Render 3D di un ingranaggio epicicloidale con il solare arancione"
+    },
+    "reverse-engineering": {
+      "name": "Reverse engineering",
+      "line": "Nessun disegno? Nessun problema.",
+      "seo": "Reverse engineering: dalla scansione 3D al CAD",
+      "title": "Disegno perso? Lo rifacciamo.",
+      "intro": "Un pezzo che non si può più ordinare, una forma fatta a mano o una scansione impossibile da modificare: li ricostruiamo in un modello 3D pulito, pronto per essere prodotto di nuovo.",
+      "alt": "Render 3D di una flangia, metà nuvola di punti e metà metallo pieno"
+    },
+    "3d-modeling": {
+      "name": "Modellazione 3D",
+      "line": "Dalla linea alla vita.",
+      "seo": "Modellazione 3D e design 3D su misura",
+      "title": "Dal primo schizzo a una forma che funziona.",
+      "intro": "La tua idea acquista volume, proporzioni e dettaglio prima che entri in gioco il materiale. Per designer, artisti, architetti e brand che cercano una forma che ancora non esiste.",
+      "alt": "Render 3D di un cavallo rampante disegnato con linee di contorno arancioni luminose"
+    },
+    "3d-visualisation": {
+      "name": "Visualizzazione 3D",
+      "line": "Vederlo prima che esista.",
+      "seo": "Visualizzazione 3D e render di prodotto",
+      "title": "Mostralo prima che esista.",
+      "intro": "Render convincenti di prodotti, installazioni e spazi. Per ottenere una decisione, rafforzare una proposta o vendere prima che inizi la produzione.",
+      "alt": "Visualizzazione 3D di un gatto arancione alto dodici metri in una piazza cittadina"
+    },
+    "prototyping": {
+      "name": "Prototipazione",
+      "line": "Fare. Provare. Migliorare.",
+      "seo": "Prototipazione e sviluppo prodotto",
+      "title": "Un prototipo che risponde alle tue domande.",
+      "intro": "Ci sta, dà la sensazione giusta, il cliente lo capisce? Una versione da toccare dice più di una riunione. Progettiamo e realizziamo prototipi per passi, ognuno con una domanda precisa.",
+      "alt": "Render 3D di quattro versioni di una manopola, dal cilindro grezzo al prodotto finito arancione"
+    },
+    "3d-printing": {
+      "name": "Stampa 3D",
+      "line": "Dal file alla mano.",
+      "seo": "Stampa 3D su misura per aziende e designer",
+      "title": "Dal progetto digitale all’oggetto da toccare.",
+      "intro": "Prototipi, oggetti, componenti e forme che nessun’altra tecnica sa realizzare. Discuti il tuo progetto direttamente con Dries, così modello, materiale e metodo di stampa vanno d’accordo.",
+      "alt": "Render 3D di una sfera giroide bianca stampata su un piano di stampa"
+    },
+    "cnc-sculptures": {
+      "name": "Sculture CNC",
+      "line": "Un blocco. Tutti gli sguardi.",
+      "seo": "Sculture CNC, oggetti XXL e scenografie",
+      "title": "Un’idea scultorea. A grandezza naturale.",
+      "intro": "Pezzi di richiamo, lettere, elementi scenici e opere d’arte che passano dal modello 3D al piano di fresatura alla forma fisica. Per artisti, allestitori, brand e spazio pubblico.",
+      "alt": "Render 3D di una testa di leone fresata nella schiuma bianca, metà sgrossata e metà finita"
+    },
+    "scale-models": {
+      "name": "Modelli in scala",
+      "line": "Il tuo progetto, sul tavolo.",
+      "seo": "Plastici architettonici e modelli in scala",
+      "title": "Grandi progetti, in formato da tavolo.",
+      "intro": "Un plastico rende un progetto chiaro a tutti quelli che siedono al tavolo. Per architetti, città e comuni, promotori immobiliari, musei e aziende industriali.",
+      "alt": "Render 3D di un plastico bianco di una città vista dalla strada, con una torre arancione"
+    },
+    "interactive-sculptures": {
+      "name": "Sculture cinetiche",
+      "line": "Ricambiano lo sguardo.",
+      "seo": "Sculture cinetiche e interattive su misura",
+      "title": "Sculture che si muovono.",
+      "intro": "Basta un solo movimento lento per dare vita a un oggetto. Progettiamo insieme forma, meccanica e controllo, con luce o sensori se l’opera deve reagire ai visitatori. Per negozi, musei e luoghi pubblici.",
+      "alt": "Render 3D di una testa gigante il cui volto scorre in avanti su attuatori in acciaio"
+    }
+  },
+  "sectors": {
+    "creative": {
+      "name": "Settore creativo",
+      "line": "Brand, retail, arte ed eventi",
+      "seo": "Produzione di sculture per retail e arte",
+      "title": "Tu custodisci l’idea. Noi la facciamo stare in piedi.",
+      "intro": "Una forma forte perde presto la sua forza quando l’ingegneria arriva troppo tardi. Lo studio ragiona con te fin dallo schizzo, così l’opera finita resta la tua opera."
+    },
+    "industry-public": {
+      "name": "Industria e settore pubblico",
+      "line": "Manifattura, edilizia, pubblica amministrazione e istruzione",
+      "seo": "Ingegneria 3D per industria e settore pubblico",
+      "title": "Disegni, accordi e file chiari.",
+      "intro": "Un ufficio tecnico, un architetto o un comune se ne fa poco di una bella immagine senza sostanza. Ricevi file con cui la tua organizzazione può lavorare e, prima di partire, una proposta chiara."
+    }
+  }
+}
