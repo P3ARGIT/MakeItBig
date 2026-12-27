@@ -1,0 +1,311 @@
+{
+  "site": {
+    "lang": "Türkçe",
+    "skip": "İçeriğe geç",
+    "menu": "Menü",
+    "close": "Kapat",
+    "home": "Make It Big, ana sayfa",
+    "languages": "Dil",
+    "nav": {
+      "services": "Hizmetler",
+      "sectors": "Sektörler",
+      "process": "Süreç",
+      "contact": "İletişim"
+    },
+    "quote": "Teklif isteyin",
+    "seoTitle": "Özel heykeller ve mağaza enstalasyonları | MAKE IT BIG",
+    "seoDescription": "Anıtsal heykeller, mağaza enstalasyonları ve kinetik objeler için üretim ortağı. Konsept ve 3D modelden kuruluma. Stüdyo Anvers yakınında, tüm Benelüks için.",
+    "heroTitle": "The future of marketing.",
+    "heroText": "İnsanların görmeye geldiği heykeller.",
+    "heroAlt": "Farklı renklerde dev gözlerle kaplı, hepsi tek bir ziyaretçiye bakan bir duvarın 3D görseli",
+    "insideTitle": "Dışı sanat. İçi mühendislik.",
+    "insideAlt": "Yüzü kayarak açılan ve içindeki aktüatörlerle ışığı gösteren dev bir başın 3D görseli",
+    "more": "Daha fazla bilgi",
+    "start": "Projenizi başlatın",
+    "viewerStages": {
+      "points": "Tarama",
+      "mesh": "Ağ",
+      "cad": "Mühendislik",
+      "final": "Bitmiş"
+    },
+    "viewerLabel": "Bir başın 3D modeli. Döndürmek için ok tuşlarını kullanın.",
+    "viewerStage": "Aşama",
+    "viewerFail": "Tarayıcınız bu 3D modeli gösteremiyor.",
+    "processTitle": "Eskiz. Model. Yapım. Açılış.",
+    "technicalTitle": "Teknik işler de bizde.",
+    "technicalAlt": "Turuncu burun konisi olan parlak bir turbo rotorun yakından 3D görseli",
+    "faqTitle": "Sorular",
+    "faq": [
+      [
+        "Maliyeti ne kadar?",
+        "Boyuta, forma, malzemeye ve yüzey işlemine bağlıdır. Fikrinizi paylaşın, projenize özel bir fiyat alın. Talep göndermek sizi hiçbir şeye bağlamaz."
+      ],
+      [
+        "Sizi ne zaman dahil etmeliyim?",
+        "Mümkün olduğunca erken, tercihen mağaza planı hâlâ değişebilirken. Açılış tarihinizi paylaşın, gerçekçi olup olmadığına bakalım."
+      ],
+      [
+        "Elimde sadece bir fikir var. Yeterli mi?",
+        "Evet. Birkaç cümle ve yaklaşık bir ölçü yeter."
+      ],
+      [
+        "Fikrim gizli kalır mı?",
+        "Buraya yüklediğiniz dosyalar herkese açık değildir ve yalnızca talebinizi incelemek için kullanılır. Önce bir gizlilik sözleşmesi isterseniz, herhangi bir şey paylaşmadan önce bunu talep edin."
+      ]
+    ],
+    "contactTitle": "Neyi büyütüyoruz?",
+    "contactText": "Ranst’tan tüm Benelüks’e.",
+    "whatsapp": "WhatsApp Dries",
+    "address": "Ter Stratenweg 29\n2520 Ranst, Belçika",
+    "visualsNote": "Bu sitedeki görseller, örnek amacıyla hazırladığımız kendi 3D görselleştirmelerimizdir; müşteri projeleri değildir.",
+    "service": {
+      "uses": "Ne için",
+      "gets": "Ne alırsınız",
+      "about": "Bu hizmet hakkında",
+      "bring": "Başlamak için neye ihtiyacım var?",
+      "choices": "Malzeme ve seçenekler",
+      "related": "Bununla iyi gider",
+      "cta": "Projenizi konuşalım",
+      "next": "Neyi büyütüyoruz?"
+    },
+    "sector": {
+      "services": "Hizmetler"
+    },
+    "quotePage": {
+      "seo": "Heykel veya enstalasyon için teklif | MAKE IT BIG",
+      "description": "Heykel, mağaza enstalasyonu, 3D tasarım, prototip veya CNC işi için bağlayıcı olmayan bir teklif isteyin. Briefinizi ve dosyalarınızı paylaşın.",
+      "title": "Bize fikrinizi anlatın.",
+      "text": "Dries inceler, yöntemi ve fiyatı sizinle görüşür."
+    },
+    "notFound": [
+      "Bu sayfa yok.",
+      "Ana sayfaya dön"
+    ],
+    "privacyTitle": "Gizlilik ve proje verileriniz",
+    "privacy": "Briefiniz ve dosyalarınız, Dries’in inceleyebilmesi için gizli olarak saklanır. Bu tarayıcıda 7 gün boyunca erişilebilir kalırlar. Teklif talepleri ve bunlara ait dosyalar, siz silinmesini isteyene kadar takip amacıyla saklanır. Randevulu projeler, randevudan 7 gün sonrasına kadar saklanır ve ardından silinir. Zorunlu bir oturum çerezi, sayfayı yeniledikten sonra devam etmenizi sağlar. Proje asistanı metninizi bir yapay zekâ hizmetine göndermez. Bir rezervasyon, Belçika saatiyle 30 dakika ayırır ve adınızı, e-posta adresinizi ve briefinizi Dries ile paylaşır. Otomatik davet gönderilmez. WhatsApp bağlantısı, briefinizi kendinizin göndereceği bir taslak olarak açar. Verilerinizin silinmesi için WhatsApp üzerinden Dries ile iletişime geçin ve proje kodunuzu belirtin."
+  },
+  "quote": {
+    "service": "Konu nedir?",
+    "choose": "Bir hizmet seçin",
+    "describe": "Projenizi anlatın",
+    "example": "Ne yaptırmak istiyorsunuz? Biliyorsanız ölçüleri, adedi, malzemeyi ve yüzey işlemini ekleyin.",
+    "name": "Adınız",
+    "organisation": "Kurum",
+    "email": "E-posta adresi",
+    "phone": "Telefon numarası",
+    "contactNote": "Dries’in yanıt verebilmesi için en az bir e-posta adresi veya telefon numarası girin.",
+    "location": "Projenin yeri",
+    "locationExample": "Gent, Rotterdam, Lüksemburg…",
+    "deadline": "Son tarih",
+    "deadlineExample": "Bir tarih ya da henüz esnek",
+    "optional": "isteğe bağlı",
+    "files": "Dosyalar",
+    "fileNote": "JPG, PNG, PDF, STL veya OBJ. Her biri 10 MB’a kadar en fazla 10 dosya.",
+    "attached": "Bu projeye zaten eklendi",
+    "consent": "Dries, bu projeyi görüşmek için bilgilerimi, briefimi ve dosyalarımı kullanabilir. Bunların silinmesini istediğim zaman talep edebilirim.",
+    "privacy": "Gizlilik",
+    "send": "Talebi gönder",
+    "sending": "Gönderiliyor…",
+    "noObligation": "Talep göndermek sizi hiçbir şeye bağlamaz.",
+    "needContact": "E-posta adresinizi veya telefon numaranızı girin.",
+    "tooMany": "Proje başına en fazla 10 dosya ekleyebilirsiniz.",
+    "tooLarge": "Her dosya 1 bayt ile 10 MB arasında olmalıdır.",
+    "failed": "Talebiniz gönderilemedi. Tekrar deneyin veya WhatsApp üzerinden Dries’e yazın.",
+    "savedTitle": "Talebiniz ulaştı.",
+    "savedText": "Dries talebinizi ve dosyalarınızı inceleyebilir. Daha hızlı yanıt için WhatsApp’ı açın ve hazırlanan mesajı gönderin. Bu henüz bir fiyat ya da üretim onayı değildir.",
+    "reference": "Referansınız",
+    "whatsapp": "WhatsApp’tan da gönder",
+    "home": "Web sitesine dön",
+    "hello": "Merhaba Dries, proje referansım:",
+    "finish": "Yüzey"
+  },
+  "assistant": {
+    "ask": "Ne yaptırmak istiyorsunuz?",
+    "start": "Projenizi başlatın",
+    "hint": "Birkaç kısa soru. Kusursuz bir brief gerekmez.",
+    "examples": [
+      "Ana mağazamız için uyuyan bir dev…",
+      "Atriumda asılı duran bir heykel…",
+      "Hareket eden bir vitrin…"
+    ],
+    "yours": "Projeniz",
+    "heading": "Projenize şekil verelim.",
+    "assistant": "Proje asistanı",
+    "startPoint": "Başlangıç noktanız",
+    "minimize": "Küçült",
+    "step": "Adım",
+    "of": "/",
+    "steps": [
+      "Hizmet",
+      "Proje",
+      "Yüzey",
+      "Dosyalar",
+      "Sonrası"
+    ],
+    "questions": [
+      "Hangi konuda yardıma ihtiyacınız var?",
+      "Ne yapıyoruz, yaklaşık ne kadar büyük ve ne için kullanılacak?",
+      "Aklınızda nasıl bir yüzey var?",
+      "Eskiziniz, fotoğrafınız, PDF briefiniz veya 3D dosyanız var mı? Dosya olmadan da devam edebilirsiniz.",
+      "Briefiniz hazır. Teklif mi istersiniz, görüşme mi, yoksa doğrudan Dries ile konuşmak mı?"
+    ],
+    "finishes": {
+      "Fully coated and painted": "Tamamen kaplanmış ve boyanmış",
+      "Smooth and ready to paint": "Pürüzsüz ve boyaya hazır",
+      "Raw / unfinished": "Ham, işlenmemiş",
+      "Help me choose": "Seçmeme yardım edin",
+      "Digital model only": "Yalnızca dijital model"
+    },
+    "service": "Hizmet",
+    "project": "Projeniz",
+    "finish": "Yüzey",
+    "files": "Dosyalar",
+    "next": "Devam",
+    "back": "Önceki soru",
+    "describe": "Projenizi anlatın",
+    "describeExample": "Örneğin: Gent’teki mağazamız için 3 metrelik bir baş, mat turuncu, açılış mayısta.",
+    "describeHint": "Yararlı bilgiler: birimiyle ölçü, adet, iç veya dış mekân ve varsa son tarih.",
+    "finishHint": "Bu bir tercihtir. Doğru yüzeyi ve uygulanabilirliği Dries onaylar.",
+    "addFiles": "Dosya ekle",
+    "fileTypes": "PNG, JPG, PDF, STL veya OBJ, her biri 10 MB’a kadar",
+    "uploading": "Yükleniyor",
+    "filesPrivate": "Dosyalar, Dries’in incelemesi için gizli olarak saklanır.",
+    "withFiles": "Bu dosyalarla devam et",
+    "withoutFiles": "Dosyasız devam et",
+    "tooLarge": "10 MB’a kadar bir dosya seçin.",
+    "uploadFailed": "Yükleme başarısız oldu. Lütfen tekrar deneyin.",
+    "saved": "Briefiniz kaydedildi. Bu tarayıcıda 7 gün boyunca ona dönebilirsiniz.",
+    "quote": "Teklif isteyin",
+    "quoteHint": "Dries’in yanıt verebilmesi için iletişim bilgilerinizi ekleyin. Açıklamanız ve dosyalarınız aktarılır.",
+    "meet": "Görüşme planla",
+    "meetHint": "30 dakika, saat başlarında",
+    "orWhatsapp": "Ya da briefinizi aşağıdan WhatsApp ile Dries’e gönderin.",
+    "findTime": "Ne zaman konuşalım?",
+    "timeHint": "Her gün, Belçika saatiyle 08:00 ile 23:00 arasında, saat başlarında.",
+    "date": "Bir tarih seçin",
+    "checking": "Uygun saatler kontrol ediliyor…",
+    "times": "Uygun saatler",
+    "noTimes": "Bu tarihte boş saat kalmadı. Başka bir gün seçin.",
+    "name": "Adınız",
+    "email": "E-posta adresiniz",
+    "consent": "Briefimi ve görüşme bilgilerimi Dries ile paylaş.",
+    "bookHint": "Saatiniz bu web sitesinde ayrılır. E-posta ile davet almazsınız.",
+    "book": "Bu saati ayır",
+    "later": "Belki sonra",
+    "meeting": {
+      "confirmed": "Görüşmeniz ayarlandı.",
+      "declined": "Lütfen başka bir saat seçin.",
+      "requested": "Görüşme talebiniz alındı."
+    },
+    "minutes": "dakika, Belçika saati",
+    "calendar": "Takvimime ekle",
+    "bookedHint": "Stüdyoda kayıtlı. E-posta ile davet gönderilmedi.",
+    "restart": "Baştan başla",
+    "saving": "Projeniz kaydediliyor…",
+    "dries": "Doğrudan Dries ile konuşun",
+    "driesHint": "WhatsApp’ı briefinizle açar. Gönder’e orada siz basarsınız.",
+    "privateSession": "Gizli proje oturumu",
+    "privacy": "Gizlilik",
+    "failed": "Olmadı. Lütfen tekrar deneyin veya WhatsApp üzerinden Dries’e yazın.",
+    "hello": "Merhaba Dries,",
+    "extra": "Ek bilgiler"
+  },
+  "services": {
+    "retail-installations": {
+      "name": "Mağaza Enstalasyonları",
+      "line": "Vitrine sığmaz.",
+      "seo": "Mağaza enstalasyonları ve vitrin heykelleri",
+      "title": "İnsanların görmeye geldiği bir mağaza.",
+      "intro": "Büyük ve beklenmedik tek bir obje, bir mağazayı görülecek bir yere dönüştürür. Konseptinizi; mekâna uyan, güvenle ayakta duran ve zamanında hazır olan bir heykele dönüştürüyoruz. Belçika, Hollanda ve Lüksemburg’daki markalar, mağaza tasarımcıları ve mimarlar için.",
+      "alt": "Turuncu bir mağazadan dışarı adım atan dev beyaz bir filin ve yanındaki bir yayanın 3D görseli"
+    },
+    "cad-engineering": {
+      "name": "CAD Mühendisliği",
+      "line": "Çizimine kadar doğru.",
+      "seo": "CAD mühendisliği ve teknik 3D çizimler",
+      "title": "Teknik çizimde de tutan 3D modeller.",
+      "intro": "Ham bir fikirden veya eski bir atölye çiziminden; parça listesi ve üretim çizimleri olan ölçülendirilmiş bir CAD modeline. Belçika, Hollanda ve Lüksemburg’daki üreticiler, teknik departmanlar ve tasarımcılar için.",
+      "alt": "Güneş dişlisi turuncu olan bir planet dişli setinin 3D görseli"
+    },
+    "reverse-engineering": {
+      "name": "Tersine Mühendislik",
+      "line": "Çizim yok mu? Sorun yok.",
+      "seo": "Tersine mühendislik: 3D taramadan CAD’e",
+      "title": "Çizim kayıp mı? Yeniden çizeriz.",
+      "intro": "Artık sipariş edilemeyen bir parça, elle yapılmış bir form veya düzenlenemeyen bir tarama: Hepsini yeniden üretilebilecek temiz bir 3D modele dönüştürüyoruz.",
+      "alt": "Yarısı nokta bulutu, yarısı masif metal olan bir flanşın 3D görseli"
+    },
+    "3d-modeling": {
+      "name": "3D Modelleme",
+      "line": "Çizgiden hayata.",
+      "seo": "3D modelleme ve özel 3D tasarım",
+      "title": "İlk eskizden yerine oturan forma.",
+      "intro": "Fikriniz, işe malzeme girmeden önce hacim, oran ve ayrıntı kazanır. Henüz var olmayan bir formu arayan tasarımcılar, sanatçılar, mimarlar ve markalar için.",
+      "alt": "Parlayan turuncu kontur çizgileriyle çizilmiş, şaha kalkan bir atın 3D görseli"
+    },
+    "3d-visualisation": {
+      "name": "3D Görselleştirme",
+      "line": "Var olmadan önce görün.",
+      "seo": "3D görselleştirme ve ürün renderları",
+      "title": "Var olmadan önce gösterin.",
+      "intro": "Ürünlerin, enstalasyonların ve mekânların ikna edici renderları. Karar almak, bir teklifi güçlendirmek veya üretim başlamadan satmak için.",
+      "alt": "Bir şehir meydanında on iki metre yüksekliğinde turuncu bir kedinin 3D görselleştirmesi"
+    },
+    "prototyping": {
+      "name": "Prototipleme",
+      "line": "Yap. Dene. Daha iyisini yap.",
+      "seo": "Prototipleme ve ürün geliştirme",
+      "title": "Sorularınızı yanıtlayan bir prototip.",
+      "intro": "Oturuyor mu, doğru hissettiriyor mu, müşteri anlıyor mu? Elle tutulur bir versiyon, bir toplantıdan fazlasını söyler. Prototipleri adım adım tasarlar ve üretiriz; her adımda tek bir net soru vardır.",
+      "alt": "Kaba silindirden bitmiş turuncu ürüne, bir ayar düğmesinin dört versiyonunun 3D görseli"
+    },
+    "3d-printing": {
+      "name": "3D Baskı",
+      "line": "Dosyadan ele.",
+      "seo": "Şirketler ve tasarımcılar için 3D baskı",
+      "title": "Dijital tasarımdan elle tutulur objeye.",
+      "intro": "Başka hiçbir teknikle yapılamayan prototipler, objeler, parçalar ve formlar. Tasarımınızı doğrudan Dries ile konuşursunuz; böylece model, malzeme ve baskı yöntemi birbirine uyar.",
+      "alt": "Baskı tablası üzerinde beyaz basılmış bir gyroid kürenin 3D görseli"
+    },
+    "cnc-sculptures": {
+      "name": "CNC Heykeller",
+      "line": "Tek blok. Tüm gözler onda.",
+      "seo": "CNC heykeller, XXL objeler ve dekor parçaları",
+      "title": "Heykelsi bir fikir. Gerçek boyutta.",
+      "intro": "3D modelden frezeleme planına, oradan fiziksel forma ulaşan gösterişli parçalar, harfler, dekor öğeleri ve sanat eserleri. Sanatçılar, stant yapımcıları, markalar ve kamusal alan için.",
+      "alt": "Beyaz köpükten frezelenmiş, yarısı kaba yarısı bitmiş bir aslan başının 3D görseli"
+    },
+    "scale-models": {
+      "name": "Maketler",
+      "line": "Planınız, masanın üstünde.",
+      "seo": "Mimari maketler ve özel ölçekli modeller",
+      "title": "Büyük planlar, konuşulacak boyda.",
+      "intro": "Maket, bir planı masadaki herkes için anlaşılır kılar. Mimarlar, şehirler ve belediyeler, geliştiriciler, müzeler ve sanayi şirketleri için.",
+      "alt": "Sokaktan görülen, tek bir turuncu kulesi olan beyaz bir şehir maketinin 3D görseli"
+    },
+    "interactive-sculptures": {
+      "name": "Kinetik Heykeller",
+      "line": "Onlar da size bakar.",
+      "seo": "Özel kinetik ve etkileşimli heykeller",
+      "title": "Hareket eden heykeller.",
+      "intro": "Bir objeyi canlandırmak için tek bir yavaş hareket yeter. Formu, mekaniği ve kontrolü birlikte tasarlarız; eserin ziyaretçilere tepki vermesi gerekiyorsa ışık veya sensörler ekleriz. Mağazalar, müzeler ve kamusal alanlar için.",
+      "alt": "Yüzü çelik aktüatörler üzerinde öne kayan dev bir başın 3D görseli"
+    }
+  },
+  "sectors": {
+    "creative": {
+      "name": "Yaratıcı sektör",
+      "line": "Markalar, perakende, sanat ve etkinlikler",
+      "seo": "Perakende ve sanat için heykel üretimi",
+      "title": "Fikri siz korursunuz. Ayakta durmasını biz sağlarız.",
+      "intro": "Mühendislik çok geç geldiğinde güçlü bir form gücünü çabuk kaybeder. Stüdyo eskizden itibaren sizinle birlikte düşünür; böylece biten eser yine sizin eseriniz olur."
+    },
+    "industry-public": {
+      "name": "Sanayi ve kamu sektörü",
+      "line": "İmalat, inşaat, kamu ve eğitim",
+      "seo": "Sanayi, inşaat ve kamu için 3D mühendislik",
+      "title": "Net çizimler, anlaşmalar ve dosyalar.",
+      "intro": "Bir teknik departmanın, mimarın veya belediyenin içi boş güzel bir görselle işi olmaz. Kurumunuzun çalışabileceği dosyaları ve öncesinde net bir teklif alırsınız."
+    }
+  }
+}
