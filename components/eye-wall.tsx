@@ -24,10 +24,13 @@ export default function EyeWall({ alt, children }: { alt: string; children: Reac
       progress = p; el.style.setProperty('--p', p.toFixed(4)); el.dataset.theme = p > .66 ? 'dark' : 'light';
       wall?.dive(span(p, .03, 1));
     });
-    const look = (e: PointerEvent) => wall?.look(e.clientX, e.clientY, e.type === 'pointerdown');
+    const look = (e: PointerEvent) => wall?.look(e.clientX, e.clientY, e.type === 'pointerdown' && e.pointerType === 'mouse');
+    // A finger that lets go counts as near for a moment longer, so that a tap is answered too.
+    const leave = (e: PointerEvent) => { if (e.type === 'pointerleave' || e.pointerType !== 'mouse') wall?.leave(e.pointerType === 'mouse' ? 0 : .9); };
+    const page = document.documentElement, ends = ['pointerup', 'pointercancel'] as const; ends.forEach((type) => window.addEventListener(type, leave, { passive: true })); page.addEventListener('pointerleave', leave);
     const seen = new IntersectionObserver(([entry]) => wall?.setActive(entry.isIntersecting)); seen.observe(el);
     window.addEventListener('pointermove', look, { passive: true }); window.addEventListener('pointerdown', look, { passive: true });
-    return () => { gone = true; stop(); surface.removeEventListener('webglcontextlost', lost); seen.disconnect(); wall?.dispose(); window.removeEventListener('pointermove', look); window.removeEventListener('pointerdown', look); };
+    return () => { gone = true; stop(); surface.removeEventListener('webglcontextlost', lost); seen.disconnect(); wall?.dispose(); window.removeEventListener('pointermove', look); window.removeEventListener('pointerdown', look); ends.forEach((type) => window.removeEventListener(type, leave)); page.removeEventListener('pointerleave', leave); };
   }, []);
   return <section className="scene hero" ref={track} data-theme="light"><div className="pin">
     <picture>

@@ -87,8 +87,16 @@ def strip(loc, target, w, h, watts, color=(1, 1, 1), roll=0., soft=.5, diffuse=T
 # same view: white eyeballs, black eyeballs (only reflections) and closed lids. lib/eyes.json holds the
 # position, size and lid angles of every eye for both this file and components/eye-wall.tsx.
 
+def matt_in_reflections(m):
+    """The floor shines for the camera, but is dark matt paint in anything that mirrors it: pupils stay black."""
+    n, l, b = nodes_of(m); out = next(x for x in n if x.type == 'OUTPUT_MATERIAL')
+    path, dull, mix = n.new('ShaderNodeLightPath'), n.new('ShaderNodeBsdfDiffuse'), n.new('ShaderNodeMixShader')
+    dull.inputs['Color'].default_value = [c * .3 for c in b.inputs['Base Color'].default_value[:3]] + [1]
+    l.new(path.outputs['Is Glossy Ray'], mix.inputs[0]); l.new(b.outputs[0], mix.inputs[1]); l.new(dull.outputs[0], mix.inputs[2]); l.new(mix.outputs[0], out.inputs['Surface'])
+
+
 def eyes(mode='open'):
-    room(BONE, back=.35, env=.26, wall_rough=.55)
+    room(BONE, back=.35, env=.26, wall_rough=.55); matt_in_reflections(bpy.data.materials['pool'])
     ball_ = mat('eyeball', '#050505' if mode == 'black' else '#f8f4ee', rough=.04, coat=1); lid = mat('lid', BONE, rough=.3, coat=.45)
     iris = mat('iris', BLAZE, rough=.04, coat=1); pupil = mat('pupil', '#040404', rough=.03, coat=1)
     arc = lambda t0, t1, r: [(r * math.sin(t) + 1e-4, r * math.cos(t)) for t in np.linspace(t0, t1, 64)][::-1]
@@ -100,11 +108,10 @@ def eyes(mode='open'):
         for turn in (-up, math.pi + low):
             o = revolve('lid', arc(0, math.pi / 2, r * 1.05), lid, 128); mod(o, 'SOLIDIFY', thickness=.05 * r, offset=1); mod(o, 'BEVEL', width=.018 * r, segments=3, limit_method='ANGLE')
             o.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(turn, 4, 'X')
-    # Real eyes show one clean window of light. The lamps that model the wall stay out of the reflections.
+    # The one light in the eyes is the doorway that lib/eye-wall.ts draws live. No lamp shows in these reflections.
     light((-11, -7, 12), 2.2, 2300, target=(0, 0, 2.5)); light((9, -10, 4), 5, 240, target=(0, 0, 3)); S.world.cycles_visibility.glossy = False
     for lamp in S.collection.objects:
         if lamp.type == 'LIGHT': lamp.visible_glossy = False
-    light((-6, -13.5, 7.5), 3.8, 1900, target=(0, 0, 3)); window = S.collection.objects[-1]; window.visible_diffuse = False
     person(.2 if TALL else -2.4, -4.2, 1.15, INK, 2.9)
     camera((.2, -19, 1.7), (.2, 0, 1.7), 32, (3000, 1250), shift=(0, .108))
 
