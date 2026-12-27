@@ -27,13 +27,13 @@ export default function EyeWall({ alt, t, children }: Props) {
     const title = Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished));
     void Promise.all([import('@/lib/eye-play'), title]).then(([{ playEyes }]) => playEyes(pin, surface, layout)).then((made) => {
       if (gone || away) { made.dispose(); return; }
-      play.current = made; el.classList.remove('flat'); dive(progress); requestAnimationFrame(() => el.classList.add('live')); setLive(true);
+      play.current = made; el.classList.remove('flat'); dive(progress); requestAnimationFrame(() => el.classList.add('live')); setLive(true); setSpot(made.walk(0));
       if (early) made.tap(early);
     }).catch(() => el.classList.add('flat'));
     // The last tap that comes too early is answered as soon as the wall is there.
     const soon = (e: Event) => { early = e as PointerEvent; }; pin.addEventListener('click', soon);
     const dive = (p: number) => play.current?.dive(p, span(p, .03, 1));
-    const lost = () => { if (!gone) { el.classList.remove('live'); el.classList.add('flat'); setLive(false); } };
+    const lost = () => { play.current?.dispose(); play.current = null; if (!gone) { el.classList.remove('live'); el.classList.add('flat'); setLive(false); } };
     surface.addEventListener('webglcontextlost', lost);
     const stop = watchScene(el, (p) => {
       progress = p; el.style.setProperty('--p', p.toFixed(4)); el.dataset.theme = p > .66 ? 'dark' : 'light';
@@ -43,7 +43,7 @@ export default function EyeWall({ alt, t, children }: Props) {
     // The still picture dives along while the drawing is away.
     const far = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { if (away) setRound((n) => n + 1); return; }
-      away = true; play.current?.dispose(); play.current = null; lost();
+      away = true; lost();
     }, { rootMargin: '200% 0px' }); if (isTouch()) far.observe(el);
     // The button of the keyboard stays on its eye.
     const place = () => { if (play.current) setSpot(play.current.walk(0)); }; window.addEventListener('resize', place);

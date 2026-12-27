@@ -50,8 +50,8 @@ export async function playEyes(pin: HTMLElement, canvas: HTMLCanvasElement, layo
   const lift = () => { if (!hand) return; hand.timers.forEach(clearTimeout); if (hand.eye >= 0) wall.press(hand.eye, 0); };
   const drop = () => { lift(); hand = null; };
   const down = (e: PointerEvent) => {
-    if (!e.isPrimary) { drop(); return; } // Two fingers zoom.
-    if (e.button || resting || words(e)) return;
+    drop(); // Also a hand whose release never came.
+    if (!e.isPrimary || e.button || resting || words(e)) return; // Two fingers zoom.
     const mouse = e.pointerType === 'mouse', eye = find(e), h: Hand = hand = { id: e.pointerId, mouse, x: e.clientX, y: e.clientY, eye, timers: [], held: false, strokes: false };
     if (mouse) pin.setPointerCapture(e.pointerId);
     wall.look(e.clientX, e.clientY); if (eye < 0) return;
@@ -61,6 +61,7 @@ export async function playEyes(pin: HTMLElement, canvas: HTMLCanvasElement, layo
   };
   const move = (e: PointerEvent) => {
     if (resting) return;
+    if (hand?.mouse && e.pointerId === hand.id && !e.buttons) drop();
     if (!hand || e.pointerId !== hand.id) { if (e.pointerType === 'mouse') hover(words(e) ? -1 : find(e)); return; }
     const eye = find(e), dx = Math.abs(e.clientX - hand.x), dy = Math.abs(e.clientY - hand.y);
     // A mouse strokes as soon as it reaches another eye, a finger when it goes sideways.
@@ -73,10 +74,10 @@ export async function playEyes(pin: HTMLElement, canvas: HTMLCanvasElement, layo
     const { eye, held, strokes, mouse, x, y } = hand, there = !strokes && eye >= 0 && find(e) === eye && (mouse || Math.hypot(e.clientX - x, e.clientY - y) < 24); drop(); void wake(); if (there) answer(eye, held ? 'held' : undefined);
   };
   const lost = (e: PointerEvent) => { if (e.pointerId === hand?.id) drop(); };
-  // A long press is ours, not the start of a menu.
-  const menu = (e: Event) => { if (hand && !hand.mouse) e.preventDefault(); };
+  // A long press is ours, not the start of a menu. The menu of a mouse swallows the release.
+  const menu = (e: Event) => { if (hand?.mouse) drop(); else if (hand) e.preventDefault(); };
   const on = <K extends keyof HTMLElementEventMap>(type: K, run: (e: HTMLElementEventMap[K]) => void) => pin.addEventListener(type, run, { signal: off.signal });
-  on('pointerdown', down); on('pointermove', move); on('pointerup', up); on('pointercancel', lost); on('pointerleave', () => hover(-1)); on('contextmenu', menu);
+  on('pointerdown', down); on('pointermove', move); on('pointerup', up); on('pointercancel', lost); on('lostpointercapture', lost); on('pointerleave', () => hover(-1)); on('contextmenu', menu);
 
   // The eyes follow a mouse wherever it is, and a finger while it is on the wall.
   const look = (e: PointerEvent) => { if (e.pointerType === 'mouse' || pin.contains(e.target as Node)) wall.look(e.clientX, e.clientY); };
