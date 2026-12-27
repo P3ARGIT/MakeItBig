@@ -35,6 +35,8 @@ Open `/owner`, enter the local owner key and select a project to read transcript
 | `components/home-page.tsx`, `service-page.tsx`, `sector-page.tsx` | Page layouts |
 | `components/form-viewer.tsx`, `lib/form-scene.ts` | Rotatable 3D model |
 | `app/site.css`, `app/assistant.css` | Styles of the public site, and of the assistant and owner studio |
+| `app/feel.css`, `lib/closed-room.ts` | Press states, contrast and transparency settings; the phone menu that closes off the page behind it |
+| `lib/frames.ts` | Plays a rendered sequence on scroll: loads when near, a few frames first, the rest after the eyes |
 | `app/scroll.css`, `lib/scene.ts` | Scroll scenes: `--p` (pinned), `--in` and `--out` drive the styles, one animation frame for all |
 | `app/type.css`, `lib/type-motion.ts`, `components/headline.tsx` | Headlines that grow from the narrowest to the widest cut of the font; `--big` is the amount |
 | `scripts/visuals/` | Blender source of every render: `giants.py` for the sculptures, `render.py` for the technical objects, `publish.py` for the web images |

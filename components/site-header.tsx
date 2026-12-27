@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { useClosedRoom } from '@/lib/closed-room';
 import { isStill } from '@/lib/scene';
 import { language, sourceLocales, type Locale } from '@/lib/languages';
 import { homePath, pathIn, quotePath, type Paths } from '@/lib/paths';
@@ -11,7 +12,7 @@ import type { HeaderCopy } from '@/lib/site-copy';
  * flags and direction. Give a name in its own script the class `tongue`, or it loads the letters of Archivo for that language.
  */
 export default function SiteHeader({ locale, paths, t, quote }: { locale: Locale; paths: Paths; t: HeaderCopy; quote?: string }) {
-  const bar = useRef<HTMLElement>(null), [open, setOpen] = useState(false);
+  const bar = useRef<HTMLElement>(null), [open, setOpen] = useState(false), toggle = useClosedRoom(open, () => setOpen(false));
   // The bar takes the colour of the section behind it.
   useEffect(() => {
     const areas = [...document.querySelectorAll<HTMLElement>('main [data-theme]')].reverse(); let raf = 0;
@@ -26,12 +27,6 @@ export default function SiteHeader({ locale, paths, t, quote }: { locale: Locale
     const turned = new MutationObserver(queue); areas.forEach((s) => turned.observe(s, { attributeFilter: ['data-theme'] }));
     return () => { turned.disconnect(); cancelAnimationFrame(raf); clearTimeout(settle); window.removeEventListener('scroll', queue); };
   }, []);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
   // Racing past ten scenes is a blur: a far section on this page is cut to with a short dissolve.
   const go = (e: React.MouseEvent, key: string) => {
     setOpen(false);
@@ -45,11 +40,11 @@ export default function SiteHeader({ locale, paths, t, quote }: { locale: Locale
   return <header ref={bar} className={'site-header' + (open ? ' open' : '')}>
     <a className="skip-link" href="#content">{t.skip}</a>
     <a className="wordmark" href={home} aria-label={t.home}>MAKE IT BIG</a>
+    <button ref={toggle} type="button" className="menu-toggle" aria-label={open ? t.close : t.menu} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>{open ? <X size={24} /> : <Menu size={24} />}</button>
     <div className="header-menu" id="site-menu">
       <nav aria-label={t.menu}>{(['services', 'sectors', 'process', 'contact'] as const).map((key) => <a key={key} href={`${home}#${key}`} onClick={(e) => go(e, key)}>{t.nav[key]}</a>)}</nav>
       <nav className="languages" aria-label={t.languages}>{sourceLocales.map((l) => <a key={l} href={pathIn(paths, l)} hrefLang={l} lang={l} aria-label={language(l).name} aria-current={l === locale ? 'true' : undefined}>{l.toUpperCase()}</a>)}</nav>
     </div>
     <a className="button header-quote" href={quote || quotePath(locale)}>{t.quote}</a>
-    <button type="button" className="menu-toggle" aria-label={open ? t.close : t.menu} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>{open ? <X size={24} /> : <Menu size={24} />}</button>
   </header>;
 }

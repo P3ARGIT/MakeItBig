@@ -1,0 +1,59 @@
+/* How the site answers: presses, small movements, and the visitor's own settings for contrast and transparency. Loaded last. */
+:root { --spring: cubic-bezier(.3, 1.2, .4, 1); }
+a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* Everything that can be pressed gives way at once and springs back */
+.header-quote { transition: background .35s, color .35s, transform .35s var(--spring); }
+.button:active { transition-duration: .08s; }
+.card-image { transition: transform .45s var(--spring); }
+.card:active .card-image { transform: scale(.985); transition-duration: .1s; }
+:is(.more, .wordmark, .header-menu a, .crumbs a, .technical li a):active { opacity: .55; }
+:is(.menu-toggle, .icon-button) { transition: transform .35s var(--spring); }
+:is(.menu-toggle, .icon-button):active { transform: scale(.88); transition-duration: .08s; }
+.viewer-stages button { transition: color .3s, transform .35s var(--spring); }
+.viewer-stages button:active { transform: scale(.94); transition-duration: .08s; }
+
+/* The wordmark is thin; its tap area is not */
+.wordmark { position: relative; }
+.wordmark::after { content: ''; position: absolute; inset: -14px -8px; }
+
+/* The phone menu comes right after its button in the page, so that Tab walks into it; the button stays at the end of the bar */
+.menu-toggle { order: 1; }
+.open .header-menu { overscroll-behavior: contain; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Questions unfold */
+  .faq { interpolate-size: allow-keywords; }
+  .faq details::details-content { height: 0; overflow: clip; opacity: 0; transition: height .38s var(--swift), opacity .25s, content-visibility .38s allow-discrete; }
+  .faq details[open]::details-content { height: auto; opacity: 1; }
+  .faq summary::after { transition: background-size .3s var(--swift); }
+  /* The language hint waits until the title has grown */
+  .language-hint { animation: rise .45s var(--swift) 1.6s backwards; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header.solid, .site-header.solid::before { background: var(--paper); backdrop-filter: none; }
+  .site-header[data-on=dark].solid, .site-header[data-on=dark].solid::before { background: var(--night); }
+  .site-header[data-on=orange].solid, .site-header[data-on=orange].solid::before { background: var(--orange); }
+  .viewer-stages { background: #2e2e32; backdrop-filter: none; }
+  .language-hint { background: #fff; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --soft: #3d3933; --line: #161514; --link: #8a2500; }
+  .header-menu a { opacity: 1; }
+  .site-header.solid, .site-header.solid::before { background: var(--paper); backdrop-filter: none; }
+  .site-header.solid { box-shadow: 0 1px; }
+  .site-header[data-on=dark].solid, .site-header[data-on=dark].solid::before { background: #000; }
+  .site-header[data-on=orange].solid, .site-header[data-on=orange].solid::before { background: var(--orange); }
+  .technical li a, .technical li:last-child a { border-color: #fff; }
+  .face-line .more { color: #ffb08a; }
+  .faq details > :not(summary) { color: var(--ink); }
+  .viewer-stages { background: #000; box-shadow: 0 0 0 1px #fff; backdrop-filter: none; }
+  .language-hint { background: #fff; backdrop-filter: none; box-shadow: 0 0 0 1px; }
+}
+/* The system paints its own colours: what we show with a background gets a line or a system colour */
+@media (forced-colors: active) {
+  .viewer-stages button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -4px; }
+  .faq summary::after { forced-color-adjust: none; background-image: linear-gradient(CanvasText, CanvasText), linear-gradient(CanvasText, CanvasText); }
+}
