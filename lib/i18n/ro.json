@@ -24,7 +24,7 @@
     "start": "Începe-ți proiectul",
     "viewerStages": {
       "points": "Scanare",
-      "mesh": "Plasă",
+      "mesh": "Mesh",
       "cad": "Inginerie",
       "final": "Finalizat"
     },
@@ -32,7 +32,7 @@
     "viewerStage": "Etapă",
     "viewerFail": "Browserul tău nu poate afișa acest model 3D.",
     "processTitle": "Schiță. Model. Construcție. Deschidere.",
-    "technicalTitle": "Și partea tehnică.",
+    "technicalTitle": "Ne pricepem și la tehnică.",
     "technicalAlt": "Randare 3D de aproape a unui rotor turbo strălucitor, cu con frontal portocaliu",
     "faqTitle": "Întrebări",
     "faq": [
@@ -279,7 +279,7 @@
       "name": "Machete",
       "line": "Planul tău, pe masă.",
       "seo": "Machete de arhitectură la comandă",
-      "title": "Planuri mari, la dimensiunea unei discuții.",
+      "title": "Planuri mari, cât să încapă pe masă.",
       "intro": "O machetă face planul clar pentru toți cei de la masă. Pentru arhitecți, orașe și primării, dezvoltatori, muzee și companii industriale.",
       "alt": "Randare 3D a unei machete albe de oraș văzute de la nivelul străzii, cu un turn portocaliu"
     },

@@ -221,7 +221,7 @@
     },
     "cad-engineering": {
       "name": "CAD konstrukce",
-      "line": "Sedí až po výkres.",
+      "line": "Přesné až do výkresu.",
       "seo": "CAD konstrukce a technické 3D výkresy",
       "title": "Technické 3D modely, které obstojí i na výkresu.",
       "intro": "Od volného nápadu nebo starého dílenského výkresu ke kótovanému CAD modelu s kusovníkem a výrobními výkresy. Pro výrobce, technická oddělení a designéry v Belgii, Nizozemsku a Lucembursku.",
@@ -237,7 +237,7 @@
     },
     "3d-modeling": {
       "name": "3D modelování",
-      "line": "Z linky k životu.",
+      "line": "Od linie k životu.",
       "seo": "3D modelování a 3D design na zakázku",
       "title": "Od první skici k tvaru, který funguje.",
       "intro": "Váš nápad získá objem, proporce a detail dříve, než přijde na řadu materiál. Pro designéry, umělce, architekty a značky, které hledají tvar, jenž zatím neexistuje.",
@@ -269,7 +269,7 @@
     },
     "cnc-sculptures": {
       "name": "CNC sochy",
-      "line": "Jeden blok. Všechny pohledy.",
+      "line": "Jeden blok. Všechny oči na něm.",
       "seo": "CNC sochy, XXL objekty a kulisy na zakázku",
       "title": "Sochařský nápad. V plné velikosti.",
       "intro": "Výrazné objekty, písmena, prvky scény a umělecká díla, která projdou od 3D modelu přes plán frézování k fyzickému tvaru. Pro umělce, stavitele stánků, značky a veřejný prostor.",
@@ -279,7 +279,7 @@
       "name": "Makety",
       "line": "Váš plán na stole.",
       "seo": "Architektonické modely a makety na zakázku",
-      "title": "Velké plány, malé tak akorát k hovoru.",
+      "title": "Velké plány, které se vejdou na stůl.",
       "intro": "Maketa učiní plán srozumitelným pro všechny u stolu. Pro architekty, města a obce, developery, muzea a průmyslové podniky.",
       "alt": "3D render bílé makety města z pohledu z ulice, s jednou oranžovou věží"
     },

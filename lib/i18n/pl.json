@@ -221,7 +221,7 @@
     },
     "cad-engineering": {
       "name": "Projektowanie CAD",
-      "line": "Zgadza się aż po rysunek.",
+      "line": "Dokładne aż po rysunek.",
       "seo": "Projektowanie CAD i techniczne rysunki 3D",
       "title": "Techniczne modele 3D, które bronią się na rysunku.",
       "intro": "Od luźnego pomysłu lub starego rysunku warsztatowego do zwymiarowanego modelu CAD z listą części i rysunkami produkcyjnymi. Dla producentów, działów technicznych i projektantów w Belgii, Holandii i Luksemburgu.",
@@ -269,7 +269,7 @@
     },
     "cnc-sculptures": {
       "name": "Rzeźby CNC",
-      "line": "Jeden blok. Wszystkie spojrzenia.",
+      "line": "Jeden blok. Wszystkie oczy na nim.",
       "seo": "Rzeźby CNC, obiekty XXL i scenografia",
       "title": "Rzeźbiarski pomysł. W pełnym rozmiarze.",
       "intro": "Efektowne obiekty, litery, elementy scenografii i dzieła sztuki, które przechodzą od modelu 3D przez plan frezowania do fizycznej formy. Dla artystów, budowniczych stoisk, marek i przestrzeni publicznej.",
@@ -279,7 +279,7 @@
       "name": "Makiety",
       "line": "Plan na stole.",
       "seo": "Makiety architektoniczne na zamówienie",
-      "title": "Wielkie plany w rozmiarze do rozmowy.",
+      "title": "Wielkie plany, które mieszczą się na stole.",
       "intro": "Makieta sprawia, że plan rozumieją wszyscy przy stole. Dla architektów, miast i gmin, deweloperów, muzeów i firm przemysłowych.",
       "alt": "Render 3D białej makiety miasta widzianej z poziomu ulicy, z jedną pomarańczową wieżą"
     },

@@ -24,7 +24,7 @@
     "start": "Projekt starten",
     "viewerStages": {
       "points": "Scan",
-      "mesh": "Netz",
+      "mesh": "Mesh",
       "cad": "Konstruktion",
       "final": "Fertig"
     },

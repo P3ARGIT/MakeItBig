@@ -16,7 +16,7 @@
     "seoTitle": "Skulpturer och butiksinstallationer | MAKE IT BIG",
     "seoDescription": "Vi bygger monumentala skulpturer, butiksinstallationer och kinetiska objekt. Från koncept och 3D-modell till montering. Nära Antwerpen, för hela Benelux.",
     "heroTitle": "The future of marketing.",
-    "heroText": "Skulpturer man kommer för att se.",
+    "heroText": "Skulpturer som folk kommer för att se.",
     "heroAlt": "3D-rendering av en vägg med jättelika ögon i olika färger som alla tittar på en enda besökare",
     "insideTitle": "Konst utanpå. Ingenjörskonst inuti.",
     "insideAlt": "3D-rendering av ett jättelikt huvud vars ansikte glider upp och visar ställdon och ljus på insidan",
@@ -24,7 +24,7 @@
     "start": "Starta ditt projekt",
     "viewerStages": {
       "points": "Skanning",
-      "mesh": "Nät",
+      "mesh": "Mesh",
       "cad": "Konstruktion",
       "final": "Färdig"
     },
@@ -215,7 +215,7 @@
       "name": "Butiksinstallationer",
       "line": "Större än skyltfönstret.",
       "seo": "Butiksinstallationer och skyltfönsterskulptur",
-      "title": "En butik man kommer för att se.",
+      "title": "En butik som folk kommer för att se.",
       "intro": "Ett enda stort, oväntat objekt gör en butik till ett resmål. Vi utvecklar ditt koncept till en skulptur som passar rummet, står säkert och är klar i tid. För varumärken, butiksdesigner och arkitekter i Belgien, Nederländerna och Luxemburg.",
       "alt": "3D-rendering av en jättelik vit elefant som kliver ut ur en orange butik, bredvid en förbipasserande"
     },
@@ -253,7 +253,7 @@
     },
     "prototyping": {
       "name": "Prototyper",
-      "line": "Gör. Testa. Gör bättre.",
+      "line": "Bygg. Testa. Bygg bättre.",
       "seo": "Prototyper och produktutveckling",
       "title": "En prototyp som svarar på dina frågor.",
       "intro": "Passar den, känns den rätt, förstår kunden den? En version man kan ta på säger mer än ett möte. Vi formger och bygger prototyper i steg, vart och ett med en tydlig fråga.",
@@ -303,7 +303,7 @@
     "industry-public": {
       "name": "Industri och offentlig sektor",
       "line": "Tillverkning, bygg, myndigheter och utbildning",
-      "seo": "3D-konstruktion för industri och offentligt",
+      "seo": "3D-teknik för industri och offentlig sektor",
       "title": "Tydliga ritningar, avtal och filer.",
       "intro": "En teknisk avdelning, en arkitekt eller en kommun har liten nytta av en snygg bild utan innehåll. Du får filer som din organisation kan arbeta med, och ett tydligt förslag i förväg."
     }

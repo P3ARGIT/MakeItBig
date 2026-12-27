@@ -24,7 +24,7 @@
     "start": "Start dit projekt",
     "viewerStages": {
       "points": "Scan",
-      "mesh": "Net",
+      "mesh": "Mesh",
       "cad": "Konstruktion",
       "final": "Færdig"
     },
@@ -221,9 +221,9 @@
     },
     "cad-engineering": {
       "name": "CAD-konstruktion",
-      "line": "Præcis helt ind i tegningen.",
+      "line": "Præcis helt ned i tegningen.",
       "seo": "CAD-konstruktion og tekniske 3D-tegninger",
-      "title": "Tekniske 3D-modeller, der holder på tegningen.",
+      "title": "Tekniske 3D-modeller, der også holder på tegningen.",
       "intro": "Fra en løs idé eller en gammel værkstedstegning til en målsat CAD-model med stykliste og produktionstegninger. For producenter, tekniske afdelinger og designere i Belgien, Holland og Luxembourg.",
       "alt": "3D-gengivelse af et planetgear med orange solhjul"
     },
@@ -253,7 +253,7 @@
     },
     "prototyping": {
       "name": "Prototyper",
-      "line": "Lav. Test. Gør det bedre.",
+      "line": "Byg. Test. Byg bedre.",
       "seo": "Prototyper og produktudvikling",
       "title": "En prototype, der svarer på dine spørgsmål.",
       "intro": "Passer det, føles det rigtigt, forstår kunden det? En version, man kan røre ved, siger mere end et møde. Vi designer og laver prototyper i trin, hvert med ét klart spørgsmål.",
@@ -269,7 +269,7 @@
     },
     "cnc-sculptures": {
       "name": "CNC-skulpturer",
-      "line": "Én blok. Alles blikke.",
+      "line": "Én blok. Alles øjne.",
       "seo": "CNC-skulpturer, XXL-objekter og kulisser",
       "title": "En skulpturel idé. I fuld størrelse.",
       "intro": "Blikfang, bogstaver, kulisseelementer og kunstværker, der går fra 3D-model til fræseplan til fysisk form. For kunstnere, standbyggere, brands og det offentlige rum.",
@@ -285,7 +285,7 @@
     },
     "interactive-sculptures": {
       "name": "Kinetiske skulpturer",
-      "line": "De ser tilbage.",
+      "line": "De ser også på dig.",
       "seo": "Kinetiske og interaktive skulpturer",
       "title": "Skulpturer, der bevæger sig.",
       "intro": "Én langsom bevægelse er nok til at give et objekt liv. Vi designer form, mekanik og styring sammen, med lys eller sensorer, hvis værket skal reagere på besøgende. For butikker, museer og offentlige steder.",

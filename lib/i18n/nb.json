@@ -24,7 +24,7 @@
     "start": "Start prosjektet ditt",
     "viewerStages": {
       "points": "Skanning",
-      "mesh": "Nett",
+      "mesh": "Mesh",
       "cad": "Konstruksjon",
       "final": "Ferdig"
     },
@@ -253,23 +253,23 @@
     },
     "prototyping": {
       "name": "Prototyper",
-      "line": "Lag. Test. Gjør det bedre.",
+      "line": "Bygg. Test. Bygg bedre.",
       "seo": "Prototyper og produktutvikling",
       "title": "En prototype som svarer på spørsmålene dine.",
       "intro": "Passer det, føles det riktig, skjønner kunden det? En versjon du kan ta på, sier mer enn et møte. Vi designer og lager prototyper i trinn, hvert med ett tydelig spørsmål.",
       "alt": "3D-gjengivelse av fire versjoner av en dreiebryter, fra grov sylinder til ferdig oransje produkt"
     },
     "3d-printing": {
-      "name": "3D-print",
+      "name": "3D-printing",
       "line": "Fra fil til hånd.",
-      "seo": "3D-print for bedrifter og designere",
+      "seo": "3D-printing for bedrifter og designere",
       "title": "Fra digital design til noe du kan ta på.",
       "intro": "Prototyper, objekter, deler og former som ingen annen teknikk kan lage. Du drøfter designet direkte med Dries, slik at modell, materiale og printmetode passer sammen.",
       "alt": "3D-gjengivelse av en hvit printet gyroidkule på en byggeplate"
     },
     "cnc-sculptures": {
       "name": "CNC-skulpturer",
-      "line": "Én blokk. Alles blikk.",
+      "line": "Én blokk. Alle blikk.",
       "seo": "CNC-skulpturer, XXL-objekter og kulisser",
       "title": "En skulpturell idé. I full størrelse.",
       "intro": "Blikkfang, bokstaver, kulisseelementer og kunstverk som går fra 3D-modell til freseplan til fysisk form. For kunstnere, standbyggere, merkevarer og offentlige rom.",
@@ -285,7 +285,7 @@
     },
     "interactive-sculptures": {
       "name": "Kinetiske skulpturer",
-      "line": "De ser tilbake.",
+      "line": "De ser på deg også.",
       "seo": "Kinetiske og interaktive skulpturer",
       "title": "Skulpturer som beveger seg.",
       "intro": "Én langsom bevegelse er nok til å gi et objekt liv. Vi utformer form, mekanikk og styring sammen, med lys eller sensorer hvis verket skal reagere på besøkende. For butikker, museer og offentlige steder.",

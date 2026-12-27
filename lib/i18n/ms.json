@@ -24,7 +24,7 @@
     "start": "Mulakan projek anda",
     "viewerStages": {
       "points": "Imbasan",
-      "mesh": "Jejaring",
+      "mesh": "Mesh",
       "cad": "Kejuruteraan",
       "final": "Siap"
     },
@@ -213,7 +213,7 @@
   "services": {
     "retail-installations": {
       "name": "Pemasangan Kedai",
-      "line": "Lebih besar daripada tingkapnya.",
+      "line": "Lebih besar daripada tingkap pameran.",
       "seo": "Pemasangan kedai dan arca tingkap pameran",
       "title": "Kedai yang orang datang untuk lihat.",
       "intro": "Satu objek besar yang tidak dijangka menjadikan kedai sebuah destinasi. Kami mengembangkan konsep anda menjadi arca yang sesuai dengan ruang, berdiri dengan selamat dan siap tepat pada masanya. Untuk jenama, pereka runcit dan arkitek di Belgium, Belanda dan Luxembourg.",
@@ -237,7 +237,7 @@
     },
     "3d-modeling": {
       "name": "Pemodelan 3D",
-      "line": "Daripada garis kepada nyawa.",
+      "line": "Daripada garis, lahir nyawa.",
       "seo": "Pemodelan 3D dan reka bentuk 3D tempahan",
       "title": "Daripada lakaran pertama kepada bentuk yang menjadi.",
       "intro": "Idea anda mendapat isi padu, perkadaran dan perincian sebelum sebarang bahan digunakan. Untuk pereka, artis, arkitek dan jenama yang mencari bentuk yang belum pernah wujud.",
@@ -271,7 +271,7 @@
       "name": "Arca CNC",
       "line": "Satu blok. Semua mata memandang.",
       "seo": "Arca CNC, objek XXL dan prop set tempahan",
-      "title": "Idea berbentuk arca. Dalam saiz penuh.",
+      "title": "Idea sebuah arca. Dalam saiz penuh.",
       "intro": "Karya yang menarik perhatian, huruf, elemen set dan karya seni yang beralih daripada model 3D kepada pelan pengisaran lalu kepada bentuk fizikal. Untuk artis, pembina gerai pameran, jenama dan ruang awam.",
       "alt": "Paparan 3D kepala singa yang dikisar daripada busa putih, separuh kasar dan separuh siap"
     },
@@ -285,7 +285,7 @@
     },
     "interactive-sculptures": {
       "name": "Arca Kinetik",
-      "line": "Arca ini memandang kembali.",
+      "line": "Ia memandang anda kembali.",
       "seo": "Arca kinetik dan interaktif tempahan khas",
       "title": "Arca yang bergerak.",
       "intro": "Satu gerakan perlahan sudah cukup untuk menghidupkan sesuatu objek. Kami mereka bentuk rupa, mekanik dan kawalan bersama-sama, dengan cahaya atau penderia jika karya itu perlu bertindak balas terhadap pelawat. Untuk kedai, muzium dan tempat awam.",
@@ -296,7 +296,7 @@
     "creative": {
       "name": "Sektor kreatif",
       "line": "Jenama, runcit, seni dan acara",
-      "seo": "Penghasilan arca untuk runcit, seni dan reka",
+      "seo": "Penghasilan arca untuk runcit dan seni",
       "title": "Anda menjaga idea. Kami pastikan ia berdiri.",
       "intro": "Bentuk yang kuat cepat hilang kuasanya apabila kejuruteraan datang terlalu lewat. Studio turut berfikir sejak lakaran, supaya karya yang siap tetap karya anda."
     },

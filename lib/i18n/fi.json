@@ -82,7 +82,7 @@
       "Takaisin etusivulle"
     ],
     "privacyTitle": "Tietosuoja ja projektisi tiedot",
-    "privacy": "Toimeksiantosi ja tiedostosi tallennetaan yksityisesti, jotta Dries voi tutustua niihin. Ne ovat käytettävissä tässä selaimessa 7 päivän ajan. Tarjouspyynnöt ja niiden tiedostot säilytetään jatkokäsittelyä varten, kunnes pyydät niiden poistamista. Varatut projektit säilytetään 7 päivää tapaamisen jälkeen ja poistetaan sitten. Välttämätön istuntoeväste mahdollistaa jatkamisen sivun uudelleenlatauksen jälkeen. Projektiavustaja ei lähetä tekstiäsi tekoälypalveluun. Varaus varaa 30 minuuttia Belgian aikaa ja jakaa nimesi, sähköpostiosoitteesi ja toimeksiantosi Driesille. Automaattista kutsua ei lähetetä. WhatsApp-linkki avaa toimeksiantosi luonnoksena, jonka lähetät itse. Jos haluat tietosi poistettavan, ota yhteyttä Driesiin WhatsAppissa ja mainitse projektikoodisi."
+    "privacy": "Toimeksiantosi ja tiedostosi tallennetaan yksityisesti, jotta Dries voi tutustua niihin. Ne ovat käytettävissä tässä selaimessa 7 päivän ajan. Tarjouspyynnöt ja niiden tiedostot säilytetään jatkokäsittelyä varten, kunnes pyydät niiden poistamista. Projektit, joihin on varattu tapaaminen, säilytetään 7 päivää tapaamisen jälkeen ja poistetaan sitten. Välttämätön istuntoeväste mahdollistaa jatkamisen sivun uudelleenlatauksen jälkeen. Projektiavustaja ei lähetä tekstiäsi tekoälypalveluun. Varauksella saat 30 minuutin ajan Belgian aikaa, ja nimesi, sähköpostiosoitteesi ja toimeksiantosi jaetaan Driesille. Automaattista kutsua ei lähetetä. WhatsApp-linkki avaa toimeksiantosi luonnoksena, jonka lähetät itse. Jos haluat tietosi poistettavan, ota yhteyttä Driesiin WhatsAppissa ja mainitse projektikoodisi."
   },
   "quote": {
     "service": "Mistä on kyse?",
@@ -125,7 +125,7 @@
     "hint": "Muutama lyhyt kysymys. Täydellistä toimeksiantoa ei tarvita.",
     "examples": [
       "Nukkuva jättiläinen lippulaivamyymäläämme…",
-      "Veistos, joka riippuu aulan korkeudessa…",
+      "Veistos, joka riippuu atriumissa…",
       "Näyteikkuna, joka liikkuu…"
     ],
     "yours": "Projektisi",
@@ -221,7 +221,7 @@
     },
     "cad-engineering": {
       "name": "CAD-suunnittelu",
-      "line": "Tarkka piirustukseen asti.",
+      "line": "Tarkka piirustusta myöten.",
       "seo": "CAD-suunnittelu ja tekniset 3D-piirustukset",
       "title": "Tekniset 3D-mallit, jotka pitävät myös piirustuksessa.",
       "intro": "Irrallisesta ideasta tai vanhasta työpajapiirustuksesta mitoitetuksi CAD-malliksi, jossa on osaluettelo ja valmistuspiirustukset. Valmistajille, teknisille osastoille ja suunnittelijoille Belgiassa, Alankomaissa ja Luxemburgissa.",
@@ -269,7 +269,7 @@
     },
     "cnc-sculptures": {
       "name": "CNC-veistokset",
-      "line": "Yksi lohko. Kaikkien katseet.",
+      "line": "Yksi kappale. Kaikkien katseet.",
       "seo": "CNC-veistokset, XXL-esineet ja lavasteet",
       "title": "Veistoksellinen idea. Täydessä koossa.",
       "intro": "Katseenvangitsijoita, kirjaimia, lavaste-elementtejä ja taideteoksia, jotka kulkevat 3D-mallista jyrsintäsuunnitelman kautta fyysiseksi muodoksi. Taiteilijoille, messuosastojen rakentajille, brändeille ja julkisiin tiloihin.",

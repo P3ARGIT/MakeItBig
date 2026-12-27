@@ -221,14 +221,14 @@
     },
     "cad-engineering": {
       "name": "CAD tervezés",
-      "line": "A rajzig pontos.",
+      "line": "Az utolsó vonalig pontos.",
       "seo": "CAD tervezés és műszaki 3D rajzok",
       "title": "Műszaki 3D modellek, amelyek a rajzon is megállják a helyüket.",
       "intro": "Egy laza ötlettől vagy régi műhelyrajztól a méretezett CAD modellig, darabjegyzékkel és gyártási rajzokkal. Gyártóknak, műszaki osztályoknak és tervezőknek Belgiumban, Hollandiában és Luxemburgban.",
       "alt": "3D látványterv: bolygómű narancssárga napkerékkel"
     },
     "reverse-engineering": {
-      "name": "Visszafejtés",
+      "name": "Mérnöki visszafejtés",
       "line": "Nincs rajz? Nem gond.",
       "seo": "Visszafejtés: 3D szkennelésből CAD",
       "title": "Elveszett a rajz? Újra elkészítjük.",
@@ -237,7 +237,7 @@
     },
     "3d-modeling": {
       "name": "3D modellezés",
-      "line": "A vonaltól az életig.",
+      "line": "A vonal életre kel.",
       "seo": "3D modellezés és egyedi 3D tervezés",
       "title": "Az első vázlattól a működő formáig.",
       "intro": "Ötlete térfogatot, arányt és részleteket kap, mielőtt bármilyen anyaghoz nyúlnánk. Tervezőknek, művészeknek, építészeknek és márkáknak, akik még nem létező formát keresnek.",
@@ -253,7 +253,7 @@
     },
     "prototyping": {
       "name": "Prototípusgyártás",
-      "line": "Elkészít. Kipróbál. Javít.",
+      "line": "Elkészítjük. Kipróbáljuk. Javítjuk.",
       "seo": "Prototípusgyártás és termékfejlesztés",
       "title": "Egy prototípus, amely választ ad a kérdéseire.",
       "intro": "Illik, jó érzés, megérti a vevő? Egy kézzelfogható változat többet mond, mint egy megbeszélés. A prototípusokat lépésenként tervezzük és készítjük, mindegyikhez egyetlen világos kérdés tartozik.",
@@ -269,7 +269,7 @@
     },
     "cnc-sculptures": {
       "name": "CNC szobrok",
-      "line": "Egy tömb. Minden tekintet.",
+      "line": "Egyetlen tömb. Minden szem rajta.",
       "seo": "CNC szobrok, XXL tárgyak és egyedi díszletek",
       "title": "Egy szobrászi ötlet. Teljes méretben.",
       "intro": "Figyelemfelkeltő tárgyak, betűk, díszletelemek és műalkotások, amelyek a 3D modelltől a marási terven át jutnak el a fizikai formáig. Művészeknek, standépítőknek, márkáknak és köztereknek.",
@@ -297,7 +297,7 @@
       "name": "Kreatív szektor",
       "line": "Márkák, üzletek, művészet és események",
       "seo": "Szoborgyártás üzleteknek és művészeknek",
-      "title": "Ön őrzi az ötletet. Mi gondoskodunk róla, hogy megálljon.",
+      "title": "Ön őrzi az ötletet. Mi gondoskodunk róla, hogy meg is álljon.",
       "intro": "Egy erős forma gyorsan veszít az erejéből, ha a műszaki tervezés túl későn érkezik. A stúdió a vázlattól kezdve Önnel gondolkodik, hogy a kész mű továbbra is az Ön műve legyen."
     },
     "industry-public": {

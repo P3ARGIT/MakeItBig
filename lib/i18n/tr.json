@@ -24,7 +24,7 @@
     "start": "Projenizi başlatın",
     "viewerStages": {
       "points": "Tarama",
-      "mesh": "Ağ",
+      "mesh": "Mesh",
       "cad": "Mühendislik",
       "final": "Bitmiş"
     },
@@ -204,7 +204,7 @@
     "saving": "Projeniz kaydediliyor…",
     "dries": "Doğrudan Dries ile konuşun",
     "driesHint": "WhatsApp’ı briefinizle açar. Gönder’e orada siz basarsınız.",
-    "privateSession": "Gizli proje oturumu",
+    "privateSession": "Özel proje oturumu",
     "privacy": "Gizlilik",
     "failed": "Olmadı. Lütfen tekrar deneyin veya WhatsApp üzerinden Dries’e yazın.",
     "hello": "Merhaba Dries,",

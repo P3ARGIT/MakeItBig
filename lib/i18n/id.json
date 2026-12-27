@@ -18,21 +18,21 @@
     "heroTitle": "The future of marketing.",
     "heroText": "Patung yang membuat orang datang.",
     "heroAlt": "Render 3D dinding berisi mata raksasa beraneka warna, semuanya menatap satu pengunjung",
-    "insideTitle": "Seni di luar. Rekayasa di dalam.",
+    "insideTitle": "Seni di luar. Teknik di dalam.",
     "insideAlt": "Render 3D kepala raksasa yang wajahnya bergeser terbuka dan memperlihatkan aktuator serta cahaya di dalamnya",
     "more": "Selengkapnya",
     "start": "Mulai proyek Anda",
     "viewerStages": {
       "points": "Pindaian",
       "mesh": "Mesh",
-      "cad": "Rekayasa",
+      "cad": "Teknik",
       "final": "Selesai"
     },
     "viewerLabel": "Model 3D sebuah kepala. Gunakan tombol panah untuk memutarnya.",
     "viewerStage": "Tahap",
     "viewerFail": "Browser Anda tidak dapat menampilkan model 3D ini.",
     "processTitle": "Sketsa. Model. Bangun. Buka.",
-    "technicalTitle": "Urusan teknis juga.",
+    "technicalTitle": "Teknis pun bisa.",
     "technicalAlt": "Render 3D rotor turbo mengilap dari dekat, dengan kerucut hidung oranye",
     "faqTitle": "Pertanyaan",
     "faq": [
@@ -220,9 +220,9 @@
       "alt": "Render 3D gajah putih raksasa yang melangkah keluar dari toko oranye, di samping seorang pejalan kaki"
     },
     "cad-engineering": {
-      "name": "Rekayasa CAD",
+      "name": "Perancangan CAD",
       "line": "Tepat sampai ke gambarnya.",
-      "seo": "Rekayasa CAD dan gambar teknik 3D",
+      "seo": "Perancangan CAD dan gambar teknik 3D",
       "title": "Model 3D teknis yang juga benar di atas gambar.",
       "intro": "Dari ide lepas atau gambar bengkel lama menjadi model CAD berdimensi, lengkap dengan daftar komponen dan gambar produksi. Untuk produsen, departemen teknis, dan desainer di Belgia, Belanda, dan Luksemburg.",
       "alt": "Render 3D rangkaian roda gigi planet dengan roda gigi matahari oranye"
@@ -237,7 +237,7 @@
     },
     "3d-modeling": {
       "name": "Pemodelan 3D",
-      "line": "Dari garis menjadi hidup.",
+      "line": "Dari garis menjadi nyata.",
       "seo": "Pemodelan 3D dan desain 3D sesuai pesanan",
       "title": "Dari sketsa pertama ke bentuk yang pas.",
       "intro": "Ide Anda mendapat volume, proporsi, dan detail sebelum bahan apa pun digunakan. Untuk desainer, seniman, arsitek, dan merek yang mencari bentuk yang belum pernah ada.",
@@ -245,9 +245,9 @@
     },
     "3d-visualisation": {
       "name": "Visualisasi 3D",
-      "line": "Lihat sebelum ada.",
+      "line": "Lihat sebelum jadi.",
       "seo": "Visualisasi 3D dan render produk",
-      "title": "Tunjukkan sebelum ada.",
+      "title": "Tunjukkan sebelum jadi.",
       "intro": "Render meyakinkan untuk produk, instalasi, dan ruang. Untuk mendapatkan keputusan, memperkuat proposal, atau menjual sebelum produksi dimulai.",
       "alt": "Visualisasi 3D kucing oranye setinggi dua belas meter di alun-alun kota"
     },
@@ -271,7 +271,7 @@
       "name": "Patung CNC",
       "line": "Satu blok. Semua mata tertuju.",
       "seo": "Patung CNC, objek XXL, dan properti panggung",
-      "title": "Ide berbentuk patung. Dalam ukuran penuh.",
+      "title": "Ide sebuah patung. Dalam ukuran penuh.",
       "intro": "Karya penarik perhatian, huruf, elemen set, dan karya seni yang beralih dari model 3D ke rencana pemotongan lalu ke bentuk fisik. Untuk seniman, pembuat stan, merek, dan ruang publik.",
       "alt": "Render 3D kepala singa yang dipahat mesin dari busa putih, separuh kasar dan separuh selesai"
     },
@@ -297,13 +297,13 @@
       "name": "Sektor kreatif",
       "line": "Merek, ritel, seni, dan acara",
       "seo": "Produksi patung untuk ritel, seni, dan desain",
-      "title": "Anda menjaga idenya. Kami membuatnya berdiri.",
-      "intro": "Bentuk yang kuat cepat kehilangan dayanya jika rekayasa datang terlambat. Studio ikut berpikir sejak sketsa, sehingga karya jadinya tetap karya Anda."
+      "title": "Anda menjaga idenya. Kami memastikannya tetap berdiri.",
+      "intro": "Bentuk yang kuat cepat kehilangan dayanya jika sisi tekniknya datang terlambat. Studio ikut berpikir sejak sketsa, sehingga karya jadinya tetap karya Anda."
     },
     "industry-public": {
       "name": "Industri dan sektor publik",
       "line": "Manufaktur, konstruksi, pemerintahan, dan pendidikan",
-      "seo": "Rekayasa 3D untuk industri dan pemerintah",
+      "seo": "Teknik 3D untuk industri dan pemerintah",
       "title": "Gambar, kesepakatan, dan berkas yang jelas.",
       "intro": "Departemen teknis, arsitek, atau pemerintah daerah tidak banyak terbantu oleh gambar cantik tanpa isi. Anda menerima berkas yang bisa langsung dipakai organisasi Anda, dan proposal yang jelas sebelumnya."
     }
