@@ -439,20 +439,17 @@ def prototyping():
 
 def printing():
     from skimage.measure import marching_cubes
-    # The walls are an endless lattice that a sphere trims to a ball. While T runs, the same walls are printed on outwards,
-    # layer by layer from the plate up, until the ball is one size bigger.
-    more = 18 if T else 0; h = 2.36 / 149; n = 150 + 2 * more; L = 1.18 + more * h
-    g = np.linspace(-L, L, n); x, y, z = np.meshgrid(g, g, g, indexing='ij'); k = 5.6; level = -.98 + 2.36 * T
+    # A lattice trimmed to a ball, on the printer: half of its layers are there, and T lays down the others.
+    n = 150; L = 1.18; pitch = 2.06 / 122; level = -.98 + pitch * round(58 + 66 * T)
+    g = np.linspace(-L, L, n); x, y, z = np.meshgrid(g, g, g, indexing='ij'); k = 5.6
     f = np.sin(k * x) * np.cos(k * y) + np.sin(k * y) * np.cos(k * z) + np.sin(k * z) * np.cos(k * x)
-    wall = (np.abs(f) - .34) / k; r = np.sqrt(x ** 2 + y ** 2 + z ** 2); trim = r - 1.08
-    if T: trim = np.minimum(trim, np.maximum(np.sqrt((x - .05) ** 2 + (y + .03) ** 2 + (z - .1) ** 2) - 1.27, z - level))
-    d = np.maximum(np.maximum(wall, trim), -(z + .98))
+    d = np.maximum(np.maximum((np.abs(f) - .34) / k, np.sqrt(x ** 2 + y ** 2 + z ** 2) - 1.08), np.maximum(-(z + .98), z - level))
     v, fc, _, _ = marching_cubes(d, 0, spacing=(g[1] - g[0],) * 3); v = v - L
     m = mat('pla', '#f1f0ed', rough=.48, layers=17)
     o = mesh('gyroid', v, [tuple(map(int, t)) for t in fc], m); mod(o, 'SMOOTH', iterations=2, factor=.4); o.location.z = 1.07; o.rotation_euler.z = .4
-    if 0 < T < 1:
-        # The layers that were just laid down are still hot.
-        hot = np.clip(1 - (level - v[:, 2]) / .13, 0, 1) * (v[:, 2] < level + .02) * np.clip((np.linalg.norm(v, axis=1) - 1.08) / .02, 0, 1)
+    if T < 1:
+        # The layers that were just laid down are still hot. They cool as the last ones go on.
+        hot = np.clip(1 - (level - v[:, 2]) / .13, 0, 1) * min(1, (1 - T) * 6)
         o.data.attributes.new('hot', 'FLOAT', 'POINT').data.foreach_set('value', hot.astype(np.float32))
         q, l = m.node_tree.nodes, m.node_tree.links; b = next(e for e in q if e.type == 'BSDF_PRINCIPLED')
         t = q.new('ShaderNodeAttribute'); t.attribute_name = 'hot'; c = q.new('ShaderNodeMix'); c.data_type = 'RGBA'

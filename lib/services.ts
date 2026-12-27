@@ -255,7 +255,7 @@ export const services: Record<ServiceSlug, Service> = {
   },
   '3d-printing': {
     image: 'printing', related: ['prototyping', '3d-modeling', 'scale-models'],
-    alt: { nl: '3D-render van een witte geprinte gyroïde bol op een printplaat', fr: 'Rendu 3D d’une sphère gyroïde blanche imprimée sur un plateau', en: '3D render of a white printed gyroid sphere on a build plate' },
+    alt: { nl: '3D-render van een witte gyroïde bol die half geprint op een printplaat staat, de nieuwste lagen nog gloeiend oranje', fr: 'Rendu 3D d’une sphère gyroïde blanche à moitié imprimée sur un plateau, les dernières couches encore orange', en: '3D render of a white gyroid sphere, half printed, on a build plate, its newest layers still glowing orange' },
     nl: {
       name: '3D-printen', line: 'Van bestand naar hand.', seo: '3D-printen op maat voor bedrijven en ontwerpers',
       description: 'Prototypes, merkobjecten, trofeeën en onderdelen, vanaf één stuk. Met controle van je bestand en advies over materiaal en afwerking.',
