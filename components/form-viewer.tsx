@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import type { FormScene, Stage } from '@/lib/form-scene';
-import { isStill, watchScene } from '@/lib/scene';
+import { isStill, setScene, watchScene } from '@/lib/scene';
 import type { Locale } from '@/lib/services';
 import { siteCopy } from '@/lib/site-copy';
 
@@ -19,10 +19,10 @@ export default function FormViewer({ locale }: { locale: Locale }) {
     quiet.current = isStill();
     let gone = false, loading = false, progress = quiet.current ? 1 : 0;
     const place = (p: number) => {
-      progress = p; el.style.setProperty('--p', p.toFixed(4)); scene.current?.setProgress(p);
+      progress = p; scene.current?.setProgress(p);
       setStage(p < borders[1] ? 0 : p < borders[2] ? 1 : p < borders[3] ? 2 : 3);
     };
-    const stop = quiet.current ? (place(1), () => {}) : watchScene(el, place);
+    const stop = quiet.current ? (place(1), () => {}) : watchScene(el, (p, enter, leave) => { setScene(el, p, enter, leave); place(p); });
     // three.js is only fetched when a visitor gets near this section.
     const near = new IntersectionObserver(([entry]) => {
       scene.current?.setActive(entry.isIntersecting);

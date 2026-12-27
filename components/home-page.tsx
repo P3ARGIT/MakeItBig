@@ -30,7 +30,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
           <div className="face-line face-inside"><p>{inside}</p><h2><a className="more" href={servicePath(locale, 'interactive-sculptures')}>{kinetic[locale].name}<ChevronRight aria-hidden="true" /></a></h2></div>
         </OpeningFace>
 
-        <Scene className="retail" theme="light"><div className="pin"><div className="retail-window">
+        <Scene className="retail" theme="light" darkUntil={.18}><div className="pin"><div className="retail-window">
           <picture><source media="(max-aspect-ratio: 4/5)" srcSet="/visuals/retail-tall-1080.webp" width={1080} height={1920} />
             <img src="/visuals/retail-wide-2400.webp" srcSet="/visuals/retail-wide-1200.webp 1200w, /visuals/retail-wide-2400.webp 2400w" sizes="max(100vw, 178vh)" width={2400} height={1350} alt={retail.alt[locale]} loading="lazy" decoding="async" /></picture>
           <div className="retail-copy"><h2>{retail[locale].name}</h2><p>{retail[locale].line}</p><a className="more" href={servicePath(locale, 'retail-installations')} aria-label={`${t.more}: ${retail[locale].name}`}>{t.more}<ChevronRight aria-hidden="true" /></a></div>
@@ -45,13 +45,13 @@ export default function HomePage({ locale }: { locale: Locale }) {
         {sectorSlugs.map((slug) => <Card key={slug} href={sectorPath(locale, slug)} name={sectors[slug][locale].name} line={sectors[slug][locale].line} image={sectors[slug].image} alt="" />)}
       </section>
 
-      <section className="technical" data-theme="dark">
+      <Scene className="technical" theme="dark">
         <div><h2>{t.technicalTitle}</h2><ul>{technicalSlugs.map((slug) => <li key={slug}><a href={servicePath(locale, slug)}>{services[slug][locale].name}<ChevronRight aria-hidden="true" /></a></li>)}</ul></div>
-        <img src="/visuals/rotor-wide-2400.webp" srcSet="/visuals/rotor-wide-1200.webp 1200w, /visuals/rotor-wide-2400.webp 2400w" sizes="(max-width: 900px) 180vw, 110vw" width={2400} height={1350} alt={t.technicalAlt} loading="lazy" decoding="async" />
-      </section>
+        <div className="rotor"><img src="/visuals/rotor-wide-2400.webp" srcSet="/visuals/rotor-wide-1200.webp 1200w, /visuals/rotor-wide-2400.webp 2400w" sizes="(max-width: 900px) 180vw, 110vw" width={2400} height={1350} alt={t.technicalAlt} loading="lazy" decoding="async" /></div>
+      </Scene>
 
       <section className="faq" data-theme="light"><h2>{t.faqTitle}</h2>{t.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
-      <section id="contact" className="contact" data-theme="orange"><h2>{t.contactTitle}</h2><GuidedAssistant locale={locale} /><p>{t.contactText} <a href={whatsapp}>{t.whatsapp}</a></p></section>
+      <Scene id="contact" className="contact" theme="orange"><h2>{t.contactTitle}</h2><GuidedAssistant locale={locale} /><p>{t.contactText} <a href={whatsapp}>{t.whatsapp}</a></p></Scene>
     </main>
     <SiteFooter locale={locale} paths={homePaths} />
     <LanguageHint locale={locale} />

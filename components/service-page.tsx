@@ -4,6 +4,7 @@ import SiteFooter from './site-footer';
 import SiteHeader from './site-header';
 import { ServiceCard } from './card';
 import PageHero from './page-hero';
+import Scene from './scene';
 import { serviceData } from '@/lib/seo';
 import { isService, quotePath, servicePath, services, whatsapp, type Locale, type ServiceSlug } from '@/lib/services';
 import { siteCopy } from '@/lib/site-copy';
@@ -35,5 +36,5 @@ export function Related({ locale, title, slugs }: { locale: Locale; title: strin
 }
 export function NextStep({ locale, quote }: { locale: Locale; quote: string }) {
   const t = siteCopy[locale];
-  return <section className="contact" data-theme="orange"><h2>{t.service.next}</h2><a className="button" href={quote}>{t.quote}</a><p>{t.contactText} <a href={whatsapp}>{t.whatsapp}</a></p></section>;
+  return <Scene className="contact" theme="orange"><h2>{t.service.next}</h2><a className="button" href={quote}>{t.quote}</a><p>{t.contactText} <a href={whatsapp}>{t.whatsapp}</a></p></Scene>;
 }

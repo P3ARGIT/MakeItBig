@@ -26,7 +26,8 @@ export default function OpeningFace({ alt, children }: { alt: string; children: 
       for (const step of [8, 4, 2, 1]) for (let i = 0; i < count; i += step) if (!frames[i]) { const f = new Image(); f.onload = draw; f.src = file(i, size); frames[i] = f; }
     }, { rootMargin: '150% 0px' });
     near.observe(el);
-    stop = watchScene(el, (p) => { el.style.setProperty('--p', p.toFixed(4)); at = Math.round(span(p, .12, .7) * (count - 1)); draw(); });
+    // The face opens in the first part; during the rest the next window slides over it.
+    stop = watchScene(el, (pinned) => { const p = Math.min(1, pinned / .6); el.style.setProperty('--p', p.toFixed(4)); el.style.setProperty('--gone', span(pinned, .55, .78).toFixed(4)); el.classList.toggle('past', pinned === 1); at = Math.round(span(p, .12, .7) * (count - 1)); draw(); });
     return () => { near.disconnect(); stop(); };
   }, []);
   return <section className="scene face" ref={track} data-theme="dark"><div className="pin">
