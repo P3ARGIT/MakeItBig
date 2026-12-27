@@ -1,15 +1,16 @@
 /* Scroll: every scene is a window that takes over the one before it. --in and --out run from 0 to 1 while a section enters and leaves. */
 .scene { --out: 0; }
 
-/* Out of the pupil: the wall dissolves, black on black, on the exact spot where the face waits underneath */
-.hero { z-index: 1; opacity: calc((1 - var(--p)) * 40); background: linear-gradient(var(--studio) 82%, var(--night) 82%); }
+/* Through the pupil: the face waits underneath, behind the opening at the end of the hall */
+.hero { z-index: 1; }
 .hero[data-theme=dark] { pointer-events: none; }
 .hero.flat picture { position: absolute; inset: 0; transform: scale(calc(1 + var(--p) * 1.6)); transform-origin: 53% 58%; }
-.face { --gone: 0; height: 410vh; margin-top: -100svh; }
+.face { --gone: 0; --under: calc(var(--dive) - var(--lead)); height: calc(410vh + var(--under)); margin-top: calc(-200vh - var(--under)); }
+.face .reach { top: var(--under); }
 .face .pin { opacity: calc(1 - var(--gone)); }
 .face.past { opacity: 0; }
-.face-frames { --near: calc(1 - min(1, var(--p) * 5)); transform: scale(calc(1 - var(--near) * var(--near) * .3 + var(--p) * .04 - var(--gone) * .16)); transform-origin: 65% 88%; mask: linear-gradient(to right, transparent, #000 8%) intersect, linear-gradient(transparent, #000 8%); }
-#services { scroll-margin-top: -21vh; }
+.face-frames { transform: translate(var(--x, 0), var(--y, 0)) scale(calc(var(--size, 1) + var(--p) * .04 - var(--gone) * .16)); transform-origin: 65% 88%; mask: linear-gradient(to right, transparent, #000 8%) intersect, linear-gradient(transparent, #000 8%); }
+#services { scroll-margin-top: calc(var(--lead) - var(--dive) - 21vh); }
 
 /* The elephant's window rises over the head that is still there, and leaves as a card */
 .retail { margin-top: -140vh; background: none; }
@@ -64,10 +65,12 @@
 
 /* Without motion or scripts every scene is one still screen */
 @media (prefers-reduced-motion: reduce) {
+  :root { --dive: 0vh; --lead: 0vh; }
   .face, .retail { margin-top: 0; }
   .scene.face, .scene.retail, .scene.arm, .scene.making { height: auto; }
 }
 @media (scripting: none) {
+  :root { --dive: 0vh; --lead: 0vh; }
   .scene.scene { height: auto; margin-top: 0; --p: 1; }
   .scene.hero { --p: 0; }
   .pin { position: relative; }

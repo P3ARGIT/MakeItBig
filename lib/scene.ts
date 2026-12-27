@@ -20,13 +20,16 @@ function step(now: number) {
 // Under a finger the scene stays exactly where the finger is; the steps of a mouse wheel are smoothed.
 const queue = () => { if (!raf) { last = performance.now() - 16; lag = matchMedia('(pointer: coarse)').matches ? 0 : 70; raf = requestAnimationFrame(step); } };
 
+const reachOf = (el: HTMLElement) => el.querySelector<HTMLElement>(':scope > .reach') ?? el;
+
 /**
  * Follows a tall section whose first child sticks to the screen. Calls `draw` with 0 when the section
  * reaches the top of the screen and 1 when it is about to leave, and with how far it has come into view and gone out of it.
+ * The section can carry a `.reach`, for when only a part of it counts.
  * With a mouse the first value trails the scroll position a little, so that the wheel does not make the scene jump.
  */
 export function watchScene(el: HTMLElement, draw: Draw) {
-  const scene: Watched = { el, draw, top: 0, shown: -1, goal: 0, enter: -1, leave: -1 };
+  const scene: Watched = { el: reachOf(el), draw, top: 0, shown: -1, goal: 0, enter: -1, leave: -1 };
   if (!scenes.size) { window.addEventListener('scroll', queue, { passive: true }); window.addEventListener('resize', queue); }
   scenes.add(scene); queue();
   return () => {
@@ -40,8 +43,8 @@ export function watchScene(el: HTMLElement, draw: Draw) {
  * scene from 0 to 1 at which its links can be read.
  */
 export function showOnFocus(el: HTMLElement, rest: number) {
-  const go = (e: FocusEvent) => {
-    if ((e.target as HTMLElement).matches(':focus-visible')) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + rest * (el.offsetHeight - innerHeight), behavior: 'instant' });
+  const part = reachOf(el), go = (e: FocusEvent) => {
+    if ((e.target as HTMLElement).matches(':focus-visible')) window.scrollTo({ top: part.getBoundingClientRect().top + scrollY + rest * (part.offsetHeight - innerHeight), behavior: 'instant' });
   };
   el.addEventListener('focusin', go);
   return () => el.removeEventListener('focusin', go);

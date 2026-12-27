@@ -1,5 +1,8 @@
 import eyes from './eyes.json';
+import { aside, iris, isTall, lens, travel } from './dive';
+import { createHall, type Hall } from './eye-hall';
 import { createGaze, type Gaze, type Role } from './gaze';
+import { isTouch } from './scene';
 
 /**
  * Draws the eye wall. The render supplies three layers of one view: white eyeballs, black eyeballs (which
@@ -38,18 +41,14 @@ export const cast: Record<Layout, Role[]> = {
   tall: ['curious', 'tired', 'happy', 'happy', 'silly', 'normal', 'happy', 'tired', 'curious', 'bored', 'silly', 'happy', 'tired', 'happy', 'curious', 'normal', 'happy', 'silly', 'tired', 'happy'],
 };
 
-const fragment = (n: number) => `precision highp float;
-uniform sampler2D white, black, shut; uniform vec2 screen, image; uniform vec4 view; uniform vec4 eye[${n}]; uniform vec4 gaze[${n}]; uniform vec4 outer[${n}]; uniform vec4 inner[${n}]; uniform vec4 shape[${n}];
-uniform float fade, night, glow; uniform vec3 lamp; // gaze: the direction sideways and up, the edge of the upper and of the lower lid. shape: see lib/gaze.ts.
-const vec3 cam = vec3(${camera.map((v) => v.toFixed(2)).join(',')});
-vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
-float hash(float x) { x = fract(floor(x + .5) * .1031); x *= x + 33.33; return fract(x * (x + x)); }
+const noise = `float hash(float x) { x = fract(floor(x + .5) * .1031); x *= x + 33.33; return fract(x * (x + x)); }
 // Smooth noise around a circle: cells wide, so that both ends of the circle meet.
 float noise(vec2 p, float cells, float seed) {
   vec2 i = floor(p), u = fract(p); u = u * u * (3. - 2. * u); float x0 = floor(mod(i.x, cells) + .5) + seed, x1 = floor(mod(i.x + 1., cells) + .5) + seed, y0 = floor(i.y) * 17., y1 = floor(i.y + 1.) * 17.;
   return mix(mix(hash(x0 + y0), hash(x1 + y0), u.x), mix(hash(x0 + y1), hash(x1 + y1), u.x), u.y);
 }
-// An iris unrolled: turn runs around it and t from the pupil to the white. px is the size of a pixel along the circle.
+`;
+const paint = `// An iris unrolled: turn runs around it and t from the pupil to the white. px is the size of a pixel along the circle.
 vec3 paint(float turn, float t, float px, float wide, vec3 far, vec3 near, float seed) {
   float sway = wide * wide, bend = turn + ((noise(vec2(turn * 23., t * 2.4), 23., seed) - .5) * .016 + (noise(vec2(turn * 71., t * 5.), 71., seed + 5.) - .5) * .004) * sway;
   float sharp = smoothstep(.006, .0018, px), hair = smoothstep(.003, .0009, px);
@@ -66,14 +65,29 @@ vec3 paint(float turn, float t, float px, float wide, vec3 far, vec3 near, float
   c *= mix(.42, 1., smoothstep(0., .24, t)) * mix(1., .1, smoothstep(.66, 1.03, t + .05 * (broad - .5)));
   return mix(vec3(.012, .005, .003), c, smoothstep(0., .045, t));
 }
-// The light: a round lamp with a soft rim, a little brighter in the middle, and the faint bloom that a wet eye has around it.
+`;
+const fragment = (n: number) => `precision highp float;
+uniform sampler2D white, black, shut; uniform vec2 screen, image; uniform vec4 view; uniform vec4 eye[${n}]; uniform vec4 gaze[${n}]; uniform vec4 outer[${n}]; uniform vec4 inner[${n}]; uniform vec4 shape[${n}];
+uniform float fade, glow, close; uniform vec3 lamp, core; // core: the middle and radius of the part that lib/eye-hall.ts covers.
+// gaze: the direction sideways and up, the edge of the upper and of the lower lid. shape: see lib/gaze.ts.
+const vec3 cam = vec3(${camera.map((v) => v.toFixed(2)).join(',')});
+vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
+// Close by, a photo is read with a wide soft brush, so that its pixels never show.
+vec3 soft4(sampler2D photo, vec2 uv) {
+  vec2 p = uv * image - .5, f = fract(p), i = p - f, a = f * f, b = a * f, w0 = (1. - 3. * f + 3. * a - b) / 6., w1 = (4. - 6. * a + 3. * b) / 6., w3 = b / 6., w2 = 1. - w0 - w1 - w3, s = w0 + w1, lo = i + w1 / s - .5, hi = i + 1.5 + w3 / (w2 + w3);
+  return mix(mix(texture2D(photo, hi / image).rgb, texture2D(photo, vec2(lo.x, hi.y) / image).rgb, s.x), mix(texture2D(photo, vec2(hi.x, lo.y) / image).rgb, texture2D(photo, lo / image).rgb, s.x), s.y);
+}
+${noise}${paint}// The light: a round lamp with a soft rim, a little brighter in the middle, and the faint bloom that a wet eye has around it.
 // d is measured in lamp widths from its middle, soft is one pixel in that unit.
 float lampOf(float d, float soft) { return smoothstep(.5 + soft, .43 - soft, d) * mix(.88, 1., smoothstep(.5, .1, d)) + .09 * exp(-d * d * 2.6); }
 void main() {
+  if (distance(gl_FragCoord.xy, core.xy) < core.z) { gl_FragColor = vec4(0.); return; }
   vec2 px = gl_FragCoord.xy, at = view.xy + (px - screen * .5) / (view.z * view.w);
   vec2 uv = at / image; float big = max(image.x, image.y), f = VIEWLENS;
   vec3 d = normalize(vec3((at.x - image.x * .5) / big / f, 1., ((at.y - image.y * .5) / big + VIEWRISE) / f));
-  vec3 W = lin(texture2D(white, uv).rgb), B = lin(texture2D(black, uv).rgb), still = W, color = W;
+  vec3 W = lin(texture2D(white, uv).rgb), B = lin(texture2D(black, uv).rgb), still = W;
+  if (close > 0.) { W = mix(W, lin(soft4(white, uv)), close); B = mix(B, lin(soft4(black, uv)), close); }
+  vec3 color = W;
   float figure = 1. - texture2D(white, uv).a; // The first layer is transparent where the visitor stands.
   for (int i = 0; i < ${n}; i++) {
     vec4 e = eye[i], g = gaze[i], s = shape[i]; vec3 c = vec3(e.x, ${wallY}, e.y), o = cam - c; float r = e.z, b = dot(o, d), q = dot(o, o) - b * b;
@@ -134,7 +148,7 @@ void main() {
   color = mix(color, still, figure);
   // A trace of grain hides the steps in the soft gradients.
   float grain = fract(52.9829189 * fract(dot(px, vec2(.06711056, .00583715)))) - .5;
-  gl_FragColor = vec4(pow(color * (1. - night), vec3(1. / 2.2)) + grain * .012 * (1. - night), 1.);
+  gl_FragColor = vec4(pow(color, vec3(1. / 2.2)) + grain * .012, 1.);
 }`;
 const vertex = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }';
 
@@ -143,16 +157,15 @@ const load = (src: string) => new Promise<HTMLImageElement>((done, fail) => { co
 export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, base = '/'): Promise<EyeWall> {
   const v = views[layout], list = eyes[layout] as number[][], n = list.length;
   const layers = await Promise.all(['white', 'black', 'shut'].map((k) => load(`${base}visuals/${v.file}-${k}-${layout === 'tall' ? 1080 : 3000}.webp`)));
-  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
   if (!gl) throw new Error('WebGL not available');
   const make = (type: number, source: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, source); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s) || 'Shader'); return s; };
   const program = gl.createProgram()!;
   gl.attachShader(program, make(gl.VERTEX_SHADER, vertex));
   // Edge softness of one screen pixel, in radians on the eyeball.
   const source = fragment(n).replaceAll('VIEWLENS', v.lens.toFixed(5)).replaceAll('VIEWRISE', v.rise.toFixed(5)).replace('void main() {', 'float fwidthish(float q, float r) { return 20. / (view.z * view.w * max(image.x, image.y) * ' + v.lens.toFixed(4) + ') / r / sqrt(max(.04, 1. - q / (r * r))); }\nvoid main() {');
-  gl.attachShader(program, make(gl.FRAGMENT_SHADER, source)); gl.linkProgram(program); gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(program, 0, 'p');
-  gl.vertexAttribPointer(gl.getAttribLocation(program, 'p'), 2, gl.FLOAT, false, 0, 0);
+  gl.attachShader(program, make(gl.FRAGMENT_SHADER, source)); gl.bindAttribLocation(program, 0, 'p'); gl.linkProgram(program); gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
   const at = (name: string) => gl.getUniformLocation(program, name);
   layers.forEach((image, i) => {
@@ -163,7 +176,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
   });
   const [iw, ih] = v.size, big = Math.max(iw, ih); gl.uniform2f(at('image'), iw, ih);
   gl.uniform4fv(at('eye'), list.flatMap(([x, z, r, up, low]) => [x, z, r, Math.round(up * 1000) + low]));
-  const uScreen = at('screen'), uView = at('view'), uGaze = at('gaze'), uFade = at('fade'), uShape = at('shape'), uOuter = at('outer'), uInner = at('inner'), uNight = at('night'), uGlow = at('glow'), uLamp = at('lamp');
+  const uScreen = at('screen'), uView = at('view'), uGaze = at('gaze'), uFade = at('fade'), uShape = at('shape'), uOuter = at('outer'), uInner = at('inner'), uClose = at('close'), uCore = at('core'), uGlow = at('glow'), uLamp = at('lamp');
 
   const chance = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5; return x - Math.floor(x); };
   const linear = (hex: string, i: number) => [1, 3, 5].map((k) => (parseInt(hex.slice(k, k + 2), 16) / 255) ** 2.2 * 1.35 * (.86 + .28 * chance(i, 1)) * (.97 + .06 * chance(i, k + 1)));
@@ -177,10 +190,11 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
 
   // Where every eye looks and when it blinks. Left alone, the eyes look around by themselves.
   const wanted: [number, number, number] = [.2, -6.5, 1.2], crowd = createGaze({ eyes: list, wallY, camera, start: wanted, figure: [layout === 'wide' ? -2.4 : .2, -4.2, 1.05], cast: cast[layout], seed: Math.floor(Math.random() * 1e6) }), gaze = crowd.eyes, pose = new Float32Array(n * 4);
-  let active = true, gone = false, raf = 0, last = 0, clock = 0, p = 0, touched = -9, ratio = Math.min(devicePixelRatio, layout === 'wide' ? 1.5 : 2), slow = 0;
+  const hall: Hall = createHall(gl, vertex, { noise, paint }, { far: outer, near: inner }), touch = isTouch(), full = Math.min(devicePixelRatio, layout === 'wide' ? 1.5 : 2);
+  let active = true, gone = false, raf = 0, last = 0, clock = 0, p = 0, touched = -9, ratio = full, slow = 0, drawn = '', ready = false, path = { from: 0, tall: false, at: travel(0, false) };
   // On a narrow screen the view shifts left, so that the visitor stays in the picture next to the main eye.
   const middle = (w: number, h: number) => layout === 'wide' && w / h < 1 ? Math.max(w / Math.max(w / iw, h / ih) / 2, iw * .44) : iw / 2;
-  const ramp = (x: number, from: number, to: number) => Math.min(1, Math.max(0, (x - from) / (to - from)));
+  const ramp = (x: number, from: number, to: number) => Math.min(1, Math.max(0, (x - from) / (to - from))), smooth = (t: number) => t * t * (3 - 2 * t);
   const project = (x: number, y: number, z: number) => { const k = v.lens * big / (y - camera[1]); return [iw / 2 + (x - camera[0]) * k, ih / 2 + (z - camera[2]) * k - v.rise * big]; };
   const frame = (now: number) => {
     raf = 0; if (gone || !active) return;
@@ -190,7 +204,7 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
     const w = Math.round(canvas.clientWidth * ratio), h = Math.round(canvas.clientHeight * ratio);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
     // During the dive the main eye looks straight at the camera.
-    const near = Math.min(1, Math.max(0, p * 3.2 - .1)); crowd.step(dt, near);
+    const near = ramp(p, .01, .12); crowd.step(dt, near);
     // For two seconds the wall only looks; then it starts to answer the pointer.
     const here = clock < 2 ? 0 : clock < reach.until ? 1 : 0; reach.here += (here - reach.here) * (1 - Math.exp(-dt / (here ? .25 : .7)));
     for (const k of [0, 1]) light.at[k] += (light.to[k] * reach.here - light.at[k]) * (1 - Math.exp(-dt / .3));
@@ -202,17 +216,46 @@ export async function createEyeWall(canvas: HTMLCanvasElement, layout: Layout, b
       const breath = 1 + .067 * Math.sin(clock * y.beat * 1.9 + i) + .048 * Math.sin(clock * y.beat * 4.3 + i * 2.1), flash = after < 0 ? 0 : Math.exp(-Math.max(0, after - .16) / .3);
       const open = Math.min(.68, Math.max(i ? .13 : .2, (y.rest + (.16 + .32 * y.near - y.rest) * reach.here) * breath * crowd.shape[i * 4 + 3] + shut * .1)), goal = open + ((i ? .16 : .2) - open) * flash;
       y.size += (goal - y.size) * (1 - Math.exp(-dt * (flash > .5 ? 14 : goal < y.size ? 5 : 8.5)));
-      outer[i * 4 + 3] = y.rim * (y.size + ((i ? .65 : .8) - y.size) * Math.min(1, p * 1.6));
+      outer[i * 4 + 3] = y.rim * (y.size + ((i ? .65 : .5) - y.size) * (i ? Math.min(1, p * 1.6) : smooth(ramp(p, 0, .2))));
     });
-    const cover = Math.max(w / iw, h / ih), [ex, ey] = project(list[0][0], wallY - list[0][2], list[0][1] - .02);
-    // The eye slides to the middle of the screen and the dive ends when its pupil just covers everything: any closer and the render goes soft.
-    const hole = list[0][2] * Math.sin(pupil[0].rim * .8) * v.lens * big / (wallY - list[0][2] - camera[1]) * cover, zoom = Math.exp(p * p * (3 - 2 * p) * Math.log(Math.min(18, Math.max(10, Math.hypot(w, h) * .52 / hole)))), turn = ramp(p, .1, .8), pull = 1 - (1 - turn * turn * (3 - 2 * turn)) / zoom;
-    const rest = [middle(w, h), h / cover / 2];
-    gl.uniform2f(uScreen, w, h); gl.uniform4f(uView, rest[0] + (ex - rest[0]) * pull, rest[1] + (ey - rest[1]) * pull, cover, zoom);
-    for (let i = 0; i < n; i++) { pose[i * 4] = gaze[i * 4]; pose[i * 4 + 1] = gaze[i * 4 + 2]; pose[i * 4 + 2] = crowd.lids[i * 2]; pose[i * 4 + 3] = crowd.lids[i * 2 + 1]; }
-    gl.uniform4fv(uGaze, pose); gl.uniform4fv(uShape, crowd.shape); gl.uniform4fv(uOuter, outer); gl.uniform1f(uFade, Math.min(1, Math.max(0, p * 2 - .35))); gl.uniform1f(uNight, ramp(p, .92, .975));
-    gl.uniform1f(uGlow, 1 - ramp(p, .4, .6)); gl.uniform3f(uLamp, light.rest[0] + light.at[0] * 3.5, light.rest[1], light.rest[2] + light.at[1] * 1.5);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const cover = Math.max(w / iw, h / ih), half = h / 2, [cx, cz, r] = list[0], rim = pupil[0].rim, deep = r * Math.cos(rim), sx = camera[0] - cx, sy = camera[1] - wallY, sz = camera[2] - cz, long = Math.hypot(sx, sy, sz);
+    /** A point of the main eye, as a direction from its middle, on the picture of the wall. */
+    const on = (d: number[], k: number) => project(cx + d[0] * k, wallY + d[1] * k, cz + d[2] * k);
+    const [ex, ey] = on([sx / long, sy / long, sz / long], deep), wide = r * Math.sin(rim) * v.lens * big / (wallY - deep - camera[1]) * cover / half;
+    // The zoom follows from how far the camera of lib/dive.ts is from the iris, so the wall and the landscape in the eye stay together.
+    const from = iris.z - 1 / wide, tall = isTall(w, h); if (path.from !== from || path.tall !== tall) path = { from, tall, at: travel(from, tall) };
+    const z = path.at(p), far = iris.z - z, zoom = far > 0 ? Math.max(1, 1 / wide / far) : 1, pull = 1 - (1 - smooth(ramp(p, .1, .55))) / zoom, rest = [middle(w, h), h / cover / 2];
+    // With a mouse the camera leans along a little, which sets the layers apart.
+    const lean = touch ? 0 : .03 * smooth(ramp(p, .15, .4)) * (1 - smooth(ramp(p, .88, 1))), step = aside(p, tall), side = [step.side[0] + light.at[0] * lean, step.side[1] + light.at[1] * lean];
+    const view = [rest[0] + (ex - rest[0]) * pull, rest[1] + (ey - rest[1]) * pull], scale = cover * zoom / half;
+    if (far > 0) for (const k of [0, 1]) view[k] -= (step.at[k] - side[k] / lens / far) / scale;
+    const look = [gaze[0], -Math.sqrt(Math.max(0, 1 - gaze[0] ** 2 - gaze[2] ** 2)), gaze[2]], place = (d: number[], k: number) => on(d, k).map((n, i) => (n - view[i]) * scale), seen = place(look, deep), firm = smooth(ramp(p, .16, .3));
+    // Up close the slightest move of the eye would throw the picture about, so from there on it hangs from the line of sight.
+    const mid = [ex, ey].map((n, i) => seen[i] + ((n - view[i]) * scale - seen[i]) * firm);
+    const show = smooth(ramp(p, .05, .16)), white = smooth(ramp(p, .36, .47)), wallOn = white < 1;
+    // The landscape and the hall get ready while the visitor looks at the wall, a little per frame. A dive before that waits for them once.
+    if (!ready && (clock > 1 || show)) try { ready = hall.prepare(show > 0); } catch { canvas.dispatchEvent(new Event('webglcontextlost')); return; }
+    const shot = wallOn ? '' : [p, w, h, ...side.map((n) => n.toFixed(4))].join();
+    if (wallOn) {
+      gl.useProgram(program); gl.uniform2f(uScreen, w, h); gl.uniform4f(uView, view[0], view[1], cover, zoom);
+      for (let i = 0; i < n; i++) { pose[i * 4] = gaze[i * 4]; pose[i * 4 + 1] = gaze[i * 4 + 2]; pose[i * 4 + 2] = crowd.lids[i * 2]; pose[i * 4 + 3] = crowd.lids[i * 2 + 1]; }
+      gl.uniform4fv(uGaze, pose); gl.uniform4fv(uShape, crowd.shape); gl.uniform4fv(uOuter, outer); gl.uniform1f(uFade, Math.min(1, Math.max(0, p * 2 - .35))); gl.uniform1f(uClose, smooth(ramp(cover * zoom, 1.5, 3)));
+      gl.uniform3f(uCore, w / 2 + mid[0] * half, h / 2 + mid[1] * half, show === 1 ? half / far * .97 : 0);
+      gl.uniform1f(uGlow, 1 - ramp(p, .4, .6)); gl.uniform3f(uLamp, light.rest[0] + light.at[0] * 3.5, light.rest[1], light.rest[2] + light.at[1] * 1.5);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    } else if (shot !== drawn) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+    if (show && z < .75 && (wallOn || shot !== drawn)) {
+      // The round lamp stays where the wall has it, then drifts outward over the glass.
+      const unit = (d: number[]) => { const m = Math.hypot(...d); return d.map((n) => n / m); }, up = unit([sx, sy, sz]), a = unit([light.rest[0] + light.at[0] * 3.5 - cx, light.rest[1] - wallY, light.rest[2] + light.at[1] * 1.5 - cz]), lit = unit(a.map((n, i) => n + up[i]));
+      const off = Math.acos(Math.min(1, lit.reduce((t, n, i) => t + n * look[i], 0))), k = Math.min(.55, (rim - .15) / Math.max(off, .001)), spot = place(unit(look.map((n, i) => n + (lit[i] - n) * k)), r), drift = far * (1 + (tall ? -.45 : .3) * smooth(ramp(p, .2, .55)));
+      const sharp = ratio > full * .8 ? 1 : .5;
+      hall.draw({
+        w, h, mid, z, side, at: far > 0 ? mid.map((n, i) => n + side[i] / lens / far) : step.at, pupil: .5 * Math.sin(outer[3]) / Math.sin(rim), show, white, rise: smooth(ramp(p, .06, .3)),
+        hall: .07 * ramp(p, .26, .36) + .17 * smooth(ramp(p, .36, .5)) + .76 * smooth(ramp(p, .5, .74)), open: ramp(p, .5, .56),
+        lamp: [(spot[0] - seen[0]) * drift, (spot[1] - seen[1]) * drift, .2 * (1.5 / r) ** .18 * .48 / Math.sin(rim), 1 - .8 * smooth(ramp(p, .38, .5)) - .2 * ramp(p, .5, .6)], fine: (touch ? 2 : 4) * sharp, steps: (touch ? 6 : 8) * (sharp < 1 ? .5 : 1),
+      });
+    }
+    drawn = shot;
     if (p < 1) request();
   };
   const request = () => { if (!raf && active && !gone) raf = requestAnimationFrame(frame); };

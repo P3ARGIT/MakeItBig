@@ -28,7 +28,7 @@ export default function SiteHeader({ locale, paths, t, quote }: { locale: Locale
   const go = (e: React.MouseEvent, key: string) => {
     setOpen(false);
     const to = document.getElementById(key), root = document.documentElement;
-    if (!to || e.metaKey || e.ctrlKey || e.shiftKey || isStill() || Math.abs(to.getBoundingClientRect().top) < innerHeight * 2) return;
+    if (!to || e.metaKey || e.ctrlKey || e.shiftKey || isStill() || Math.abs(to.getBoundingClientRect().top - parseFloat(getComputedStyle(to).scrollMarginTop)) < innerHeight * 2) return;
     e.preventDefault();
     const jump = () => { root.style.scrollBehavior = 'auto'; location.hash = key; root.style.scrollBehavior = ''; };
     if (document.startViewTransition) document.startViewTransition(jump); else jump();
