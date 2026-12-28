@@ -3,7 +3,7 @@ import { watchScene } from './scene';
 
 /** A rendered sequence of the one thing that moves in a picture. Its first frame is the picture itself. */
 export type Move = {
-  folder: string; count: number; /** Small and large. */ sizes: [number, number]; shape: number;
+  folder: string; count: number; /** Widths, small to large. */ sizes: number[]; shape: number;
   /** The last frame is the same as the first. */
   loop?: boolean;
   /** The picture shows the last frame, so the film runs backwards. */
