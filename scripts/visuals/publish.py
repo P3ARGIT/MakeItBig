@@ -1,8 +1,8 @@
 """Turns the finished renders into the web images: python publish.py <folder with PNG renders>
 Or only a part of them:                        python publish.py --stills|--face|--arm|--moves|--tunnel <folder> [names]
 
-Expects one PNG per line of framings.txt, named after its first word. The line `face` stands for 32 frames of the scene `opening`:
-op-01.png, op-03.png ... op-63.png.
+Expects one PNG per line of framings.txt, named after its first word: the folder `stills` of overnight.py. The line `face` stands
+for 32 frames of the scene `opening`: op-01.png or opening-01.png, op-03.png ... op-63.png, in its folder `films`.
 `--arm` expects the layers of the finished arm (see framings.txt) and writes public/visuals/arm and lib/arm.json.
 `--moves` expects the frames of the films in lib/moves.json as <scene>-<kk>.png, kk from 00, in one folder.
 `--tunnel` expects the folder of tunnel.py and writes public/visuals/passage and lib/tunnel.json.
@@ -48,13 +48,14 @@ def share(image, name):
 
 
 def widths(name, full):
-    return (640, 1200) if name.endswith('card') else (1080,) if name.endswith('tall') else (1200, full)
+    return (640, 1200) if name.endswith('card') else (1080,) if name.endswith('tall') else (1200, full, full * 3 // 2)
 
 
 def still(source, name, size):
     """The eye layers stay exactly as rendered: lib/eye-wall.ts puts them on top of each other."""
-    image = Image.open(source / f'{name}.png').convert('RGB').resize(size, Image.LANCZOS)
+    image = Image.open(source / f'{name}.png').convert('RGB')
     if name.startswith('eyes'):
+        image = image.resize(size, Image.LANCZOS)
         # eyes-white-tall is served as eyes-tall-white-1080
         tall, layer = name.endswith('tall'), name.split('-')[1]
         if layer == 'figure':
@@ -83,17 +84,18 @@ def opening(source):
     """The sliding face, on the black of the page. The last frame is also the image of the kinetic sculptures service."""
     (VISUALS / 'face').mkdir(exist_ok=True)
     for k in range(32):
-        cut = grade(Image.open(source / f'op-{2 * k + 1:02d}.png').convert('RGBA'))
+        file = next(f for f in (source / f'{name}-{2 * k + 1:02d}.png' for name in ('op', 'opening')) if f.exists())
+        cut = grade(Image.open(file).convert('RGBA'))
         face = Image.new('RGBA', cut.size, (*NIGHT, 255))
         face.alpha_composite(cut)
         face = face.convert('RGB')
-        for width in (640, 1100):
-            face.resize((width, width), Image.LANCZOS).save(VISUALS / 'face' / f'{width}-{k + 1:02d}.webp', quality=70, method=6)
+        for width in (640, 1100, 1650):
+            face.resize((width, width), Image.LANCZOS).save(VISUALS / 'face' / f'{width}-{k + 1:02d}.webp', quality=78, method=6)
     save(on_night(face, (1200, 1500), 1240, (-20, 360)), 'interactive-card', (640, 1200))
     save(on_night(face, (1080, 1920), 990, (45, 840)), 'interactive-tall', (1080,))
-    page = on_night(face, (1920, 1080), 1120, (815, -20))
-    save(page, 'interactive-page', (1200, 1920))
-    share(page.crop((0, 72, 1920, 1080)), 'interactive')
+    page = on_night(face, (2880, 1620), 1680, (1222, -30))
+    save(page, 'interactive-page', (1200, 1920, 2880))
+    share(page.crop((0, 108, 2880, 1620)), 'interactive')
 
 
 def peeled(source):
@@ -118,9 +120,9 @@ def moves(source, wanted):
         folder, total = VISUALS / 'moves' / scene, {}
         folder.mkdir(parents=True, exist_ok=True)
         for k, image in enumerate(peeled(source) if scene == 'square' else (grade(Image.open(f).convert('RGB')) for f in files)):
-            for width in (m['small'][0], m['size'][0]):
+            for width in (m['small'][0], m['size'][0], m['size'][0] * 3 // 2):
                 file = folder / f'{width}-{k + 1:02d}.webp'
-                image.resize((width, round(image.height * width / image.width)), Image.LANCZOS).save(file, quality=66, method=6)
+                image.resize((width, round(image.height * width / image.width)), Image.LANCZOS).save(file, quality=74, method=6)
                 total[width] = total.get(width, 0) + file.stat().st_size
         print(f'{scene}: {k + 1} frames, ' + ', '.join(f'{w} px {t / 1000:.0f} KB' for w, t in total.items()))
 
@@ -167,7 +169,9 @@ def arm(source):
     (VISUALS / 'arm').mkdir(exist_ok=True)
     data = {}
     for kind, full, lamp_widths, off_widths in (('wide', 2400, (960, 1920), (1200, 2400)), ('tall', 1080, (1080,), (1080,))):
-        data[kind] = json.loads((source / f'arm-{kind}.json').read_text())
+        places = source / f'arm-{kind}.json'  # Without it the lamps are where they were.
+        data[kind] = json.loads(places.read_text() if places.exists() else (HERE.parents[1] / 'lib' / 'arm.json').read_text())
+        data[kind] = data[kind].get(kind, data[kind])
         off = Image.open(source / f'arm-{kind}-off.png').convert('RGB')
         lamps = [Image.open(source / f'arm-{kind}-lamps{k}.png').convert('RGB') for k in range(4)]
         # No grading here: the shader adds the layers up, and a dark gradient needs the quality.
