@@ -49,7 +49,7 @@ for (const url of urls) {
 }
 for (const l of languages) assets.add(`/flags/${l.flag}.svg`);
 // Loaded by the scenes on the homepage.
-for (let i = 1; i <= 32; i++) for (const size of [640, 1100]) assets.add(`/visuals/face/${size}-${String(i).padStart(2, '0')}.webp`);
+for (let i = 1; i <= 32; i++) for (const size of [640, 1100, 1650]) assets.add(`/visuals/face/${size}-${String(i).padStart(2, '0')}.webp`);
 for (const k of ['white', 'black', 'shut']) for (const f of [`${k}-3000`, `tall-${k}-1080`]) assets.add(`/visuals/eyes-${f}.webp`);
 for (const path of [...links, ...assets]) assert.equal((await fetch(origin + path)).status, 200, path);
 for (const path of ['/services/invalid', '/nl/diensten/invalid', '/fr/secteurs/invalid']) assert.equal((await fetch(origin + path)).status, 404, path);

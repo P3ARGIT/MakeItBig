@@ -13,7 +13,7 @@ export function moveOf(image: string, crop: 'page' | 'card' | 'wide') {
   if (!found) return undefined;
   const [scene, m] = found, box = m.crops[crop], tall = m.crops.tall;
   if (!box) return undefined;
-  const move: Move = { folder: scene === 'opening' ? '/visuals/face' : `/visuals/moves/${scene}`, count: m.frames, sizes: [m.small[0], m.size[0]], shape: m.size[1] / m.size[0], loop: m.loop, reverse: m.reverse, undoes: m.undoes };
+  const move: Move = { folder: scene === 'opening' ? '/visuals/face' : `/visuals/moves/${scene}`, count: m.frames, sizes: [m.small[0], m.size[0], m.size[0] * 1.5], shape: m.size[1] / m.size[0], loop: m.loop, reverse: m.reverse, undoes: m.undoes };
   const place = (b: Box, end = '') => Object.fromEntries(Object.entries(b).map(([side, v]) => [`--${side}${end}`, v + '%']));
   return { move, style: { ...place(box), ...(tall && crop !== 'card' ? place(tall, '-tall') : {}) } as React.CSSProperties };
 }

@@ -28,9 +28,9 @@ One idea carries every image: one giant, one colour (`#ff5210`), one small perso
 | `big` | `sleeper` | creative sector |
 | `rotor-wide` | `rotor` | homepage, technical work |
 
-Each service and sector image has three crops: `-card` (640 and 1200 wide, 4:5), `-page` (1200 and 1920 wide, object on the right, headline on the left) and `-tall` (1080 x 1920, portrait screens). Share images in `public/og` are 1200 x 630.
+Each service and sector image has three crops: `-card` (640 and 1200 wide, 4:5), `-page` (1200, 1920 and 2880 wide, object on the right, headline on the left) and `-tall` (1080 x 1920, portrait screens). Share images in `public/og` are 1200 x 630.
 
-`moves/<scene>/` holds the part of the picture that moves while scrolling, in two widths. `lib/moves.json` has the render call, the number of frames and the place on each crop. The first frame equals the still, so a scene that gets new light needs new stills and new frames together. Publish them with `python scripts/visuals/publish.py --moves <folder> [scene ...]`.
+`moves/<scene>/` holds the part of the picture that moves while scrolling, in three widths. `lib/moves.json` has the render call, the number of frames and the place on each crop. The first frame equals the still, so a scene that gets new light needs new stills and new frames together. Publish them with `python scripts/visuals/publish.py --moves <folder> [scene ...]`.
 
 `scripts/visuals/overnight.py` renders everything again on a computer with a graphics card: films at twice their size, stills in 4K, with far more samples.
 

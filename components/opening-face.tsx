@@ -17,7 +17,7 @@ export default function OpeningFace({ alt, children }: { alt: string; children: 
     const el = track.current, surface = canvas.current, box = head.current, hero = el?.parentElement?.previousElementSibling as HTMLElement;
     if (!el || !surface || !box || isStill()) return;
     // A wider margin would load the face together with the eyes.
-    const film = playFrames(surface, { count, file, sizes: [640, 1100], near: el.querySelector('.reach')!, margin: innerWidth > 760 ? .6 : .25, onFirst: () => el.classList.add('live') });
+    const film = playFrames(surface, { count, file, sizes: [640, 1100, 1650], near: el.querySelector('.reach')!, margin: innerWidth > 760 ? .6 : .25, onFirst: () => el.classList.add('live') });
     // The face opens in the first part; during the rest the next window slides over it.
     const stop = watchScene(el, (pinned) => { const p = Math.min(1, pinned / .6); el.style.setProperty('--p', p.toFixed(4)); el.style.setProperty('--gone', span(pinned, .55, .78).toFixed(4)); el.classList.toggle('past', pinned === 1); film.show(span(p, .12, .7)); });
     let path = pathOf(1, 1), own = [0, 0, 0, 0, 0, 1, 1]; // Its middle from the middle of the screen, the point it grows from, its width, and the screen.
@@ -36,7 +36,7 @@ export default function OpeningFace({ alt, children }: { alt: string; children: 
     return () => { film.dispose(); stop(); wait(); unfocus(); window.removeEventListener('resize', measure); };
   }, []);
   return <section className="scene face" ref={track} data-theme="dark"><i className="reach" /><div className="pin">
-    <div className="face-frames" ref={head}><img src={file(count - 1, 1100)} width={1100} height={1100} alt={alt} loading="lazy" decoding="async" /><img className="face-shut" src={file(0, 1100)} srcSet={`${file(0, 640)} 640w, ${file(0, 1100)} 1100w`} sizes="min(108vh, 100vw)" width={1100} height={1100} alt="" loading="lazy" decoding="async" /><canvas ref={canvas} aria-hidden="true" /></div>
+    <div className="face-frames" ref={head}><img src={file(count - 1, 1100)} width={1100} height={1100} alt={alt} loading="lazy" decoding="async" /><img className="face-shut" src={file(0, 1100)} srcSet={`${file(0, 640)} 640w, ${file(0, 1100)} 1100w, ${file(0, 1650)} 1650w`} sizes="min(108vh, 100vw)" width={1100} height={1100} alt="" loading="lazy" decoding="async" /><canvas ref={canvas} aria-hidden="true" /></div>
     {children}
   </div></section>;
 }
