@@ -22,7 +22,7 @@ const settled = async (n) => { for (let i = 0; i < 60 && notices.length < n; i++
 
 try {
   // Headers, and no script in any page that its own policy would block.
-  for (const path of ['/', '/nl/diensten/light-sound-electronics', '/quote', '/owner', '/ja/privacy', '/does-not-exist']) {
+  for (const path of ['/', '/nl/diensten/licht-geluid-elektronica', '/quote', '/owner', '/ja/privacy', '/does-not-exist']) {
     const r = await fetch(origin + path), html = await r.text(), policy = r.headers.get('content-security-policy');
     assert.match(policy, /script-src 'self' 'nonce-[^']+' 'sha256-[^']+'( 'unsafe-eval')?;/, path); assert.match(policy, /frame-ancestors 'none'/);
     assert.match(r.headers.get('strict-transport-security'), /max-age=31536000/); assert.equal(r.headers.get('x-content-type-options'), 'nosniff'); assert.ok(r.headers.get('referrer-policy') && r.headers.get('permissions-policy'), path);

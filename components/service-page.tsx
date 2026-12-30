@@ -1,4 +1,3 @@
-import { notFound } from 'next/navigation';
 import Headline from './headline';
 import JsonLd from './json-ld';
 import SiteFooter from './site-footer';
@@ -9,10 +8,9 @@ import Scene from './scene';
 import { copyOf, headerCopy } from '@/lib/copy';
 import type { Locale } from '@/lib/languages';
 import { serviceData } from '@/lib/seo';
-import { isService, quotePath, servicePaths, services, whatsapp, type ServiceSlug } from '@/lib/services';
+import { quotePath, servicePaths, services, whatsapp, type ServiceSlug } from '@/lib/services';
 
-export default function ServicePage({ slug, locale }: { slug: string; locale: Locale }) {
-  if (!isService(slug)) notFound();
+export default function ServicePage({ slug, locale }: { slug: ServiceSlug; locale: Locale }) {
   const { image, related } = services[slug], copy = copyOf(locale), s = copy.services[slug], t = copy.site;
   const paths = servicePaths(slug), quote = quotePath(locale, slug);
   return <>

@@ -38,7 +38,7 @@ try {
   assert.equal((await req('owner/project?id=' + lead.conversation_id, '', undefined, true)).data.files.some(f => f.id === file.id), true);
   const denied = await fetch(origin + '/api/quote', { method: 'POST', headers: { Origin: 'https://unrelated.example', Cookie: ca, 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
   assert.equal(denied.status, 403);
-  for (const route of ['/services/cnc-sculptures', '/nl/diensten/interactive-sculptures', '/quote', '/nl/offerte', '/sitemap.xml', '/robots.txt']) assert.equal((await fetch(origin + route)).status, 200, route);
+  for (const route of ['/services/cnc-sculptures', '/nl/diensten/kinetische-sculpturen', '/quote', '/nl/offerte', '/sitemap.xml', '/robots.txt']) assert.equal((await fetch(origin + route)).status, 200, route);
   assert.equal((await fetch(origin + '/services/invalid')).status, 404);
   console.log('PASS quote validation, contact requirement, idempotent persistence, attribution, owner-only pipeline, private uploads, CSRF and service/SEO routes');
 } finally {

@@ -73,7 +73,7 @@ for (const { code, dir, reviewed } of translated) {
   }
   assert.equal((await get(base + '/services/invalid')).status, 404, base);
 }
-for (const path of ['/xx', '/DE', '/nl/sectoren/marketing-agencies', '/nl/quote', '/nl/services/3d-printing', '/xx/services/3d-printing']) assert.equal((await get(path)).status, 404, path);
+for (const path of ['/xx', '/DE', '/nl/sectoren/marketing-agencies', '/nl/quote', '/nl/services/3d-printing', '/xx/services/3d-printing', '/nl/diensten/retail-installations', '/fr/services/3d-printing', '/services/interactive-sculptures', '/de/services/interactive-sculptures', '/nl/sectoren/creative']) assert.equal((await get(path)).status, 404, path);
 // English has no code of its own; a wrong address answers in the language it was in.
 for (const [path, to] of [['/en', '/'], ['/en/services/3d-printing', '/services/3d-printing']]) { const r = await fetch(origin + path, { redirect: 'manual' }); assert.equal(r.status, 308, path); assert.equal(new URL(r.headers.get('location'), origin).pathname, to); }
 for (const [path, text] of [['/nl/bestaat/niet', 'Deze pagina bestaat niet.'], ['/fr/x', 'Cette page n’existe pas.'], ['/ja/x', readLanguage('ja').site.notFound[0]]]) { const { status, html } = await get(path); assert.equal(status, 404, path); assert.ok(html.includes(text), path); }

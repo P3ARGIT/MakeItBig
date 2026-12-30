@@ -26,7 +26,7 @@ const page = (path, lang) => check(path, async ({ status, text }) => {
 await page('/', 'en');
 await page('/nl', 'nl');
 await page('/fr', 'fr');
-await page('/nl/diensten/3d-printing', 'nl');
+await page('/nl/diensten/3d-printen', 'nl');
 await page('/quote', 'en');
 await check('/og/eyes.jpg', ({ status, type }) => { assert.equal(status, 200); assert.match(type, /^image\//); });
 await check('/robots.txt', ({ status, text }) => { assert.equal(status, 200); assert.ok(text.includes(origin + '/sitemap.xml'), 'names the sitemap'); });
