@@ -1,62 +1,112 @@
 'use client';
-import { useEffect, useState, type FormEvent } from 'react';
-import { serviceContent, serviceSlugs, type Locale } from '@/lib/services';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { flushSync } from 'react-dom';
+import type { ServiceName } from '@/lib/copy';
+import { isSource, type Locale } from '@/lib/languages';
+import { homePath, isService, pathIn, whatsapp } from '@/lib/paths';
+import { privacyPaths } from '@/lib/privacy';
+import { hasProject, keepProject } from '@/lib/project';
+import type { QuoteCopy } from '@/lib/quote-copy';
 
-export default function QuoteForm({ locale = 'en' }: { locale?: Locale }) {
-  const nl = locale === 'nl';
+/** An error with a text that the visitor can read and use. */
+class Known extends Error {}
+
+/** The server accepts 4000 characters; organisation, location and budget travel along in the same text. */
+const room = 3500;
+
+type Props = { locale: Locale; t: QuoteCopy; finishes: Record<string, string>; services: ServiceName[]; /** In a language that Dries reads. */ labels: Pick<QuoteCopy, 'organisation' | 'location' | 'budget' | 'finish' | 'briefingList'> };
+
+export default function QuoteForm({ locale, t, finishes, services, labels }: Props) {
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [saved, setSaved] = useState('');
   const [files, setFiles] = useState<File[]>([]), [uploaded, setUploaded] = useState<string[]>([]), [draft, setDraft] = useState(''), [existingFiles,setExistingFiles] = useState<string[]>([]);
   const [initialService,setInitialService] = useState(''), [description,setDescription] = useState('');
+  const box = useRef<HTMLTextAreaElement>(null);
+  // The finish is filled in for the visitor in their language; Dries receives that line in English.
+  const finishLine = useRef<[shown: string, stored: string]>(['', '']);
+  const opened = useRef(0);
+  useEffect(() => { opened.current = performance.now(); }, []);
   useEffect(() => {
     const selected = new URLSearchParams(window.location.search).get('service') || '';
-    setInitialService(selected);
+    if (isService(selected)) setInitialService(selected);
+    if (!hasProject()) return;
     fetch('/api/workflow').then(async response => {
       if (!response.ok) return;
       const flow = await response.json() as {brief?:{description:string;service:string;finish:string}};
-      const brief=flow.brief; if (brief) { setDescription(current => current || [brief.description,brief.finish ? 'Finishing: '+brief.finish : ''].filter(Boolean).join('\n\n')); if (!selected) { const index = serviceContent.en.findIndex(item => item.name === brief.service); if (index >= 0) setInitialService(serviceSlugs[index]); } }
+      const brief=flow.brief; if (brief) { const shown=brief.finish ? t.finish+': '+(finishes[brief.finish] || brief.finish) : ''; finishLine.current=[shown,isSource(locale) ? shown : labels.finish+': '+brief.finish]; setDescription(current => current || [brief.description.slice(0,room-shown.length-2),shown].filter(Boolean).join('\n\n')); if (!isService(selected)) setInitialService(services.find(s => s.stored === brief.service)?.slug || ''); }
     }).catch(() => {});
   fetch('/api/conversation').then(async response=>{if(response.ok){const result=await response.json() as {files:{name:string}[]};setExistingFiles(result.files.map(file=>file.name));}}).catch(()=>{});
-  }, []);
-  async function api(path: string, body: unknown) {
-    const response = await fetch('/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    const result = await response.json() as {error?:string;code:string}; if (!response.ok) throw new Error(result.error || 'Unable to save. Please try again.'); return result;
+  }, [locale, t, finishes, services, labels.finish]);
+  async function post(path: string, init: RequestInit) {
+    const response = await fetch('/api/' + path, { method: 'POST', ...init });
+    const result = await response.json().catch(() => ({})) as {error?:string;code:string};
+    // The server answers in English. Anything else, such as no connection, gets the general text.
+    if (!response.ok) throw locale === 'en' && result.error ? new Known(result.error) : new Error('Not saved'); return result;
+  }
+  const api = (path: string, body: unknown) => post(path, { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  function fillList() {
+    const list = t.briefingList.split('\n').map((question) => question + ' ').join('\n'), end = list.indexOf('\n');
+    flushSync(() => setDescription(list)); box.current!.focus(); box.current!.setSelectionRange(end, end);
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setError(''); setBusy(true);
+    event.preventDefault(); setError(''); setDraft(''); setBusy(true);
     const data = new FormData(event.currentTarget);
     try {
-      if (!String(data.get('email') || '').trim() && !String(data.get('phone') || '').trim()) throw new Error(nl ? 'Vul je e-mailadres of telefoonnummer in.' : 'Enter your email or phone number.');
-      if(files.length+existingFiles.length>10) throw new Error(nl ? 'Maximaal 10 bestanden per project.' : 'Maximum 10 files per project.');
-      if(files.some(file=>file.size>10*1024*1024 || file.size===0)) throw new Error(nl ? 'Bestanden moeten tussen 1 byte en 10 MB groot zijn.' : 'Each file must be between 1 byte and 10 MB.');
-      await api('session', {});
-      const completed = [...uploaded];
+      if (!String(data.get('email') || '').trim() && !String(data.get('phone') || '').trim()) throw new Known(t.needContact);
+      if(files.length+existingFiles.length>10) throw new Known(t.tooMany);
+      if(files.some(file=>file.size>10*1024*1024 || file.size===0)) throw new Known(t.tooLarge);
+      // The briefing list: lines left open are dropped, and Dries gets the labels in a language he reads.
+      const asked = t.briefingList.split('\n'), stored = labels.briefingList.split('\n');
+      const written = description.replace(...finishLine.current).split('\n').filter((line) => !asked.includes(line.trim())).map((line) => { const i = asked.findIndex((q) => line.startsWith(q)); return i < 0 ? line : stored[i] + line.slice(asked[i].length); }).join('\n').trim();
+      if (!written) { box.current?.focus(); throw new Known(t.describe); }
+      const query = new URLSearchParams(window.location.search);
+      let attribution: {source?:string;campaign?:string} = {}; try { attribution = JSON.parse(sessionStorage.getItem('mib_campaign') || '{}'); } catch { /* Optional attribution. */ }
+      // Organisation, location and budget travel inside the description, so the stored enquiry keeps one shape.
+      const extra = [['organisation', labels.organisation], ['location', labels.location], ['budget', labels.budget]].flatMap(([key, label]) => { const value = String(data.get(key) || '').trim(); return value ? [`${label}: ${value}`] : []; });
+      const details = [written, ...extra].join('\n');
+      const payload = { service: data.get('service'), name: data.get('name'), email: data.get('email'), phone: data.get('phone'), description: details, deadline: data.get('deadline'), consent: data.get('consent') === 'on', source: query.get('utm_source')?.slice(0, 160) || attribution.source || 'website', campaign: query.get('utm_campaign')?.slice(0, 160) || attribution.campaign || '', trap: data.get('trap'), elapsed: performance.now() - opened.current };
+      const message = (code?: string) => setDraft([code && `${t.hello} ${code}.`, services.find(s => s.slug === payload.service)?.name, payload.description, payload.deadline ? `${t.deadline}: ${payload.deadline}` : '', payload.name, payload.email || payload.phone].filter(Boolean).join('\n'));
+      message();
+      const { conversation } = await api('session', {}) as unknown as { conversation: { code: string } }; keepProject();
+      message(conversation.code);
+      // The request first: if a file then fails, Dries still has the request.
+      const result = await api('quote', payload), completed = [...uploaded];
       for (const file of files) {
         const identity = `${file.name}:${file.size}:${file.lastModified}`;
         if (completed.includes(identity)) continue;
         const body = new FormData(); body.append('file', file);
-        const response = await fetch('/api/upload', { method: 'POST', body });
-        const result = await response.json() as {error?:string;code:string}; if (!response.ok) throw new Error(result.error || 'Unable to save. Please try again.');
+        await post('upload', { body });
         completed.push(identity); setUploaded([...completed]);
       }
-      const query = new URLSearchParams(window.location.search);
-      let attribution: {source?:string;campaign?:string} = {}; try { attribution = JSON.parse(sessionStorage.getItem('mib_campaign') || '{}'); } catch { /* Optional attribution. */ }
-      const payload = { service: data.get('service'), name: data.get('name'), email: data.get('email'), phone: data.get('phone'), description: data.get('description'), deadline: data.get('deadline'), consent: data.get('consent') === 'on', source: query.get('utm_source')?.slice(0, 160) || attribution.source || 'website', campaign: query.get('utm_campaign')?.slice(0, 160) || attribution.campaign || '' };
-      const result = await api('quote', payload);
-      setDraft(`Hi Dries, my project reference is ${result.code}.\nService: ${payload.service}\n${payload.description}\nDeadline: ${payload.deadline || 'To discuss'}\n${payload.name}\n${payload.email || payload.phone}`);
       setSaved(result.code);
-    } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+    } catch (e) { setError(e instanceof Known ? e.message : t.failed); } finally { setBusy(false); }
   }
-  if (saved) return <div className="quote-form"><section className="quote-success" role="status"><p className="eyebrow">{saved}</p><h2>{nl ? 'Je aanvraag is opgeslagen.' : 'Your quote request is saved.'}</h2><p>{nl ? 'Dries kan je aanvraag en bestanden in de privéstudio bekijken. Wil je hem meteen bereiken? Open WhatsApp en verstuur je bericht daar. Je aanvraag is nog geen prijsopgave of productiebevestiging.' : 'Dries can review your request and files in the private studio. To reach him directly, open WhatsApp and press Send there. This request does not confirm a price or production slot.'}</p><a className="dark-button" target="_blank" rel="noopener noreferrer" href={'https://wa.me/32472276809?text=' + encodeURIComponent(draft)}>{nl ? 'Praat met Dries op WhatsApp' : 'Talk to Dries on WhatsApp'} ↗</a><p><a href="/">{nl ? 'Terug naar de website' : 'Back to the website'}</a></p></section></div>;
+  if (saved) return <section className="quote-form quote-success" role="status" tabIndex={-1} ref={el => { el?.focus({ preventScroll: true }); el?.scrollIntoView({ block: 'start' }); }}><h2>{t.savedTitle}</h2><p>{t.savedText}</p><p className="quote-code">{t.reference}: <strong>{saved}</strong></p><a className="button" target="_blank" rel="noopener noreferrer" href={whatsapp + '?text=' + encodeURIComponent(draft)}>{t.whatsapp}</a><p><a href={homePath(locale)}>{t.home}</a></p></section>;
   return <form className="quote-form" onSubmit={submit}>
-    <label>{nl ? 'Welke dienst heb je nodig?' : 'Which service do you need?'}<select name="service" required value={initialService} onChange={e=>setInitialService(e.target.value)}><option value="">{nl ? 'Kies een dienst' : 'Choose a service'}</option>{serviceSlugs.map((slug, i) => <option key={slug} value={slug}>{serviceContent[locale][i].name}</option>)}</select></label>
-    <div className="quote-fields"><label>{nl ? 'Je naam' : 'Your name'}<input name="name" autoComplete="name" maxLength={120} required /></label><label>{nl ? 'Gewenste deadline (optioneel)' : 'Target deadline (optional)'}<input name="deadline" maxLength={100} placeholder={nl ? 'Bijvoorbeeld oktober of nog flexibel' : 'For example October, or flexible'} /></label><label>{nl ? 'E-mailadres' : 'Email address'}<input name="email" type="email" maxLength={254} autoComplete="email" /></label><label>{nl ? 'Telefoonnummer' : 'Phone number'}<input name="phone" type="tel" maxLength={60} autoComplete="tel" /></label></div>
-    <p className="quote-note">{nl ? 'Vul minstens een e-mailadres of telefoonnummer in zodat Dries je kan antwoorden.' : 'Provide at least an email address or phone number so Dries can reply.'}</p>
-    <label style={{ margin: '25px 0' }}>{nl ? 'Beschrijf je project' : 'Describe your project'}<textarea value={description} onChange={e=>setDescription(e.target.value)} name="description" rows={6} required maxLength={4000} placeholder={nl ? 'Wat wil je maken? Vermeld maten, aantal, materiaal, afwerking en projectlocatie als je die weet.' : 'What would you like to make? Include dimensions, quantity, material, finishing and project location if known.'} /></label>
-    {existingFiles.length>0&&<p className="quote-note">{nl?'Al aan dit project gekoppeld: ':'Already attached to this project: '}{existingFiles.join(', ')}</p>}
-    <label>{nl ? 'Referentiebestanden (optioneel)' : 'Reference files (optional)'}<input type="file" accept=".jpg,.jpeg,.png,.pdf,.stl,.obj" multiple disabled={busy} onChange={e => { setFiles(Array.from(e.target.files || [])); setError(''); }} /><small>JPG, PNG, PDF, STL, OBJ · 10 MB/{nl ? 'bestand' : 'file'} · {nl ? 'maximaal 10 bestanden, inclusief eerder gedeelde bestanden' : 'up to 10 files, including files already shared'}</small></label>
-    <label className="consent"><input name="consent" type="checkbox" required /><span>{nl ? 'Ik ga akkoord dat Dries mijn contactgegevens, aanvraag en bestanden gebruikt om dit project te bespreken. Aanvragen blijven bewaard voor opvolging; ik kan om verwijdering vragen.' : 'I agree that Dries may use my contact details, brief and files to discuss this project. Requests are retained for follow-up; I can ask for deletion.'} <a href="/#privacy">Privacy</a></span></label>
-    {error && <p className="chat-error" role="alert">{error}</p>}
-    <button className="dark-button" disabled={busy}>{busy ? (nl ? 'Aanvraag opslaan…' : 'Saving request…') : (nl ? 'Verstuur offerteaanvraag' : 'Submit quote request')} ↗</button>
-    <p className="quote-note" style={{ marginTop: 20 }}>{nl ? 'Geen automatische e-mailmelding. Je aanvraag komt in de privéstudio; WhatsApp is beschikbaar na het versturen.' : 'No automatic email notification is sent. Your request goes to the private studio; WhatsApp is available after submission.'}</p>
+    <label>{t.service}<select name="service" required value={initialService} onChange={e => setInitialService(e.target.value)}><option value="">{t.choose}</option>{services.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}</select></label>
+    <div><label>{t.describe}<textarea ref={box} value={description} onChange={e => setDescription(e.target.value)} name="description" rows={Math.min(12, Math.max(6, description.split('\n').length))} required maxLength={room} placeholder={t.example} /></label>
+      {!description.trim() && <button className="quote-list" type="button" onClick={fillList}>{t.briefing}</button>}</div>
+    <div className="quote-fields">
+      <label>{t.name}<input name="name" autoComplete="name" maxLength={120} required /></label>
+      <label>{t.organisation} <em>{t.optional}</em><input name="organisation" autoComplete="organization" maxLength={120} /></label>
+      <label>{t.email}<input name="email" type="email" maxLength={254} autoComplete="email" aria-describedby="contact-note" /></label>
+      <label>{t.phone}<input name="phone" type="tel" maxLength={60} autoComplete="tel" aria-describedby="contact-note" /></label>
+      <p className="quote-note" id="contact-note">{t.contactNote}</p>
+    </div>
+    {existingFiles.length > 0 && <p className="quote-note">{t.attached}: {existingFiles.join(', ')}</p>}
+    {/* What Dries can also ask later stays folded away, so the form opens as five short questions. The fields travel along whether it is open or not. */}
+    <details className="quote-more"><summary><span>{t.location}, {t.deadline}, {t.budget}, {t.files} <em>{t.optional}</em></span></summary>
+      <div className="quote-fields">
+        <label>{t.location}<input name="location" maxLength={120} placeholder={t.locationExample} /></label>
+        <label>{t.deadline}<input name="deadline" maxLength={100} placeholder={t.deadlineExample} /></label>
+        <label className="quote-wide">{t.budget}<input name="budget" maxLength={80} placeholder={t.budgetExample} /></label>
+      </div>
+      <label>{t.files}<input type="file" accept=".jpg,.jpeg,.png,.pdf,.stl,.obj" multiple disabled={busy} onChange={e => { setFiles(Array.from(e.target.files || [])); setError(''); }} /><small>{t.fileNote}</small></label>
+    </details>
+    <label className="consent"><input name="consent" type="checkbox" required /><span>{t.consent} <a href={pathIn(privacyPaths, locale)} target="_blank">{t.privacy}</a></span></label>
+    {/* People never see this field; programs that fill in everything do. */}
+    <div hidden><input name="trap" tabIndex={-1} autoComplete="off" aria-hidden="true" /></div>
+    {error && <p className="chat-error" role="alert">{error}{draft && <> <a target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }} href={whatsapp + '?text=' + encodeURIComponent(draft)}>WhatsApp</a></>}</p>}
+    <button className="button" type="submit" disabled={busy}>{busy ? t.sending : t.send}</button>
+    <p className="quote-note">{t.noObligation}</p>
   </form>;
 }

@@ -1,4 +1,4 @@
-export const serviceOptions=['CNC Sculptures','3D Printing','3D Modeling','Interactive Sculptures'] as const;
+/** Stored in English, whatever language the visitor uses. */
 export const finishOptions=['Fully coated and painted','Smooth and ready to paint','Raw / unfinished','Help me choose','Digital model only'] as const;
 export const questions=[
  'What do you need help with? Choose a service to get started.',

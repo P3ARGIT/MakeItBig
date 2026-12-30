@@ -1,3 +1,0 @@
-import QuoteForm from '@/components/quote-form';
-export const metadata = { title: 'Request a project quote | MAKE IT BIG', description: 'Discuss your fabrication project with Dries in Ranst. Share your brief, deadline and optional files.' };
-export default function Page() { return <main className="marketing-page"><header className="marketing-nav"><a className="wordmark" href="/">MAKE IT BIG<sup>™</sup></a><a href="/nl/offerte">Nederlands</a></header><div className="marketing-hero"><p className="eyebrow">Your next project / Ranst · Antwerp</p><h1>Let’s make it happen.</h1><p>A first idea is enough. Share what you have, and Dries can follow up about feasibility, finishing and a project quote.</p></div><QuoteForm /></main>; }

@@ -1,0 +1,478 @@
+{
+ "cad": {
+  "image": "cad",
+  "frames": 24,
+  "loop": false,
+  "size": [
+   1152,
+   832
+  ],
+  "small": [
+   632,
+   456
+  ],
+  "render": "--size 1152x832 --zoom 0.9983 --rise 0.0050 --pan=0.0000",
+  "minutes": 8.2,
+  "kb": 713,
+  "kbSmall": 371,
+  "crops": {
+   "page": {
+    "left": 28.93,
+    "top": 3.65,
+    "width": 82.14,
+    "height": 105.47
+   },
+   "tall": {
+    "left": -0.75,
+    "top": 49.1,
+    "width": 101.51,
+    "height": 41.24
+   },
+   "card": {
+    "left": -9.48,
+    "top": 28.16,
+    "width": 118.96,
+    "height": 68.73
+   }
+  },
+  "fstop": 2.68
+ },
+ "rotor": {
+  "image": "rotor",
+  "frames": 18,
+  "loop": true,
+  "size": [
+   1056,
+   720
+  ],
+  "small": [
+   584,
+   400
+  ],
+  "render": "--size 1056x720 --zoom 1.2121 --rise 0.0727 --pan=-0.1091",
+  "minutes": 5.4,
+  "kb": 315,
+  "kbSmall": 164,
+  "crops": {
+   "wide": {
+    "left": -0.25,
+    "top": 0.0,
+    "width": 82.5,
+    "height": 100.0
+   }
+  }
+ },
+ "sleeper": {
+  "image": "big",
+  "frames": 20,
+  "loop": false,
+  "size": [
+   1264,
+   576
+  ],
+  "small": [
+   696,
+   320
+  ],
+  "render": "--size 1264x576 --zoom 1.1867 --rise 0.0237 --pan=0.0949",
+  "minutes": 5.8,
+  "kb": 131,
+  "kbSmall": 68,
+  "crops": {
+   "page": {
+    "left": 17.87,
+    "top": 32.76,
+    "width": 84.27,
+    "height": 68.27
+   },
+   "tall": {
+    "left": 7.93,
+    "top": 56.86,
+    "width": 92.88,
+    "height": 23.81
+   },
+   "card": {
+    "left": 0.75,
+    "top": 50.5,
+    "width": 96.91,
+    "height": 35.33
+   }
+  }
+ },
+ "elephant": {
+  "image": "retail",
+  "frames": 32,
+  "loop": false,
+  "size": [
+   1088,
+   720
+  ],
+  "small": [
+   600,
+   400
+  ],
+  "render": "--size 1088x720 --zoom 1.3787 --rise 0.0551 --pan=-0.0758",
+  "minutes": 9.7,
+  "kb": 301,
+  "kbSmall": 156,
+  "crops": {
+   "page": {
+    "left": 26.4,
+    "top": 14.34,
+    "width": 73.98,
+    "height": 87.04
+   },
+   "tall": {
+    "left": -22.77,
+    "top": 45.06,
+    "width": 126.37,
+    "height": 47.04
+   },
+   "card": {
+    "left": -7.14,
+    "top": 35.0,
+    "width": 113.33,
+    "height": 60.0
+   },
+   "wide": {
+    "left": 8.23,
+    "top": 19.78,
+    "width": 72.53,
+    "height": 85.33
+   }
+  }
+ },
+ "lion": {
+  "image": "cnc",
+  "frames": 30,
+  "loop": false,
+  "size": [
+   880,
+   896
+  ],
+  "small": [
+   488,
+   496
+  ],
+  "render": "--size 880x896 --zoom 1.1161 --rise -0.0223 --pan=0.0223",
+  "minutes": 9.1,
+  "kb": 497,
+  "kbSmall": 258,
+  "crops": {
+   "page": {
+    "left": 36.4,
+    "top": -7.32,
+    "width": 70.4,
+    "height": 127.43
+   },
+   "tall": {
+    "left": 3.71,
+    "top": 40.96,
+    "width": 97.0,
+    "height": 55.55
+   },
+   "card": {
+    "left": -2.5,
+    "top": 10.2,
+    "width": 110.0,
+    "height": 89.6
+   }
+  }
+ },
+ "contour": {
+  "image": "modelling",
+  "frames": 24,
+  "loop": false,
+  "size": [
+   832,
+   992
+  ],
+  "small": [
+   456,
+   544
+  ],
+  "render": "--size 832x992 --zoom 1.1593 --rise 0.0116 --pan=0.0000",
+  "minutes": 7.5,
+  "kb": 673,
+  "kbSmall": 350,
+  "crops": {
+   "page": {
+    "left": 41.78,
+    "top": 2.14,
+    "width": 56.43,
+    "height": 119.62
+   },
+   "tall": {
+    "left": 4.98,
+    "top": 39.11,
+    "width": 90.03,
+    "height": 60.38
+   },
+   "card": {
+    "left": 4.78,
+    "top": 16.87,
+    "width": 90.43,
+    "height": 86.26
+   }
+  }
+ },
+ "square": {
+  "image": "visualisation",
+  "frames": 24,
+  "undoes": true,
+  "loop": false,
+  "size": [
+   496,
+   928
+  ],
+  "small": [
+   272,
+   512
+  ],
+  "render": "--size 496x928 --zoom 1.4009 --rise 0.3012 --pan=0.0140",
+  "minutes": 0.7,
+  "kb": 497,
+  "kbSmall": 258,
+  "crops": {
+   "page": {
+    "left": 53.98,
+    "top": -0.98,
+    "width": 27.47,
+    "height": 91.37
+   },
+   "tall": {
+    "left": 28.15,
+    "top": 35.61,
+    "width": 46.12,
+    "height": 48.54
+   },
+   "card": {
+    "left": 27.4,
+    "top": 4.81,
+    "width": 47.69,
+    "height": 71.38
+   }
+  }
+ },
+ "printing": {
+  "image": "printing",
+  "frames": 32,
+  "loop": false,
+  "size": [
+   848,
+   816
+  ],
+  "small": [
+   464,
+   448
+  ],
+  "render": "--size 848x816 --zoom 1.4151 --rise 0.0566 --pan=0.0212",
+  "minutes": 6.8,
+  "kb": 415,
+  "kbSmall": 216,
+  "crops": {
+   "page": {
+    "left": 43.61,
+    "top": 4.42,
+    "width": 55.12,
+    "height": 94.29
+   },
+   "tall": {
+    "left": 11.51,
+    "top": 45.68,
+    "width": 80.4,
+    "height": 43.52
+   },
+   "card": {
+    "left": 9.82,
+    "top": 26.9,
+    "width": 83.92,
+    "height": 64.6
+   }
+  }
+ },
+ "reverse": {
+  "image": "reverse",
+  "frames": 24,
+  "loop": false,
+  "size": [
+   832,
+   832
+  ],
+  "small": [
+   456,
+   456
+  ],
+  "render": "--size 832x832 --zoom 1.4423 --rise 0.0216 --pan=0.0000",
+  "minutes": 6.8,
+  "kb": 731,
+  "kbSmall": 380,
+  "crops": {
+   "page": {
+    "left": 44.0,
+    "top": 8.89,
+    "width": 52.0,
+    "height": 92.44
+   },
+   "tall": {
+    "left": 10.56,
+    "top": 46.85,
+    "width": 78.89,
+    "height": 44.37
+   },
+   "card": {
+    "left": 8.83,
+    "top": 28.64,
+    "width": 82.33,
+    "height": 65.87
+   }
+  }
+ },
+ "prototyping": {
+  "image": "prototyping",
+  "frames": 24,
+  "loop": false,
+  "size": [
+   1328,
+   464
+  ],
+  "small": [
+   728,
+   256
+  ],
+  "render": "--size 1328x464 --zoom 0.9789 --rise -0.0196 --pan=0.0098",
+  "minutes": 6.4,
+  "kb": 185,
+  "kbSmall": 96,
+  "crops": {
+   "page": {
+    "left": 15.43,
+    "top": 43.83,
+    "width": 86.83,
+    "height": 53.94
+   },
+   "tall": {
+    "left": -4.3,
+    "top": 60.28,
+    "width": 99.88,
+    "height": 19.63
+   },
+   "card": {
+    "left": -13.85,
+    "top": 46.84,
+    "width": 130.25,
+    "height": 36.41
+   }
+  },
+  "fstop": 3.22
+ },
+ "city": {
+  "image": "maquette",
+  "frames": 18,
+  "loop": false,
+  "size": [
+   320,
+   1088
+  ],
+  "small": [
+   176,
+   600
+  ],
+  "render": "--size 320x1088 --zoom 0.9191 --rise 0.4090 --pan=0.1287",
+  "minutes": 3.8,
+  "kb": 107,
+  "kbSmall": 55,
+  "crops": {
+   "page": {
+    "left": 63.56,
+    "top": -53.48,
+    "width": 23.04,
+    "height": 139.26
+   },
+   "tall": {
+    "left": 47.44,
+    "top": -0.21,
+    "width": 40.96,
+    "height": 78.34
+   },
+   "card": {
+    "left": 47.5,
+    "top": -28.9,
+    "width": 40.0,
+    "height": 108.8
+   }
+  }
+ },
+ "opening": {
+  "image": "interactive",
+  "frames": 32,
+  "loop": false,
+  "size": [
+   1100,
+   1100
+  ],
+  "small": [
+   640,
+   640
+  ],
+  "reverse": true,
+  "files": "existing /visuals/face",
+  "crops": {
+   "page": {
+    "left": 42.45,
+    "top": -1.85,
+    "width": 58.33,
+    "height": 103.7
+   },
+   "tall": {
+    "left": 4.17,
+    "top": 43.75,
+    "width": 91.67,
+    "height": 51.56
+   },
+   "card": {
+    "left": -1.67,
+    "top": 24,
+    "width": 103.33,
+    "height": 82.67
+   }
+  }
+ },
+ "arm": {
+  "image": "light",
+  "frames": 28,
+  "loop": false,
+  "size": [
+   960,
+   888
+  ],
+  "small": [
+   528,
+   488
+  ],
+  "render": "--size 960x888 --zoom 1.8555 --rise 0.1278 --pan=0.0832",
+  "minutes": 7,
+  "kb": 650,
+  "kbSmall": 310,
+  "crops": {
+   "page": {
+    "left": 41.17,
+    "top": 2.74,
+    "width": 61.98,
+    "height": 101.92
+   },
+   "tall": {
+    "left": -2.5,
+    "top": 32.91,
+    "width": 110.18,
+    "height": 57.33
+   },
+   "card": {
+    "left": 0.91,
+    "top": 21.07,
+    "width": 97.68,
+    "height": 72.29
+   }
+  }
+ }
+}

@@ -1,0 +1,338 @@
+{
+  "site": {
+    "lang": "Svenska",
+    "skip": "Hoppa till innehållet",
+    "menu": "Meny",
+    "close": "Stäng",
+    "home": "Make It Big, startsida",
+    "languages": "Språk",
+    "nav": {
+      "services": "Tjänster",
+      "sectors": "Branscher",
+      "process": "Så går det till",
+      "contact": "Kontakt"
+    },
+    "quote": "Begär offert",
+    "seoTitle": "Skulpturer och butiksinstallationer | MAKE IT BIG",
+    "seoDescription": "Vi bygger monumentala skulpturer, butiksinstallationer och kinetiska objekt. Från koncept och 3D-modell till montering. Nära Antwerpen, för hela Benelux.",
+    "heroTitle": "The future of marketing.",
+    "heroText": "Du har konceptet. Vi bygger det.",
+    "heroAlt": "3D-rendering av en vägg med jättelika ögon i olika färger som alla tittar på en enda besökare",
+    "insideTitle": "Konst utanpå. Ingenjörskonst inuti.",
+    "insideAlt": "3D-rendering av ett jättelikt huvud vars ansikte glider upp och visar ställdon och ljus på insidan",
+    "armTitle": "Rör vid det. Det svarar.",
+    "armLine": "Vi bygger det. Och vi programmerar det.",
+    "armLabel": "Arm med lampor och högtalare. Spela på den med piltangenterna.",
+    "soundOn": "Ljud på",
+    "soundOff": "Ljud av",
+    "armAlt": "3D-rendering av en jättelik vit bläckfiskarm som böjer sig över en liten besökare; sugkopparna är orange lampor runt högtalare",
+    "more": "Läs mer",
+    "start": "Starta ditt projekt",
+    "viewerStages": {
+      "points": "Skanning",
+      "mesh": "Mesh",
+      "cad": "Konstruktion",
+      "final": "Färdig"
+    },
+    "viewerLabel": "3D-modell av ett huvud. Vrid den med piltangenterna.",
+    "viewerStage": "Steg",
+    "viewerFail": "Din webbläsare kan inte visa den här 3D-modellen.",
+    "processTitle": "Skiss. Modell. Bygge. Invigning.",
+    "technicalTitle": "Teknik kan vi också.",
+    "technicalAlt": "3D-rendering av en blänkande turborotor på nära håll, med orange noskon",
+    "faqTitle": "Frågor",
+    "faq": [
+      [
+        "Vad kostar det?",
+        "Det beror på storlek, form, material och finish. Berätta om din idé så får du ett pris för ditt projekt. En förfrågan förbinder dig inte till något."
+      ],
+      [
+        "När ska jag höra av mig?",
+        "Så tidigt som möjligt, helst medan butiksplanen fortfarande kan ändras. Berätta när du öppnar, så kontrollerar vi om det är realistiskt."
+      ],
+      [
+        "Jag har bara en idé. Räcker det?",
+        "Ja. Några meningar och ett ungefärligt mått räcker."
+      ],
+      [
+        "Förblir min idé konfidentiell?",
+        "Filer som du laddar upp här är inte offentliga och används bara för att granska din förfrågan. Vill du ha ett sekretessavtal först, be om det innan du delar något."
+      ]
+    ],
+    "contactTitle": "Vad gör vi stort?",
+    "contactText": "Från Ranst nära Antwerpen, för hela Benelux.",
+    "whatsapp": "WhatsApp Dries",
+    "address": "Ter Stratenweg 29\n2520 Ranst, Belgien",
+    "visualsNote": "Bilderna på webbplatsen är våra egna 3D-visualiseringar i illustrativt syfte, inte kundprojekt.",
+    "service": {
+      "uses": "Användning",
+      "gets": "Det här får du",
+      "about": "Om tjänsten",
+      "bring": "Vad behöver jag för att börja?",
+      "choices": "Material och val",
+      "related": "Passar ihop med",
+      "cta": "Prata om ditt projekt",
+      "next": "Vad gör vi stort?"
+    },
+    "sector": {
+      "services": "Tjänster"
+    },
+    "quotePage": {
+      "seo": "Offert på skulptur eller installation | MAKE IT BIG",
+      "description": "Begär en offert utan förpliktelser på en skulptur, butiksinstallation, 3D-design, prototyp eller CNC-arbete. Dela din brief och dina filer.",
+      "title": "Berätta om din idé."
+    },
+    "notFound": [
+      "Sidan finns inte.",
+      "Till startsidan"
+    ],
+    "privacyTitle": "Integritet och dina projektuppgifter",
+    "privacy": "Din brief och dina filer lagras privat så att Dries kan granska dem. De finns tillgängliga i den här webbläsaren i 7 dagar. Offertförfrågningar och tillhörande filer sparas för uppföljning tills du ber om att de raderas. Bokade projekt sparas till 7 dagar efter mötet och tas sedan bort. En nödvändig sessionskaka gör att du kan fortsätta efter att sidan laddats om. Projektassistenten skickar inte din text till någon AI-tjänst. En bokning reserverar 30 minuter i belgisk tid och delar ditt namn, din e-postadress och din brief med Dries. Ingen automatisk inbjudan skickas. WhatsApp-länken öppnar din brief som ett utkast som du själv skickar. Vill du få dina uppgifter raderade, kontakta Dries på WhatsApp och ange din projektkod."
+  },
+  "quote": {
+    "service": "Vad gäller det?",
+    "choose": "Välj en tjänst",
+    "describe": "Beskriv ditt projekt",
+    "example": "Vad vill du göra? Ange mått, antal, material och finish om du vet.",
+    "briefing": "Använd brieflistan",
+    "briefingList": "Idé:\nHöjd, bredd, djup:\nAntal:\nPlats och stad:\nInomhus eller utomhus:\nFrån när till när:\nSmalaste dörr eller hiss:\nRörelse eller ljus:\nGodkänns av:",
+    "name": "Ditt namn",
+    "organisation": "Byrå eller företag",
+    "email": "E-postadress",
+    "phone": "Telefonnummer",
+    "contactNote": "Fyll i minst en e-postadress eller ett telefonnummer så att Dries kan svara.",
+    "location": "Projektets plats",
+    "locationExample": "Gent, Rotterdam, Luxemburg…",
+    "deadline": "Öppningsdatum eller deadline",
+    "deadlineExample": "Ett datum, eller fortfarande flexibelt",
+    "budget": "Ungefärlig budget",
+    "budgetExample": "Ett belopp, ett spann eller fortfarande öppet",
+    "optional": "valfritt",
+    "files": "Filer",
+    "fileNote": "JPG, PNG, PDF, STL eller OBJ. Upp till 10 filer på 10 MB vardera. Större fil eller annat format? Lägg en nedladdningslänk i din beskrivning.",
+    "attached": "Redan bifogade till projektet",
+    "consent": "Dries får använda mina uppgifter, min brief och mina filer för att diskutera det här projektet. Jag kan när som helst be om att de tas bort.",
+    "privacy": "Integritet",
+    "send": "Skicka förfrågan",
+    "sending": "Skickar…",
+    "noObligation": "En förfrågan förbinder dig inte till något.",
+    "needContact": "Fyll i din e-postadress eller ditt telefonnummer.",
+    "tooMany": "Du kan lägga till upp till 10 filer per projekt.",
+    "tooLarge": "Varje fil måste vara mellan 1 byte och 10 MB.",
+    "failed": "Din förfrågan kunde inte skickas. Försök igen eller skriv till Dries på WhatsApp.",
+    "savedTitle": "Din förfrågan har kommit fram.",
+    "savedText": "Dries kan granska din förfrågan och dina filer. Vill du ha svar snabbare, öppna WhatsApp och skicka det förberedda meddelandet. Det här är ännu inget pris och ingen produktionsbekräftelse.",
+    "reference": "Din referens",
+    "whatsapp": "Skicka på WhatsApp också",
+    "home": "Tillbaka till webbplatsen",
+    "hello": "Hej Dries, min projektreferens är",
+    "finish": "Finish"
+  },
+  "assistant": {
+    "ask": "Vad vill du göra?",
+    "start": "Starta ditt projekt",
+    "hint": "Några korta frågor. Briefen behöver inte vara perfekt.",
+    "examples": [
+      "En sovande jätte till vår flaggskeppsbutik…",
+      "En skulptur som hänger i atriet…",
+      "Ett skyltfönster som rör sig…"
+    ],
+    "yours": "Ditt projekt",
+    "heading": "Nu ger vi ditt projekt form.",
+    "assistant": "Projektassistent",
+    "startPoint": "Din utgångspunkt",
+    "minimize": "Minimera",
+    "step": "Steg",
+    "of": "av",
+    "steps": [
+      "Tjänst",
+      "Projekt",
+      "Finish",
+      "Filer",
+      "Nästa"
+    ],
+    "questions": [
+      "Vad behöver du hjälp med?",
+      "Vad ska vi göra, ungefär hur stort är det och vad ska det användas till?",
+      "Vilken finish har du i tankarna?",
+      "Har du skisser, foton, en brief i PDF eller en 3D-fil? Du kan också fortsätta utan filer.",
+      "Din brief är klar. Vill du ha en offert, boka ett möte eller prata direkt med Dries?"
+    ],
+    "finishes": {
+      "Fully coated and painted": "Helt ytbehandlad och målad",
+      "Smooth and ready to paint": "Slät och redo att målas",
+      "Raw / unfinished": "Rå, obehandlad",
+      "Help me choose": "Hjälp mig att välja",
+      "Digital model only": "Endast digital modell"
+    },
+    "service": "Tjänst",
+    "project": "Ditt projekt",
+    "finish": "Finish",
+    "files": "Filer",
+    "next": "Fortsätt",
+    "back": "Föregående fråga",
+    "describe": "Beskriv ditt projekt",
+    "describeExample": "Till exempel: ett 3 meter högt huvud till vår butik i Gent, matt orange, öppning i maj.",
+    "describeHint": "Bra att veta: mått med enhet, antal, inomhus eller utomhus och eventuell tidsfrist.",
+    "finishHint": "Det här är ett önskemål. Dries bekräftar rätt finish och om det går att genomföra.",
+    "addFiles": "Lägg till filer",
+    "fileTypes": "PNG, JPG, PDF, STL eller OBJ, upp till 10 MB per fil",
+    "uploading": "Laddar upp",
+    "filesPrivate": "Filerna sparas privat så att Dries kan granska dem.",
+    "withFiles": "Fortsätt med de här filerna",
+    "withoutFiles": "Fortsätt utan filer",
+    "tooLarge": "Välj en fil på högst 10 MB.",
+    "uploadFailed": "Uppladdningen misslyckades. Försök igen.",
+    "saved": "Din brief är sparad. Du kan återvända till den i den här webbläsaren i 7 dagar.",
+    "quote": "Begär offert",
+    "quoteHint": "Lägg till dina kontaktuppgifter så att Dries kan svara. Beskrivningen och filerna följer med.",
+    "meet": "Boka ett möte",
+    "meetHint": "30 minuter, varje hel timme",
+    "orWhatsapp": "Eller skicka din brief till Dries på WhatsApp här nedanför.",
+    "findTime": "När ska vi prata?",
+    "timeHint": "Varje dag, start varje hel timme från 08:00 till 23:00 belgisk tid.",
+    "date": "Välj ett datum",
+    "checking": "Söker lediga tider…",
+    "times": "Lediga tider",
+    "noTimes": "Inga tider kvar den här dagen. Välj en annan dag.",
+    "name": "Ditt namn",
+    "email": "Din e-postadress",
+    "consent": "Dela min brief och mina mötesuppgifter med Dries.",
+    "bookHint": "Tiden reserveras på den här webbplatsen. Du får ingen inbjudan via e-post.",
+    "book": "Boka den här tiden",
+    "later": "Kanske senare",
+    "meeting": {
+      "confirmed": "Ditt möte är bokat.",
+      "declined": "Välj en annan tid.",
+      "requested": "Din mötesförfrågan är skickad."
+    },
+    "minutes": "minuter, belgisk tid",
+    "calendar": "Lägg till i min kalender",
+    "bookedHint": "Sparat hos studion. Ingen inbjudan har skickats via e-post.",
+    "restart": "Börja om",
+    "saving": "Sparar ditt projekt…",
+    "dries": "Prata direkt med Dries",
+    "driesHint": "Öppnar WhatsApp med din brief. Du trycker själv på Skicka där.",
+    "privateSession": "Privat projektsession",
+    "privacy": "Integritet",
+    "failed": "Det fungerade inte. Försök igen eller skriv till Dries på WhatsApp.",
+    "hello": "Hej Dries,",
+    "extra": "Fler detaljer"
+  },
+  "services": {
+    "retail-installations": {
+      "name": "Butiksinstallationer",
+      "line": "Större än skyltfönstret.",
+      "seo": "Butiksinstallationer och skyltfönsterskulptur",
+      "title": "En butik som folk kommer för att se.",
+      "intro": "Ett enda stort, oväntat objekt gör en butik till ett resmål. Vi utvecklar ditt koncept till en skulptur som passar rummet, står säkert och är klar i tid. För varumärken, butiksdesigner och arkitekter i Belgien, Nederländerna och Luxemburg.",
+      "alt": "3D-rendering av en jättelik vit elefant som kliver ut ur en orange butik, bredvid en förbipasserande"
+    },
+    "cad-engineering": {
+      "name": "CAD-konstruktion",
+      "line": "Stämmer ända in i ritningen.",
+      "seo": "CAD-konstruktion och tekniska 3D-ritningar",
+      "title": "Tekniska 3D-modeller som håller på ritningen.",
+      "intro": "Från en lös idé eller en gammal verkstadsritning till en måttsatt CAD-modell med stycklista och produktionsritningar. För tillverkare, tekniska avdelningar och designer i Belgien, Nederländerna och Luxemburg.",
+      "alt": "3D-rendering av en planetväxel med orange solhjul"
+    },
+    "reverse-engineering": {
+      "name": "Reverse engineering",
+      "line": "Ingen ritning? Inga problem.",
+      "seo": "Reverse engineering och 3D-skanning till CAD",
+      "title": "Ritningen borta? Vi gör en ny.",
+      "intro": "En del som inte längre går att beställa, en handgjord form eller en skanning som inte kan redigeras: vi bygger upp den som en ren 3D-modell som går att tillverka igen.",
+      "alt": "3D-rendering av en fläns, till hälften punktmoln, till hälften massiv metall"
+    },
+    "3d-modeling": {
+      "name": "3D-modellering",
+      "line": "Från linje till liv.",
+      "seo": "3D-modellering och skräddarsydd 3D-design",
+      "title": "Från första skissen till en form som fungerar.",
+      "intro": "Din idé får volym, proportion och detalj innan något material kommer in i bilden. För designer, konstnärer, arkitekter och varumärken som söker en form som ännu inte finns.",
+      "alt": "3D-rendering av en stegrande häst tecknad med glödande orange konturlinjer"
+    },
+    "3d-visualisation": {
+      "name": "3D-visualisering",
+      "line": "Se det innan det finns.",
+      "seo": "3D-visualisering och produktrenderingar",
+      "title": "Visa det innan det finns.",
+      "intro": "Övertygande renderingar av produkter, installationer och rum. För att få ett beslut, stärka ett förslag eller sälja innan produktionen startar.",
+      "alt": "3D-visualisering av en tolv meter hög orange katt på ett torg i en stad"
+    },
+    "prototyping": {
+      "name": "Prototyper",
+      "line": "Bygg. Testa. Bygg bättre.",
+      "seo": "Prototyper och produktutveckling",
+      "title": "En prototyp som svarar på dina frågor.",
+      "intro": "Passar den, känns den rätt, förstår kunden den? En version man kan ta på säger mer än ett möte. Vi formger och bygger prototyper i steg, vart och ett med en tydlig fråga.",
+      "alt": "3D-rendering av fyra versioner av ett vred, från grov cylinder till färdig orange produkt"
+    },
+    "3d-printing": {
+      "name": "3D-utskrift",
+      "line": "Från fil till hand.",
+      "seo": "3D-utskrift för företag och designer",
+      "title": "Från digital design till något att ta på.",
+      "intro": "Prototyper, objekt, delar och former som ingen annan teknik klarar. Du diskuterar din design direkt med Dries, så att modell, material och utskriftsmetod passar ihop.",
+      "alt": "3D-rendering av en vit utskriven gyroidsfär på en byggplatta"
+    },
+    "cnc-sculptures": {
+      "name": "CNC-skulpturer",
+      "line": "Ett block. Allas blickar.",
+      "seo": "CNC-skulpturer, XXL-objekt och scendekor",
+      "title": "En skulptural idé. I full storlek.",
+      "intro": "Blickfång, bokstäver, dekorelement och konstverk som går från 3D-modell till fräsplan till fysisk form. För konstnärer, monterbyggare, varumärken och offentliga miljöer.",
+      "alt": "3D-rendering av ett lejonhuvud fräst ur vitt skum, till hälften grovfräst och till hälften färdigt"
+    },
+    "scale-models": {
+      "name": "Skalmodeller",
+      "line": "Din plan, på bordet.",
+      "seo": "Arkitekturmodeller och skalmodeller",
+      "title": "Stora planer, små nog att prata om.",
+      "intro": "En skalmodell gör en plan tydlig för alla runt bordet. För arkitekter, städer och kommuner, fastighetsutvecklare, museer och industriföretag.",
+      "alt": "3D-rendering av en vit stadsmodell sedd från gatan, med ett orange torn"
+    },
+    "interactive-sculptures": {
+      "name": "Kinetiska skulpturer",
+      "line": "De tittar tillbaka.",
+      "seo": "Kinetiska och interaktiva skulpturer",
+      "title": "Skulpturer som rör sig.",
+      "intro": "En enda långsam rörelse räcker för att ge ett objekt liv. Vi formger form, mekanik och styrning tillsammans, med ljus eller sensorer om verket ska reagera på besökare. För butiker, museer, festivaler och offentliga platser.",
+      "alt": "3D-rendering av ett jättelikt huvud vars ansikte glider framåt på ställdon av stål"
+    },
+    "light-sound-electronics": {
+      "name": "Ljus, ljud och elektronik",
+      "line": "Programmerat för att överraska.",
+      "seo": "Interaktiva ljus- och ljudinstallationer",
+      "title": "Kom närmare. Det svarar.",
+      "intro": "Ljus som andas. Ljud som börjar när någon kommer närmare. Vi programmerar den lilla elektroniken bakom: sensorer, mikrokontroller, motorer, ljus och ljud. För reklambyråer, varumärken, butiksdesigner, festivaler och museer i Belgien, Nederländerna och Luxemburg.",
+      "alt": "3D-rendering av en jättelik, halvfärdig bläckfiskarm: nedtill lyser orange lampringar, upptill syns ännu stålspant, kablar och LED-kretskort, bredvid en liten besökare"
+    }
+  },
+  "sectors": {
+    "marketing-agencies": {
+      "name": "Reklambyråer",
+      "line": "Du pitchar. Vi bygger.",
+      "seo": "Produktionspartner för reklambyråer",
+      "title": "Från slide till stad.",
+      "intro": "Du kläcker idén. Make It Big bygger den: skulpturer, skyltfönster och pop-ups för varumärkesaktiveringar. För byråer i Belgien, Nederländerna och Luxemburg.",
+      "alt": "3D-rendering av en jättelik orange katt på ett torg, bredvid en ensam person"
+    },
+    "creative": {
+      "name": "Kreativa sektorn",
+      "line": "Varumärken, butik, konst och festivaler",
+      "seo": "Skulpturproduktion för butik, konst och design",
+      "title": "Du vaktar idén. Vi ser till att den står.",
+      "intro": "En stark form tappar snabbt sin kraft när ingenjörskonsten kommer för sent. Studion tänker med dig redan från skissen, så att det färdiga verket fortfarande är ditt verk.",
+      "alt": "3D-rendering av ett jättelikt blankt orange huvud som ligger på marken, bredvid en ensam person"
+    },
+    "industry-public": {
+      "name": "Industri och offentlig sektor",
+      "line": "Tillverkning, bygg, myndigheter och utbildning",
+      "seo": "3D-teknik för industri och offentlig sektor",
+      "title": "Tydliga ritningar, avtal och filer.",
+      "intro": "En teknisk avdelning, en arkitekt eller en kommun har liten nytta av en snygg bild utan innehåll. Du får filer som din organisation kan arbeta med, och ett tydligt förslag i förväg.",
+      "alt": "3D-rendering av en vit stadsmodell sedd från gatan, med ett orange torn"
+    }
+  }
+}

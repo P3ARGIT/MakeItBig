@@ -1,0 +1,81 @@
+/* Scroll: every scene is a window that takes over the one before it. --in and --out run from 0 to 1 while a section enters and leaves. */
+.scene { --out: 0; }
+
+/* Through the pupil: the face waits underneath, behind the end of the orange passage */
+.hero { z-index: 1; }
+.hero[data-theme=dark] { pointer-events: none; }
+.hero.flat picture { position: absolute; inset: 0; transform: scale(calc(1 + var(--p) * 1.6)); transform-origin: 53% 58%; }
+.face { --gone: 0; --under: calc(var(--dive) - var(--lead)); height: calc(410vh + var(--under)); margin-top: calc(-200vh - var(--under)); }
+.face .reach { top: var(--under); }
+.face .pin { opacity: calc(1 - var(--gone)); }
+.face.past { opacity: 0; }
+.face-frames { transform: translate(var(--x, 0), var(--y, 0)) scale(calc(var(--size, 1) + var(--p) * .04 - var(--gone) * .16)); transform-origin: 65% 88%; mask: linear-gradient(to right, transparent, #000 8%) intersect, linear-gradient(transparent, #000 8%); }
+#services { scroll-margin-top: calc(var(--lead) - var(--dive) - 21vh); }
+
+/* The elephant's window rises over the head that is still there, and leaves as a card */
+.retail { margin-top: -140vh; background: none; }
+.retail-window { clip-path: inset(calc((1 - var(--grow)) * 13svh) calc((1 - var(--grow)) * 12vw + var(--out) * 2vw) round calc((1 - var(--grow)) * 44px + min(1, var(--out) * 4) * var(--round))); }
+.retail-window .stage { transform: scale(calc(1.28 - var(--grow) * .22 - var(--p) * .06)); }
+
+/* Black rooms open out of the row of cards and close into one */
+.making, .technical, .arm { --side: 2vw; clip-path: inset(0 calc((1 - var(--in)) * var(--side) + var(--out) * 2vw) round calc(min(1, (1 - var(--in)) * 4) * var(--round)) calc(min(1, (1 - var(--in)) * 4) * var(--round)) calc(min(1, var(--out) * 4) * var(--round)) calc(min(1, var(--out) * 4) * var(--round))); }
+.making { --side: 11vw; height: 380vh; }
+.rotor .stage { transform-origin: 43% 70%; transform: scale(1.16); }
+
+/* One orange: a ball that rises over the questions until there is nothing else */
+.contact { min-height: 112svh; --swell: calc(var(--in) * var(--in) * var(--in) * var(--in) * var(--in)); --ball: calc(32vw + var(--swell) * 1400vmax); clip-path: circle(var(--ball) at 50% calc(var(--ball) - var(--swell) * 16px)); }
+
+/* Anchors land on a picture, not on the space above it */
+#sectors { scroll-margin-top: calc(var(--header) + 14px - var(--band)); }
+::view-transition-group(root) { animation-duration: .45s; }
+
+@media (max-width: 760px) {
+  .making { height: 330vh; }
+  .arm { height: 220vh; }
+  .face-frames { transform-origin: 90% 100%; }
+  .contact { --ball: calc(22svh + var(--swell) * 700vmax); }
+}
+
+/* Depth inside the frames. Browsers without scroll timelines show the same pictures at rest. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero .stage { animation: settle 1.8s var(--swift) both; }
+  @supports (animation-timeline: view()) {
+    .card { view-timeline: --card block; }
+    .card-image .stage { transform-origin: 50% 100%; scale: 1.08; animation: drift linear both; animation-timeline: --card; }
+    .card-image .stage:has([src*='/retail-card']) { transform-origin: 0 100%; } /* the visitor stands at the edge */
+    .page-hero { view-timeline: --room block; }
+    .page-hero .stage { animation: settle 1.8s var(--swift) both, sink linear both; animation-timeline: auto, --room; animation-range: normal, exit; }
+    @media (min-width: 761px) {
+      .gallery .card { animation: line-up cubic-bezier(.3, .5, .5, 1) both; animation-timeline: --card; animation-range: entry 0% cover 50%; }
+      .card:nth-child(2) { --late: 13vh; }
+      .card:nth-child(3) { --late: 26vh; }
+      .sectors .stage { scale: 1; }
+    }
+    @media (max-width: 760px) {
+      .card { view-timeline: --card inline; }
+      .card-image .stage { animation-name: drift-aside; }
+    }
+  }
+}
+@keyframes settle { from { transform: scale(1.09); } }
+@keyframes drift { from { translate: 0; } to { translate: 0 7.5%; } }
+@keyframes drift-aside { from { translate: -3.6%; } to { translate: 3.6%; } }
+@keyframes line-up { from { transform: translateY(var(--late, 0)); } to { transform: none; } }
+@keyframes sink { to { translate: 0 16%; scale: 1.06; } }
+
+/* Without motion or scripts every scene is one still screen */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dive: 0vh; --lead: 0vh; }
+  .face, .retail { margin-top: 0; }
+  .scene.face, .scene.retail, .scene.arm, .scene.making { height: auto; }
+}
+@media (scripting: none) {
+  :root { --dive: 0vh; --lead: 0vh; }
+  .scene.scene { height: auto; margin-top: 0; --p: 1; }
+  .scene.hero { --p: 0; }
+  .pin { position: relative; }
+  .face-outside { opacity: 0; }
+  .viewer-stage, .viewer-stages, .arm-touch, .arm-sound { display: none; }
+  .making-words { align-content: center; }
+  .making-words span { --big: 1; grid-area: auto; opacity: 1; transform: none; font-size: min(12vw, 19svh); }
+}

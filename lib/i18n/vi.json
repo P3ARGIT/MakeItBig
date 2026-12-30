@@ -1,0 +1,338 @@
+{
+  "site": {
+    "lang": "Tiếng Việt",
+    "skip": "Chuyển đến nội dung",
+    "menu": "Menu",
+    "close": "Đóng",
+    "home": "Make It Big, trang chủ",
+    "languages": "Ngôn ngữ",
+    "nav": {
+      "services": "Dịch vụ",
+      "sectors": "Lĩnh vực",
+      "process": "Quy trình",
+      "contact": "Liên hệ"
+    },
+    "quote": "Yêu cầu báo giá",
+    "seoTitle": "Tượng và sắp đặt cửa hàng theo yêu cầu | MAKE IT BIG",
+    "seoDescription": "Đối tác sản xuất tượng khổ lớn, tác phẩm sắp đặt cho cửa hàng và vật thể chuyển động, từ ý tưởng đến lắp đặt. Studio gần Antwerp, phục vụ toàn Benelux.",
+    "heroTitle": "The future of marketing.",
+    "heroText": "Bạn có ý tưởng. Chúng tôi dựng nó.",
+    "heroAlt": "Hình 3D một bức tường đầy những con mắt khổng lồ nhiều màu, tất cả cùng nhìn vào một vị khách",
+    "insideTitle": "Ngoài là nghệ thuật. Trong là kỹ thuật.",
+    "insideAlt": "Hình 3D một chiếc đầu khổng lồ có khuôn mặt trượt mở, để lộ cơ cấu truyền động và ánh sáng bên trong",
+    "armTitle": "Chạm vào đi. Nó đáp lời.",
+    "armLine": "Chúng tôi chế tạo. Và chúng tôi lập trình.",
+    "armLabel": "Cánh tay gắn đèn và loa. Dùng các phím mũi tên để chơi.",
+    "soundOn": "Tiếng đang bật",
+    "soundOff": "Tiếng đang tắt",
+    "armAlt": "Hình 3D một xúc tu bạch tuộc trắng khổng lồ cuộn phía trên một khách tham quan nhỏ bé; các giác hút là đèn màu cam bao quanh loa",
+    "more": "Tìm hiểu thêm",
+    "start": "Bắt đầu dự án của bạn",
+    "viewerStages": {
+      "points": "Quét",
+      "mesh": "Lưới",
+      "cad": "Kỹ thuật",
+      "final": "Hoàn thiện"
+    },
+    "viewerLabel": "Mô hình 3D của một chiếc đầu. Dùng các phím mũi tên để xoay.",
+    "viewerStage": "Giai đoạn",
+    "viewerFail": "Trình duyệt của bạn không hiển thị được mô hình 3D này.",
+    "processTitle": "Phác thảo. Mô hình. Thi công. Khai trương.",
+    "technicalTitle": "Kỹ thuật cũng là nghề của chúng tôi.",
+    "technicalAlt": "Hình 3D cận cảnh một rô-to tua-bin sáng bóng với chóp mũi màu cam",
+    "faqTitle": "Câu hỏi",
+    "faq": [
+      [
+        "Chi phí bao nhiêu?",
+        "Tùy vào kích thước, hình dáng, vật liệu và cách hoàn thiện. Hãy chia sẻ ý tưởng và bạn sẽ nhận được mức giá cho dự án của mình. Gửi yêu cầu không ràng buộc bạn điều gì."
+      ],
+      [
+        "Khi nào tôi nên liên hệ?",
+        "Càng sớm càng tốt, tốt nhất là khi mặt bằng cửa hàng vẫn còn có thể thay đổi. Hãy cho biết ngày khai trương và chúng tôi sẽ kiểm tra xem có khả thi không."
+      ],
+      [
+        "Tôi mới chỉ có ý tưởng. Vậy đủ chưa?",
+        "Đủ. Vài câu và một kích thước ước chừng là được."
+      ],
+      [
+        "Ý tưởng của tôi có được giữ kín không?",
+        "Các tệp bạn tải lên đây không công khai và chỉ được dùng để xem xét yêu cầu của bạn. Nếu bạn muốn ký thỏa thuận bảo mật trước, hãy đề nghị trước khi chia sẻ bất cứ điều gì."
+      ]
+    ],
+    "contactTitle": "Chúng ta làm gì thật lớn?",
+    "contactText": "Từ Ranst gần Antwerp, cho toàn Benelux.",
+    "whatsapp": "WhatsApp Dries",
+    "address": "Ter Stratenweg 29\n2520 Ranst, Bỉ",
+    "visualsNote": "Hình ảnh trên trang này là hình dựng 3D do chúng tôi tự làm để minh họa, không phải dự án của khách hàng.",
+    "service": {
+      "uses": "Dùng để làm gì",
+      "gets": "Bạn nhận được gì",
+      "about": "Về dịch vụ này",
+      "bring": "Tôi cần gì để bắt đầu?",
+      "choices": "Vật liệu và lựa chọn",
+      "related": "Kết hợp tốt với",
+      "cta": "Trao đổi về dự án của bạn",
+      "next": "Chúng ta làm gì thật lớn?"
+    },
+    "sector": {
+      "services": "Dịch vụ"
+    },
+    "quotePage": {
+      "seo": "Báo giá tượng hoặc tác phẩm sắp đặt | MAKE IT BIG",
+      "description": "Yêu cầu báo giá không ràng buộc cho tượng, tác phẩm sắp đặt cửa hàng, thiết kế 3D, nguyên mẫu hoặc gia công CNC. Hãy gửi bản mô tả và tệp của bạn.",
+      "title": "Hãy kể ý tưởng của bạn."
+    },
+    "notFound": [
+      "Trang này không tồn tại.",
+      "Về trang chủ"
+    ],
+    "privacyTitle": "Quyền riêng tư và dữ liệu dự án của bạn",
+    "privacy": "Bản mô tả và tệp của bạn được lưu riêng tư để Dries xem xét. Chúng vẫn có sẵn trên trình duyệt này trong 7 ngày. Các yêu cầu báo giá và tệp kèm theo được giữ lại để tiếp tục trao đổi cho đến khi bạn yêu cầu xóa. Các dự án đã đặt lịch được giữ đến 7 ngày sau cuộc hẹn rồi bị xóa. Một cookie phiên thiết yếu cho phép bạn tiếp tục sau khi tải lại trang. Trợ lý dự án không gửi nội dung của bạn đến dịch vụ AI nào. Việc đặt lịch giữ chỗ 30 phút theo giờ Bỉ và chia sẻ tên, email và bản mô tả của bạn với Dries. Không có lời mời tự động nào được gửi. Liên kết WhatsApp mở bản mô tả của bạn dưới dạng bản nháp để bạn tự gửi. Để xóa dữ liệu của bạn, hãy liên hệ Dries qua WhatsApp và nêu mã dự án."
+  },
+  "quote": {
+    "service": "Về việc gì?",
+    "choose": "Chọn dịch vụ",
+    "describe": "Mô tả dự án của bạn",
+    "example": "Bạn muốn làm gì? Hãy ghi kích thước, số lượng, vật liệu và cách hoàn thiện nếu bạn đã biết.",
+    "briefing": "Dùng danh sách brief",
+    "briefingList": "Ý tưởng:\nCao, rộng, sâu:\nSố lượng:\nĐịa điểm và thành phố:\nTrong nhà hay ngoài trời:\nTừ khi nào đến khi nào:\nCửa hoặc thang máy hẹp nhất:\nChuyển động hoặc ánh sáng:\nNgười duyệt:",
+    "name": "Tên của bạn",
+    "organisation": "Agency hoặc công ty",
+    "email": "Địa chỉ email",
+    "phone": "Số điện thoại",
+    "contactNote": "Hãy điền ít nhất một địa chỉ email hoặc số điện thoại để Dries có thể trả lời.",
+    "location": "Địa điểm dự án",
+    "locationExample": "Ghent, Rotterdam, Luxembourg…",
+    "deadline": "Ngày khai trương hoặc thời hạn",
+    "deadlineExample": "Một ngày cụ thể, hoặc còn linh hoạt",
+    "budget": "Ngân sách dự kiến",
+    "budgetExample": "Một con số, một khoảng, hoặc còn để ngỏ",
+    "optional": "không bắt buộc",
+    "files": "Tệp",
+    "fileNote": "JPG, PNG, PDF, STL hoặc OBJ. Tối đa 10 tệp, mỗi tệp 10 MB. Tệp lớn hơn hoặc định dạng khác? Hãy đặt liên kết tải xuống trong phần mô tả.",
+    "attached": "Đã đính kèm vào dự án này",
+    "consent": "Dries được phép dùng thông tin, bản mô tả và tệp của tôi để trao đổi về dự án này. Tôi có thể yêu cầu xóa chúng bất cứ lúc nào.",
+    "privacy": "Quyền riêng tư",
+    "send": "Gửi yêu cầu",
+    "sending": "Đang gửi…",
+    "noObligation": "Gửi yêu cầu không ràng buộc bạn điều gì.",
+    "needContact": "Hãy điền email hoặc số điện thoại của bạn.",
+    "tooMany": "Bạn có thể thêm tối đa 10 tệp cho mỗi dự án.",
+    "tooLarge": "Mỗi tệp phải có dung lượng từ 1 byte đến 10 MB.",
+    "failed": "Không gửi được yêu cầu của bạn. Hãy thử lại hoặc nhắn cho Dries qua WhatsApp.",
+    "savedTitle": "Yêu cầu của bạn đã đến nơi.",
+    "savedText": "Dries có thể xem yêu cầu và tệp của bạn. Để được trả lời nhanh hơn, hãy mở WhatsApp và gửi tin nhắn đã soạn sẵn. Đây chưa phải là báo giá hay xác nhận sản xuất.",
+    "reference": "Mã tham chiếu của bạn",
+    "whatsapp": "Gửi cả qua WhatsApp",
+    "home": "Quay lại trang web",
+    "hello": "Chào Dries, mã tham chiếu dự án của tôi là",
+    "finish": "Hoàn thiện bề mặt"
+  },
+  "assistant": {
+    "ask": "Bạn muốn làm gì?",
+    "start": "Bắt đầu dự án của bạn",
+    "hint": "Vài câu hỏi ngắn. Không cần bản mô tả hoàn hảo.",
+    "examples": [
+      "Một người khổng lồ đang ngủ cho cửa hàng chính của chúng tôi…",
+      "Một bức tượng treo giữa sảnh thông tầng…",
+      "Một ô kính trưng bày biết chuyển động…"
+    ],
+    "yours": "Dự án của bạn",
+    "heading": "Hãy cùng tạo hình cho dự án của bạn.",
+    "assistant": "Trợ lý dự án",
+    "startPoint": "Điểm khởi đầu của bạn",
+    "minimize": "Thu nhỏ",
+    "step": "Bước",
+    "of": "/",
+    "steps": [
+      "Dịch vụ",
+      "Dự án",
+      "Hoàn thiện bề mặt",
+      "Tệp",
+      "Tiếp theo"
+    ],
+    "questions": [
+      "Bạn cần giúp về việc gì?",
+      "Chúng ta làm gì, lớn khoảng bao nhiêu và dùng để làm gì?",
+      "Bạn muốn bề mặt hoàn thiện như thế nào?",
+      "Bạn có bản phác thảo, ảnh, bản mô tả PDF hay tệp 3D không? Bạn cũng có thể tiếp tục mà không cần tệp.",
+      "Bản mô tả của bạn đã sẵn sàng. Bạn muốn nhận báo giá, hẹn gặp hay nói chuyện trực tiếp với Dries?"
+    ],
+    "finishes": {
+      "Fully coated and painted": "Phủ và sơn hoàn chỉnh",
+      "Smooth and ready to paint": "Nhẵn và sẵn sàng để sơn",
+      "Raw / unfinished": "Thô, chưa hoàn thiện",
+      "Help me choose": "Giúp tôi chọn",
+      "Digital model only": "Chỉ mô hình kỹ thuật số"
+    },
+    "service": "Dịch vụ",
+    "project": "Dự án của bạn",
+    "finish": "Hoàn thiện bề mặt",
+    "files": "Tệp",
+    "next": "Tiếp tục",
+    "back": "Câu hỏi trước",
+    "describe": "Mô tả dự án của bạn",
+    "describeExample": "Ví dụ: một chiếc đầu cao 3 mét cho cửa hàng của chúng tôi ở Ghent, màu cam mờ, khai trương vào tháng Năm.",
+    "describeHint": "Thông tin hữu ích: kích thước kèm đơn vị, số lượng, trong nhà hay ngoài trời và thời hạn nếu có.",
+    "finishHint": "Đây là mong muốn ban đầu. Dries sẽ xác nhận cách hoàn thiện phù hợp và tính khả thi.",
+    "addFiles": "Thêm tệp",
+    "fileTypes": "PNG, JPG, PDF, STL hoặc OBJ, mỗi tệp tối đa 10 MB",
+    "uploading": "Đang tải lên",
+    "filesPrivate": "Tệp được lưu riêng tư để Dries xem xét.",
+    "withFiles": "Tiếp tục với các tệp này",
+    "withoutFiles": "Tiếp tục không cần tệp",
+    "tooLarge": "Hãy chọn tệp tối đa 10 MB.",
+    "uploadFailed": "Tải lên không thành công. Vui lòng thử lại.",
+    "saved": "Bản mô tả của bạn đã được lưu. Bạn có thể quay lại xem trên trình duyệt này trong 7 ngày.",
+    "quote": "Yêu cầu báo giá",
+    "quoteHint": "Hãy thêm thông tin liên hệ để Dries có thể trả lời. Phần mô tả và tệp của bạn sẽ được chuyển theo.",
+    "meet": "Hẹn gặp",
+    "meetHint": "30 phút, bắt đầu đúng giờ chẵn",
+    "orWhatsapp": "Hoặc gửi bản mô tả cho Dries qua WhatsApp bên dưới.",
+    "findTime": "Khi nào ta trò chuyện?",
+    "timeHint": "Mỗi ngày, bắt đầu vào đầu mỗi giờ từ 08:00 đến 23:00 theo giờ Bỉ.",
+    "date": "Chọn ngày",
+    "checking": "Đang kiểm tra giờ trống…",
+    "times": "Giờ còn trống",
+    "noTimes": "Ngày này không còn giờ trống. Hãy chọn ngày khác.",
+    "name": "Tên của bạn",
+    "email": "Email của bạn",
+    "consent": "Chia sẻ bản mô tả và thông tin cuộc hẹn của tôi với Dries.",
+    "bookHint": "Giờ hẹn của bạn được giữ trên trang web này. Bạn sẽ không nhận được lời mời qua email.",
+    "book": "Đặt giờ này",
+    "later": "Để sau",
+    "meeting": {
+      "confirmed": "Cuộc hẹn của bạn đã được đặt.",
+      "declined": "Vui lòng chọn giờ khác.",
+      "requested": "Đã gửi yêu cầu hẹn gặp."
+    },
+    "minutes": "phút, giờ Bỉ",
+    "calendar": "Thêm vào lịch của tôi",
+    "bookedHint": "Đã lưu tại studio. Không có lời mời nào được gửi qua email.",
+    "restart": "Bắt đầu lại",
+    "saving": "Đang lưu dự án của bạn…",
+    "dries": "Nói chuyện trực tiếp với Dries",
+    "driesHint": "Mở WhatsApp kèm bản mô tả của bạn. Bạn tự nhấn Gửi tại đó.",
+    "privateSession": "Phiên dự án riêng tư",
+    "privacy": "Quyền riêng tư",
+    "failed": "Chưa thực hiện được. Vui lòng thử lại hoặc nhắn cho Dries qua WhatsApp.",
+    "hello": "Chào Dries,",
+    "extra": "Thông tin bổ sung"
+  },
+  "services": {
+    "retail-installations": {
+      "name": "Sắp đặt cửa hàng",
+      "line": "Lớn hơn cả ô kính.",
+      "seo": "Sắp đặt cửa hàng và tượng cho ô kính",
+      "title": "Một cửa hàng đáng để người ta tìm đến.",
+      "intro": "Một vật thể lớn, bất ngờ biến cửa hàng thành điểm đến. Chúng tôi phát triển ý tưởng của bạn thành một bức tượng vừa với không gian, đứng vững an toàn và xong đúng hẹn. Dành cho các thương hiệu, nhà thiết kế bán lẻ và kiến trúc sư tại Bỉ, Hà Lan và Luxembourg.",
+      "alt": "Hình 3D một con voi trắng khổng lồ bước ra từ một cửa hàng màu cam, bên cạnh một người qua đường"
+    },
+    "cad-engineering": {
+      "name": "Kỹ thuật CAD",
+      "line": "Chính xác đến từng nét vẽ.",
+      "seo": "Kỹ thuật CAD và bản vẽ kỹ thuật 3D",
+      "title": "Mô hình 3D kỹ thuật, đúng cả trên bản vẽ.",
+      "intro": "Từ một ý tưởng sơ khởi hay bản vẽ xưởng cũ đến mô hình CAD đủ kích thước, kèm danh sách chi tiết và bản vẽ sản xuất. Dành cho nhà sản xuất, bộ phận kỹ thuật và nhà thiết kế tại Bỉ, Hà Lan và Luxembourg.",
+      "alt": "Hình 3D một bộ bánh răng hành tinh với bánh răng trung tâm màu cam"
+    },
+    "reverse-engineering": {
+      "name": "Kỹ thuật đảo ngược",
+      "line": "Không có bản vẽ? Không sao cả.",
+      "seo": "Kỹ thuật đảo ngược và quét 3D sang CAD",
+      "title": "Mất bản vẽ? Chúng tôi vẽ lại.",
+      "intro": "Một chi tiết không còn đặt mua được, một hình khối làm thủ công hay một bản quét không thể chỉnh sửa: chúng tôi dựng lại thành mô hình 3D gọn gàng để có thể chế tạo lần nữa.",
+      "alt": "Hình 3D một mặt bích, một nửa là đám mây điểm, một nửa là kim loại đặc"
+    },
+    "3d-modeling": {
+      "name": "Dựng mô hình 3D",
+      "line": "Từ đường nét đến sự sống.",
+      "seo": "Dựng mô hình 3D và thiết kế 3D theo yêu cầu",
+      "title": "Từ phác thảo đầu tiên đến hình khối ưng ý.",
+      "intro": "Ý tưởng của bạn có khối, tỷ lệ và chi tiết trước khi dùng đến bất kỳ vật liệu nào. Dành cho nhà thiết kế, nghệ sĩ, kiến trúc sư và thương hiệu đang tìm một hình dáng chưa từng có.",
+      "alt": "Hình 3D một con ngựa chồm lên, vẽ bằng những đường viền màu cam phát sáng"
+    },
+    "3d-visualisation": {
+      "name": "Diễn họa 3D",
+      "line": "Nhìn thấy trước khi có thật.",
+      "seo": "Diễn họa 3D và hình dựng sản phẩm",
+      "title": "Cho xem trước khi có thật.",
+      "intro": "Hình dựng thuyết phục về sản phẩm, tác phẩm sắp đặt và không gian. Để có được quyết định, củng cố một đề xuất hoặc bán hàng trước khi bắt đầu sản xuất.",
+      "alt": "Hình 3D một con mèo màu cam cao mười hai mét trên quảng trường thành phố"
+    },
+    "prototyping": {
+      "name": "Làm nguyên mẫu",
+      "line": "Làm. Thử. Làm tốt hơn.",
+      "seo": "Làm nguyên mẫu và phát triển sản phẩm",
+      "title": "Nguyên mẫu trả lời câu hỏi của bạn.",
+      "intro": "Có vừa không, cầm có thích không, khách hàng có hiểu không? Một phiên bản chạm được nói nhiều hơn một cuộc họp. Chúng tôi thiết kế và làm nguyên mẫu theo từng bước, mỗi bước một câu hỏi rõ ràng.",
+      "alt": "Hình 3D bốn phiên bản của một núm xoay, từ khối trụ thô đến sản phẩm màu cam hoàn chỉnh"
+    },
+    "3d-printing": {
+      "name": "In 3D",
+      "line": "Từ tệp đến tay.",
+      "seo": "In 3D cho doanh nghiệp và nhà thiết kế",
+      "title": "Từ thiết kế số đến vật thể cầm nắm được.",
+      "intro": "Nguyên mẫu, vật thể, chi tiết và những hình khối mà không kỹ thuật nào khác làm được. Bạn trao đổi thiết kế trực tiếp với Dries, để mô hình, vật liệu và phương pháp in phù hợp với nhau.",
+      "alt": "Hình 3D một quả cầu gyroid màu trắng được in, đặt trên bàn in"
+    },
+    "cnc-sculptures": {
+      "name": "Tượng CNC",
+      "line": "Một khối. Mọi ánh nhìn.",
+      "seo": "Tượng CNC, vật thể XXL và đạo cụ sân khấu",
+      "title": "Một ý tưởng điêu khắc. Ở kích thước thật.",
+      "intro": "Tác phẩm gây ấn tượng, chữ nổi, chi tiết bối cảnh và tác phẩm nghệ thuật đi từ mô hình 3D qua phương án phay đến hình khối thật. Dành cho nghệ sĩ, đơn vị dựng gian hàng, thương hiệu và không gian công cộng.",
+      "alt": "Hình 3D một đầu sư tử phay từ mút trắng, một nửa còn thô và một nửa đã hoàn thiện"
+    },
+    "scale-models": {
+      "name": "Mô hình thu nhỏ",
+      "line": "Kế hoạch của bạn, ngay trên bàn.",
+      "seo": "Mô hình kiến trúc và mô hình thu nhỏ",
+      "title": "Kế hoạch lớn, gọn vừa bàn họp.",
+      "intro": "Mô hình thu nhỏ giúp mọi người quanh bàn hiểu rõ kế hoạch. Dành cho kiến trúc sư, thành phố và chính quyền địa phương, chủ đầu tư, bảo tàng và doanh nghiệp công nghiệp.",
+      "alt": "Hình 3D mô hình thu nhỏ màu trắng của một thành phố nhìn từ mặt đường, với một tòa tháp màu cam"
+    },
+    "interactive-sculptures": {
+      "name": "Tượng chuyển động",
+      "line": "Chúng nhìn lại bạn.",
+      "seo": "Tượng chuyển động và tượng tương tác",
+      "title": "Những bức tượng biết chuyển động.",
+      "intro": "Một chuyển động chậm là đủ để thổi hồn vào vật thể. Chúng tôi thiết kế đồng thời hình dáng, cơ khí và điều khiển, kèm ánh sáng hoặc cảm biến nếu tác phẩm cần phản hồi khách tham quan. Dành cho cửa hàng, bảo tàng, lễ hội và nơi công cộng.",
+      "alt": "Hình 3D một chiếc đầu khổng lồ có khuôn mặt trượt về phía trước trên cơ cấu truyền động bằng thép"
+    },
+    "light-sound-electronics": {
+      "name": "Ánh sáng, âm thanh và điện tử",
+      "line": "Được lập trình để gây bất ngờ.",
+      "seo": "Sắp đặt ánh sáng và âm thanh tương tác",
+      "title": "Lại gần đi. Nó sẽ đáp lời.",
+      "intro": "Ánh sáng biết thở. Âm thanh cất lên khi có người lại gần. Chúng tôi lập trình phần điện tử nhỏ ở phía sau: cảm biến, vi điều khiển, động cơ, ánh sáng và âm thanh. Dành cho agency marketing, thương hiệu, nhà thiết kế bán lẻ, lễ hội và bảo tàng tại Bỉ, Hà Lan và Luxembourg.",
+      "alt": "Hình 3D một xúc tu bạch tuộc khổng lồ mới hoàn thiện một nửa: phía dưới là các vòng đèn cam đang sáng, phía trên còn lộ sườn thép, dây cáp và bo mạch LED, bên cạnh một khách tham quan nhỏ bé"
+    }
+  },
+  "sectors": {
+    "marketing-agencies": {
+      "name": "Agency marketing",
+      "line": "Bạn đi pitch. Chúng tôi dựng.",
+      "seo": "Đối tác sản xuất cho agency marketing",
+      "title": "Từ slide ra phố.",
+      "intro": "Bạn nghĩ ra. Make It Big làm nên: tượng, cửa kính trưng bày và pop-up cho các chiến dịch kích hoạt thương hiệu. Dành cho agency tại Bỉ, Hà Lan và Luxembourg.",
+      "alt": "Ảnh dựng 3D một con mèo cam khổng lồ giữa quảng trường, bên cạnh một người duy nhất"
+    },
+    "creative": {
+      "name": "Lĩnh vực sáng tạo",
+      "line": "Thương hiệu, bán lẻ, nghệ thuật và lễ hội",
+      "seo": "Sản xuất tượng cho bán lẻ và nghệ thuật",
+      "title": "Bạn giữ ý tưởng. Chúng tôi giúp nó đứng vững.",
+      "intro": "Một hình khối mạnh sẽ nhanh chóng mất sức hút khi phần kỹ thuật vào cuộc quá muộn. Studio cùng bạn suy nghĩ ngay từ bản phác thảo, để tác phẩm hoàn chỉnh vẫn là tác phẩm của bạn.",
+      "alt": "Ảnh dựng 3D một chiếc đầu khổng lồ màu cam bóng nằm trên mặt đất, bên cạnh một người duy nhất"
+    },
+    "industry-public": {
+      "name": "Công nghiệp và khu vực công",
+      "line": "Sản xuất, xây dựng, chính quyền và giáo dục",
+      "seo": "Kỹ thuật 3D cho công nghiệp và nhà nước",
+      "title": "Bản vẽ, thỏa thuận và tệp rõ ràng.",
+      "intro": "Bộ phận kỹ thuật, kiến trúc sư hay chính quyền địa phương không cần một bức hình đẹp mà rỗng. Bạn nhận được những tệp mà tổ chức của bạn dùng được ngay, và một đề xuất rõ ràng từ trước.",
+      "alt": "Hình 3D mô hình thu nhỏ màu trắng của một thành phố nhìn từ mặt đường, với một tòa tháp màu cam"
+    }
+  }
+}

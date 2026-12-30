@@ -1,0 +1,338 @@
+{
+  "site": {
+    "lang": "Deutsch",
+    "skip": "Zum Inhalt springen",
+    "menu": "Menü",
+    "close": "Schließen",
+    "home": "Make It Big, Startseite",
+    "languages": "Sprache",
+    "nav": {
+      "services": "Leistungen",
+      "sectors": "Branchen",
+      "process": "Ablauf",
+      "contact": "Kontakt"
+    },
+    "quote": "Angebot anfragen",
+    "seoTitle": "Skulpturen und Shop-Installationen nach Maß | MAKE IT BIG",
+    "seoDescription": "Produktionspartner für monumentale Skulpturen, Shop-Installationen und kinetische Objekte. Vom Konzept bis zum Aufbau. Studio bei Antwerpen, für ganz Benelux.",
+    "heroTitle": "The future of marketing.",
+    "heroText": "Sie haben das Konzept. Wir bauen es.",
+    "heroAlt": "3D-Rendering einer Wand aus riesigen Augen in verschiedenen Farben, die alle auf eine einzige Person blicken",
+    "insideTitle": "Außen Kunst. Innen Technik.",
+    "insideAlt": "3D-Rendering eines riesigen Kopfes, dessen Gesicht sich öffnet und Aktuatoren und Licht im Inneren zeigt",
+    "armTitle": "Berühren Sie es. Es antwortet.",
+    "armLine": "Wir bauen es. Und wir programmieren es.",
+    "armLabel": "Arm mit Lampen und Lautsprechern. Spielen Sie ihn mit den Pfeiltasten.",
+    "soundOn": "Ton an",
+    "soundOff": "Ton aus",
+    "armAlt": "3D-Rendering eines riesigen weißen Krakenarms, der sich über eine kleine Person rollt; seine Saugnäpfe sind orangefarbene Lampen um Lautsprecher",
+    "more": "Mehr erfahren",
+    "start": "Projekt starten",
+    "viewerStages": {
+      "points": "Scan",
+      "mesh": "Mesh",
+      "cad": "Konstruktion",
+      "final": "Fertig"
+    },
+    "viewerLabel": "3D-Modell eines Kopfes. Drehen Sie es mit den Pfeiltasten.",
+    "viewerStage": "Phase",
+    "viewerFail": "Ihr Browser kann dieses 3D-Modell nicht anzeigen.",
+    "processTitle": "Skizze. Modell. Bau. Eröffnung.",
+    "technicalTitle": "Technik können wir auch.",
+    "technicalAlt": "3D-Rendering eines glänzenden Turborotors aus nächster Nähe, mit orangefarbenem Nasenkonus",
+    "faqTitle": "Fragen",
+    "faq": [
+      [
+        "Was kostet das?",
+        "Das hängt von Größe, Form, Material und Oberfläche ab. Schildern Sie Ihre Idee, und Sie erhalten einen Preis für Ihr Projekt. Eine Anfrage verpflichtet Sie zu nichts."
+      ],
+      [
+        "Wann beziehe ich Sie ein?",
+        "So früh wie möglich, am besten solange sich der Ladenplan noch ändern lässt. Nennen Sie Ihren Eröffnungstermin, und wir prüfen, ob er realistisch ist."
+      ],
+      [
+        "Ich habe nur eine Idee. Reicht das?",
+        "Ja. Ein paar Sätze und ein ungefähres Maß genügen."
+      ],
+      [
+        "Bleibt meine Idee vertraulich?",
+        "Dateien, die Sie hier hochladen, sind nicht öffentlich und werden nur zur Prüfung Ihrer Anfrage verwendet. Wenn Sie zuerst eine Geheimhaltungsvereinbarung möchten, fragen Sie danach, bevor Sie etwas teilen."
+      ]
+    ],
+    "contactTitle": "Was machen wir groß?",
+    "contactText": "Aus Ranst bei Antwerpen, für ganz Benelux.",
+    "whatsapp": "WhatsApp Dries",
+    "address": "Ter Stratenweg 29\n2520 Ranst, Belgien",
+    "visualsNote": "Die Bilder auf dieser Website sind eigene 3D-Visualisierungen zur Veranschaulichung, keine Kundenprojekte.",
+    "service": {
+      "uses": "Wofür",
+      "gets": "Was Sie bekommen",
+      "about": "Über diese Leistung",
+      "bring": "Was brauche ich für den Start?",
+      "choices": "Material und Optionen",
+      "related": "Passt gut dazu",
+      "cta": "Projekt besprechen",
+      "next": "Was machen wir groß?"
+    },
+    "sector": {
+      "services": "Leistungen"
+    },
+    "quotePage": {
+      "seo": "Angebot für Skulptur oder Installation | MAKE IT BIG",
+      "description": "Fragen Sie unverbindlich ein Angebot für Skulptur, Shop-Installation, 3D-Design, Prototyp oder CNC-Arbeit an. Teilen Sie Briefing und Dateien.",
+      "title": "Erzählen Sie uns Ihre Idee."
+    },
+    "notFound": [
+      "Diese Seite gibt es nicht.",
+      "Zur Startseite"
+    ],
+    "privacyTitle": "Datenschutz und Ihre Projektdaten",
+    "privacy": "Ihr Briefing und Ihre Dateien werden nicht öffentlich gespeichert, damit Dries sie prüfen kann. In diesem Browser bleiben sie 7 Tage verfügbar. Angebotsanfragen und die zugehörigen Dateien bewahren wir zur weiteren Bearbeitung auf, bis Sie die Löschung verlangen. Gebuchte Projekte werden bis 7 Tage nach dem Termin aufbewahrt und danach gelöscht. Ein notwendiges Sitzungscookie sorgt dafür, dass Sie nach dem Neuladen weitermachen können. Der Projektassistent sendet Ihren Text nicht an einen KI-Dienst. Eine Buchung reserviert 30 Minuten nach belgischer Zeit und teilt Ihren Namen, Ihre E-Mail-Adresse und Ihr Briefing mit Dries. Es wird keine automatische Einladung verschickt. Der WhatsApp-Link öffnet Ihr Briefing als Entwurf, den Sie selbst absenden. Wenn Ihre Daten gelöscht werden sollen, schreiben Sie Dries über WhatsApp und nennen Sie Ihren Projektcode."
+  },
+  "quote": {
+    "service": "Worum geht es?",
+    "choose": "Leistung wählen",
+    "describe": "Beschreiben Sie Ihr Projekt",
+    "example": "Was möchten Sie herstellen lassen? Nennen Sie Maße, Stückzahl, Material und Oberfläche, falls bekannt.",
+    "briefing": "Briefing-Liste verwenden",
+    "briefingList": "Idee:\nHöhe, Breite, Tiefe:\nStückzahl:\nOrt und Stadt:\nInnen oder außen:\nVon wann bis wann:\nSchmalste Tür oder engster Aufzug:\nBewegung oder Licht:\nFreigabe durch:",
+    "name": "Ihr Name",
+    "organisation": "Agentur oder Unternehmen",
+    "email": "E-Mail-Adresse",
+    "phone": "Telefonnummer",
+    "contactNote": "Geben Sie mindestens eine E-Mail-Adresse oder Telefonnummer an, damit Dries antworten kann.",
+    "location": "Projektstandort",
+    "locationExample": "Gent, Rotterdam, Luxemburg…",
+    "deadline": "Eröffnungstermin oder Deadline",
+    "deadlineExample": "Ein Datum oder noch flexibel",
+    "budget": "Budgetrahmen",
+    "budgetExample": "Ein Betrag, eine Spanne oder noch offen",
+    "optional": "optional",
+    "files": "Dateien",
+    "fileNote": "JPG, PNG, PDF, STL oder OBJ. Bis zu 10 Dateien mit je 10 MB. Größere Datei oder anderes Format? Fügen Sie einen Download-Link in Ihre Beschreibung ein.",
+    "attached": "Diesem Projekt bereits hinzugefügt",
+    "consent": "Dries darf meine Angaben, mein Briefing und meine Dateien verwenden, um dieses Projekt zu besprechen. Ich kann jederzeit ihre Löschung verlangen.",
+    "privacy": "Datenschutz",
+    "send": "Anfrage senden",
+    "sending": "Wird gesendet…",
+    "noObligation": "Eine Anfrage verpflichtet Sie zu nichts.",
+    "needContact": "Geben Sie Ihre E-Mail-Adresse oder Telefonnummer an.",
+    "tooMany": "Sie können bis zu 10 Dateien pro Projekt hinzufügen.",
+    "tooLarge": "Jede Datei muss zwischen 1 Byte und 10 MB groß sein.",
+    "failed": "Ihre Anfrage konnte nicht gesendet werden. Versuchen Sie es erneut oder schreiben Sie Dries über WhatsApp.",
+    "savedTitle": "Ihre Anfrage ist angekommen.",
+    "savedText": "Dries kann Ihre Anfrage und Dateien prüfen. Für eine schnellere Antwort öffnen Sie WhatsApp und senden Sie die vorbereitete Nachricht. Dies ist noch keine Preisangabe und keine Produktionsbestätigung.",
+    "reference": "Ihre Referenz",
+    "whatsapp": "Auch per WhatsApp senden",
+    "home": "Zurück zur Website",
+    "hello": "Hallo Dries, meine Projektreferenz ist",
+    "finish": "Oberfläche"
+  },
+  "assistant": {
+    "ask": "Was möchten Sie bauen lassen?",
+    "start": "Projekt starten",
+    "hint": "Ein paar kurze Fragen. Ein perfektes Briefing braucht es nicht.",
+    "examples": [
+      "Ein schlafender Riese für unseren Flagship-Store…",
+      "Eine Skulptur, die im Atrium hängt…",
+      "Ein Schaufenster, das sich bewegt…"
+    ],
+    "yours": "Ihr Projekt",
+    "heading": "Wir bringen Ihr Projekt in Form.",
+    "assistant": "Projektassistent",
+    "startPoint": "Ihr Ausgangspunkt",
+    "minimize": "Minimieren",
+    "step": "Schritt",
+    "of": "von",
+    "steps": [
+      "Leistung",
+      "Projekt",
+      "Oberfläche",
+      "Dateien",
+      "Weiter"
+    ],
+    "questions": [
+      "Wobei können wir helfen?",
+      "Was bauen wir, wie groß ist es ungefähr, und wofür ist es gedacht?",
+      "Welche Oberfläche stellen Sie sich vor?",
+      "Haben Sie Skizzen, Fotos, ein PDF-Briefing oder eine 3D-Datei? Sie können auch ohne Dateien fortfahren.",
+      "Ihr Briefing steht. Möchten Sie ein Angebot, einen Termin oder direkt mit Dries sprechen?"
+    ],
+    "finishes": {
+      "Fully coated and painted": "Komplett beschichtet und lackiert",
+      "Smooth and ready to paint": "Glatt und fertig zum Lackieren",
+      "Raw / unfinished": "Roh, unbehandelt",
+      "Help me choose": "Helfen Sie mir bei der Wahl",
+      "Digital model only": "Nur ein digitales Modell"
+    },
+    "service": "Leistung",
+    "project": "Ihr Projekt",
+    "finish": "Oberfläche",
+    "files": "Dateien",
+    "next": "Weiter",
+    "back": "Vorherige Frage",
+    "describe": "Beschreiben Sie Ihr Projekt",
+    "describeExample": "Zum Beispiel: ein 3 Meter hoher Kopf für unser Geschäft in Gent, mattorange, Eröffnung im Mai.",
+    "describeHint": "Hilfreich: Maße mit Einheit, Stückzahl, innen oder außen und ein möglicher Termin.",
+    "finishHint": "Das ist ein Wunsch. Dries bestätigt die passende Oberfläche und die Machbarkeit.",
+    "addFiles": "Dateien hinzufügen",
+    "fileTypes": "PNG, JPG, PDF, STL oder OBJ, je bis 10 MB",
+    "uploading": "Wird hochgeladen",
+    "filesPrivate": "Dateien werden nicht öffentlich gespeichert, damit Dries sie prüfen kann.",
+    "withFiles": "Mit diesen Dateien weiter",
+    "withoutFiles": "Ohne Dateien weiter",
+    "tooLarge": "Wählen Sie eine Datei bis 10 MB.",
+    "uploadFailed": "Das Hochladen ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "saved": "Ihr Briefing ist gespeichert. In diesem Browser können Sie 7 Tage lang darauf zurückgreifen.",
+    "quote": "Angebot anfragen",
+    "quoteHint": "Ergänzen Sie Ihre Kontaktdaten, damit Dries antworten kann. Beschreibung und Dateien werden übernommen.",
+    "meet": "Termin vereinbaren",
+    "meetHint": "30 Minuten, jeweils zur vollen Stunde",
+    "orWhatsapp": "Oder senden Sie Ihr Briefing unten per WhatsApp an Dries.",
+    "findTime": "Wann passt es Ihnen?",
+    "timeHint": "Täglich, Beginn zur vollen Stunde von 08:00 bis 23:00 Uhr belgischer Zeit.",
+    "date": "Datum wählen",
+    "checking": "Freie Termine werden geprüft…",
+    "times": "Freie Termine",
+    "noTimes": "An diesem Tag ist nichts mehr frei. Wählen Sie einen anderen Tag.",
+    "name": "Ihr Name",
+    "email": "Ihre E-Mail-Adresse",
+    "consent": "Mein Briefing und meine Termindaten mit Dries teilen.",
+    "bookHint": "Ihr Termin wird auf dieser Website reserviert. Sie erhalten keine Einladung per E-Mail.",
+    "book": "Diesen Termin buchen",
+    "later": "Vielleicht später",
+    "meeting": {
+      "confirmed": "Ihr Termin ist gebucht.",
+      "declined": "Bitte wählen Sie eine andere Uhrzeit.",
+      "requested": "Ihr Termin ist angefragt."
+    },
+    "minutes": "Minuten, belgische Zeit",
+    "calendar": "In meinen Kalender eintragen",
+    "bookedHint": "Beim Studio gespeichert. Es wurde keine Einladung per E-Mail verschickt.",
+    "restart": "Neu beginnen",
+    "saving": "Ihr Projekt wird gespeichert…",
+    "dries": "Direkt mit Dries sprechen",
+    "driesHint": "Öffnet WhatsApp mit Ihrem Briefing. Auf Senden drücken Sie dort selbst.",
+    "privateSession": "Private Projektsitzung",
+    "privacy": "Datenschutz",
+    "failed": "Das hat nicht geklappt. Versuchen Sie es erneut oder schreiben Sie Dries über WhatsApp.",
+    "hello": "Hallo Dries,",
+    "extra": "Weitere Angaben"
+  },
+  "services": {
+    "retail-installations": {
+      "name": "Shop-Installationen",
+      "line": "Größer als das Schaufenster.",
+      "seo": "Shop-Installationen und Schaufensterskulpturen",
+      "title": "Ein Laden, den man gesehen haben will.",
+      "intro": "Ein großes, unerwartetes Objekt macht aus einem Laden ein Ziel. Wir entwickeln Ihr Konzept zu einer Skulptur, die in den Raum passt, sicher steht und rechtzeitig fertig ist. Für Marken, Retaildesigner und Architekten in Belgien, den Niederlanden und Luxemburg.",
+      "alt": "3D-Rendering eines riesigen weißen Elefanten, der aus einem orangefarbenen Laden tritt, neben einer Person auf dem Gehweg"
+    },
+    "cad-engineering": {
+      "name": "CAD-Konstruktion",
+      "line": "Stimmt bis in die Zeichnung.",
+      "seo": "CAD-Konstruktion und technische 3D-Zeichnungen",
+      "title": "Technische 3D-Modelle, die auch auf der Zeichnung stimmen.",
+      "intro": "Von der losen Idee oder alten Werkstattzeichnung zum bemaßten CAD-Modell mit Stückliste und Fertigungszeichnungen. Für Hersteller, technische Abteilungen und Designer in Belgien, den Niederlanden und Luxemburg.",
+      "alt": "3D-Rendering eines Planetengetriebes mit orangefarbenem Sonnenrad"
+    },
+    "reverse-engineering": {
+      "name": "Reverse Engineering",
+      "line": "Keine Zeichnung? Kein Problem.",
+      "seo": "Reverse Engineering: vom 3D-Scan zum CAD",
+      "title": "Zeichnung weg? Wir machen eine neue.",
+      "intro": "Ein Teil, das nicht mehr lieferbar ist, eine handgemachte Form oder ein Scan, der sich nicht bearbeiten lässt: Wir bauen daraus ein sauberes 3D-Modell, nach dem sich wieder fertigen lässt.",
+      "alt": "3D-Rendering eines Flansches, halb Punktwolke, halb massives Metall"
+    },
+    "3d-modeling": {
+      "name": "3D-Modellierung",
+      "line": "Aus Linien wird Leben.",
+      "seo": "3D-Modellierung und 3D-Design nach Maß",
+      "title": "Von der ersten Skizze zur stimmigen Form.",
+      "intro": "Ihre Idee bekommt Volumen, Proportion und Detail, bevor Material ins Spiel kommt. Für Designer, Künstler, Architekten und Marken, die eine Form suchen, die es noch nicht gibt.",
+      "alt": "3D-Rendering eines steigenden Pferdes, gezeichnet in leuchtend orangefarbenen Konturlinien"
+    },
+    "3d-visualisation": {
+      "name": "3D-Visualisierung",
+      "line": "Sehen, was es noch nicht gibt.",
+      "seo": "3D-Visualisierung und Produkt-Renderings",
+      "title": "Zeigen Sie es, bevor es existiert.",
+      "intro": "Überzeugende Renderings von Produkten, Installationen und Räumen. Um eine Entscheidung zu bekommen, ein Angebot zu stärken oder zu verkaufen, bevor die Produktion beginnt.",
+      "alt": "3D-Visualisierung einer zwölf Meter hohen orangefarbenen Katze auf einem Stadtplatz"
+    },
+    "prototyping": {
+      "name": "Prototyping",
+      "line": "Bauen. Testen. Besser bauen.",
+      "seo": "Prototyping und Produktentwicklung",
+      "title": "Ein Prototyp, der Ihre Fragen beantwortet.",
+      "intro": "Passt es, fühlt es sich richtig an, versteht es der Kunde? Eine greifbare Version sagt mehr als ein Meeting. Wir entwerfen und bauen Prototypen in Schritten, jeder mit einer klaren Frage.",
+      "alt": "3D-Rendering von vier Versionen eines Drehknopfs, vom groben Zylinder bis zum fertigen orangefarbenen Produkt"
+    },
+    "3d-printing": {
+      "name": "3D-Druck",
+      "line": "Aus der Datei in die Hand.",
+      "seo": "3D-Druck für Unternehmen und Designer",
+      "title": "Vom digitalen Entwurf zum greifbaren Objekt.",
+      "intro": "Prototypen, Objekte, Teile und Formen, die sich mit keiner anderen Technik herstellen lassen. Sie besprechen Ihren Entwurf direkt mit Dries, damit Modell, Material und Druckverfahren zusammenpassen.",
+      "alt": "3D-Rendering einer weißen gedruckten Gyroid-Kugel auf einer Druckplatte"
+    },
+    "cnc-sculptures": {
+      "name": "CNC-Skulpturen",
+      "line": "Ein Block. Ein Blickfang.",
+      "seo": "CNC-Skulpturen, XXL-Objekte und Kulissenteile",
+      "title": "Eine skulpturale Idee. In voller Größe.",
+      "intro": "Blickfänge, Buchstaben, Kulissenteile und Kunstwerke, vom 3D-Modell über den Fräsplan zur greifbaren Form. Für Künstler, Messebauer, Marken und den öffentlichen Raum.",
+      "alt": "3D-Rendering eines aus weißem Schaumstoff gefrästen Löwenkopfs, halb grob vorgefräst, halb fertig bearbeitet"
+    },
+    "scale-models": {
+      "name": "Modellbau",
+      "line": "Ihr Plan, auf dem Tisch.",
+      "seo": "Architekturmodelle und Modellbau nach Maß",
+      "title": "Große Pläne, klein genug zum Besprechen.",
+      "intro": "Ein Modell macht einen Plan für alle am Tisch verständlich. Für Architekten, Städte und Gemeinden, Projektentwickler, Museen und Industrieunternehmen.",
+      "alt": "3D-Rendering eines weißen Stadtmodells aus der Straßenperspektive, mit einem orangefarbenen Turm"
+    },
+    "interactive-sculptures": {
+      "name": "Kinetische Skulpturen",
+      "line": "Sie schauen zurück.",
+      "seo": "Kinetische und interaktive Skulpturen",
+      "title": "Skulpturen, die sich bewegen.",
+      "intro": "Eine langsame Bewegung genügt, um ein Objekt zum Leben zu erwecken. Wir entwerfen Form, Mechanik und Steuerung zusammen, mit Licht oder Sensoren, wenn das Werk auf Besucher reagieren soll. Für Geschäfte, Museen, Festivals und öffentliche Orte.",
+      "alt": "3D-Rendering eines riesigen Kopfes, dessen Gesicht auf stählernen Aktuatoren nach vorn gleitet"
+    },
+    "light-sound-electronics": {
+      "name": "Licht, Klang und Elektronik",
+      "line": "Programmiert, um zu überraschen.",
+      "seo": "Interaktive Licht- und Klanginstallationen",
+      "title": "Kommen Sie näher. Es antwortet.",
+      "intro": "Licht, das atmet. Klang, der einsetzt, wenn jemand näher kommt. Wir programmieren die kleine Elektronik dahinter: Sensoren, Mikrocontroller, Motoren, Licht und Klang. Für Marketingagenturen, Marken, Retaildesigner, Festivals und Museen in Belgien, den Niederlanden und Luxemburg.",
+      "alt": "3D-Rendering eines riesigen, halb fertigen Krakenarms: unten leuchtende orangefarbene Lampenringe, oben noch offen mit Stahlrippen, Kabeln und LED-Platinen, neben einer kleinen Person"
+    }
+  },
+  "sectors": {
+    "marketing-agencies": {
+      "name": "Marketingagenturen",
+      "line": "Sie pitchen. Wir bauen.",
+      "seo": "Produktionspartner für Marketingagenturen",
+      "title": "Von der Folie in die Stadt.",
+      "intro": "Sie haben die Idee. Make It Big baut sie: Skulpturen, Schaufenster und Pop-ups für Markenaktivierungen. Für Agenturen in Belgien, den Niederlanden und Luxemburg.",
+      "alt": "3D-Rendering einer riesigen orangefarbenen Katze auf einem Stadtplatz, neben einer einzelnen Person"
+    },
+    "creative": {
+      "name": "Kreativbranche",
+      "line": "Marken, Retail, Kunst und Festivals",
+      "seo": "Skulpturenbau für Retail, Kunst und Design",
+      "title": "Sie hüten die Idee. Wir sorgen dafür, dass sie steht.",
+      "intro": "Eine starke Form verliert schnell ihre Kraft, wenn die Technik zu spät kommt. Das Studio denkt ab der ersten Skizze mit, damit das fertige Werk immer noch Ihr Werk ist.",
+      "alt": "3D-Rendering eines riesigen, glänzend orangefarbenen Kopfes, der am Boden liegt, neben einer einzelnen Person"
+    },
+    "industry-public": {
+      "name": "Industrie und öffentlicher Sektor",
+      "line": "Fertigung, Bau, Behörden und Bildung",
+      "seo": "3D-Konstruktion für Industrie und Behörden",
+      "title": "Klare Zeichnungen, Absprachen und Dateien.",
+      "intro": "Eine technische Abteilung, ein Architekturbüro oder eine Gemeinde hat wenig von einem schönen Bild ohne Substanz. Sie erhalten Dateien, mit denen Ihre Organisation arbeiten kann, und vorab einen klaren Vorschlag.",
+      "alt": "3D-Rendering eines weißen Stadtmodells aus der Straßenperspektive, mit einem orangefarbenen Turm"
+    }
+  }
+}
