@@ -36,7 +36,7 @@ export default function OpeningFace({ alt, children }: { alt: string; children: 
     return () => { film.dispose(); stop(); wait(); unfocus(); window.removeEventListener('resize', measure); };
   }, []);
   return <section className="scene face" ref={track} data-theme="dark"><i className="reach" /><div className="pin">
-    <div className="face-frames" ref={head}><img src={file(count - 1, 1100)} width={1100} height={1100} alt={alt} loading="lazy" decoding="async" /><img className="face-shut" src={file(0, 1100)} srcSet={`${file(0, 640)} 640w, ${file(0, 1100)} 1100w, ${file(0, 1650)} 1650w`} sizes="min(108vh, 100vw)" width={1100} height={1100} alt="" loading="lazy" decoding="async" /><canvas ref={canvas} aria-hidden="true" /></div>
+    <div className="face-frames" ref={head}><img src={file(count - 1, 1100)} width={1100} height={1100} alt={alt} loading="lazy" decoding="async" fetchPriority="low" /><img className="face-shut" src={file(0, 1100)} srcSet={`${file(0, 640)} 640w, ${file(0, 1100)} 1100w, ${file(0, 1650)} 1650w`} sizes="min(108vh, 100vw)" width={1100} height={1100} alt="" loading="lazy" decoding="async" fetchPriority="low" /><canvas ref={canvas} aria-hidden="true" /></div>
     {children}
   </div></section>;
 }

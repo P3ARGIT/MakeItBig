@@ -54,6 +54,10 @@
 /* Standing still: no script, a script that failed, or reduced motion. Every line shows in its final form. */
 .scene:not([style*='--p']) :is(.face-line, .face-inside h2, .retail-copy, .retail-copy p, .arm-copy, .arm-copy h2) { --big: 1; opacity: 1; }
 .scene:not([style*='--p']) :is(.face-frames, .retail-window) { opacity: 1; clip-path: none; }
+/* While the page starts, the head already stands under the eye wall. It stays unseen there until the scroll script takes over,
+   so that the browser does not count it as the first picture of the page. If the script fails, it shows after a while. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .face:not([style*='--p']) .face-frames { animation: unseen 1ms 8s backwards; } }
+@keyframes unseen { from { opacity: 0; } }
 @media (max-aspect-ratio: 1/1) { .scene:not([style*='--p']) .face-inside { top: calc(var(--header) + 5svh + 2.2em); } }
 @media (scripting: none) {
   .grow.load .w { animation: none; }

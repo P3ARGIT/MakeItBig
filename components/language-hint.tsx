@@ -14,8 +14,16 @@ export default function LanguageHint({ locale }: { locale: Locale }) {
     if (to && to !== locale) void import('@/lib/languages-hint').then(({ hints }) => { if (here) setHint({ to, text: hints[to] }); }).catch(() => {});
     return () => { here = false; };
   }, [locale]);
+  const done = () => { try { sessionStorage.setItem('mib:language', '1'); } catch { /* The hint simply returns next time. */ } setHint(null); };
+  const shown = !!hint;
+  useEffect(() => {
+    if (!shown) return;
+    // A visitor who scrolls on has seen the offer. It then leaves, so it never sits on top of the buttons further down.
+    const leave = () => { if (scrollY > innerHeight * .6 && !document.activeElement?.closest('.language-hint')) done(); };
+    addEventListener('scroll', leave, { passive: true });
+    return () => removeEventListener('scroll', leave);
+  }, [shown]);
   if (!hint) return null;
   const { to, text } = hint;
-  const done = () => { try { sessionStorage.setItem('mib:language', '1'); } catch { /* The hint simply returns next time. */ } setHint(null); };
   return <aside className="language-hint tongue" lang={to} dir={language(to).dir}><p>{text[0]}</p><a href={homePath(to)} onClick={done}>{text[1]}</a><button type="button" aria-label={text[2]} onClick={done}><X size={18} /></button></aside>;
 }

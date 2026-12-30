@@ -10,6 +10,8 @@ const stages: Stage[] = ['points', 'mesh', 'cad', 'final'], rests = [.04, .33, .
 /** One model, from scan to finished sculpture. Scrolling moves the cut; the buttons scroll to a stage. */
 export default function FormViewer({ t }: { t: ViewerCopy }) {
   const words = sentences(t.processTitle);
+  // The buttons carry the same four words as the headline, so one step has one name.
+  const names = words.length === stages.length ? words.map((w) => w.replace(/[\s.!?…。！？।]+$/u, '')) : stages.map((s) => t.viewerStages[s]);
   const track = useRef<HTMLElement>(null), box = useRef<HTMLDivElement>(null), scene = useRef<FormScene | null>(null), quiet = useRef(false);
   const [stage, setStage] = useState(0), [failed, setFailed] = useState(false);
 
@@ -54,6 +56,6 @@ export default function FormViewer({ t }: { t: ViewerCopy }) {
       if (d) { e.preventDefault(); scene.current?.turn(...d); }
     }} />
     {failed && <p className="viewer-fail" role="status">{t.viewerFail}</p>}
-    <fieldset className="viewer-stages" style={{ '--i': stage } as React.CSSProperties}><legend>{t.viewerStage}</legend>{stages.map((s, i) => <button type="button" key={s} aria-pressed={stage === i} onClick={() => pick(i)}>{t.viewerStages[s]}</button>)}</fieldset>
+    <fieldset className="viewer-stages" style={{ '--i': stage } as React.CSSProperties}><legend>{t.viewerStage}</legend>{stages.map((s, i) => <button type="button" key={s} aria-pressed={stage === i} onClick={() => pick(i)}>{names[i]}</button>)}</fieldset>
   </div></section>;
 }

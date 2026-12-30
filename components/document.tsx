@@ -15,7 +15,7 @@ import '@/app/feel.css';
 
 const archivo = Archivo({ variable: '--font-archivo', subsets: ['latin'], axes: ['wdth'], display: 'swap' });
 
-export const baseMetadata: Metadata = { metadataBase: new URL(siteOrigin), title: 'MAKE IT BIG', icons: { icon: '/favicon.svg' } };
+export const baseMetadata: Metadata = { metadataBase: new URL(siteOrigin), title: 'MAKE IT BIG', icons: { icon: [{ url: '/favicon.ico', sizes: '48x48' }, { url: '/favicon.svg', type: 'image/svg+xml' }], apple: '/apple-touch-icon.png' }, manifest: '/site.webmanifest' };
 export const baseViewport: Viewport = { themeColor: '#ffffff' };
 
 /** Each language has its own root layout, so `<html lang>` is right in the served HTML. */
