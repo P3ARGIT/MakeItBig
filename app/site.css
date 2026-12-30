@@ -280,6 +280,15 @@ h2 { font-size: clamp(42px, 6vw, 104px); }
 .quote-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 18px; }
 .quote-fields :is(.quote-note, .quote-wide) { grid-column: 1 / -1; }
 .quote-fields .quote-note { margin-top: -12px; }
+/* The questions that can wait: one line with a plus, like the questions on the other pages */
+.quote-more { border-block: 1px solid var(--line); }
+.quote-more summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 60px; padding: 12px 0; font-weight: 540; }
+.quote-more summary::-webkit-details-marker { display: none; }
+.quote-more summary em { font-style: normal; font-weight: 400; color: var(--soft); }
+.quote-more summary::after { content: ''; flex: none; width: 14px; height: 14px; background: linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 2px 100% no-repeat; }
+.quote-more[open] summary::after { background-size: 100% 2px, 2px 0; }
+.quote-more > :not(summary) { margin-top: 8px; margin-bottom: 26px; }
+.quote-more > label { display: block; }
 .quote-list { min-height: 44px; margin-bottom: -12px; padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-size: 16px; font-weight: 540; cursor: pointer; }
 .quote-list:hover { text-decoration: underline; text-underline-offset: 3px; }
 .quote-note, .quote-form small { color: var(--soft); font-size: 15px; font-weight: 400; margin: 0; }

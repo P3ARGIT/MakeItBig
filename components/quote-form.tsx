@@ -91,12 +91,17 @@ export default function QuoteForm({ locale, t, finishes, services, labels }: Pro
       <label>{t.email}<input name="email" type="email" maxLength={254} autoComplete="email" aria-describedby="contact-note" /></label>
       <label>{t.phone}<input name="phone" type="tel" maxLength={60} autoComplete="tel" aria-describedby="contact-note" /></label>
       <p className="quote-note" id="contact-note">{t.contactNote}</p>
-      <label>{t.location} <em>{t.optional}</em><input name="location" maxLength={120} placeholder={t.locationExample} /></label>
-      <label>{t.deadline} <em>{t.optional}</em><input name="deadline" maxLength={100} placeholder={t.deadlineExample} /></label>
-      <label className="quote-wide">{t.budget} <em>{t.optional}</em><input name="budget" maxLength={80} placeholder={t.budgetExample} /></label>
     </div>
     {existingFiles.length > 0 && <p className="quote-note">{t.attached}: {existingFiles.join(', ')}</p>}
-    <label>{t.files} <em>{t.optional}</em><input type="file" accept=".jpg,.jpeg,.png,.pdf,.stl,.obj" multiple disabled={busy} onChange={e => { setFiles(Array.from(e.target.files || [])); setError(''); }} /><small>{t.fileNote}</small></label>
+    {/* What Dries can also ask later stays folded away, so the form opens as five short questions. The fields travel along whether it is open or not. */}
+    <details className="quote-more"><summary><span>{t.location}, {t.deadline}, {t.budget}, {t.files} <em>{t.optional}</em></span></summary>
+      <div className="quote-fields">
+        <label>{t.location}<input name="location" maxLength={120} placeholder={t.locationExample} /></label>
+        <label>{t.deadline}<input name="deadline" maxLength={100} placeholder={t.deadlineExample} /></label>
+        <label className="quote-wide">{t.budget}<input name="budget" maxLength={80} placeholder={t.budgetExample} /></label>
+      </div>
+      <label>{t.files}<input type="file" accept=".jpg,.jpeg,.png,.pdf,.stl,.obj" multiple disabled={busy} onChange={e => { setFiles(Array.from(e.target.files || [])); setError(''); }} /><small>{t.fileNote}</small></label>
+    </details>
     <label className="consent"><input name="consent" type="checkbox" required /><span>{t.consent} <a href={pathIn(privacyPaths, locale)} target="_blank">{t.privacy}</a></span></label>
     {/* People never see this field; programs that fill in everything do. */}
     <div hidden><input name="trap" tabIndex={-1} autoComplete="off" aria-hidden="true" /></div>
